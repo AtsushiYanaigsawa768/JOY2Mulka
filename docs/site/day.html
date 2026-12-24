@@ -99,12 +99,23 @@
 <li>基準の時刻を決めます。固定電話の時報（117）が確実です。携帯電話の時報は 0.3〜0.5 秒遅れることがあります。電波時計は、電波を受けていないとずれています。</li>
 <li>メイン PC の時計を、基準に合わせます。画面右下の時計を右クリックし、【日付と時刻を調整する】を開きます。</li>
 <li>PC どうしをつないだあとで（23）、サブ PC のメインウインドウの【ツール】→【ネットワーク時計・同期】を開きます。【このパソコンのみ同期】を押し、メイン PC を選びます。サブ PC が何台もあるときは、1 台ずつ合わせます。</li>
-<li data-card="si siac"><span class="tag">SI・SIAC</span> SI Config+ で【リモート】に切り替え、上の【時刻】を押します。ステーションを Service/OFF カードで動かして読み取り機に重ね、【時刻を確認】でずれを見て、【時刻をセット】で合わせます。先に、この PC の時計が合っているか見ておきます。フィニッシュのステーションから始め、スタートのステーションがあれば、次に合わせます。終わったら Service/OFF カードで眠らせます（スタンバイ）。</li>
+<li data-card="si siac"><span class="tag">SI・SIAC</span> ステーションの時計を合わせます。フィニッシュのステーションから始めます。スタートのステーションがあれば、次に合わせます。
+<ol>
+<li>この PC の時計が合っているか見ます。</li>
+<li>SI Config+ で【リモート】に切り替え、上の【時刻】を押します。</li>
+<li>ステーションを Service/OFF カードで動かし、読み取り機に重ねます。</li>
+<li>【時刻を確認】で、ずれを見ます。</li>
+<li>【時刻をセット】で合わせます。</li>
+<li>Service/OFF カードで眠らせます（スタンバイ）。</li>
+</ol></li>
 <li>スタート地区の時計とチャイマー（時刻を音で知らせる機械）が、同じ時刻か確かめます。</li>
 <li>時計を合わせ終わってから、計センが機材を各係に渡します。渡すものは下の表にあります。</li>
 <li data-card="emit" data-start="time" data-kind="kojin prac"><span class="tag">Eカード</span><span class="tag">タイムスタート</span> スタートの担当者に、「3 分前の枠に入る人に、カードをスタートユニットにのせて起動してもらってください」と頼みます。起動を忘れると、カードを読んだとき NO ACTIVATE と出ます。</li>
-<li data-card="emit" data-kind="relay"><span class="tag">Eカード</span><span class="tag">リレー</span> スタートの担当者に、「次に走る人に、前の走者が来る前に、カードをスタートユニットにのせて起動してもらってください」と頼みます。起動を忘れると、カードを読んだとき NO ACTIVATE と出ます。</li>
+<li data-card="emit" data-kind="relay"><span class="tag">Eカード</span><span class="tag">リレー</span> スタートの担当者に、「1 走の人には一斉スタートの前に、2 走からの人には前の走者が来る前に、カードをスタートユニットにのせて起動してもらってください」と頼みます。起動を忘れると、カードを読んだとき NO ACTIVATE と出ます。</li>
+<li data-card="emit" data-start="lift"><span class="tag">Eカード</span><span class="tag">リフトアップ・パンチング</span> スタートの担当者に、「出る人に、カードをスタートユニットにのせ、出る瞬間に離してもらってください」と頼みます。早く離すと、待っていた時間も記録に入ります。</li>
+<li data-card="emit" data-start="lift"><span class="tag">Eカード</span><span class="tag">リフトアップ・パンチング</span> スタート時刻を決めてある大会では、「遅刻した人は、各分の 00 秒か 30 秒に出し、時刻を紙に残してください」とも頼みます。</li>
 <li data-card="si siac"><span class="tag">SI・SIAC</span> スタートの担当者に、「スタートの枠に入る前に、クリアとチェックを全員にしてもらってください」と頼みます。</li>
+<li data-card="si siac" data-start="lift"><span class="tag">SI・SIAC</span><span class="tag">リフトアップ・パンチング</span> スタートの担当者に、「出る瞬間に、スタートのステーションにパンチしてもらってください」と頼みます。</li>
 </ol>
 <div class="tbl"><table class="stack">
 <thead><tr><th scope="col">渡す相手</th><th scope="col">渡すもの</th><th scope="col"></th></tr></thead>
@@ -140,7 +151,8 @@ w32tm /query /status</code></pre>
 <li data-card="si siac"><span class="tag">SI・SIAC</span> 出発の前に、クリアとチェックをしてもらいます。</li>
 <li data-card="si siac"><span class="tag">SI・SIAC</span> 全部のコントロールでパンチしてもらいます。眠っているステーションが起きます。最初の競技者だけ反応が遅れるのを防ぎます。</li>
 <li data-card="siac"><span class="tag">SIAC</span> 差し込みで起こしたあと、タッチフリーでもパンチしてもらいます。</li>
-<li>戻ったら、読み取りの画面のモードを【試走カード読み取り】にして読みます。番号と順番を、本人と一緒に見ます。</li>
+<li>戻ったら、読み取りの画面を開き、モードを【試走カード読み取り】にして【接続】を押します（開き方は <a href="#s30">30</a>）。</li>
+<li>カードを読み、番号と順番を、本人と一緒に見ます。</li>
 <li>違っていたら、<a href="eve.html#s17">前日 17</a> と同じように、機材とデータのどちらが違うかを決めてから直します。</li>
 <li data-card="siac"><span class="tag">SIAC</span> SIAC Battery test で、貸し出す SIAC の電池を確かめます。</li>
 <li>モードを【競技カード読み取り】に戻します。</li>
@@ -151,20 +163,21 @@ w32tm /query /status</code></pre>
 <section class="step" id="s26">
 <h2><span class="no">26</span>当日申込を入れる</h2>
 <p class="when">受付の時間</p>
-<p class="warn" data-kind="relay"><b>注意：</b><span class="tag">リレー</span> リレーでは、当日にチームを増やせません。当日に受け付けるなら、前日までに、氏名を空けたチームと走者の行を作っておきます（<a href="relay.html#during">リレー 4</a>）。</p>
-<p>スタート時刻とゼッケン番号は、受付が一覧の空き行から順番に割り当てます。計センは、紙に書かれたとおりに入れます。</p>
-<ol>
+<p class="warn" data-kind="relay"><b>注意：</b><span class="tag">リレー</span> リレーでは、当日にチームを増やせません。当日に受け付けるなら、前日までに、氏名を空けたチームと走者の行を作っておきます。当日は、<a href="relay.html#during">リレー 4</a> の方法で氏名とカード番号を入れます。</p>
+<p data-kind="relay"><span class="tag">リレー</span> 個人戦も同じ日にあるなら、個人戦の人は、種類で「個人戦」を選ぶと出る手順で入れます。</p>
+<p data-kind="kojin prac"><span class="tag">個人戦・練習会</span> スタート時刻とゼッケン番号は、受付が一覧の空き行から順番に割り当てます。計センは、紙に書かれたとおりに入れます。</p>
+<ol data-kind="kojin prac">
 <li>メインウインドウの【入力/編集】→【当日申込入力】を開きます。</li>
 <li>ゼッケン番号を入れて【選択】を押します。空き行を作ってあれば、クラスやスタート時刻が入った画面が出ます。</li>
 <li>氏名、ふりがな、所属、カード番号を入れます。ほかにも空いている項目があれば入れます。</li>
 <li>カードを貸した人は、番号をレンタルカードリストに書きます。【カード備考】の欄があれば「レンタル」と入れます。</li>
-<li data-rank="kon" data-kind="kojin prac"><span class="tag">公認大会</span> 当日申込用のクラスに入っているか見ます。正規のクラスには入れません（<a href="rules.html#approved">規則</a>）。</li>
+<li data-rank="kon"><span class="tag">公認大会</span> 当日申込用のクラスに入っているか見ます。正規のクラスには入れません（<a href="rules.html#approved">規則</a>）。</li>
 <li data-rank="rank"><span class="tag">ランキング対象大会</span> エリートランキング対象クラスで走る人は、【参考記録】にチェックを入れます（<a href="rules.html#ranking">規則</a>）。</li>
 <li>【OK】を押します。</li>
 </ol>
-<p class="done"><b>できた状態：</b>申込用紙の枚数と、入れた人数が同じです。用紙は捨てずに束ねました。</p>
-<figure><a href="img/mulka-walkin.png"><img src="img/mulka-walkin.png" width="788" height="651" loading="lazy" alt="当日申込入力の画面。上にナンバーの欄と選択のボタンがある"></a><figcaption>【当日申込入力】の画面。「ナンバー」の欄にゼッケン番号を入れて【選択】を押すと、氏名などを入れる欄が出ます<br><span>Mulka2 Ver.2.30a の画面を撮影（データは架空）</span></figcaption></figure>
-<p>2 人で入れるときは、使う番号を分けます（例：A さんは 9001 から、B さんは 9051 から）。</p>
+<p class="done" data-kind="kojin prac"><b>できた状態：</b>申込用紙の枚数と、入れた人数が同じです。用紙は捨てずに束ねました。</p>
+<figure data-kind="kojin prac"><a href="img/mulka-walkin.png"><img src="img/mulka-walkin.png" width="788" height="651" loading="lazy" alt="当日申込入力の画面。上にナンバーの欄と選択のボタンがある"></a><figcaption>【当日申込入力】の画面。「ナンバー」の欄にゼッケン番号を入れて【選択】を押すと、氏名などを入れる欄が出ます<br><span>Mulka2 Ver.2.30a の画面を撮影（データは架空）</span></figcaption></figure>
+<p data-kind="kojin prac">2 人で入れるときは、使う番号を分けます（例：A さんは 9001 から、B さんは 9051 から）。</p>
 <p class="src">出典：<a href="https://mulka2.com/mulka2/ja/index.php?title=%E5%BD%93%E6%97%A5%E5%8F%82%E5%8A%A0%E8%80%85%E3%81%AE%E5%85%A5%E5%8A%9B">Mulka2 説明書「当日参加者の入力」</a></p>
 </section>
 <section class="step" id="s27">
@@ -186,7 +199,7 @@ w32tm /query /status</code></pre>
 <h3 id="late">遅刻した人</h3>
 <p data-card="emit" data-start="lift"><span class="tag">Eカード</span><span class="tag">リフトアップ・パンチング</span> <b>1 人ずつ、遅れた時間を入れます。</b> カードには、離してからの時間しか残らないためです。</p>
 <ol>
-<li data-card="emit" data-start="lift"><span class="tag">Eカード</span><span class="tag">リフトアップ・パンチング</span> スタートの担当者から、ゼッケン番号と、実際に出た時刻を聞きます。各分の 00 秒か 30 秒に出すように、前もって頼んでおきます。</li>
+<li data-card="emit" data-start="lift"><span class="tag">Eカード</span><span class="tag">リフトアップ・パンチング</span> スタートの担当者から、ゼッケン番号と、実際に出た時刻を聞きます。各分の 00 秒か 30 秒に出すように、朝に頼んであります（<a href="#s24">24</a>）。</li>
 <li data-card="emit" data-start="lift"><span class="tag">Eカード</span><span class="tag">リフトアップ・パンチング</span> その人の【競技者情報】→【記録変更・遅刻対応】を開きます。</li>
 <li data-card="emit" data-start="lift"><span class="tag">Eカード</span><span class="tag">リフトアップ・パンチング</span> 【記録加算（または遅刻スタート時刻）】の欄に、実際に出た時刻か、遅れた時間を入れます。2 分 30 秒なら <code>230</code>。記録が 41:55 の人なら、0:44:25 になります。</li>
 <li data-card="emit" data-start="lift"><span class="tag">Eカード</span><span class="tag">リフトアップ・パンチング</span> クラウドを使っているなら、スタートの担当者がスマートフォンの【変更/遅刻】で入れてもかまいません。同じ人の分を、計センとスタートの両方で入れないでください。</li>
@@ -200,7 +213,15 @@ w32tm /query /status</code></pre>
 <h3 id="delay">運営の都合でスタートを遅らせたとき</h3>
 <p>バスの遅れやスタートの混雑など、運営の責任で遅れた人は、実際に出た時刻から計ります（<a href="https://www.orienteering.or.jp/archive/rule/rule_competition_20261205.pdf">競技規則 19.9</a>）。どの人が当てはまるかは、競技責任者が決めます。</p>
 <ul>
-<li data-start="time" data-kind="kojin prac"><span class="tag">タイムスタート</span><span class="tag">個人戦・練習会</span> 【入力/編集】→【スタート時刻一括変更】を開きます。「対象クラス」を選びます。「対象時刻」は、まだ誰も出ていなければ「全時刻」にします。もう出た人がいれば「指定時刻(変更前)」を選び、遅らせる人の元の時刻の範囲を入れます。時刻どおりに出た人を、範囲に入れないでください。入れると、その人の記録が実際より速くなります。「遅らせる」の欄に時間を入れて【OK】を押します。1 人だけなら、その人の【競技者情報】→【スタート時刻変更】で直します。</li>
+<li data-start="time" data-kind="kojin prac"><span class="tag">タイムスタート</span><span class="tag">個人戦・練習会</span> 何人もまとめて直すときは、次の順に進めます。
+<ol>
+<li>【入力/編集】→【スタート時刻一括変更】を開きます。</li>
+<li>「対象クラス」を選びます。</li>
+<li>「対象時刻」を選びます。まだ誰も出ていなければ「全時刻」にします。もう出た人がいれば「指定時刻(変更前)」を選び、遅らせる人の元の時刻の範囲を入れます。</li>
+<li>時刻どおりに出た人が、範囲に入っていないか見ます。入れると、その人の記録が実際より速くなります。</li>
+<li>「遅らせる」の欄に時間を入れて【OK】を押します。</li>
+</ol></li>
+<li data-start="time" data-kind="kojin prac"><span class="tag">タイムスタート</span><span class="tag">個人戦・練習会</span> 1 人だけなら、その人の【競技者情報】→【スタート時刻変更】で直します。</li>
 <li data-kind="relay"><span class="tag">リレー</span> メインウインドウの【リレー】→【スタート時刻・リスタート設定変更】で、1 走のスタート時刻を直します。</li>
 <li data-card="emit" data-start="lift"><span class="tag">Eカード</span><span class="tag">リフトアップ・パンチング</span> 記録は、カードを離してからの時間で出るので、遅れた時間を足さないでください。遅刻の警告が出た人について、本人の遅刻か、運営の都合かを、スタートの担当者に 1 人ずつ確かめます。</li>
 <li data-card="si siac" data-start="lift"><span class="tag">SI・SIAC</span><span class="tag">リフトアップ・パンチング</span> 記録は、スタートでパンチした時刻から出るので、時間を足さないでください。</li>
@@ -292,7 +313,7 @@ w32tm /query /status</code></pre>
 <ol>
 <li>読み取りの列から離れた場所に案内します。説明は、読み取り係とは別の人がします。</li>
 <li>その人の【競技者情報】→【カード詳細・対応】を開き、通っていないコントロールの番号を見ます。</li>
-<li>走ったコースと、画面のコースが同じか聞きます。地図を見せてもらいます。違っていたら、正しいコースに直して再ペナチェックを実行します。<span data-kind="relay"><span class="tag">リレー</span> コースは CSV で直します（<a href="relay.html#during">リレー 4</a>）。</span></li>
+<li>走ったコースと、画面のコースが同じか聞きます。地図を見せてもらいます。違っていたら、次のように直して、再ペナチェックを実行します。<span data-kind="kojin prac"><span class="tag">個人戦・練習会</span> 【クラス・コース変更】で正しいコースに直します。</span><span data-kind="relay"><span class="tag">リレー</span> コースは CSV で直します（<a href="relay.html#during">リレー 4</a>）。</span></li>
 <li>全コントロール図を指して「3 番の 45 を通らず、近くの 46 を押している」のように説明します。</li>
 <li>本人が「確かに押した」と言うときは、次のもので確かめます。</li>
 </ol>

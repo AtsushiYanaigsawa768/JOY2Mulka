@@ -26,6 +26,7 @@ h3{font-size:18px;line-height:1.5;margin:24px 0 6px}
 p{margin:0 0 12px;max-width:44em}
 ul,ol{margin:0 0 14px;padding-left:1.5em;max-width:44em}
 li{margin-bottom:6px}
+li>ol{margin:6px 0 8px}
 header.page{padding:32px 0 8px}
 header.page p{color:var(--sub)}
 
@@ -151,8 +152,9 @@ figcaption span:not(.tag){color:var(--sub)}
 @media print{
  :root{--bg:#fff;--ink:#000;--sub:#333;--line:#999;--course:#000;--soft:#fff;--warn:#fff}
  body{font-size:10.5pt;line-height:1.5}
- .top,.now button,.now a,.choice,.pick,#combo .hint,noscript,.toc,.next,.find,#q,footer a{display:none}
+ .top,.now button,.now a,.choice,.pick,#combo .hint,noscript,.toc,.next,.find,#q{display:none}
  .wrap{max-width:none;padding:0}
+ footer a{color:inherit;text-decoration:none}
 
  .now{position:static;background:none;color:#000}
  .fault,figure{break-inside:avoid}

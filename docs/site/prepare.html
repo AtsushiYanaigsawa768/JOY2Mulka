@@ -23,7 +23,7 @@
 <header class="page">
 <h1>事前準備</h1>
 <p>2 か月前から前の週までの準備です。終わったときに、参加者、クラス、コースが Mulka2 に入り、機材が全部動く状態にします。</p>
-<p>作業は 2 つに分かれ、別の人が同時に進められます。Mulka2 のイベント作り（2〜8）は、申込の締切を待たずに始めます。スタートリスト作り（9〜13）は、締切後の最終版をもらってから始めます。両方が終わったら、レンタルカードの割り当て（14）に進みます。</p>
+<p>作業は 2 つに分かれ、別の人が同時に進められます。Mulka2 のイベント作り（2〜8）は、申込の締切を待たずに始めます。<span data-kind="kojin prac">スタートリスト作り（9〜13）</span><span data-kind="relay">リレーの CSV 作り</span>は、締切後の最終版をもらってから始めます。両方が終わったら、レンタルカードの割り当て（14）に進みます。</p>
 </header>
 <noscript><p class="warn"><b>注意：</b>JavaScript が動かないため、手順を絞り込めません。このページには全部の手順が出ています。項目の頭の枠付きの文字（「Eカード」「タイムスタート」など）を見て、自分の大会に当てはまるものだけを読んでください。</p></noscript>
 <div id="choice" class="choice" hidden></div>
@@ -36,6 +36,7 @@
 <li><a href="#s6"><b>6</b>スタート、フィニッシュ、クラスを設定する</a></li>
 <li><a href="#s7"><b>7</b>データのファイルを直接直す</a></li>
 <li><a href="#s8"><b>8</b>ステーション、ユニットを設定する</a></li>
+<li data-kind="relay"><a href="#s-relay"><b>リレー</b> 4 つの CSV を作って入れる</a></li>
 <li data-kind="kojin prac"><a href="#s9"><b>9</b>エントリーリストを整える</a></li>
 <li data-kind="kojin prac"><a href="#s10"><b>10</b>ゼッケン番号を決める</a></li>
 <li data-kind="kojin prac"><a href="#s11"><b>11</b>レーンとスタート時刻を決める</a></li>
@@ -107,7 +108,18 @@
 <li data-kind="kojin prac"><span class="tag">個人戦・練習会</span> JOY2Mulka：スタートリストを作ります。<a href="joy2mulka.html">使い方</a></li>
 <li>クラウドを使うなら、Mulka2 のライセンスが要ります（<a href="https://mulka2.com/mulka2/ja/index.php?title=%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9">Mulka2 説明書「クラウドサービス」</a>）。</li>
 </ul>
-<p class="done"><b>できた状態：</b>一覧の全部を、実物を見て数えました。読み取り機を PC につなぎ、カードを 1 枚読めました。</p>
+<h3>カードを 1 枚読んでみる</h3>
+<p>大会のイベントがまだ無くても試せます。Mulka2 を入れると、はじめから「Sample」というイベントが入っています。</p>
+<ol>
+<li>読み取り機を USB につないでから、Mulka2 を起動します。</li>
+<li>起動メニューの【メインウインドウ】を押し、「Sample」を開きます。</li>
+<li data-card="emit"><span class="tag">Eカード</span> 【EMIT/SI】→【Ｅカード読み取り】を開きます。</li>
+<li data-card="si siac"><span class="tag">SI・SIAC</span> 【EMIT/SI】→【ＳＩカード読み取り】を開きます。</li>
+<li>モードで【競技カード読み取り】を選びます。</li>
+<li>COM 番号（USB や、読み取り機の名前が出ているもの）と機材を選び、【接続】を押します。</li>
+<li>自分のカードを読みます。「未登録カード」などと出れば、読めています。</li>
+</ol>
+<p class="done"><b>できた状態：</b>一覧の全部を、実物を見て数えました。カードを 1 枚読めました。</p>
 <div class="fail"><p><b>失敗：</b>当日に初めて読み取り機をつないだら、PC が認識しませんでした。</p><p><b>どうする：</b>この段階で一度つないで試します。認識しないときは、別の USB ポート、別のケーブル、ドライバの入れ直し、予備の読み取り機、の順に試します。</p></div>
 </section>
 <section class="step" id="s3">
@@ -193,11 +205,11 @@
 <figure data-card="si siac"><a href="img/mulka-control-si-finish.png"><img src="img/mulka-control-si-finish.png" width="974" height="560" loading="lazy" alt="コントロール設定の画面。右下のパンチングフィニッシュの欄に F と入力されている"></a><figcaption><span class="tag">SI・SIAC</span> SI・SIAC のフィニッシュの設定。パンチングフィニッシュの欄に F を入れます<br><span>Mulka2 Ver.2.30a の画面を撮影（データは架空）</span></figcaption></figure>
 <h3>クラス</h3>
 <ol>
-<li data-kind="relay"><span class="tag">リレー</span> リレーでは <code>Class.csv</code> を使いません。コースは <code>Startlist.csv</code> に 1 人ずつ書きます。クラスには、次の競技時間だけを入れます。</li>
+<li data-kind="relay"><span class="tag">リレー</span> リレーでは <code>Class.csv</code> を使いません。コースは <code>Startlist.csv</code> に 1 人ずつ書きます。競技時間は、CSV を入れてクラスが出たあとで入れます（<a href="#s-relay">リレーの CSV</a>）。</li>
 <li data-kind="kojin prac"><span class="tag">個人戦・練習会</span> クラスとコースの組み合わせを入れます。<a href="templates.html">ひな形</a>の <code>Class.csv</code> を書き換えて入れるか、上の表のクラスをダブルクリックして入れます。</li>
 <li>競技時間（この時間を超えた人には順位を付けません）を、競技責任者に聞きます。プログラムに書く時間と同じにします。</li>
-<li>右の【制限時間】で、その時間を全部のクラスに入れます。</li>
-<li>右の【入賞人数】で、表彰する人数を入れます。</li>
+<li data-kind="kojin prac"><span class="tag">個人戦・練習会</span> 右の【制限時間】で、その時間を全部のクラスに入れます。</li>
+<li data-kind="kojin prac"><span class="tag">個人戦・練習会</span> 右の【入賞人数】で、表彰する人数を入れます。</li>
 </ol>
 <p class="why"><b>理由：</b>競技時間が空だと、どれだけ時間がかかっても順位が付きます。入賞人数は、入賞者リストの印刷に使われます。</p>
 <h3>道路の横断などを記録から外すとき</h3>
@@ -206,7 +218,7 @@
 <li>事前に決めた場合だけ外せます（<a href="https://www.orienteering.or.jp/archive/rule/rule_competition_20261205.pdf">競技規則 21.10</a>）。競技責任者に確かめ、参加者にも知らせます。</li>
 <li>全員がフィニッシュするまで、順位が確定しなくなります（<a href="https://mulka2.com/mulka2/ja/index.php?title=%E4%B8%80%E9%83%A8%E5%8C%BA%E9%96%93%E3%81%AE%E3%82%BF%E3%82%A4%E3%83%A0%E3%81%AE%E9%99%A4%E5%A4%96">Mulka2 説明書「一部区間のタイムの除外」</a>）。</li>
 </ul>
-<p class="done"><b>できた状態：</b>全部のクラスに、競技時間が入りました。<span data-kind="kojin prac">コースも入りました。</span>全部のコースのスタートとフィニッシュが、決めた方式になっています。</p>
+<p class="done"><b>できた状態：</b><span data-kind="kojin prac">全部のクラスに、コースと競技時間が入りました。</span>全部のコースのスタートとフィニッシュが、決めた方式になっています。</p>
 <div class="fail"><p><b>失敗：</b>パンチングフィニッシュを設定し忘れ、当日、最初の人のカードで「記録を計算できません。」と出ました。</p><p><b>どうする：</b>前日までに、フィニッシュまでパンチした試走カードを読みます（<a href="eve.html#s17">前日 17</a>）。当日に気付いたら、<a href="day.html#s29">当日 29</a> の手順で直します。</p></div>
 </section>
 <section class="step" id="s7">
@@ -264,10 +276,22 @@
 <p class="done"><b>できた状態：</b>使う機材の全部について、番号、役割、電池を一覧表に書きました。</p>
 <div class="fail" data-card="si siac"><p><span class="tag">SI・SIAC</span> <b>失敗：</b>コントロールに、クリアの設定のステーションを置きました。来た人の記録が全部消えました。</p><p><b>どうする：</b>台に固定すると裏の液晶が見えなくなります。固定する前に、役割を見ます。SI マスタは時計合わせだけに使います。役割を変える機能は使わないでください（<a href="https://www.orienteering.or.jp/archive/rule/time_check_operation_manual.pdf">JOA「スタート・フィニッシュの運営と計時の基本」 9 章</a>）。</p></div>
 </section>
+<section class="step" id="s-relay" data-kind="relay">
+<h2><span class="tag">リレー</span> 4 つの CSV を作って入れる</h2>
+<p class="when">申込の締切後</p>
+<p>リレーでは JOY2Mulka を使いません。9〜13 の代わりに、ここの手順で進めます。</p>
+<ol>
+<li><a href="relay.html#files">リレー 2</a> の手順で、4 つの CSV を作ります。</li>
+<li><a href="relay.html#before">リレー 3</a> の手順で、Mulka2 に入れます。</li>
+<li>「イベント編集」の【クラス/コース】に、「Relay1走」のようなクラスが並んだか見ます。</li>
+<li>右の【制限時間】で、競技時間を全部のクラスに入れます。【適用】、【OK】の順に押します。</li>
+<li>レンタルカードがあれば、<a href="#s14">14</a> に進みます。</li>
+</ol>
+<p class="done"><b>できた状態：</b>チームと走る人の数が、申込と同じです。全部のクラスに、競技時間が入りました。</p>
+</section>
 <section class="step" id="s9" data-kind="kojin prac">
 <h2><span class="no">9</span><span class="tag">個人戦・練習会</span> エントリーリストを整える</h2>
 <p class="when">申込の締切後</p>
-<p class="warn" data-kind="relay"><b>注意：</b><span class="tag">リレー</span> リレーは、JOY2Mulka を使わず、4 つの CSV を作ります。<a href="relay.html#files">リレー</a>に進みます。</p>
 <ol>
 <li>申込担当に「これが最終版か」と確かめて、エントリーリストをもらいます。締切後にメールで来た申込も入っているか聞きます。</li>
 <li>人数を数え、申込担当の人数と同じか確かめます。</li>
@@ -292,6 +316,7 @@
 <ul>
 <li>当日申込に使う番号の範囲を決めます（例：9001〜9099）。試走する人も分けます（例：9901〜）。試走の人はクラスも「前走」などに分け、成績に混ざらないようにします。</li>
 <li>当日来そうな人数分だけ、氏名を空けた行（空き行）を用意します。番号とクラスを入れます。タイムスタートなら、スタート時刻も入れます。行を足すのは、<a href="#s13">13</a> でスタートリストができてからです。</li>
+<li data-rank="kon"><span class="tag">公認大会</span> 空き行のクラスは、当日申込用に別に作ります。正規のクラスには入れられません（<a href="rules.html#approved">規則</a>）。<code>Class.csv</code> にも、同じ名前のクラスを書きます。</li>
 <li>1 つのレーンに 100 人以上いるときは、全部の番号を 5 桁にそろえます。</li>
 </ul>
 <p class="warn"><b>注意：</b>番号を配ったあとは変えないでください。変えるなら、元のデータから作り直し、紙も全部作り直します。</p>
@@ -330,9 +355,10 @@
 <li>2 回目からは、先にイベントフォルダを丸ごとコピーします（<a href="#reload">理由</a>）。</li>
 <li>イベントマネージャでイベントを開き、画面の下の青い欄に <code>Startlist.csv</code> を入れます。【適用】を押します。</li>
 <li>【エントリーリスト】を開き、全員が出ているか確かめます。</li>
-<li>【クラス/コース】を開き、知らないクラスが増えていないか、コースが空のクラスが無いか見ます。大人数のクラスを分けた場合（M21A を M21A1 と M21A2 など）は、分けたあとのクラスにもコース、競技時間、入賞人数を入れます。</li>
+<li>【クラス/コース】を開き、知らないクラスが増えていないか、コースが空のクラスが無いか見ます。<code>Startlist.csv</code> にコースは書いてありません。<code>Course.csv</code> と <code>Class.csv</code> を入れるか、画面でコースを選ぶまで、コースは空のままです（<a href="#s6">6</a>）。大人数のクラスを分けた場合（M21A を M21A1 と M21A2 など）は、分けたあとのクラスにもコース、競技時間、入賞人数を入れます。</li>
 <li>【OK】を押します。</li>
 </ol>
+<p>JOY2Mulka が作った <code>Startlist.csv</code> は、直さずに Mulka2（Ver.2.30a）に入ることを確かめました（367 人）。練習会モードのファイルにはスタート時刻の列がありませんが、Mulka2 が空の列を足します。</p>
 <figure><a href="img/mulka-edit-entry.png"><img src="img/mulka-edit-entry.png" width="932" height="546" loading="lazy" alt="イベント編集のエントリーリスト。ナンバー、クラス、スタート、氏名、所属、コース、カード番号、カード備考の列がある"></a><figcaption>「イベント編集」の【エントリーリスト】。クラスを選ぶと、そのクラスの人が出ます<br><span>Mulka2 Ver.2.30a の画面を撮影（データは架空）</span></figcaption></figure>
 <h3>ほかの係に渡す紙</h3>
 <div class="tbl"><table class="stack">

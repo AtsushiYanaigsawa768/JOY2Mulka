@@ -46,8 +46,8 @@
 <div class="tbl"><table class="stack">
 <thead><tr><th scope="col">時期</th><th scope="col"><code>Startlist.csv</code>（氏名、カード番号、コース）</th><th scope="col"><code>RelayTeam.csv</code>、<code>RelayClass.csv</code>（チーム、走る人数、時刻）</th><th scope="col"></th></tr></thead>
 <tbody>
-<tr><td data-l="時期">前日まで。当日は、メインウインドウで操作を始める前だけ</td><td data-l="`Startlist.csv`（氏名、カード番号、コース）"><a href="#before">イベントマネージャに入れ直します</a></td><td data-l="`RelayTeam.csv`、`RelayClass.csv`（チーム、走る人数、時刻）"><a href="#before">イベントマネージャに入れ直します</a></td><td data-l=""></td></tr>
-<tr><td data-l="時期">当日、操作を始めたあと</td><td data-l="`Startlist.csv`（氏名、カード番号、コース）"><a href="#during">メインウインドウの【スタートリスト追加/差しかえ】に入れ直します</a></td><td data-l="`RelayTeam.csv`、`RelayClass.csv`（チーム、走る人数、時刻）">CSV では入れ直せません。<a href="#during">【リレー】のメニュー</a>で直します</td><td data-l=""></td></tr>
+<tr><td data-l="時期">前日まで。当日は、メインウインドウで操作を始める前だけ</td><td data-l="Startlist.csv（氏名、カード番号、コース）"><a href="#before">イベントマネージャに入れ直します</a></td><td data-l="RelayTeam.csv、RelayClass.csv（チーム、走る人数、時刻）"><a href="#before">イベントマネージャに入れ直します</a></td><td data-l=""></td></tr>
+<tr><td data-l="時期">当日、操作を始めたあと</td><td data-l="Startlist.csv（氏名、カード番号、コース）"><a href="#during">メインウインドウの【スタートリスト追加/差しかえ】に入れ直します</a></td><td data-l="RelayTeam.csv、RelayClass.csv（チーム、走る人数、時刻）">CSV では入れ直せません。<a href="#during">【リレー】のメニュー</a>で直します</td><td data-l=""></td></tr>
 </tbody></table></div>
 <p class="warn"><b>注意：</b>カードを 1 枚でも読んだあとは、<code>.dat</code> ファイルを消さないでください。<code>Changes.dat</code> と <code>Personal.dat</code> に、その日の記録が入っています。</p>
 <p class="warn"><b>注意：</b>入れ直す前に、必ずイベントフォルダを丸ごとコピーします。Mulka2 が作る「Old」フォルダには、CSV で上書きする直前の内容が入っていません（<a href="prepare.html#reload">確かめたこと</a>）。</p>
@@ -93,10 +93,12 @@
 <li>イベントマネージャでイベントを開きます。</li>
 <li>CSV は【CSV UTF-8（コンマ区切り）】で保存します。画面の下の青い欄に、<code>Course.csv</code>、<code>RelayClass.csv</code>、<code>RelayTeam.csv</code>、<code>Startlist.csv</code> の順に入れます。</li>
 <li>「上書きしますか？」と出たら【はい】を押します。</li>
-<li>【適用】、【OK】の順に押します。</li>
+<li>【適用】を押します。</li>
+<li>クラスの「競技時間」が空なら、右の【制限時間】で全部のクラスに入れます。</li>
+<li>【OK】を押します。</li>
 </ol>
 <figure><a href="img/mulka-relay-edit.png"><img src="img/mulka-relay-edit.png" width="932" height="546" loading="lazy" alt="イベント編集の画面。Relay1走、Relay2走、Relay3走 のクラスと、a、b、c のコースが並ぶ"></a><figcaption>4 つのファイルを入れたあとの「イベント編集」。クラスは「Relay1走」のように走順ごとに並びます。クラスの「コース」の欄は空のままでかまいません（コースは 1 人ずつ <code>Startlist.csv</code> で決めます）<br><span>Mulka2 Ver.2.30a の画面を撮影（データは架空）</span></figcaption></figure>
-<ol start="8"><li>メインウインドウを開きます。画面を右クリックして「リレーリザルトリスト」を選び、チームの数、走る順番、氏名、カード番号が合っているか見ます。</li></ol>
+<ol start="10"><li>メインウインドウを開きます。画面を右クリックして「リレーリザルトリスト」を選び、チームの数、走る順番、氏名、カード番号が合っているか見ます。</li></ol>
 <figure><a href="img/mulka-relay-main.png"><img src="img/mulka-relay-main.png" width="1172" height="756" loading="lazy" alt="リレーのチームと走者が表示されたメインウインドウ"></a><figcaption>リレーのイベントを開いたメインウインドウ<br><span>Mulka2 Ver.2.30a の画面を撮影（データは架空）</span></figcaption></figure>
 <p class="done"><b>できた状態：</b>変えたチームが、届けのとおりになっています。ほかのチームは変わっていません。</p>
 <div class="fail"><p><b>失敗：</b>「定義されていないクラス名が使用されています」などのエラーが出ます。</p><p><b>どうする：</b>3 つのファイルで、クラス名の全角と半角、走順の書き方、ゼッケン番号が同じか見ます。直して、4 つのファイルをもう一度入れます。</p></div>
