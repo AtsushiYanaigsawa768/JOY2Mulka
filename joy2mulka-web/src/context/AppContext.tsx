@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useReducer, ReactNode } from 'react';
+import React, { createContext, useContext, useReducer, useRef, MutableRefObject, ReactNode } from 'react';
 import { AppState, AppAction, Step, ClassInfo } from '../types';
 import { detectClasses } from '../utils/csvParser';
 import { findDuplicateNames } from '../utils/laneGroups';
@@ -363,6 +363,8 @@ interface AppContextType {
   dispatch: React.Dispatch<AppAction>;
   goToStep: (step: Step) => void;
   canProceedToStep: (step: Step) => boolean;
+  /** 今の画面を離れてよいかを聞く処理。聞くことがなければ null */
+  leaveCheck: MutableRefObject<(() => boolean) | null>;
 }
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
@@ -370,8 +372,10 @@ const AppContext = createContext<AppContextType | undefined>(undefined);
 export function AppProvider({ children }: { children: ReactNode }) {
   const [state, dispatch] = useReducer(appReducer, undefined, createInitialState);
 
+  const leaveCheck = useRef<(() => boolean) | null>(null);
+
   const goToStep = (step: Step) => {
-    if (canProceedToStep(step)) {
+    if (step !== state.step && canProceedToStep(step) && (leaveCheck.current?.() ?? true)) {
       dispatch({ type: 'SET_STEP', payload: step });
     }
   };
@@ -414,7 +418,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   };
 
   return (
-    <AppContext.Provider value={{ state, dispatch, goToStep, canProceedToStep }}>
+    <AppContext.Provider value={{ state, dispatch, goToStep, canProceedToStep, leaveCheck }}>
       {children}
     </AppContext.Provider>
   );

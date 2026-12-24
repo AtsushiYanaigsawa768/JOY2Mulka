@@ -1,6 +1,6 @@
 import { Entry, Course, StartArea, Lane, StartListEntry, Constraints, Conflict, PersonPositionConstraint, ProximityGroupConstraint } from '../types';
 import { extractBaseClass, lookupEntryRank, normalizeName } from './rankingUtils';
-import { parseCardNumber } from './csvParser';
+import { cardProblem, parseCardNumber } from './csvParser';
 
 /**
  * Create a seeded random number generator
@@ -807,6 +807,16 @@ export function checkConflicts(
       type: 'duplicate-card',
       message: `カード番号 ${card} の人が ${entries.length} 人います（${entries.map((e) => `${e.className} ${e.name1}`).join('、')}）。本人に正しい番号を確かめて、エントリーリストを直してください。`,
     });
+  }
+
+  for (const entry of startList) {
+    const problem = cardProblem(entry.cardNumber);
+    if (problem) {
+      conflicts.push({
+        type: 'unread-card',
+        message: `${problem}（${entry.className} ${entry.name1}）。本人に正しい番号を確かめて、エントリーリストを直してください。`,
+      });
+    }
   }
 
   const late = startList.filter((e) => e.startTime >= '24:00:00');

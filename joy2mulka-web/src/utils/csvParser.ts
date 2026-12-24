@@ -17,11 +17,23 @@ export function normalizeWhitespace(text: string): string {
 }
 
 /**
- * カード番号の欄を読む。「レンタル」「-」「なし」のように数字のない値は、番号ではない
+ * カード番号の欄を読む。「レンタル」「-」「なし」のように数字のない値は、番号ではない。
+ * 全角の数字、先頭の SI と E、「8,109,371」や「810 9371」の区切りは直す。ほかの文字は、推測せずに残す
  */
 export function parseCardNumber(value: string): string {
-  const card = value.normalize('NFKC');
+  const card = value.normalize('NFKC').trim().replace(/^(SI|E)\s*(?=\d)/i, '');
+  // 5 桁以上のまとまりが混ざるときは、2 つの番号かもしれないのでつなげない
+  if (/^\d{1,3}(,\d{3})+$|^\d{1,4}( \d{1,4})+$/.test(card)) return card.replace(/[, ]/g, '');
   return /\d/.test(card) ? card : '';
+}
+
+/** 番号として読めないカード番号の欄についての知らせ。番号か、番号がないという印（空、「レンタル」など）なら '' */
+export function cardProblem(value: string): string {
+  const card = parseCardNumber(value);
+  if (/^\d+$/.test(card)) return '';
+  if (card) return `カード番号「${value.trim()}」に、数字ではない文字があります`;
+  const isNone = /^[-‐−–—―ー]*$|レンタル|rental|^(なし|ナシ|無し?)$/i.test(value.normalize('NFKC').trim());
+  return isNone ? '' : `カード番号「${value.trim()}」は番号ではないので、レンタルになります`;
 }
 
 /**
@@ -550,7 +562,8 @@ export function parseEntries(
 
       const name2 = safeGet(row, pMapping.name2);
       const gender = safeGet(row, pMapping.gender);
-      const cardNumber = parseCardNumber(safeGet(row, pMapping.cardNumber));
+      const card = safeGet(row, pMapping.cardNumber);
+      const cardNumber = parseCardNumber(card);
       const joaNumber = safeGet(row, pMapping.joaNumber);
 
       // Determine if rental card
@@ -573,6 +586,7 @@ export function parseEntries(
         affiliation: affiliation && affiliation !== '-' ? affiliation : '',
         affiliations,
         cardNumber,
+        unreadCard: cardProblem(card) && card,
         joaNumber,
         isRental,
         gender,

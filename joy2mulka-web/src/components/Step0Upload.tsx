@@ -68,6 +68,11 @@ export default function Step0Upload() {
       const shown = [...new Set(formulaRows)].slice(0, 10).join('、');
       notes.push(`${name}：= + - @ で始まる氏名・ふりがな・所属・クラスがあります（${shown}${new Set(formulaRows).size > 10 ? '、ほか' : ''} 行目）。Startlist.csv を Excel で開くと、式として計算されて別の文字になります。元のファイルを直して、最初から読み込んでください。`);
     }
+    const unread = newEntries.filter((e) => e.unreadCard);
+    if (unread.length > 0) {
+      const shown = unread.slice(0, 10).map((e) => `${e.rowNumber} 行目 ${e.name1}「${e.unreadCard}」`).join('、');
+      notes.push(`${name}：番号として読めないカード番号が ${unread.length} 件あります（${shown}${unread.length > 10 ? '、ほか' : ''}）。数字が入っていれば書かれたまま出力し、入っていなければレンタルにします。本人に番号を確かめ、元のファイルを直して、最初から読み込んでください。`);
+    }
     if (repeated > 0) {
       notes.push(`${name}：${repeated} 人は、すでに読み込んだ人と氏名とクラスが同じです。同じファイルを 2 回読み込んだときは、「メニューに戻る」を押して、最初からやり直してください。`);
     }

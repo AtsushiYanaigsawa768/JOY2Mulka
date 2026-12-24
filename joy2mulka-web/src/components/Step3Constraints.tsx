@@ -18,7 +18,7 @@ import { Entry, TexTemplate, PersonPositionConstraint, ProximityGroupConstraint 
 let lastFetchId = 0;
 
 export default function Step3Constraints() {
-  const { state, dispatch, goToStep } = useApp();
+  const { state, dispatch, goToStep, leaveCheck } = useApp();
 
   // Person position constraint search state
   const [personSearchQuery, setPersonSearchQuery] = useState('');
@@ -155,6 +155,19 @@ export default function Step3Constraints() {
       payload: { proximityGroups: proximityGroups.filter((g) => g.id !== groupId) },
     });
   }, [proximityGroups, dispatch]);
+
+  // 選んだだけのメンバーは近めにならないので、画面を離れる前に聞く
+  useEffect(() => {
+    if (proximityDraftMembers.length > 0) {
+      leaveCheck.current = () =>
+        confirm(
+          `近めに選んだ ${proximityDraftMembers.join('、')} は、まだ【このグループを追加】を押していないので、近めになりません。\n\n追加しないで、この画面を離れますか？`
+        );
+    }
+    return () => {
+      leaveCheck.current = null;
+    };
+  }, [proximityDraftMembers, leaveCheck]);
 
   // 近めグループの候補（入力中の検索）
   const proximityCandidates = useMemo(() => {

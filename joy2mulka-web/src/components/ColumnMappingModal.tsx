@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo, useRef } from 'react';
 import { Entry } from '../types';
-import { fillDittoClass, normalizeWhitespace, parseAffiliation, parseCardNumber } from '../utils/csvParser';
+import { cardProblem, fillDittoClass, normalizeWhitespace, parseAffiliation, parseCardNumber } from '../utils/csvParser';
 
 /**
  * Simple column mapping for non-JOY entry lists
@@ -168,6 +168,7 @@ export default function ColumnMappingModal({
         affiliation: affiliation && affiliation !== '-' ? affiliation : '',
         affiliations,
         cardNumber: parseCardNumber(card),
+        unreadCard: cardProblem(card) && card,
         joaNumber: safeGet(row, mapping.joaNumber),
         isRental: card.includes('レンタル'),
         gender: safeGet(row, mapping.gender),

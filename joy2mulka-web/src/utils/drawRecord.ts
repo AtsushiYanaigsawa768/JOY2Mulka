@@ -1,4 +1,4 @@
-import { AppState, StartListEntry } from '../types';
+import { AppState, Entry, StartListEntry } from '../types';
 import { extractBaseClass, lookupEntryRank } from './rankingUtils';
 import { version } from '../../package.json';
 
@@ -17,6 +17,12 @@ export function buildDrawRecord(state: AppState, startList: StartListEntry[]): s
   const practice = settings.practiceMode;
   const split = state.classes.filter((c) => c.shouldSplit);
   const membersOf = (courseName: string) => startList.filter((e) => e.className === courseName);
+  /** 「12 行目」。2 つ目からのファイルのとき、1 行に何人もいるときは、それも書く */
+  const placeOf = (entry: Entry) => {
+    let before = 0;
+    const file = state.loadedCounts.findIndex((n) => entries.indexOf(entry) < (before += n)) + 1;
+    return `${file > 1 ? `${file} つ目のファイルの ` : ''}${entry.rowNumber} 行目${entry.participantNumber > 1 ? `の ${entry.participantNumber} 人目` : ''}`;
+  };
   const list = (lines: string[]) => (lines.length > 0 ? lines.map((l) => `・${l}`) : ['・なし']);
 
   const lines = [
@@ -41,14 +47,25 @@ export function buildDrawRecord(state: AppState, startList: StartListEntry[]): s
           : undefined;
         if (!rankings?.size) return `${cls.name}: ${sizes.join('、')}。無作為に分けました。`;
         const people = entries.filter((e) => e.className === cls.name);
-        const ranked = people.filter((e) => lookupEntryRank(e, rankings) !== null).length;
+        // splitClassByRanking と同じ順（順位が同じ人は、エントリーリストの順）
+        const ranked = people
+          .flatMap((e) => {
+            const rank = lookupEntryRank(e, rankings);
+            return rank === null ? [] : [{ rank, place: placeOf(e) }];
+          })
+          .sort((a, b) => a.rank - b.rank);
         const kind = constraints.raceType === 'forest' ? 'フォレスト' : 'スプリント';
-        return `${cls.name}: ${sizes.join('、')}。JOAランキング（${kind}、${state.rankingFetchedAt} に取得）の順に分けました。順位があった人は ${people.length} 人のうち ${ranked} 人です。`;
+        return `${cls.name}: ${sizes.join('、')}。JOAランキング（${kind}、${state.rankingFetchedAt} に取得）の順に分けました。順位があった人は ${people.length} 人のうち ${ranked.length} 人です。${ranked
+          .map(({ rank, place }, i) => `${i % 8 === 0 ? '\r\n　' : '、'}${rank} 位 ${place}`)
+          .join('')}`;
       })
     ),
   ];
   if (split.some((c) => constraints.useRankingForSplit[c.name])) {
-    lines.push('ランキングは更新されるので、取得する日が違うと、同じ分け方にならないことがあります。');
+    const noFile = state.loadedCounts.length > 1 ? '何も付いていない行は、1 つ目のファイルの行です。' : '';
+    lines.push(
+      `ランキングは更新されるので、取得する日が違うと、同じ分け方と出走順にならないことがあります。上の順位とエントリーリストの行は、この抽選で使ったものです。${noFile}`
+    );
   }
 
   if (practice) {

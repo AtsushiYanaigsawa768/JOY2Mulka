@@ -1,6 +1,6 @@
 import { useState, useCallback } from 'react';
 import { useApp } from '../context/AppContext';
-import { errorText, readFileWithEncodingDetection } from '../utils/csvParser';
+import { errorText, parseCardNumber, readFileWithEncodingDetection } from '../utils/csvParser';
 import {
   ImportedStartList,
   confirmProblems,
@@ -97,10 +97,11 @@ export default function Step0Update() {
     setIsLoading(true);
     try {
       // Set start list
-      dispatch({ type: 'SET_START_LIST', payload: parsedData.startList });
+      const startList = parsedData.startList.map((e) => ({ ...e, cardNumber: parseCardNumber(e.cardNumber) }));
+      dispatch({ type: 'SET_START_LIST', payload: startList });
 
       // Generate output files (TeX + DOCX)
-      const outputFiles = await generateOutputFiles(parsedData.startList, {
+      const outputFiles = await generateOutputFiles(startList, {
         ...state.globalSettings,
         practiceMode: !parsedData.hasStartTime,
         generateStartNumbers: parsedData.hasStartNumber,

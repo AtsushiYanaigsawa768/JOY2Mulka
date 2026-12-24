@@ -43,8 +43,24 @@ def normalize_whitespace(text: str) -> str:
 
 
 def parse_card_number(value: str) -> str:
-    """Return the card number, or '' for a value without digits ("レンタル", "-")."""
-    return value if re.search(r'\d', value) else ''
+    """
+    Return the card number, or '' for a value without digits ("レンタル", "-").
+    A leading SI or E and separators ("8,109,371", "810 9371") are removed; other
+    characters are kept, not guessed.
+    """
+    card = re.sub(r'^(SI|E)\s*(?=\d)', '', value, flags=re.IGNORECASE)
+    # A part of 5 digits or more may be a number of its own: do not join
+    if re.fullmatch(r'\d{1,3}(,\d{3})+|\d{1,4}( \d{1,4})+', card):
+        return re.sub(r'[, ]', '', card)
+    return card if re.search(r'\d', card) else ''
+
+
+def is_unread_card(value: str) -> bool:
+    """True if the value is neither a card number nor a mark for "no number"."""
+    card = parse_card_number(value)
+    if card:
+        return not re.fullmatch(r'\d+', card)
+    return not re.search(r'^[-‐−–—―ー]*$|レンタル|rental|^(なし|ナシ|無し?)$', value, re.IGNORECASE)
 
 
 def parse_affiliation(affiliation: str) -> List[str]:
@@ -213,6 +229,7 @@ def parse_entry_list(file_path: str) -> List[Dict[str, Any]]:
 
     class_above = ''
     ditto_rows = []
+    unread_cards = []
 
     for row_num, row in enumerate(data_rows, start=3):
         if not row or all(not cell.strip() for cell in row):
@@ -240,7 +257,10 @@ def parse_entry_list(file_path: str) -> List[Dict[str, Any]]:
 
             name2 = safe_get(row, indices.get(f'{prefix}name2'))
             gender = safe_get(row, indices.get(f'{prefix}gender'))
-            card_number = parse_card_number(safe_get(row, indices.get(f'{prefix}card_number')))
+            card = safe_get(row, indices.get(f'{prefix}card_number'))
+            card_number = parse_card_number(card)
+            if is_unread_card(card):
+                unread_cards.append(f"{row_num} 行目 {name1}「{card}」")
             joa_number = safe_get(row, indices.get(f'{prefix}joa_number'))
 
             # Determine if rental card
@@ -271,6 +291,12 @@ def parse_entry_list(file_path: str) -> List[Dict[str, Any]]:
 
     if ditto_rows:
         print(f"  お知らせ: クラスが「〃」の行は、上の行と同じクラスにしました（{', '.join(map(str, ditto_rows))} 行目）。")
+
+    if unread_cards:
+        print(f"  警告: 番号として読めないカード番号が {len(unread_cards)} 件あります。数字が入っていれば書かれたまま出力し、"
+              f"入っていなければレンタルにします。本人に番号を確かめて、エントリーリストを直してください。")
+        for text in unread_cards:
+            print(f"    {text}")
 
     return entries
 

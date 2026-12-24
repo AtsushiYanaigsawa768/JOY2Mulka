@@ -1,6 +1,6 @@
 import { GlobalSettings, StartListEntry } from '../types';
 import { findSharedCards } from './startlistGenerator';
-import { normalizeWhitespace, parseCardNumber, parseCsvRows, unguardFormula } from './csvParser';
+import { cardProblem, normalizeWhitespace, parseCardNumber, parseCsvRows, unguardFormula } from './csvParser';
 
 /** 読み込んだスタートリスト。列が無いファイル（練習会・ゼッケンなし）は出力でも列を出さない */
 export interface ImportedStartList {
@@ -77,7 +77,37 @@ export function missingItemsTexts({ startList, missingItems, hasStartNumber, has
   return texts;
 }
 
-/** 出力する前に知らせる問題（番号とカード番号の重複、読めない番号と時刻、氏名やクラスのない行） */
+/** 番号として読めないカード番号は、あとで知らせるために、書かれたまま残す */
+function readCard(value: string): string {
+  return cardProblem(value) ? value : parseCardNumber(value);
+}
+
+/**
+ * 同じレーン（分からなければ同じクラス）に、スタート時刻が同じ人がいるところ。
+ * 全員が同時に出るときも長くならないように、レーンかクラスごとに 1 件にまとめる
+ */
+function findSameTimes(startList: StartListEntry[], label: (e: StartListEntry) => string): string[] {
+  const byPlace = new Map<string, Map<string, StartListEntry[]>>();
+  for (const entry of startList) {
+    const time = normalizeTime(entry.startTime);
+    if (!isTime(time)) continue;
+    const place = entry.lane || entry.className || '（クラスなし）';
+    const byTime = byPlace.get(place) ?? new Map<string, StartListEntry[]>();
+    byPlace.set(place, byTime.set(time, [...(byTime.get(time) ?? []), entry]));
+  }
+  return [...byPlace].flatMap(([place, byTime]) => {
+    const same = [...byTime].filter(([, entries]) => entries.length > 1);
+    if (same.length === 0) return [];
+    const shown = same.slice(0, 3).map(([time, entries]) => {
+      const names = entries.slice(0, 3).map(label).join('、');
+      return `${time} に ${entries.length} 人：${names}${entries.length > 3 ? '、ほか' : ''}`;
+    });
+    const rest = same.length > 3 ? `。ほか ${same.length - 3} つの時刻` : '';
+    return [`${place} に、スタート時刻が同じ人がいます（${shown.join('。')}${rest}）。`];
+  });
+}
+
+/** 出力する前に知らせる問題（番号・カード番号・時刻の重複、読めない番号と時刻、氏名やクラスのない行） */
 export function findStartListProblems(
   startList: StartListEntry[],
   { hasStartNumber, hasStartTime }: { hasStartNumber: boolean; hasStartTime: boolean }
@@ -100,8 +130,10 @@ export function findStartListProblems(
     }
     const time = normalizeTime(entry.startTime);
     if (hasStartTime && !time) found.push('時刻が空です');
-    else if (hasStartTime && !/^\d{2}:[0-5]\d:[0-5]\d$/.test(time)) found.push(`時刻「${time}」を読み取れません`);
+    else if (hasStartTime && !isTime(time)) found.push(`時刻「${time}」を読み取れません`);
     else if (hasStartTime && time >= '24:00:00') found.push(`時刻「${time}」が 24:00 以降です`);
+    const card = cardProblem(entry.cardNumber);
+    if (card) found.push(card);
     if (found.length > 0) {
       const number = entry.startNumber > 0 ? `（No. ${entry.startNumber}）` : '';
       problems.push(`${label(entry)}${number}：${found.join('。')}。`);
@@ -113,6 +145,7 @@ export function findStartListProblems(
       problems.push(`No. ${number} が重複しています（${entries.map(label).join('、')}）。`);
     }
   }
+  if (hasStartTime) problems.push(...findSameTimes(startList, label));
   for (const { card, entries } of findSharedCards(startList)) {
     problems.push(`カード番号 ${card} の人が ${entries.length} 人います（${entries.map(label).join('、')}）。`);
   }
@@ -131,6 +164,11 @@ export function confirmProblems(problems: string[]): boolean {
 export function normalizeTime(time: string): string {
   const m = time.normalize('NFKC').trim().match(/^(\d{1,2}):(\d{2})(?::(\d{2}))?$/);
   return m ? `${m[1].padStart(2, '0')}:${m[2]}:${m[3] ?? '00'}` : time.trim();
+}
+
+/** normalizeTime でそろえた時刻かどうか */
+function isTime(time: string): boolean {
+  return /^\d{2}:[0-5]\d:[0-5]\d$/.test(time);
 }
 
 /** Startlist.csv / Role_Startlist.csv を列名で読み取る（両者は列の並びが違う） */
@@ -179,7 +217,7 @@ export function parseStartListCsv(content: string): ImportedStartList {
       name2: get(col.name2),
       affiliation: get(col.affiliation) || '-',
       startTime: normalizeTime(get(col.startTime)),
-      cardNumber: parseCardNumber(get(col.cardNumber)),
+      cardNumber: readCard(get(col.cardNumber)),
       cardNote,
       joaNumber: get(col.joaNumber),
       isRental: cardNote.includes('レンタル'),
@@ -240,7 +278,7 @@ export function parseStartListTex(content: string): ImportedStartList {
       name2: ruby ? unescapeLatex(ruby[2]) : '',
       affiliation: unescapeLatex(cells[3]) || '-',
       startTime: normalizeTime(cells[1]),
-      cardNumber: isRental ? '' : card,
+      cardNumber: isRental ? '' : readCard(card),
       cardNote: isRental ? 'レンタル' : 'マイカード',
       joaNumber: '',
       isRental,

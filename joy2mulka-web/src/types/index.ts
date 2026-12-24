@@ -8,6 +8,8 @@ export interface Entry {
   affiliation: string;
   affiliations: string[]; // Parsed from "/" separator
   cardNumber: string;
+  /** 番号として読めなかったカード番号の欄（読めたときは ''） */
+  unreadCard: string;
   joaNumber: string;
   isRental: boolean;
   gender: string;
@@ -80,7 +82,7 @@ export interface StartListEntry {
 }
 
 export interface Conflict {
-  type: 'consecutive-club' | 'duplicate-number' | 'duplicate-card' | 'late-time';
+  type: 'consecutive-club' | 'duplicate-number' | 'duplicate-card' | 'unread-card' | 'late-time';
   message: string;
 }
 

@@ -519,15 +519,20 @@ export default function Step0Edit() {
         .join('、');
       if (!others) return [];
       const who = `${s.className} ${s.name1 || '（氏名なし）'}`;
-      return s.lane
-        ? [`${who} の ${time} は、同じ ${s.lane} の ${others} と同じ時刻です。時刻を変えてください。`]
-        : [`${who} の ${time} は、${others} と同じ時刻です。レーンが同じなら、時刻を変えてください。`];
+      const text = s.lane
+        ? `${who} の ${time} は、同じ ${s.lane} の ${others} と同じ時刻です。時刻を変えてください。`
+        : `${who} の ${time} は、${others} と同じ時刻です。レーンが同じなら、時刻を変えてください。`;
+      // レーンかクラスが同じ人との重なりは、problems にも入っている
+      const inProblems = slots.some(
+        (o) => o.rowId !== s.rowId && normalizeTime(o.startTime) === time && o.lane === s.lane && (s.lane || o.className === s.className)
+      );
+      return [{ text, inProblems }];
     });
   }, [parsed, slots]);
 
   const handleProceedToDownload = async () => {
     setShowProblems(true);
-    if (!confirmProblems([...problems, ...timeClashes])) return;
+    if (!confirmProblems([...problems, ...timeClashes.filter((c) => !c.inProblems).map((c) => c.text)])) return;
 
     setIsLoading(true);
     try {
@@ -933,7 +938,7 @@ export default function Step0Edit() {
         </div>
       )}
 
-      {timeClashes.map((text, i) => (
+      {timeClashes.filter((c) => !showProblems || !c.inProblems).map(({ text }, i) => (
         <div key={i} className="notice-warn num mt-4">{text}</div>
       ))}
 
