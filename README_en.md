@@ -27,13 +27,36 @@ JOY2Mulka is a tool designed to streamline orienteering competition management. 
 | **Multi-lane Support** | Configure start times, classes, and intervals per lane |
 | **Class Splitting** | Auto-split classes (e.g., M21 → M21A1, M21A2) |
 | **Ranking Distribution** | Fair group distribution using JOA rankings |
-| **Affiliation Separation** | Prevent consecutive same-club runners |
+| **Affiliation Separation** | Prevent consecutive same-club runners. The start order is always drawn by lot (except in practice mode) |
 | **Bilingual LaTeX** | Switch between English and Japanese |
 | **Furigana Support** | Name readings for announcements |
 
 ---
 
 ## Quick Start
+
+New to running the timing and results desk? Start with the web guide (in Japanese).
+
+| What | Where |
+|---------|-------------|
+| Web guide | [`docs/index.html`](docs/index.html) (open it in a browser) |
+| App manual | [`docs/manual/JOY2Mulka_Manual.pdf`](docs/manual/JOY2Mulka_Manual.pdf) |
+| Textbook | [`docs/textbook/`](docs/textbook/) |
+| Sample files | [`sample/`](sample/README.md) |
+
+Run the app from source (Node.js required):
+
+```bash
+cd joy2mulka-web
+npm install
+npm run electron:dev
+```
+
+---
+
+## Command-line version (old)
+
+This version predates the app and is driven by a JSON configuration file. Use the app unless you need the command line. Everything below describes the command-line version.
 
 ### 1. Install
 
@@ -233,7 +256,9 @@ Unranked runners:
 
 ```
 JOY2Mulka/
-├── joy2mulka.py           # Main program
+├── docs/                  # Web guide, app manual, textbook
+├── joy2mulka-web/         # The app (browser and desktop)
+├── joy2mulka.py           # Command-line main program
 ├── entry_parser.py        # Entry list parser
 ├── ranking_fetcher.py     # JOA ranking lookup
 ├── startlist_generator.py # Startlist generation

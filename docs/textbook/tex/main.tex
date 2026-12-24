@@ -77,7 +77,7 @@
 \DeclareRobustCommand{\tALL}{\tg{boxln}{共通}}
 
 % 本文中で使う小さな注記
-\newcommand{\ver}{\textsf{\small（画面上の表記はバージョンにより異なる）}}
+\newcommand{\ver}{\textsf{\small（画面の表記はバージョンによって違います）}}
 
 % ------------------------------------------------------------ Step
 \newcounter{step}
@@ -136,7 +136,7 @@
 
 % ------------------------------------------------------------ 図
 \newcounter{figno}
-\newcommand{\figcap}[1]{\par\vspace{2pt}\centering{\sffamily\footnotesize
+\newcommand{\figcap}[1]{\par\nobreak\vspace{2pt}\centering{\sffamily\footnotesize
   \refstepcounter{figno}図 \thefigno\quad #1}\par\vspace{6pt}}
 \newenvironment{Fig}{\par\vspace{6pt}\begin{center}}{\end{center}\vspace{2pt}}
 
@@ -147,41 +147,26 @@
   \figcap{#3}%
   \end{Fig}}
 
-% Mulka2 の画面キャプチャ枠。
-% \mshot[幅]{ファイル}{説明}{出典ページ名}
-% ../image/mulka2/<ファイル> があれば貼り込み，無ければ「撮影してここに置く」枠を出す。
-\newcommand{\mshot}[4][0.86]{%
-  \IfFileExists{../image/mulka2/#2}{%
-    \begin{Fig}%
-    \fcolorbox{rulec}{white}{\includegraphics[width=#1\textwidth]{mulka2/#2}}%
-    \par\vspace{2pt}\centering{\sffamily\footnotesize
-      \refstepcounter{figno}図 \thefigno\quad #3}%
-    \par\vspace{1pt}{\sffamily\tiny\color{rulec}
-      出典：Mulka2 公式マニュアル「#4」\ \url{https://mulka2.com/mulka2/ja/index.php/Mulka2}}%
-    \par\vspace{6pt}%
-    \end{Fig}}{%
-    \begin{Fig}%
-    \setlength{\fboxsep}{0pt}%
-    \fcolorbox{rulec}{figbg}{\parbox[c][24mm][c]{#1\textwidth}{\centering
-      {\sffamily\footnotesize\color{rulec}
-       画面キャプチャの差し込み位置\\[3pt]
-       \texttt{image/mulka2/#2}\\[3pt]
-       #3}}}%
-    \setlength{\fboxsep}{2pt}%
-    \figcap{#3（キャプチャ未挿入）}%
-    \end{Fig}}}
+% 自分たちで撮影した Mulka2 の画面：\mshot[幅]{ファイル}{説明}
+% 画像は ../image/own/ に置く。
+\newcommand{\mshot}[3][0.86]{%
+  \ownshot{#1}{#2}{#3}{Mulka2 Ver.2.30a の画面を撮影（データは架空）}}
 
-% SI Config+ の画面キャプチャ（引用）：\sishot[幅]{ファイル}{説明}
-\newcommand{\sishot}[3][0.80]{%
+% 自分たちで撮影した SI Config+ の画面：\sishot[幅]{ファイル}{説明}
+\newcommand{\sishot}[3][0.62]{%
+  \ownshot{#1}{#2}{#3}{SPORTident Config+ v2.12.0 の画面を撮影（機材は未接続）}}
+
+\newcommand{\ownshot}[4]{%
   \begin{Fig}%
-  \fcolorbox{rulec}{white}{\includegraphics[width=#1\textwidth]{siconfig/#2}}%
-  \par\vspace{2pt}\centering{\sffamily\footnotesize
+  \fcolorbox{rulec}{white}{\includegraphics[width=#1\textwidth]{own/#2}}%
+  \par\nobreak\vspace{2pt}\centering{\sffamily\footnotesize
     \refstepcounter{figno}図 \thefigno\quad #3}%
-  \par\vspace{1pt}{\sffamily\tiny\color{rulec}
-    出典：「オリエンテーリング大会 SI システム運営マニュアル」rev.9.0\\
-    オリエンテーリングクラブ サン・スーシ（大場隆夫）\ \url{https://sans-souci.jpn.org/sisystem/simanual/}}%
+  \par\nobreak\vspace{1pt}{\sffamily\scriptsize\color{rulec}#4}%
   \par\vspace{6pt}%
   \end{Fig}}
+
+% 画面写真を載せていない画面について，見られる場所を示す：\manref{URL}{表示名}
+\newcommand{\manref}[2]{\href{#1}{#2}}
 
 % ------------------------------------------------------------ リスト
 \setlist[enumerate]{itemsep=1pt,topsep=2pt,parsep=0pt,leftmargin=*}
@@ -235,7 +220,7 @@
 \vspace*{28mm}
 {\sffamily\bfseries\Huge Mulka2 / JOY2Mulka による}\\[6mm]
 {\sffamily\bfseries\Huge 計算センター運営テキストブック}\\[14mm]
-{\sffamily\large ―― 初めて計センを担当する人のための，手順どおりに進める本 ――}\\[24mm]
+{\sffamily\large 初めて計算センターを担当する人のための手順書}\\[24mm]
 
 \begin{tikzpicture}[node distance=6mm]
   \node[blkg,minimum width=26mm] (joy)  {エントリー\\（JOY）};
@@ -254,7 +239,7 @@
 {\sffamily\normalsize 対応大会形態：ランキング大会／練習会・フリースタート／リレー ほか}
 \vfill
 {\sffamily\small 本書の例に登場する人名・所属・カード番号・ゼッケン番号・時刻は，すべて架空のものです。\\
-引用したソフトウェアの画面については，巻末の「図版の出典」を参照してください。}
+図の撮影元については，巻末の「図版について」を参照してください。}
 \end{titlepage}
 
 % =====================================================================
@@ -265,60 +250,63 @@
 \addcontentsline{toc}{chapter}{本書の使い方}
 \markboth{本書の使い方}{}
 
-本書は，オリエンテーリング大会の\textbf{計算センター（以下「計セン」）}を初めて担当する人が，
-大会前日の夜に一度通読し，当日はそのまま机の上に開いて作業できることを目標に書かれています。
+本書は，オリエンテーリング大会の\textbf{計算センター（以下「計セン」）}を初めて担当する人のための手順書です。
+準備は約 2 か月前から始まるので，担当が決まったら第 0 部と第 1 部を読んでください。
+当日は第 3 部を机の上に開き，順に作業します。
 
 \vspace{4pt}
 \noindent\textbf{構成}
 
 \begin{itemize}
-\item 第 0 部で「計センとは何をする部署か」を押さえます。
-\item 第 1 部から第 4 部までが，時系列に並んだ \textbf{Step 1〜Step 43} です。
-      当日は上から順に実行すれば運営が回るように並べてあります。
-\item 第 5 部は，大会の種類ごとに「標準の流れと\textbf{どこが違うか}」だけをまとめた章です。
-\item 第 6 部は逆引き索引，第 7 部は用語集です。
+\item 第 0 部は，計センの仕事と，電子パンチの種類の説明です。
+\item 第 1 部から第 4 部までが \textbf{Step 1〜Step 43} です。
+      準備から事後処理まで，作業する順に並んでいます。
+\item 第 5 部は，ランキング大会・練習会・リレーなど，
+      大会の種類ごとに第 1〜4 部と異なる点をまとめています。
+\item 第 6 部は困ったことから該当 Step を探す索引，第 7 部は用語集です。
 \end{itemize}
 
 \vspace{4pt}
 \noindent\textbf{JOY2Mulka を使う場合}\quad
-エントリー変換ツール JOY2Mulka の操作は，独立した章にせず，
-\textbf{該当する Step の中に\ \colorbox{j2mfr}{\color{white}\sffamily\bfseries\scriptsize\strut JOY2Mulka を使う場合}\ の
-ボックス}として置いてあります。
+エントリー変換ツール JOY2Mulka の操作は，該当する Step の中の\
+\colorbox{j2mfr}{\color{white}\sffamily\bfseries\scriptsize\strut JOY2Mulka を使う場合}\
+のボックスに書いてあります。
 手作業や他のツールで進める場合は，このボックスを読み飛ばしてください。
+JOY2Mulka の画面にも Step 0〜Step 4 という番号が出ます。
+本書の Step と区別するため，アプリ側は「画面 Step 0」のように書きます。
 
 \vspace{4pt}
-\noindent\textbf{各 Step の読み方}\quad どの Step も次の 4 つで構成されています。
+\noindent\textbf{各 Step の読み方}\quad Step は次の 4 つで構成されています（赤いボックスが無い Step もあります）。
 
 \begin{enumerate}
-\item \textbf{この Step の目標}（青いボックス）……1 行で書いてあります。ここだけ読んで動けるなら，本文は飛ばして構いません。
+\item \textbf{この Step の目標}（青いボックス）……この Step が終わったときの状態です。
 \item \textbf{手順}……番号順に進めます。
-\item \textbf{「できた」の判断基準}（緑のボックス）……これが確認できてから次の Step に移ります。
-\item \textbf{つまずきやすいところ}（赤いボックス）……過去に起きたことと，その場での対処です。先に読んでおくと当日が楽になります。
+\item \textbf{「できた」の判断基準}（緑のボックス）……ここに書かれた状態になったら，次の Step に進みます。
+\item \textbf{つまずきやすいところ}（赤いボックス）……起こりやすい失敗と対処です。作業の前に読んでください。
 \end{enumerate}
 
 \vspace{6pt}
-\noindent\textbf{タグの意味}\quad 見出しと本文の右肩に付いている記号は，その内容が
-「どの計時システム」「どの大会形態」に当てはまるかを示します。
+\noindent\textbf{タグの意味}\quad 見出しの右や本文中に付いている記号は，その内容が
+どの計時システム・どの大会形態に当てはまるかを示します。
 
 \vspace{3pt}
 \begin{center}
 \begin{tabular}{@{}ll@{\hspace{10mm}}ll@{}}
 \toprule
-\tSI    & 差し込み式の SPORTident を使う日に読む  & \tRANK  & 公認・ランキング大会のとき読む \\
-\tEMIT  & EMIT の E カードを使う日に読む          & \tPRAC  & 練習会・フリースタートのとき読む \\
-\tSIAC  & タッチフリー（SIAC）を併用する日に読む  & \tRELAY & リレーのとき読む \\
-\tALL   & システム・大会形態を問わず共通          &         & \\
+\tSI    & SPORTident（SI カード・SIAC）を使うとき & \tRANK  & ランキング対象大会・公認大会のとき \\
+\tEMIT  & EMIT の Eカードを使うとき & \tPRAC  & 練習会・フリースタートのとき \\
+\tSIAC  & タッチフリー（SIAC）を使うとき & \tRELAY & リレーのとき \\
+\tALL   & いつも読みます          &         & \\
 \bottomrule
 \end{tabular}
 \end{center}
 
 \vspace{8pt}
 \begin{Note}[画面の表記について]
-Mulka2 も SI Config+ もバージョンによってメニュー名やボタンの位置が変わります。
-本書ではメニュー名を \textbf{【　】} で示しますが，見つからないときは
-「同じ意味の項目」を探してください。とくに新しいバージョンでは，
-本書の \textbf{【入力/編集】}が\textbf{【編集】}に，\textbf{【EMIT/SI】}が
-\textbf{【カード】}に相当することがあります。
+Mulka2 も SI Config+ も，バージョンによってメニュー名やボタンの位置が変わります。
+本書のメニュー名（\textbf{【　】}で示します）が見つからないときは，意味の近い項目を探してください。
+新しいバージョンでは，\textbf{【入力/編集】}が\textbf{【編集】}に，
+\textbf{【EMIT/SI】}が\textbf{【カード】}になっていることがあります。
 \end{Note}
 
 \tableofcontents

@@ -1,8 +1,8 @@
 __pycache__/
 .claude
 CLAUDE.md
-# 教材に貼り込む Mulka2 公式マニュアルの画面キャプチャ（第三者著作物）
-# 取得元と取得手順は docs/textbook/README.md を参照。再配布しないため追跡しない。
+# 以前の版で使っていた，公式マニュアルなどの画面キャプチャ（第三者著作物）。いまは使っていません。
+# 手元に残っていても再配布しないよう，追跡しません。自分たちで撮影した画像は docs/textbook/image/own/ に置きます。
 docs/textbook/image/mulka2/
 docs/textbook/image/siconfig/
 
