@@ -141,16 +141,16 @@
 <p class="warn" data-card="emit" data-start="time"><b>注意：</b><span class="tag">Eカード</span><span class="tag">タイムスタート</span> 1 人だけのときは、Mulka2 が動いていないときにカードを読んだ可能性があります。その場合は記録を計算し直せません。フィニッシュの予備の計時の時刻を、手で入れます。</p>
 <p class="tell"><b>知らせる相手：</b>計センのチーフ。</p>
 </div>
-<div class="fault" id="t-mp" data-q="コントロールが壊れた 故障 反応しない"><h3>MP（ミスパンチ）が何人も続く、同じコースの全員が MP になる</h3>
+<div class="fault" id="t-mp" data-q="コントロールが壊れた 故障 反応しない 盗まれた 無くなった 見つからない 置いていない"><h3>MP（ミスパンチ）が何人も続く、同じコースの全員が MP になる</h3>
 <ol>
 <li>通っていないと出る番号を、何人か見比べます。1 人にいくつもの番号が出るなら、クラスとコースの組み合わせが違わないか見ます。</li>
-<li>全員が同じ 1 つの番号なら、そのコントロールの番号がデータと違うか、機材が壊れています。コース設計者に、置いた機材の番号を聞きます。</li>
+<li>全員が同じ 1 つの番号なら、そのコントロールの番号がデータと違うか、機材が壊れているか、無くなっています。コース設計者に、置いた機材の番号を聞きます。</li>
 <li>番号がデータと違えば、【コース設定変更】で直し、再ペナチェックを実行します（<a href="day.html#s29">当日 29</a>）。</li>
-<li>番号が合っていれば、機材の故障です。予備に替えてもらいます。替えるまで、係員を 1 人置くか、ピンパンチを地図に押してもらいます。</li>
+<li>番号が合っていれば、機材が壊れているか、無くなっています。予備に替えてもらいます。替えるまで、係員を 1 人置くか、ピンパンチを地図に押してもらいます。</li>
 <li data-card="si siac"><span class="tag">SI・SIAC</span> 渡す前に、計センが予備を同じ番号に設定し、役割を見て、時計を合わせ、SI カードを差し込んで起こします（<a href="day.html#s24">当日 24</a>）。</li>
 <li data-card="emit"><span class="tag">Eカード</span> 予備は番号が違います。【コース設定変更】で、前の番号と新しい番号を両方入れ、再ペナチェックを実行します（<a href="day.html#s29">当日 29</a>）。</li>
-<li>故障している間に通った人は、本人の過失ではないので、すぐに DISQ にしないでください。<span data-card="emit"><span class="tag">Eカード</span> バックアップラベルの穴か、係員の記録で通過を見ます。</span><span data-card="si siac"><span class="tag">SI・SIAC</span> ピンパンチの穴か、係員の記録で通過を見ます。</span></li>
-<li>どこまで認めるかを、競技責任者に決めてもらいます（<a href="https://www.orienteering.or.jp/archive/rule/rule_competition_20261205.pdf">競技規則 17.5</a>）。認めた人を 1 人ずつ直します（<a href="day.html#s31">当日 31</a>）。</li>
+<li>壊れていた間や、無かった間に通った人は、本人の過失ではないので、すぐに DISQ にしないでください。<span data-card="emit"><span class="tag">Eカード</span> バックアップラベルの穴か、係員の記録で通過を見ます。</span><span data-card="si siac"><span class="tag">SI・SIAC</span> ピンパンチの穴か、係員の記録で通過を見ます。</span></li>
+<li>どこまで認めるかを、競技責任者に決めてもらいます（<a href="https://www.orienteering.or.jp/archive/rule/rule_competition_20261205.pdf">競技規則 17.5</a>）。認めた人を 1 人ずつ直します（<a href="day.html#s31">当日 31</a>）。証拠を残せなかった人が多ければ、そのコースの成績を成立させるかも、決めてもらいます（競技規則 23.13）。</li>
 </ol>
 <p class="tell"><b>知らせる相手：</b>コース設計者と競技責任者。</p>
 </div>
@@ -232,22 +232,28 @@
 <h2>時計と機材</h2>
 <div class="fault"><h3>全員の記録が、同じくらいずれている</h3>
 <ol>
-<li data-card="emit" data-start="time"><span class="tag">Eカード</span><span class="tag">タイムスタート</span> 読み取りの PC の時計を、時報と比べます。何秒ずれているか、紙に書きます。</li>
+<li data-card="emit" data-start="time"><span class="tag">Eカード</span><span class="tag">タイムスタート</span> 読み取りの PC の時計を、朝に基準にした時計（時報など。<a href="day.html#s24">当日 24</a>）と比べます。何秒ずれているか、紙に書きます。</li>
 <li data-card="emit" data-start="lift"><span class="tag">Eカード</span><span class="tag">リフトアップ・パンチング</span> スタートユニットを予備に替えます。液晶付きのカードをのせ、0:00:00 で止まるか見ます。</li>
 <li data-card="si siac"><span class="tag">SI・SIAC</span> フィニッシュのステーションの時計を、SI Config+ で見ます。何秒ずれているか、紙に書きます。</li>
 <li>どれもずれていなければ、<a href="#t-startclock">スタートの時計</a>を見ます。</li>
 <li>ずれた時間と、いつからずれていたかを、競技責任者に見せて、記録をどう直すか決めてもらいます。</li>
+<li data-card="emit" data-start="time"><span class="tag">Eカード</span><span class="tag">タイムスタート</span> 直すと決まったら、ずれていた間に読んだ人の、正しいフィニッシュ時刻を計算します。時計が進んでいたなら、ずれた時間を引き、遅れていたなら足します。</li>
+<li data-card="emit" data-start="time"><span class="tag">Eカード</span><span class="tag">タイムスタート</span> 1 人ずつ【記録変更・遅刻対応】を開き、「手動変更」の欄に、計算した時刻を入れます。右の「時間表記」は【フィニッシュ時刻】にします。欄の下に出る所要時間を見て、【OK】を押します（<a href="day.html#s32">当日 32</a>）。この直し方は <span class="ask">要確認</span> です。先に、コピーしたイベントで 1 人分を試します。</li>
+<li data-card="si siac"><span class="tag">SI・SIAC</span> 直すと決まったら、ずれていた間にフィニッシュした人の、正しいフィニッシュ時刻を計算します。時計が進んでいたなら、ずれた時間を引き、遅れていたなら足します。</li>
+<li data-card="si siac"><span class="tag">SI・SIAC</span> 1 人ずつ【記録変更・遅刻対応】を開き、「手動変更」の欄に、計算した時刻を入れます。右の「時間表記」は【フィニッシュ時刻】にします。欄の下に出る所要時間を見て、【OK】を押します（<a href="day.html#s32">当日 32</a>）。この直し方は <span class="ask">要確認</span> です。先に、コピーしたイベントで 1 人分を試します。</li>
 </ol>
 <p class="warn"><b>注意：</b>決まる前に時計だけを直すと、前に読んだ人と後の人で、ずれ方が変わります。時計を直した時刻を必ず書きます。</p>
 <p class="tell"><b>知らせる相手：</b>競技責任者。決まるまで、成績を「途中の成績」として掲示します。</p>
 </div>
 <div class="fault" id="t-startclock" data-q="スタートの時計が間違っていた チャイマー 秒 ずれ"><h3>スタートの時計が、ずれていた</h3>
 <ol>
-<li>スタートの担当者に、スタート地区の時計とチャイマーを、時報と比べてもらいます。</li>
+<li>スタートの担当者に、スタート地区の時計とチャイマーを、朝に基準にした時計（<a href="day.html#s24">当日 24</a>）と比べてもらいます。時報で合わせたなら時報、会場の 1 つの時計で合わせたなら、その時計です。</li>
 <li data-card="si siac" data-start="lift"><span class="tag">SI・SIAC</span><span class="tag">リフトアップ・パンチング</span> スタートのステーションの時計を、SI Config+ の【リモート】で見ます。</li>
-<li>その場で合わせてもらいます。直した時刻、ずれの秒数、進みか遅れか、いつからかを、紙に書いてもらいます。</li>
+<li>その時計に、その場で合わせてもらいます。直した時刻、ずれの秒数、進みか遅れか、いつからかを、紙に書いてもらいます。</li>
 <li>どの人の記録を、どう直すかを、競技責任者に決めてもらいます。運営の都合で遅れた人は、実際に出た時刻から計ります（<a href="https://www.orienteering.or.jp/archive/rule/rule_competition_20261205.pdf">競技規則 19.9</a>）。</li>
-<li data-start="time" data-kind="kojin prac"><span class="tag">タイムスタート</span><span class="tag">個人戦・練習会</span> 直すと決まったら、【スタート時刻一括変更】を開きます（<a href="day.html#delay">当日 27</a>）。「指定時刻(変更前)」に、ずれた時計で出た人の、元のスタート時刻の範囲を入れます。時計が遅れていたなら「遅らせる」、進んでいたなら「早める」に、ずれた時間を入れます。秒の入れ方は <span class="ask">要確認</span> です。</li>
+<li data-start="time" data-kind="kojin prac"><span class="tag">タイムスタート</span><span class="tag">個人戦・練習会</span> 直すと決まったら、【スタート時刻一括変更】を開きます（<a href="day.html#delay">当日 27</a>）。「指定時刻(変更前)」に、ずれた時計で出た人の、元のスタート時刻の範囲を入れます。</li>
+<li data-start="time" data-kind="kojin prac"><span class="tag">タイムスタート</span><span class="tag">個人戦・練習会</span> 時計が遅れていたなら「遅らせる」、進んでいたなら「早める」に、ずれた時間を入れます。20 秒なら <code>0:00:20</code>、15 分なら <code>0:15</code> です。<code>20</code> とだけ入れると、20 時間ずれます。</li>
+<li data-start="time" data-kind="kojin prac"><span class="tag">タイムスタート</span><span class="tag">個人戦・練習会</span> 終わったら、メインウインドウのスタートリストで時刻を見ます。違っていたら、同じ時間を反対の欄に入れて戻します。</li>
 <li data-kind="relay"><span class="tag">リレー</span> 直すと決まったら、【リレー】→【スタート時刻・リスタート設定変更】で、1 走のスタート時刻を直します。</li>
 <li data-card="emit" data-start="lift"><span class="tag">Eカード</span><span class="tag">リフトアップ・パンチング</span> 記録は、カードを離してからの時間で出ます。スタートの時計がずれていても、記録は直しません。</li>
 </ol>

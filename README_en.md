@@ -32,7 +32,7 @@ JOY2Mulka is a tool designed to streamline orienteering competition management. 
 | **Near** | Places chosen runners at close start times, never directly after each other, with a set number of minutes between them (less in small classes) |
 | **Bib Numbers** | First number of the lane plus the position in the lane; a lane with 100 or more runners gets 5 digits |
 | **Role Start Lists** | Seven lists for first aid, start and finish, each in its own order, as `.csv` and `.tex` (six in practice mode) |
-| **Draw Record** | Keeps the random seed and the settings in `Draw_Record.txt`. It can contain names of runners who asked for an early, late or near start, so do not publish it |
+| **Draw Record** | Keeps the app version, the random seed and the settings in `Draw_Record.txt`, and the ranks used for classes split by ranking. It can contain names of runners who asked for an early, late or near start, so do not publish it |
 | **Bilingual LaTeX** | Switch between English and Japanese |
 | **Furigana Support** | Name readings for announcements |
 
@@ -298,6 +298,7 @@ JOY2Mulka/
 - Mixed full-width/half-width spaces in names are auto-normalized
 - A row whose class is "〃" gets the class of the row above; the row numbers are printed
 - A card number without any digit (such as "レンタル" or "-") means the runner needs a rental card
+- Full-width digits, a leading "SI" or "E", and separators ("8,109,371", "810 9371") in card numbers are corrected. Card numbers that cannot be read are listed with row and name; check them with the runner and correct the entry list
 - Supports UTF-8 (with BOM), Shift-JIS, and EUC-JP encodings
 - Both tab-separated and comma-separated CSV files supported
 
