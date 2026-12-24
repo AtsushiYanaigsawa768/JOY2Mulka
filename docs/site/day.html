@@ -99,7 +99,7 @@
 <li>基準の時刻を決めます。固定電話の時報（117）が確実です。携帯電話の時報は 0.3〜0.5 秒遅れることがあります。電波時計は、電波を受けていないとずれています。</li>
 <li>メイン PC の時計を、基準に合わせます。画面右下の時計を右クリックし、【日付と時刻を調整する】を開きます。</li>
 <li>PC どうしをつないだあとで（23）、サブ PC のメインウインドウの【ツール】→【ネットワーク時計・同期】を開きます。【このパソコンのみ同期】を押し、メイン PC を選びます。サブ PC が何台もあるときは、1 台ずつ合わせます。</li>
-<li data-card="si siac"><span class="tag">SI・SIAC</span> SI Config+ で【リモート】に切り替え、上の【時刻】を押します。ステーションを Service/OFF カードで動かして読み取り機に重ね、【時刻を確認】でずれを見て、【時刻をセット】で合わせます。先に、この PC の時計が合っているか見ておきます。フィニッシュのステーションから始め、スタートのステーションがあれば、次に合わせます。終わったら Service/OFF カードで待機に戻します。</li>
+<li data-card="si siac"><span class="tag">SI・SIAC</span> SI Config+ で【リモート】に切り替え、上の【時刻】を押します。ステーションを Service/OFF カードで動かして読み取り機に重ね、【時刻を確認】でずれを見て、【時刻をセット】で合わせます。先に、この PC の時計が合っているか見ておきます。フィニッシュのステーションから始め、スタートのステーションがあれば、次に合わせます。終わったら Service/OFF カードで眠らせます（スタンバイ）。</li>
 <li>スタート地区の時計とチャイマー（時刻を音で知らせる機械）が、同じ時刻か確かめます。</li>
 <li>時計を合わせ終わってから、計センが機材を各係に渡します。渡すものは下の表にあります。</li>
 <li data-card="emit" data-start="time" data-kind="kojin prac"><span class="tag">Eカード</span><span class="tag">タイムスタート</span> スタートの担当者に、「3 分前の枠に入る人に、カードをスタートユニットにのせて起動してもらってください」と頼みます。起動を忘れると、カードを読んだとき NO ACTIVATE と出ます。</li>
@@ -151,12 +151,14 @@ w32tm /query /status</code></pre>
 <section class="step" id="s26">
 <h2><span class="no">26</span>当日申込を入れる</h2>
 <p class="when">受付の時間</p>
+<p class="warn" data-kind="relay"><b>注意：</b><span class="tag">リレー</span> リレーでは、当日にチームを増やせません。当日に受け付けるなら、前日までに、氏名を空けたチームと走者の行を作っておきます（<a href="relay.html#during">リレー 4</a>）。</p>
 <p>スタート時刻とゼッケン番号は、受付が一覧の空き行から順番に割り当てます。計センは、紙に書かれたとおりに入れます。</p>
 <ol>
 <li>メインウインドウの【入力/編集】→【当日申込入力】を開きます。</li>
 <li>ゼッケン番号を入れて【選択】を押します。空き行を作ってあれば、クラスやスタート時刻が入った画面が出ます。</li>
 <li>氏名、ふりがな、所属、カード番号を入れます。ほかにも空いている項目があれば入れます。</li>
 <li>カードを貸した人は、番号をレンタルカードリストに書きます。【カード備考】の欄があれば「レンタル」と入れます。</li>
+<li data-rank="kon" data-kind="kojin prac"><span class="tag">公認大会</span> 当日申込用のクラスに入っているか見ます。正規のクラスには入れません（<a href="rules.html#approved">規則</a>）。</li>
 <li data-rank="rank"><span class="tag">ランキング対象大会</span> エリートランキング対象クラスで走る人は、【参考記録】にチェックを入れます（<a href="rules.html#ranking">規則</a>）。</li>
 <li>【OK】を押します。</li>
 </ol>
@@ -176,7 +178,8 @@ w32tm /query /status</code></pre>
 <tbody>
 <tr data-kind="kojin prac"><td data-l="変わったこと"><span class="tag">個人戦・練習会</span> カード番号</td><td data-l="操作">【カード番号変更】</td><td data-l="確かめること">貸したカードなら、レンタルカードリストにも書きます</td><td data-l=""></td></tr>
 <tr data-kind="kojin prac"><td data-l="変わったこと"><span class="tag">個人戦・練習会</span> クラス</td><td data-l="操作">【クラス・コース変更】</td><td data-l="確かめること">コースも変わったか見ます。前のコースのままだと、MP になります</td><td data-l=""></td></tr>
-<tr data-kind="kojin prac"><td data-l="変わったこと"><span class="tag">個人戦・練習会</span> 代わりの人が走る（代走）</td><td data-l="操作">【氏名・所属変更】で氏名を直します。【記録変更・遅刻対応】で【代走】にチェックを入れます</td><td data-l="確かめること">カード番号も、代わりの人のものにします</td><td data-l=""></td></tr>
+<tr data-rank="kon" data-kind="kojin prac"><td data-l="変わったこと"><span class="tag">公認大会</span> 代わりの人が走る（代走）</td><td data-l="操作">入力しないで、競技責任者に知らせます</td><td data-l="確かめること">公認大会では、代走は認められません（<a href="rules.html#approved">規則</a>）</td><td data-l=""></td></tr>
+<tr data-rank="rank none" data-kind="kojin prac"><td data-l="変わったこと"><span class="tag">公認でない大会</span> 代わりの人が走る（代走）</td><td data-l="操作">【氏名・所属変更】で氏名を直します。【記録変更・遅刻対応】で【代走】にチェックを入れます</td><td data-l="確かめること">カード番号も、代わりの人のものにします</td><td data-l=""></td></tr>
 <tr data-rank="rank" data-kind="kojin prac"><td data-l="変わったこと"><span class="tag">ランキング対象大会</span> 代走（エリートランキング対象クラス）</td><td data-l="操作">上に加えて、同じ【記録変更・遅刻対応】で【参考記録】にチェックを入れます</td><td data-l="確かめること">原則としてランキングの対象になりません（<a href="rules.html#ranking">規則</a>）</td><td data-l=""></td></tr>
 <tr><td data-l="変わったこと">欠席</td><td data-l="操作">【欠席処理】</td><td data-l="確かめること">スタート閉鎖のあとに、まとめて入れます（36）</td><td data-l=""></td></tr>
 </tbody></table></div>
@@ -274,7 +277,7 @@ w32tm /query /status</code></pre>
 </tbody></table></div>
 <ul>
 <li>貸したカードは、その場で返してもらい、レンタルカードリストに印を付けます。</li>
-<li>途中でやめた人のカードも読みます。読まないと、未帰還者に残ります。</li>
+<li>途中でやめた人のカードも読みます。読まないと、未帰還者に残ります。本人が来ないでカードだけが届いたときは、読む前に、<a href="trouble.html#t-card">困ったとき</a>の手順で本人が戻ったかを確かめます。</li>
 <li data-card="emit"><span class="tag">Eカード</span> OK の人だけ、バックアップラベルを外してかまいません。DNF、MP、DISQ、未登録、反応しないカードのラベルは、判定が決まるまで残してください。</li>
 <li data-card="siac"><span class="tag">SIAC</span> フィニッシュで電源が切れていない SIAC は、SIAC OFF で切ります。</li>
 <li>競技が終わるまで、読み取りの画面は開いたままにしてください。閉じてもカードは読めますが、MP に気付けません。</li>
@@ -315,7 +318,7 @@ w32tm /query /status</code></pre>
 <p class="when">競技中</p>
 <h3>カードが反応しない</h3>
 <ol>
-<li>ほかの人のカードを読みます。それも読めなければ読み取り機の故障とみて、予備に替えます。</li>
+<li>予備のカードを読みます。それも読めなければ、【接続】と COM 番号を見ます。合っていれば読み取り機の故障とみて、予備に替えます（<a href="trouble.html#read-1">困ったとき</a>）。</li>
 <li data-card="emit"><span class="tag">Eカード</span> そのカードだけなら、MTR で読んでみます。</li>
 <li>カードが故障していたら、通過を確かめます。Eカードはバックアップラベル、SI と SIAC は地図のピンパンチの穴を見ます。</li>
 <li>フィニッシュの係に、予備の計時に残った時刻を聞きます。</li>
@@ -415,14 +418,15 @@ w32tm /query /status</code></pre>
 <h3>未帰還者を確かめる</h3>
 <ol>
 <li>フィニッシュ閉鎖の 30 分前に、【表示】→【未帰還者リスト】を見ます。</li>
-<li>救護に、途中でやめて帰った人がいないか聞きます。いれば、その人のカードを読みます。カードが無ければ、その人の【記録変更・遅刻対応】を開き、「手動変更」の欄に DNF と入れます。</li>
+<li>救護に、途中でやめて帰った人がいないか聞きます。本人が戻ったと分かれば、その人のカードを読みます。カードが無ければ、その人の【記録変更・遅刻対応】を開き、「手動変更」の欄に DNF と入れます。</li>
 <li>リストを印刷するか書き写し、救護とフィニッシュに渡します。</li>
 <li>同じクラブの人に、戻っていないか聞きます。戻っていれば、カードを持ってきてもらいます。</li>
 <li>閉鎖したらすぐ、もう一度リストを出し、フィニッシュの人数と比べます。</li>
+<li>カードだけが届いた人は、読むとリストから消えています。紙に書いた氏名を見て、まだ誰も本人を見ていない人を、残った人に加えます。</li>
 <li>残った人の氏名、クラス、スタート時刻を、救護と競技責任者に知らせます。</li>
 </ol>
 <figure><a href="img/mulka-main-results.png"><img src="img/mulka-main-results.png" width="1172" height="756" loading="lazy" alt="メインウインドウに成績と未帰還者リストが表示されている"></a><figcaption>メインウインドウに、成績と未帰還者リストを出したところです<br><span>Mulka2 Ver.2.30a の画面を撮影（データは架空）</span></figcaption></figure>
-<p class="done"><b>できた状態：</b>未帰還者が 0 人になりました。または、残った人全員を救護と競技責任者に知らせました。それまで、計センを片付けないでください。</p>
+<p class="done"><b>できた状態：</b>未帰還者が 0 人になりました。カードだけが届いた人も、全員、本人を確かめました。または、残った人全員を救護と競技責任者に知らせました。それまで、計センを片付けないでください。</p>
 <div class="fail"><p><b>失敗：</b>閉鎖のあとに初めて数えたので、欠席の人と、まだ山にいる人を見分けられませんでした。</p><p><b>どうする：</b>30 分前に一度出して、欠席と、途中で帰った人を先に片付けます。</p></div>
 <p class="warn"><b>注意：</b>未帰還者を消すために、確かめずに欠席や DISQ を入れないでください。</p>
 <p class="src">出典：<a href="https://mulka2.com/mulka2/ja/index.php?title=%E6%9C%AA%E5%87%BA%E8%B5%B0%E8%80%85%E5%85%A5%E5%8A%9B">Mulka2 説明書「未出走者入力」</a>、<a href="https://mulka2.com/mulka2/ja/index.php?title=%E6%9C%AA%E5%B8%B0%E9%82%84%E8%80%85%E7%A2%BA%E8%AA%8D">Mulka2 説明書「未帰還者確認」</a></p>

@@ -28,7 +28,7 @@
         "Lane 4": {
             "start_time": "11:00",
             "classes": ["W65A", "M75A", "W75A", "C", "W12", "B", "M15A", "W15A", "WF", "M65A", "W50A", "W21AS", "G", "N", "W10"],
-            "start_number": 1400,
+            "start_number": 1500,
             "interval": 2,
             "affiliation_split": false
         }

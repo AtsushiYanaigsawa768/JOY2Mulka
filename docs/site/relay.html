@@ -50,7 +50,7 @@
 <tr><td data-l="時期">当日、操作を始めたあと</td><td data-l="`Startlist.csv`（氏名、カード番号、コース）"><a href="#during">メインウインドウの【スタートリスト追加/差しかえ】に入れ直します</a></td><td data-l="`RelayTeam.csv`、`RelayClass.csv`（チーム、走る人数、時刻）">CSV では入れ直せません。<a href="#during">【リレー】のメニュー</a>で直します</td><td data-l=""></td></tr>
 </tbody></table></div>
 <p class="warn"><b>注意：</b>カードを 1 枚でも読んだあとは、<code>.dat</code> ファイルを消さないでください。<code>Changes.dat</code> と <code>Personal.dat</code> に、その日の記録が入っています。</p>
-<p class="warn"><b>注意：</b>入れ直す前に、必ずイベントフォルダを丸ごとコピーします。</p>
+<p class="warn"><b>注意：</b>入れ直す前に、必ずイベントフォルダを丸ごとコピーします。Mulka2 が作る「Old」フォルダには、CSV で上書きする直前の内容が入っていません（<a href="prepare.html#reload">確かめたこと</a>）。</p>
 </section>
 <section class="step" id="files">
 <h2><span class="no">2</span>4 つの CSV を作る</h2>
@@ -141,6 +141,7 @@
 <li>1 走から順に読みます。前の走者を読んでいないと、次の走者の記録を計算できません。</li>
 <li>未登録カードや読めないカードを、後回しにしないでください。後ろの走者の記録が全部止まります。</li>
 <li>2〜5 個の通過漏れが出たら、違う地図を取っていないか、その人の地図を見ます。</li>
+<li>1 人でも失格なら、チームも失格です。チームが失格を認めたら、残りの走者は出られません（<a href="https://www.orienteering.or.jp/archive/rule/rule_competition_20261205.pdf">競技規則 19.13</a>）。まだ出ていない走者がいるなら、競技責任者とスタートの担当者に、すぐ知らせます。</li>
 </ol>
 <ul>
 <li data-card="emit"><span class="tag">Eカード</span> フィニッシュ時刻は、カードを読んだときの PC の時計から計算されます。<b>朝に PC の時計を合わせます</b>（<a href="day.html#s24">当日 24</a>）。<b>Mulka2 が動いていないときに、カードを読み取り機にのせないでください</b>。カードの時計が止まり、記録を計算できなくなります。</li>

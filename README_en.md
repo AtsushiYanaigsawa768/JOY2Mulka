@@ -25,7 +25,7 @@ JOY2Mulka is a tool designed to streamline orienteering competition management. 
 | Feature | Description |
 |---------|-------------|
 | **Multi-lane Support** | Configure start times, classes, and intervals per lane |
-| **Class Splitting** | Auto-split classes (e.g., M21 → M21A1, M21A2) |
+| **Class Splitting** | Auto-split classes (e.g., M21A → M21A1, M21A2) |
 | **Ranking Distribution** | Fair group distribution using JOA rankings |
 | **Affiliation Separation** | Prevent consecutive same-club runners. The start order is always drawn by lot (except in practice mode) |
 | **Bilingual LaTeX** | Switch between English and Japanese |
@@ -131,22 +131,35 @@ python joy2mulka.py sample/sample_entrylist.csv sample/config.json --output-dir 
     "lanes": {
         "Lane 1": {
             "start_time": "11:00",
-            "classes": ["M21A", "M20E"],
+            "classes": ["M21A1", "M20A"],
             "start_number": 1100,
+            "interval": 2,
+            "affiliation_split": true
+        },
+        "Lane 2": {
+            "start_time": "11:01",
+            "classes": ["M21A2"],
+            "start_number": 1200,
             "interval": 2,
             "affiliation_split": true
         }
     },
 
     "splits": {
-        "M21": {
+        "M21A": {
             "count": 2,
-            "suffix_format": "A{}",
+            "suffix_format": "{}",
             "use_ranking": true
         }
     }
 }
 ```
+
+Three rules:
+
+- In `splits`, write a class name that is in the entry list (e.g. `M21A`). A name that is not there is not split, and a warning is printed.
+- In `classes` of a lane, write the names after splitting (e.g. `M21A1`, `M21A2`). Write each class only once. Runners whose class is in no lane are left out of the start list.
+- Choose each `start_number` so that the numbers of the lanes do not overlap. If they do, the program stops without writing any file.
 
 ### Configuration Options
 
@@ -155,8 +168,8 @@ python joy2mulka.py sample/sample_entrylist.csv sample/config.json --output-dir 
 
 | Key | Description | Example |
 |-----|-------------|---------|
-| `output_folder` | Output folder name | `"Competition2024"` |
-| `competition_name` | Competition name (for LaTeX) | `"My Competition"` |
+| `output_folder` | Output folder name; also the title on page 1 of the `.tex` files | `"Competition2024"` |
+| `competition_name` | Competition name, printed at the top of each page of the `.tex` files | `"My Competition"` |
 | `language` | Language setting | `"en"` or `"ja"` |
 
 </details>
@@ -167,8 +180,8 @@ python joy2mulka.py sample/sample_entrylist.csv sample/config.json --output-dir 
 | Key | Description | Example |
 |-----|-------------|---------|
 | `start_time` | First start time | `"11:00"` |
-| `classes` | List of classes | `["M21A", "M20E"]` |
-| `start_number` | Starting bib number | `1100` |
+| `classes` | List of classes | `["M21A1", "M20A"]` |
+| `start_number` | Bib number of the first runner | `1100` |
 | `interval` | Minutes between starts | `2` |
 | `affiliation_split` | Prevent same-club consecutive | `true` |
 
@@ -195,8 +208,9 @@ For split classes, use the name after splitting (e.g. `M21A1`).
 
 | Key | Description | Example |
 |-----|-------------|---------|
+| key in `splits` | Name of the class to split | `"M21A"` |
 | `count` | Number of groups | `2` |
-| `suffix_format` | Suffix format | `"A{}"` → M21A1, M21A2 |
+| `suffix_format` | Text added to the class name; `{}` becomes 1, 2, … | `"{}"` → M21A1, M21A2 |
 | `use_ranking` | Use JOA rankings | `true` |
 
 </details>
@@ -247,7 +261,7 @@ Unranked runners:
 
 ### Affiliation Separation
 
-1. Shuffle runners randomly
+1. Shuffle the runners of each class randomly
 2. Greedy algorithm to avoid consecutive same-club
 3. "/" and "," separators treated as multiple affiliations
 4. Trailing numbers ignored (ClubA1 = ClubA)
@@ -277,6 +291,8 @@ JOY2Mulka/
 ## Notes
 
 - Mixed full-width/half-width spaces in names are auto-normalized
+- A row whose class is "〃" gets the class of the row above; the row numbers are printed
+- A card number without any digit (such as "レンタル" or "-") means the runner needs a rental card
 - Supports UTF-8 (with BOM), Shift-JIS, and EUC-JP encodings
 - Both tab-separated and comma-separated CSV files supported
 

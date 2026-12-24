@@ -12,12 +12,13 @@
     [{ rank: 'kon', start: 'lift' }, '公認大会でも、決められた時刻から計るのが基本です。リフトアップ・パンチングスタートにするかは、イベントアドバイザーと競技責任者に確かめてください。', 'index#d-start'],
     [{ kind: 'relay', start: 'lift' }, 'リレーでは、リフトアップ・パンチングスタートの設定を使いません。このサイトも、リレーではタイムスタートの手順を出します。', 'relay#files'],
     [{ kind: 'relay', rank: 'rank' }, '日本ランキングの種目は、フォレスト（ロング、ミドル）とスプリントで、リレーは入っていません。個人戦も同じ日にあるなら、その部分に規則が当てはまります。', 'rules#ranking'],
+    [{ kind: 'relay', rank: 'kon' }, '公認大会の区分は、フォレスト（ロング、ミドル）とスプリントで、リレーは入っていません。JOA の規則でリレーを開くのは全日本大会です。どの規則に従うかを、競技責任者に確かめてください。', 'rules#approved'],
     [{ kind: 'prac', rank: 'rank' }, 'ランキング対象大会は、練習会の簡単な手順では足りません。種類を「個人戦」に変えて、大会の手順で進めてください。', 'rules#ranking'],
     [{ kind: 'prac', rank: 'kon' }, '公認大会は、練習会の簡単な手順では足りません。種類を「個人戦」に変えて、大会の手順で進めてください。', 'rules#approved'],
     [{ kind: 'prac' }, '練習会は、「練習会」のページだけで足ります。ほかのページは、くわしく知りたいときに読んでください。', 'practice'],
     [{ card: 'emit', start: 'time' }, 'Eカードのタイムスタートでは、読み取りの PC の時計で記録が決まります。時計は、当日の朝に必ず合わせてください。Mulka2 が動いていないときは、カードを読み取り機にのせないでください。', 'day#s24']
   ];
-  var KEY = 'keisen-choice', page = document.body.dataset.page, root = page === 'index' ? 'site/' : '';
+  var searched = '', KEY = 'keisen-choice', page = document.body.dataset.page, root = page === 'index' ? 'site/' : '';
   var $ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var now = document.getElementById('now'), input = document.getElementById('q'), none = document.getElementById('none');
 
@@ -71,6 +72,21 @@
   }
   var conds = $('[data-start],[data-card],[data-rank],[data-kind]');
   var norm = function (s) { return s.normalize('NFKC').toLowerCase().replace(/\s+/g, ''); };
+
+  // 困ったとき：分類を押すと症状の一覧が開き、症状を押すとその手順に移る
+  if (input) $('section.step').forEach(function (s) {
+    var a = $('.toc a[href="#' + s.id + '"]')[0], d = el('details'), u = el('ul');
+    d.appendChild(el('summary', '', a.textContent)); d.appendChild(u);
+    a.parentNode.replaceChild(d, a);
+    s._list = d.parentNode;
+    $('.fault', s).forEach(function (f, i) {
+      f.id = f.id || s.id + '-' + (i + 1);
+      var h = $('h3', f)[0].cloneNode(true), li = el('li');
+      $('.tag', h).forEach(function (t) { t.remove(); });
+      var l = el('a', '', h.textContent.trim()); l.href = '#' + f.id;
+      li.appendChild(l); u.appendChild(li); f._item = li;
+    });
+  });
 
   function apply() {
     var hidden = 0;
@@ -131,12 +147,17 @@
     if (input) {
       var words = input.value.split(/[\s　]+/).filter(Boolean).map(norm), hits = 0;
       $('.fault').forEach(function (f) {
-        var t = norm(f.textContent);
+        var t = norm(f.textContent + (f.dataset.q || ''));
         if (!words.every(function (x) { return t.indexOf(x) !== -1; })) f.hidden = true;
         else f.hidden = !matches(f);
+        f._item.hidden = f.hidden;
         if (!f.hidden) hits++;
       });
-      $('section.step').forEach(function (s) { s.hidden = !$('.fault', s).some(function (f) { return !f.hidden; }); });
+      $('section.step').forEach(function (s) {
+        s.hidden = s._list.hidden = !$('.fault', s).some(function (f) { return !f.hidden; });
+        if (searched !== input.value) s._list.firstChild.open = words.length > 0;
+      });
+      searched = input.value;
       none.hidden = hits > 0;
     }
   }

@@ -29,7 +29,7 @@ JapanO-Entry（JOY）のエントリーリストを読み込み、Mulka2 に取�
 | **クラス分割** | M21A を M21A1 と M21A2 に分けるように、人数の多いクラスを分けます |
 | **ランキング配分** | JOA ランキングを使い、各組の実力をそろえます |
 | **同一所属回避** | 同じ所属の人が続けてスタートしないように並べます。出走順は抽選で決まります（練習会モードを除く） |
-| **早め・遅め** | 出走位置を前半か後半に寄せます。個人でも所属ごとでも指定できます |
+| **早め・遅め** | 早めはクラスの先頭 20 %、遅めは最後の 20 % に置きます。個人でも所属ごとでも指定できます |
 | **近め** | 指定した複数人を、近い時刻に出走させます。続けては出さず、指定した分数を空けます（クラスの人数が少ないと短くなります）。早め・遅めと重ねて指定できます |
 | **ゼッケン番号** | レーンごとの開始番号に、レーン内の順番を足した番号です。1 つのレーンが 100 人以上なら、そのレーンは 5 桁になります |
 | **役職別スタートリスト** | 救護、スタート、フィニッシュ用を、並び順を変えて 7 種類、`.csv` と `.tex` で出力します |
@@ -137,22 +137,35 @@ python joy2mulka.py sample/sample_entrylist.csv sample/config.json --output-dir 
     "lanes": {
         "Lane 1": {
             "start_time": "11:00",
-            "classes": ["M21A", "M20E"],
+            "classes": ["M21A1", "M20A"],
             "start_number": 1100,
+            "interval": 2,
+            "affiliation_split": true
+        },
+        "Lane 2": {
+            "start_time": "11:01",
+            "classes": ["M21A2"],
+            "start_number": 1200,
             "interval": 2,
             "affiliation_split": true
         }
     },
 
     "splits": {
-        "M21": {
+        "M21A": {
             "count": 2,
-            "suffix_format": "A{}",
+            "suffix_format": "{}",
             "use_ranking": true
         }
     }
 }
 ```
+
+次の 3 つを守ってください。
+
+- `splits` には、エントリーリストにあるクラス名（例: `M21A`）を書きます。無い名前だと、分割されず、警告が出ます。
+- `lanes` の `classes` には、分割後の名前（例: `M21A1`、`M21A2`）を書きます。同じクラスは 1 回だけ書きます。どのレーンにも無いクラスの人は、スタートリストに入りません。
+- `start_number` は、レーンどうしで番号が重ならないように決めます。重なると、ファイルを作らずに止まります。
 
 ### 設定項目
 
@@ -161,8 +174,8 @@ python joy2mulka.py sample/sample_entrylist.csv sample/config.json --output-dir 
 
 | 項目 | 説明 | 例 |
 |------|------|-----|
-| `output_folder` | 出力フォルダ名 | `"Competition2024"` |
-| `competition_name` | 大会名（LaTeX表示用） | `"第30回大会"` |
+| `output_folder` | 出力フォルダ名。`.tex` の 1 ページ目の表題にもなります | `"Competition2024"` |
+| `competition_name` | 大会名。`.tex` の各ページの上に入ります | `"第30回大会"` |
 | `language` | 言語設定 | `"ja"` または `"en"` |
 
 </details>
@@ -173,8 +186,8 @@ python joy2mulka.py sample/sample_entrylist.csv sample/config.json --output-dir 
 | 項目 | 説明 | 例 |
 |------|------|-----|
 | `start_time` | 開始時刻 | `"11:00"` |
-| `classes` | クラス一覧 | `["M21A", "M20E"]` |
-| `start_number` | 開始ナンバー | `1100` |
+| `classes` | クラス一覧 | `["M21A1", "M20A"]` |
+| `start_number` | 最初の人のゼッケン番号 | `1100` |
 | `interval` | スタート間隔（分） | `2` |
 | `affiliation_split` | 所属分離 | `true` |
 
@@ -201,8 +214,9 @@ python joy2mulka.py sample/sample_entrylist.csv sample/config.json --output-dir 
 
 | 項目 | 説明 | 例 |
 |------|------|-----|
+| `splits` のキー | 分けるクラスの名前 | `"M21A"` |
 | `count` | 分割数 | `2` |
-| `suffix_format` | 接尾辞形式 | `"A{}"` → M21A1, M21A2 |
+| `suffix_format` | クラス名の後ろに付ける文字。`{}` に 1、2…が入ります | `"{}"` → M21A1、M21A2 |
 | `use_ranking` | ランキング使用 | `true` |
 
 </details>
@@ -253,7 +267,7 @@ lualatex Role_Startlist.tex
 
 ### 所属分離
 
-1. 選手の順番をランダムに並べ替えます。
+1. クラスごとに、選手の順番をランダムに並べ替えます。
 2. 先頭から、直前の人と所属が重ならない人を選んで並べます。
 3. 「/」「,」で区切った所属は、複数の所属として扱います。
 4. 末尾の数字は無視します（ClubA1 と ClubA は同じ所属です）。
@@ -283,6 +297,8 @@ JOY2Mulka/
 ## 注意事項
 
 - 氏名の中の全角と半角のスペースは、自動でそろえます。
+- クラスが「〃」の行は、上の行と同じクラスにします。その行の番号が画面に出ます。
+- カード番号の欄に数字が無い人（「レンタル」「-」など）は、カードを貸す人として扱います。
 - UTF-8（BOM 付き）、Shift-JIS、EUC-JP のファイルを読み込めます。
 - タブ区切りとカンマ区切りの両方を読み込めます。
 
