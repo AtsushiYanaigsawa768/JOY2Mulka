@@ -6,7 +6,13 @@ import { OutputFiles, GlobalSettings } from '../types';
 export function safeFileName(name: string): string {
   // eslint-disable-next-line no-control-regex
   const safe = name.replace(/[\\/:*?"<>|\x00-\x1f]/g, '_').replace(/^[.\s]+|[.\s]+$/g, '');
-  return safe || 'Competition';
+  return safe || 'Startlist';
+}
+
+/** 1 つずつ保存するときのファイル名。先頭に出力フォルダ名（空なら大会名）を付ける */
+export function prefixedFileName(settings: GlobalSettings, name: string): string {
+  const prefix = settings.outputFolder || settings.competitionName;
+  return prefix ? `${prefix}_${name}` : name;
 }
 
 /**
@@ -32,9 +38,10 @@ export async function downloadAllAsZip(
   settings: GlobalSettings
 ): Promise<void> {
   const zip = new JSZip();
+  const folderName = safeFileName(settings.outputFolder || settings.competitionName);
 
   // Create folder
-  const folder = zip.folder(safeFileName(settings.outputFolder));
+  const folder = zip.folder(folderName);
   if (!folder) {
     throw new Error('ZIP の中にフォルダを作れませんでした');
   }
@@ -61,7 +68,7 @@ export async function downloadAllAsZip(
 
   // Generate ZIP
   const blob = await zip.generateAsync({ type: 'blob' });
-  saveAs(blob, safeFileName(`${settings.outputFolder || 'Competition'}.zip`));
+  saveAs(blob, `${folderName}.zip`);
 }
 
 /**
@@ -96,7 +103,7 @@ export function downloadOutputFile(
   };
 
   const config = fileConfig[fileType];
-  const filename = `${settings.outputFolder || 'Competition'}_${config.name}`;
+  const filename = prefixedFileName(settings, config.name);
 
   if (config.binary) {
     downloadBlob(files[fileType] as Blob, filename);

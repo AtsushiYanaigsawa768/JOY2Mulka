@@ -39,6 +39,11 @@ def normalize_whitespace(text: str) -> str:
     return text
 
 
+def parse_card_number(value: str) -> str:
+    """Return the card number, or '' for a value without digits ("レンタル", "-")."""
+    return value if re.search(r'\d', value) else ''
+
+
 def parse_affiliation(affiliation: str) -> List[str]:
     """
     Parse affiliation string and extract individual affiliations.
@@ -203,6 +208,9 @@ def parse_entry_list(file_path: str) -> List[Dict[str, Any]]:
         val = row[idx]
         return normalize_whitespace(val) if val else default
 
+    class_above = ''
+    ditto_rows = []
+
     for row_num, row in enumerate(data_rows, start=3):
         if not row or all(not cell.strip() for cell in row):
             continue
@@ -212,11 +220,12 @@ def parse_entry_list(file_path: str) -> List[Dict[str, Any]]:
         affiliation = safe_get(row, indices.get('affiliation'))
         rental_count_str = safe_get(row, indices.get('rental_count'), '0')
 
-        # Skip rows without class
-        if not class_name or class_name == '〃':
-            # Handle continuation rows (〃 means same as above)
-            # These need special handling - class should be taken from row
-            pass
+        # 〃 means "same as the row above"
+        if class_name == '〃':
+            class_name = class_above
+            if class_name:
+                ditto_rows.append(row_num)
+        class_above = class_name
 
         # Parse each participant in the row
         for p_num in participant_numbers:
@@ -228,7 +237,7 @@ def parse_entry_list(file_path: str) -> List[Dict[str, Any]]:
 
             name2 = safe_get(row, indices.get(f'{prefix}name2'))
             gender = safe_get(row, indices.get(f'{prefix}gender'))
-            card_number = safe_get(row, indices.get(f'{prefix}card_number'))
+            card_number = parse_card_number(safe_get(row, indices.get(f'{prefix}card_number')))
             joa_number = safe_get(row, indices.get(f'{prefix}joa_number'))
 
             # Determine if rental card
@@ -256,6 +265,9 @@ def parse_entry_list(file_path: str) -> List[Dict[str, Any]]:
             }
 
             entries.append(entry)
+
+    if ditto_rows:
+        print(f"  お知らせ: クラスが「〃」の行は、上の行と同じクラスにしました（{', '.join(map(str, ditto_rows))} 行目）。")
 
     return entries
 

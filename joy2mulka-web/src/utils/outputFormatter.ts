@@ -365,15 +365,19 @@ function buildColumnLayout(
   const parts: string[] = [];
   const headers: string[] = [];
 
+  // The compact table is made of several tabulars, so every column needs a set width to line up
+  const fixed = (align: string, share: number) =>
+    twoColumn ? `w{${align}}{${share}${W}}` : align;
+
   // Fixed-width leading columns
   let used = 0;
   if (cols.startNumber) {
-    parts.push('r');
+    parts.push(fixed('r', 0.09));
     headers.push(labels.no);
     used += 0.09;
   }
   if (cols.startTime) {
-    parts.push('l');
+    parts.push(fixed('l', 0.12));
     headers.push(labels.time);
     used += 0.12;
   }
@@ -381,7 +385,7 @@ function buildColumnLayout(
   // Remaining space split between name and affiliation. The card column is a
   // plain `l` — its content is short ("レンタル" / a card number) and must not
   // be broken over two lines, which is what the old templates did.
-  const remaining = 0.95 - used - 0.13;
+  const remaining = (twoColumn ? 0.88 : 0.95) - used - 0.13;
   const nameShare = isRole ? 0.46 : 0.42;
   const affShare = 1 - nameShare;
 
@@ -391,10 +395,16 @@ function buildColumnLayout(
   headers.push(labels.name);
   parts.push(`>{\\raggedright\\arraybackslash}p{${w(affShare)}${W}}`);
   headers.push(labels.affiliation);
-  parts.push('l');
+  parts.push(fixed('l', 0.12));
   headers.push(labels.card);
 
   return { spec: parts.join(''), headers, count: parts.length };
+}
+
+/** 表題の 1 行目。大会名がなければ出力フォルダ名、どちらもなければ出さない */
+function eventTitleLine(settings: GlobalSettings): string {
+  const title = settings.competitionName || settings.outputFolder;
+  return title ? `{\\LARGE\\bfseries ${escapeLatex(title)}}\\\\[4pt]\n` : '';
 }
 
 /**
@@ -438,8 +448,7 @@ ${spec.twoColumn ? '\\usepackage{multicol}\n\\raggedcolumns\n' : ''}${withRuby ?
 
 % クラス見出し
 \\newcommand{\\classheading}[2]{%
-  \\Needspace*{6\\baselineskip}%
-  \\par\\vspace{3pt}%
+${spec.twoColumn ? '' : '  \\Needspace*{6\\baselineskip}%\n'}  \\par\\vspace{3pt}%
   \\noindent{\\large\\bfseries #1}\\hspace{0.6em}{\\small #2}%
   \\par\\vspace{1pt}%
   \\noindent${accented(spec, `\\rule{${spec.twoColumn ? '\\columnwidth' : '\\textwidth'}}{0.4pt}`)}%
@@ -495,16 +504,17 @@ function buildTableEnd(): string {
 /**
  * Two-column body for the `compact` template.
  *
- * longtable cannot break across multicol columns, so the rows are chunked into
- * plain tabulars that each fit inside one column; multicol then flows the
- * chunks. Every chunk repeats the header so a column is readable on its own.
+ * longtable cannot break across multicol columns, so the rows are cut into
+ * short tabulars set directly below each other; multicol may break between them.
+ * The headings stay in one box with the first rows, so they are never left
+ * behind at the bottom of a column.
  */
-const COMPACT_CHUNK_ROWS = 40;
+const COMPACT_CHUNK_ROWS = 8;
 
 function buildChunkedTable(
   spec: TemplateSpec,
   layout: ColumnLayout,
-  labels: Labels,
+  headings: string,
   rows: string[]
 ): string {
   const headerCells = layout.headers.map((h) => `\\textbf{${h}}`).join(' & ');
@@ -514,15 +524,19 @@ function buildChunkedTable(
   let out = '';
   for (let i = 0; i < rows.length; i += COMPACT_CHUNK_ROWS) {
     const chunk = rows.slice(i, i + COMPACT_CHUNK_ROWS);
-    out += `\\begin{tabular}{${layout.spec}}\n${top}\n`;
-    if (i > 0) {
-      out += `\\multicolumn{${layout.count}}{@{}l}{\\small\\itshape ${labels.continued}}\\\\\n`;
+    if (i === 0) {
+      out += `\\noindent\\begin{minipage}{\\columnwidth}\n${headings}`;
+    } else {
+      out += '\\par\\penalty0\\nointerlineskip\n';
     }
-    out += `\\rowcolor{band} ${headerCells} \\\\\n\\midrule\n`;
+    out += `\\noindent\\begin{tabular}{${layout.spec}}\n`;
+    if (i === 0) out += `${top}\n\\rowcolor{band} ${headerCells} \\\\\n\\midrule\n`;
     out += chunk.join('');
-    out += `${bottom}\n\\end{tabular}\n\n\\vspace{4pt}\n\n`;
+    if (i + COMPACT_CHUNK_ROWS >= rows.length) out += `${bottom}\n`;
+    out += '\\end{tabular}\n';
+    if (i === 0) out += '\\end{minipage}\n';
   }
-  return out;
+  return out + '\n\\vspace{4pt}\n\n';
 }
 
 /** One data row */
@@ -565,8 +579,7 @@ function buildTex(
 
   // Cover title
   tex += `\\begin{center}
-{\\LARGE\\bfseries ${escapeLatex(settings.outputFolder || settings.competitionName)}}\\\\[4pt]
-{\\large ${docTitle}}
+${eventTitleLine(settings)}{\\large ${docTitle}}
 \\end{center}
 \\vspace{4mm}
 
@@ -580,9 +593,7 @@ function buildTex(
       classesInLane.set(entry.className, [...(classesInLane.get(entry.className) ?? []), entry]);
     }
 
-    if (laneName) {
-      tex += `\\laneheading{${escapeLatex(laneName)}}\n\n`;
-    }
+    let headings = laneName ? `\\laneheading{${escapeLatex(laneName)}}\n\n` : '';
 
     for (const className of Array.from(classesInLane.keys()).sort()) {
       const entries = classesInLane.get(className)!;
@@ -593,7 +604,7 @@ function buildTex(
         );
       }
 
-      tex += `\\classheading{${escapeLatex(className)}}{${entries.length} ${labels.entries}}\n`;
+      headings += `\\classheading{${escapeLatex(className)}}{${entries.length} ${labels.entries}}\n`;
 
       const rows = entries.map((entry) => {
         let nameCell: string;
@@ -606,12 +617,14 @@ function buildTex(
       });
 
       if (spec.twoColumn) {
-        tex += buildChunkedTable(spec, layout, labels, rows);
+        tex += buildChunkedTable(spec, layout, headings, rows);
       } else {
+        tex += headings;
         tex += buildTableHead(spec, layout, labels);
         tex += rows.join('');
         tex += buildTableEnd();
       }
+      headings = '';
     }
   }
 
@@ -881,8 +894,7 @@ ${headerCells} \\\\
   let tex = buildPreamble(flatSpec, settings, escapeLatex(variant.role), false);
   tex += `\n\\begin{document}\n${spec.bodyFont}\n\n`;
   tex += `\\begin{center}
-{\\LARGE\\bfseries ${escapeLatex(settings.outputFolder || settings.competitionName)}}\\\\[4pt]
-{\\large ${escapeLatex(variant.title)}}\\\\[2pt]
+${eventTitleLine(settings)}{\\large ${escapeLatex(variant.title)}}\\\\[2pt]
 {\\small ${escapeLatex(variant.purpose)}}
 \\end{center}
 \\vspace{4mm}

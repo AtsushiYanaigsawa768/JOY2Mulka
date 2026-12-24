@@ -7,8 +7,10 @@ import {
   hasRankingsAvailable,
   AVAILABLE_RANKING_GENDERS,
   normalizeName,
+  rankingWarnings,
 } from '../utils/rankingUtils';
 import { TEX_TEMPLATES } from '../utils/outputFormatter';
+import NumberField from './NumberField';
 import { Entry, TexTemplate, PersonPositionConstraint, ProximityGroupConstraint } from '../types';
 
 export default function Step3Constraints() {
@@ -234,6 +236,8 @@ export default function Step3Constraints() {
     return { totalMatched, totalEntries };
   }, [classesNeedingRankings, state.rankings, state.entries]);
 
+  const rankingNotices = rankingWarnings(state.classes, state.entries, state.constraints, state.rankings);
+
   // Fetch rankings from JOA
   const handleFetchRankings = useCallback(async () => {
     if (!isElectronAvailable()) {
@@ -261,8 +265,7 @@ export default function Step3Constraints() {
         1000,
         state.constraints.raceType
       );
-      dispatch({ type: 'SET_RANKINGS', payload: rankings });
-      dispatch({ type: 'SET_RANKING_FETCH_STATUS', payload: 'success' });
+      dispatch({ type: 'SET_RANKINGS', payload: { raceType: state.constraints.raceType, rankings } });
     } catch (err) {
       console.error('Error fetching rankings:', err);
       dispatch({ type: 'SET_RANKING_FETCH_STATUS', payload: 'error' });
@@ -304,20 +307,17 @@ export default function Step3Constraints() {
               <div>
                 <span className="text-sm font-medium">同一クラブ連続回避</span>
                 <p className="hint">
-                  同じ所属の人が続かない並びを探します。見つからなければ、続く箇所がいちばん少ない並びを使います。
+                  同じ所属の人が続かない並びを、早め・遅め・近めの指定も合わせて探します。見つからなければ、続く箇所がいちばん少ない並びを使い、Step 4 で知らせます。
                 </p>
               </div>
             </label>
 
             <label className="flex items-center gap-2 pl-6">
               <span className="text-sm">シャッフル最大試行回数</span>
-              <input
-                type="number"
+              <NumberField
                 value={state.constraints.maxShuffleAttempts}
-                onChange={(e) =>
-                  updateConstraints({ maxShuffleAttempts: parseInt(e.target.value) || 100 })
-                }
-                min={10}
+                onChange={(maxShuffleAttempts) => updateConstraints({ maxShuffleAttempts })}
+                min={1}
                 max={10000}
                 className="field field-sm num w-24"
               />
@@ -336,17 +336,36 @@ export default function Step3Constraints() {
               ランキングにない人とチェックしないクラスは、人数がそろうように無作為に分けます。
             </p>
 
+            {!isElectron && (
+              <div className="notice-warn mb-3">
+                ランキングの取得はデスクトップアプリ版でのみ使えます。ここでは、どのクラスも無作為に分けます。
+              </div>
+            )}
+
+            {practiceMode && (
+              <label className="mb-3 flex items-center gap-2 text-sm">
+                乱数シード
+                <NumberField
+                  value={state.globalSettings.seed}
+                  onChange={(seed) => dispatch({ type: 'SET_GLOBAL_SETTINGS', payload: { seed } })}
+                  className="field field-sm num w-24"
+                />
+                <span className="hint">無作為に分けるときの数字です。同じデータ・同じシードなら、同じ分け方になります。</span>
+              </label>
+            )}
+
             <div className="mb-3 flex gap-2">
               <button
                 onClick={() => {
                   const allEnabled: Record<string, boolean> = {};
                   state.classes
-                    .filter((c) => c.shouldSplit)
+                    .filter((c) => c.shouldSplit && hasRankingsAvailable(extractBaseClass(c.name)))
                     .forEach((c) => {
                       allEnabled[c.name] = true;
                     });
                   updateConstraints({ useRankingForSplit: allEnabled });
                 }}
+                disabled={!isElectron}
                 className="btn-secondary btn-sm"
               >
                 すべて有効
@@ -385,7 +404,7 @@ export default function Step3Constraints() {
                             },
                           })
                         }
-                        disabled={!hasRanking}
+                        disabled={!hasRanking || !isElectron}
                        
                       />
                       <span className="text-sm">{cls.name}</span>
@@ -457,12 +476,6 @@ export default function Step3Constraints() {
                 </div>
 
                 {/* Ranking Status */}
-                {!isElectron && (
-                  <div className="notice-warn">
-                    ランキングの取得はデスクトップアプリ版でのみ使えます。
-                  </div>
-                )}
-
                 {state.rankingFetchStatus === 'success' && state.rankings.size > 0 && (
                   <div className="notice-ok num">
                     <span className="font-medium">取得しました。</span>{' '}
@@ -480,6 +493,10 @@ export default function Step3Constraints() {
                     ランキング取得に失敗しました
                   </div>
                 )}
+
+                {rankingNotices.map((text) => (
+                  <div key={text} className="notice-warn num mt-2">{text}</div>
+                ))}
 
                 {/* Available Genders Info */}
                 <p className="hint mt-2">
@@ -565,9 +582,9 @@ export default function Step3Constraints() {
         {/* Person Position Constraints */}
         {!practiceMode && (
         <div className="card">
-          <h3>人物位置制約（早め・遅め）</h3>
+          <h3>早め・遅めの指定</h3>
           <p className="hint mb-3 mt-1">
-            前半はクラスの先頭20%、後半は最後の20%に置きます。所属を指定すると、その所属の全員が対象です。
+            早めはクラスの先頭20%、遅めは最後の20%に置きます。所属を指定すると、その所属の全員が対象です。
             対象者が多いクラスでは、1 人おきに置けるところまで範囲を広げます。
           </p>
 
@@ -593,13 +610,13 @@ export default function Step3Constraints() {
               {/* Position selector */}
               <div className="flex-shrink-0">
                 <select
-                  aria-label="寄せる側"
+                  aria-label="早め・遅め"
                   value={selectedPosition}
                   onChange={(e) => setSelectedPosition(e.target.value as 'early' | 'late')}
                   className="field"
                 >
-                  <option value="early">前半（Early）</option>
-                  <option value="late">後半（Late）</option>
+                  <option value="early">早め</option>
+                  <option value="late">遅め</option>
                 </select>
               </div>
 
@@ -731,11 +748,12 @@ export default function Step3Constraints() {
           {/* Current constraints list */}
           {state.globalSettings.personPositionConstraints.length > 0 ? (
             <div className="space-y-2">
-              <h4 className="text-xs font-medium text-gray-700">設定済みの制約</h4>
+              <h4 className="text-xs font-medium text-gray-700">設定した指定</h4>
               <div className="divide-y divide-gray-200 rounded border border-gray-200">
                 {state.globalSettings.personPositionConstraints.map((constraint) => {
-                  // Find the entry for additional info
-                  const entry = state.entries.find((e) => e.name1 === constraint.personName);
+                  // 同じ氏名の人が何人もいれば、全員が対象になる
+                  const matched = state.entries.filter((e) => e.name1 === constraint.personName);
+                  const entry = matched[0];
                   return (
                     <div
                       key={constraint.id}
@@ -743,7 +761,7 @@ export default function Step3Constraints() {
                     >
                       <div className="flex items-center gap-2">
                         <span className="badge">
-                          {constraint.position === 'early' ? '前半' : '後半'}
+                          {constraint.position === 'early' ? '早め' : '遅め'}
                         </span>
                         <span className="badge">
                           {constraint.targetType === 'affiliation' ? '所属' : '個人'}
@@ -755,14 +773,16 @@ export default function Step3Constraints() {
                           </span>
                         ) : entry && (
                           <span className="num text-xs text-gray-600">
-                            ({entry.className} / {entry.affiliation || '-'})
+                            {matched.length > 1
+                              ? `（同じ氏名の ${matched.length} 人が対象です: ${matched.map((e) => e.className).join('、')}）`
+                              : `(${entry.className} / ${entry.affiliation || '-'})`}
                           </span>
                         )}
                       </div>
                       <button
                         onClick={() => removePersonConstraint(constraint.id)}
                         className="btn-remove"
-                        aria-label={`${constraint.personName}の制約を削除`}
+                        aria-label={`${constraint.personName}の指定を削除`}
                       >
                         ✕
                       </button>
@@ -781,7 +801,7 @@ export default function Step3Constraints() {
           <h3>近め（まとめて出走させる）</h3>
           <p className="hint mb-3 mt-1">
             同じクラスのメンバーを、最小間隔を空けて近くに並べます。別のクラスの人どうしはまとまりません。
-            メンバーに前半・後半の指定があれば、グループごとそちらに寄せます。
+            メンバーに早め・遅めの指定があれば、グループごとそちらに寄せます。
             クラスの人数が少なくて収まらないときは、間隔を詰めます。
           </p>
 
@@ -790,12 +810,11 @@ export default function Step3Constraints() {
             <div className="flex gap-2 items-center mb-2">
               <label className="flex items-center gap-2 text-sm">
                 最小間隔
-                <input
-                  type="number"
+                <NumberField
                   min={1}
                   max={60}
                   value={proximityGapMinutes}
-                  onChange={(e) => setProximityGapMinutes(Math.max(1, parseInt(e.target.value) || 1))}
+                  onChange={setProximityGapMinutes}
                   className="field field-sm num w-16"
                 />
                 分
@@ -964,10 +983,10 @@ export default function Step3Constraints() {
                   </dd>
                 </div>
                 <div>
-                  <dt>人物位置制約</dt>
+                  <dt>早め・遅めの指定</dt>
                   <dd>
-                    前半{state.globalSettings.personPositionConstraints.filter((c) => c.position === 'early').length}件、
-                    後半{state.globalSettings.personPositionConstraints.filter((c) => c.position === 'late').length}件
+                    早め{state.globalSettings.personPositionConstraints.filter((c) => c.position === 'early').length}件、
+                    遅め{state.globalSettings.personPositionConstraints.filter((c) => c.position === 'late').length}件
                   </dd>
                 </div>
                 <div>

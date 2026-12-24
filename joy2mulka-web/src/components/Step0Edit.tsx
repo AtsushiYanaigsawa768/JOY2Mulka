@@ -4,7 +4,16 @@ import JSZip from 'jszip';
 import { StartListEntry } from '../types';
 import { generateOutputFiles } from '../utils/outputFormatter';
 import { readFileWithEncodingDetection } from '../utils/csvParser';
-import { normalizeTime, parseStartListCsv } from '../utils/startListImport';
+import {
+  competitionNameFromTex,
+  confirmProblems,
+  findStartListProblems,
+  missingItemsText,
+  normalizeTime,
+  outputNameFromFile,
+  parseStartListCsv,
+} from '../utils/startListImport';
+import OutputSettings from './OutputSettings';
 
 /**
  * エントリーリストの修正画面。
@@ -41,6 +50,7 @@ interface ParsedFile {
   fileName: string;
   hasStartNumber: boolean;
   hasStartTime: boolean;
+  missingItems: string[];
 }
 
 const EMPTY_OCCUPANT: Occupant = {
@@ -95,15 +105,24 @@ export default function Step0Edit() {
   const [highlightId, setHighlightId] = useState<string | null>(null);
   const rowRefs = useRef<Record<string, HTMLTableRowElement | null>>({});
 
-  /** 変更を1手として記録してから slots を書き換える（元に戻す用） */
-  const commit = useCallback((next: (prev: Slot[]) => Slot[]) => {
+  const [showProblems, setShowProblems] = useState(false);
+  const lastField = useRef<string | null>(null);
+
+  /**
+   * 変更を1手として記録してから slots を書き換える（元に戻す用）。
+   * 同じ欄（field）に続けて文字を打つ間は、まとめて1手とする
+   */
+  const commit = useCallback((next: (prev: Slot[]) => Slot[], field: string | null = null) => {
+    const sameField = field !== null && lastField.current === field;
+    lastField.current = field;
     setSlots((prev) => {
-      setHistory((h) => [...h.slice(-49), prev]);
+      if (!sameField) setHistory((h) => [...h.slice(-49), prev]);
       return next(prev);
     });
   }, []);
 
   const undo = useCallback(() => {
+    lastField.current = null;
     setHistory((h) => {
       if (h.length === 0) return h;
       setSlots(h[h.length - 1]);
@@ -117,7 +136,7 @@ export default function Step0Edit() {
 
   const parseCsvText = useCallback(
     (csvContent: string, fileName: string) => {
-      const { startList, hasStartNumber, hasStartTime } = parseStartListCsv(csvContent);
+      const { startList, hasStartNumber, hasStartTime, missingItems } = parseStartListCsv(csvContent);
       const parsedSlots: Slot[] = startList.map((entry, i) => ({ ...entry, rowId: `row-${i}` }));
 
       // クラス内はスタート時刻順（＝枠の順）に並べておく
@@ -130,12 +149,27 @@ export default function Step0Edit() {
 
       const classes = [...new Set(parsedSlots.map((s) => s.className))].sort();
 
-      setParsed({ slots: parsedSlots, classes, fileName, hasStartNumber, hasStartTime });
+      setParsed({ slots: parsedSlots, classes, fileName, hasStartNumber, hasStartTime, missingItems });
       setSlots(parsedSlots);
       setHistory([]);
       setSelectedClass(classes[0] || null);
+      setSwapAnchor(null);
+      setShowProblems(false);
     },
     []
+  );
+
+  /** 大会名と出力フォルダ名を、読み込んだファイルから引き継ぐ */
+  const keepNames = useCallback(
+    (outputFolder: string, competitionName: string) => {
+      if (outputFolder || competitionName) {
+        dispatch({
+          type: 'SET_GLOBAL_SETTINGS',
+          payload: { outputFolder, competitionName: competitionName || outputFolder },
+        });
+      }
+    },
+    [dispatch]
   );
 
   const loadFile = useCallback(
@@ -145,10 +179,13 @@ export default function Step0Edit() {
       try {
         if (file.name.toLowerCase().endsWith('.csv')) {
           parseCsvText(await readFileWithEncodingDetection(file), file.name);
+          keepNames(outputNameFromFile(file.name), '');
           return;
         }
 
-        const zip = await JSZip.loadAsync(file);
+        const zip = await JSZip.loadAsync(file).catch(() => {
+          throw new Error('ZIP として読み込めませんでした。JOY2Mulka が作った .zip か、Startlist.csv を選んでください');
+        });
         let csvContent = '';
         let fileName = '';
 
@@ -180,13 +217,15 @@ export default function Step0Edit() {
           return;
         }
         parseCsvText(csvContent, fileName);
+        const tex = Object.values(zip.files).find((f) => f.name.endsWith('Public_Startlist.tex'));
+        keepNames(outputNameFromFile(file.name), tex ? competitionNameFromTex(await tex.async('string')) : '');
       } catch (error) {
         dispatch({ type: 'SET_ERROR', payload: error instanceof Error ? error.message : 'ファイルを読み込めませんでした' });
       } finally {
         setIsLoading(false);
       }
     },
-    [dispatch, parseCsvText]
+    [dispatch, parseCsvText, keepNames]
   );
 
   const handleDrop = useCallback(
@@ -218,8 +257,9 @@ export default function Step0Edit() {
 
   const editField = useCallback(
     (rowId: string, field: keyof Slot, value: string | number | boolean) => {
-      commit((prev) =>
-        prev.map((s) => (s.rowId === rowId ? { ...s, [field]: value } : s))
+      commit(
+        (prev) => prev.map((s) => (s.rowId === rowId ? { ...s, [field]: value } : s)),
+        `${rowId}:${field}`
       );
     },
     [commit]
@@ -374,11 +414,17 @@ export default function Step0Edit() {
       .slice(0, 20);
   }, [slots, searchQuery]);
 
+  /** 入れ替えは同じクラスの中だけなので、クラスを変えたら相手選びをやめる */
+  const selectClass = useCallback((cls: string) => {
+    setSelectedClass(cls);
+    setSwapAnchor(null);
+  }, []);
+
   const jumpTo = useCallback((slot: Slot) => {
-    setSelectedClass(slot.className);
+    if (slot.className !== selectedClass) selectClass(slot.className);
     setHighlightId(slot.rowId);
     setSearchQuery('');
-  }, []);
+  }, [selectedClass, selectClass]);
 
   useEffect(() => {
     if (!highlightId) return;
@@ -439,7 +485,15 @@ export default function Step0Edit() {
   // 出力
   // ------------------------------------------------------------------
 
+  const problems = useMemo(
+    () => (parsed ? findStartListProblems(slots.map((s) => ({ ...s, lane: '', startArea: '' })), parsed) : []),
+    [parsed, slots]
+  );
+
   const handleProceedToDownload = async () => {
+    setShowProblems(true);
+    if (!confirmProblems(problems)) return;
+
     setIsLoading(true);
     try {
       const startList: StartListEntry[] = slots.map((s) => ({
@@ -548,6 +602,14 @@ export default function Step0Edit() {
         </button>
       </div>
 
+      {parsed.missingItems.length > 0 && (
+        <div className="notice-warn mb-4">{missingItemsText(parsed.missingItems)}</div>
+      )}
+
+      <div className="mb-4">
+        <OutputSettings />
+      </div>
+
       {/* 検索 */}
       <div className="relative mb-4">
         <input
@@ -588,7 +650,7 @@ export default function Step0Edit() {
           {parsed.classes.map((cls) => (
             <button
               key={cls}
-              onClick={() => setSelectedClass(cls)}
+              onClick={() => selectClass(cls)}
               aria-pressed={selectedClass === cls}
               className={`num rounded border px-2 py-0.5 text-sm ${
                 selectedClass === cls
@@ -605,7 +667,7 @@ export default function Step0Edit() {
       {/* 操作の説明 */}
       <p className="mb-3 text-sm text-gray-700">
         「▲」「▼」「先頭」「最後」「順」は選手だけを動かします。No. と時刻は元の位置に残ります。2人の位置を入れ替えるときは、それぞれの
-        ⇄ を押します。
+        ⇄ を押します。入れ替えられるのは、同じクラスの人どうしだけです。
       </p>
 
       {swapAnchorSlot && (
@@ -613,7 +675,7 @@ export default function Step0Edit() {
           <span>
             <span className="font-medium">{swapAnchorSlot.name1}</span>（
             {swapAnchorSlot.startTime}）と入れ替える相手の <span className="font-medium">⇄</span>{' '}
-            を押してください
+            を押してください。相手は、同じ {swapAnchorSlot.className} の人から選びます。
           </span>
           <button
             onClick={() => setSwapAnchor(null)}
@@ -780,7 +842,7 @@ export default function Step0Edit() {
                               isAnchor
                                 ? '入れ替えを取り消す'
                                 : swapAnchor
-                                ? 'この人と時刻を入れ替える'
+                                ? 'この人と順番（番号と時刻）を入れ替える'
                                 : '入れ替えの相手として選ぶ'
                             }
                             active={isAnchor}
@@ -820,6 +882,17 @@ export default function Step0Edit() {
             >
               ＋ このクラスの最後に1行追加
             </button>
+          </div>
+        </div>
+      )}
+
+      {showProblems && problems.length > 0 && (
+        <div className="notice-warn num mt-4">
+          <p className="font-medium">直したほうがよいところが {problems.length} 件あります。</p>
+          <div className="mt-1 max-h-32 overflow-y-auto">
+            {problems.map((problem, i) => (
+              <p key={i}>・{problem}</p>
+            ))}
           </div>
         </div>
       )}

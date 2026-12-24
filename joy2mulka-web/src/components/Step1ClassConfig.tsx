@@ -67,6 +67,15 @@ export default function Step1ClassConfig() {
 
   // Calculate total participants after splits
   const totalParticipants = state.entries.length;
+  const classNames = new Set(state.classes.map((c) => c.name));
+  // 分けたあとの名前が別のクラスと同じだと、2 つのクラスが 1 つにまとまってしまう
+  const nameClashes = state.classes
+    .filter((c) => c.shouldSplit)
+    .flatMap((c) =>
+      Array.from({ length: c.splitCount }, (_, i) => `${c.name}${i + 1}`)
+        .filter((name) => classNames.has(name))
+        .map((name) => ({ from: c.name, name }))
+    );
   const totalCourses = state.classes.reduce((sum, cls) => {
     return sum + (cls.shouldSplit ? cls.splitCount : 1);
   }, 0);
@@ -140,12 +149,18 @@ export default function Step1ClassConfig() {
         </table>
       </div>
 
+      {nameClashes.map(({ from, name }) => (
+        <div key={name} className="notice-error mt-4">
+          {from} を分けたあとの名前「{name}」は、もとからあるクラスと同じです。{from} の分割をやめるか、エントリーリストのクラス名を変えて、最初から読み込んでください。
+        </div>
+      ))}
+
       {/* Navigation */}
       <div className="action-bar">
         <button onClick={() => goToStep('step0')} className="btn-secondary">
           ← 戻る
         </button>
-        <button onClick={handleNext} className="btn-primary">
+        <button onClick={handleNext} disabled={nameClashes.length > 0} className="btn-primary">
           次へ →
         </button>
       </div>

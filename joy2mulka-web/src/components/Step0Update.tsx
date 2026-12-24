@@ -1,15 +1,24 @@
 import { useState, useCallback } from 'react';
 import { useApp } from '../context/AppContext';
 import { readFileWithEncodingDetection } from '../utils/csvParser';
-import { ImportedStartList, parseStartListCsv, parseStartListTex } from '../utils/startListImport';
+import {
+  ImportedStartList,
+  confirmProblems,
+  findStartListProblems,
+  missingItemsText,
+  outputNameFromFile,
+  parseStartListCsv,
+  parseStartListTex,
+} from '../utils/startListImport';
 import {
   generateOutputFiles,
 } from '../utils/outputFormatter';
+import OutputSettings from './OutputSettings';
 
 interface ParsedFileData extends ImportedStartList {
   classes: string[];
   fileName: string;
-  fileType: 'csv' | 'tex';
+  problems: string[];
 }
 
 export default function Step0Update() {
@@ -20,17 +29,15 @@ export default function Step0Update() {
 
   const parseFile = useCallback(async (file: File) => {
     setIsLoading(true);
+    dispatch({ type: 'SET_ERROR', payload: null });
     try {
       const content = await readFileWithEncodingDetection(file);
       let imported: ImportedStartList;
-      let fileType: 'csv' | 'tex';
 
-      if (file.name.endsWith('.csv')) {
+      if (/\.csv$/i.test(file.name)) {
         imported = parseStartListCsv(content);
-        fileType = 'csv';
-      } else if (file.name.endsWith('.tex')) {
+      } else if (/\.tex$/i.test(file.name)) {
         imported = parseStartListTex(content);
-        fileType = 'tex';
       } else {
         dispatch({ type: 'SET_ERROR', payload: '.csv または .tex ファイルをアップロードしてください' });
         setIsLoading(false);
@@ -43,8 +50,14 @@ export default function Step0Update() {
         ...imported,
         classes,
         fileName: file.name,
-        fileType,
+        problems: findStartListProblems(imported.startList, imported),
       });
+
+      const outputFolder = outputNameFromFile(file.name);
+      const competitionName = imported.competitionName || outputFolder;
+      if (competitionName) {
+        dispatch({ type: 'SET_GLOBAL_SETTINGS', payload: { outputFolder, competitionName } });
+      }
       setIsLoading(false);
     } catch (error) {
       dispatch({ type: 'SET_ERROR', payload: error instanceof Error ? error.message : 'ファイルを読み込めませんでした' });
@@ -57,7 +70,7 @@ export default function Step0Update() {
     setIsDragging(false);
 
     const files = Array.from(e.dataTransfer.files);
-    const validFile = files.find(f => f.name.endsWith('.csv') || f.name.endsWith('.tex'));
+    const validFile = files.find(f => /\.(csv|tex)$/i.test(f.name));
 
     if (validFile) {
       parseFile(validFile);
@@ -68,7 +81,7 @@ export default function Step0Update() {
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (file && (file.name.endsWith('.csv') || file.name.endsWith('.tex'))) {
+    if (file && /\.(csv|tex)$/i.test(file.name)) {
       parseFile(file);
     } else if (file) {
       dispatch({ type: 'SET_ERROR', payload: '.csv または .tex ファイルをアップロードしてください' });
@@ -76,7 +89,7 @@ export default function Step0Update() {
   };
 
   const handleProceedToDownload = async () => {
-    if (!parsedData) return;
+    if (!parsedData || !confirmProblems(parsedData.problems)) return;
 
     setIsLoading(true);
     try {
@@ -160,6 +173,22 @@ export default function Step0Update() {
           <p className="num mt-1 text-sm text-gray-700">
             {parsedData.fileName} ／ {parsedData.startList.length}名 ／ {parsedData.classes.length}クラス
           </p>
+          {parsedData.missingItems.length > 0 && (
+            <div className="notice-warn mt-4">{missingItemsText(parsedData.missingItems)}</div>
+          )}
+          {parsedData.problems.length > 0 && (
+            <div className="notice-warn num mt-4">
+              <p className="font-medium">直したほうがよいところが {parsedData.problems.length} 件あります。元のファイルを直して、読み込み直してください。</p>
+              <div className="mt-1 max-h-32 overflow-y-auto">
+                {parsedData.problems.map((problem, i) => (
+                  <p key={i}>・{problem}</p>
+                ))}
+              </div>
+            </div>
+          )}
+          <div className="mt-4">
+            <OutputSettings />
+          </div>
           <div className="mt-4">
             <h3 className="mb-1.5">読み込み結果 (最初の20件)</h3>
             <div className="overflow-hidden rounded border border-gray-300">

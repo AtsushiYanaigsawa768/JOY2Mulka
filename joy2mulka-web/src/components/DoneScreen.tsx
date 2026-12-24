@@ -1,5 +1,6 @@
 import { useApp } from '../context/AppContext';
-import { downloadOutputFile, downloadAllAsZip, downloadFile, SingleFileKey } from '../utils/fileDownloader';
+import { checkConflicts } from '../utils/startlistGenerator';
+import { downloadOutputFile, downloadAllAsZip, downloadFile, prefixedFileName, SingleFileKey } from '../utils/fileDownloader';
 
 type FileKey = SingleFileKey;
 
@@ -67,8 +68,19 @@ export default function DoneScreen() {
   const classCount = new Set(state.startList.map((e) => e.className)).size;
   const laneCount = state.startAreas.reduce((sum, a) => sum + a.lanes.length, 0);
 
+  // 修正・更新では、読み込んだファイルの問題を前の画面で知らせている
+  const duplicates =
+    state.appMode === 'create' && state.globalSettings.generateStartNumbers
+      ? checkConflicts(state.startList, new Set()).filter((c) => c.type === 'duplicate-number').length
+      : 0;
+
   return (
     <div className="panel">
+      {duplicates > 0 && (
+        <div className="notice-error num mb-4">
+          重複しているゼッケン番号が {duplicates} 個あります。このファイルは Mulka2 で使わないでください。【← 戻る】で Step 4 の一覧を見て、Step 2 でレーンの番号を変えてください。
+        </div>
+      )}
       <div className="flex items-center justify-between gap-4">
         <div>
           <h2>ダウンロード</h2>
@@ -127,7 +139,7 @@ export default function DoneScreen() {
                     onClick={() =>
                       downloadFile(
                         variant.tex,
-                        `${state.globalSettings.outputFolder}_${variant.fileBase}.tex`,
+                        prefixedFileName(state.globalSettings, `${variant.fileBase}.tex`),
                         'text/x-tex'
                       )
                     }
@@ -139,7 +151,7 @@ export default function DoneScreen() {
                     onClick={() =>
                       downloadFile(
                         variant.csv,
-                        `${state.globalSettings.outputFolder}_${variant.fileBase}.csv`,
+                        prefixedFileName(state.globalSettings, `${variant.fileBase}.csv`),
                         'text/csv'
                       )
                     }

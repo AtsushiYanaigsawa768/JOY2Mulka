@@ -28,14 +28,6 @@ contextBridge.exposeInMainWorld('electronAPI', {
   },
 
   /**
-   * Fetch JOA competitor numbers from openlist
-   * @returns {Promise<{joaNumbers: {[normalizedName: string]: string}, error?: string}>}
-   */
-  fetchJoaNumbers: () => {
-    return ipcRenderer.invoke('fetch-joa-numbers');
-  },
-
-  /**
    * Check if running in Electron environment
    * @returns {boolean}
    */

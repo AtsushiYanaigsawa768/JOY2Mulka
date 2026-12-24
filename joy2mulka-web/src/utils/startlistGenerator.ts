@@ -1,5 +1,5 @@
 import { Entry, Course, StartArea, Lane, StartListEntry, Constraints, Conflict, PersonPositionConstraint, ProximityGroupConstraint } from '../types';
-import { lookupEntryRank, normalizeName } from './rankingUtils';
+import { extractBaseClass, lookupEntryRank, normalizeName } from './rankingUtils';
 
 /**
  * Create a seeded random number generator
@@ -12,6 +12,18 @@ function createRng(seed: number) {
     t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
+}
+
+/**
+ * 用途とコース名ごとに別のシードを作る（FNV-1a）。
+ * 同じシードを使い回すと、人数の同じクラスが同じ並びになってしまう。
+ */
+function deriveSeed(seed: number, key: string): number {
+  let h = (seed ^ 0x811c9dc5) >>> 0;
+  for (let i = 0; i < key.length; i++) {
+    h = Math.imul(h ^ key.charCodeAt(i), 0x01000193) >>> 0;
+  }
+  return h;
 }
 
 /**
@@ -176,11 +188,14 @@ function greedyOrderByAffiliation(entries: Entry[]): Entry[] {
 /**
  * Shuffle entries avoiding consecutive affiliations
  * Matches Python: shuffle_avoiding_consecutive_affiliations
+ *
+ * @param arrange - 早め／遅め／近めの指定を当てはめる処理。連続の数は、当てはめたあとで数える
  */
 export function shuffleAvoidingConsecutiveAffiliations(
   entries: Entry[],
   maxAttempts: number = 1000,
-  seed: number
+  seed: number,
+  arrange: (entries: Entry[]) => Entry[] = (e) => e
 ): Entry[] {
   if (entries.length <= 1) {
     return entries;
@@ -196,7 +211,7 @@ export function shuffleAvoidingConsecutiveAffiliations(
     const shuffled = shuffleArray(entries, rng);
 
     // Try greedy ordering
-    const result = greedyOrderByAffiliation(shuffled);
+    const result = arrange(greedyOrderByAffiliation(shuffled));
     const conflicts = countConsecutiveConflicts(result);
 
     if (conflicts < bestConflicts) {
@@ -425,7 +440,8 @@ export function applyPersonPositionConstraints(
  */
 function parseTimeToMinutes(timeStr: string): number {
   const m = timeStr.normalize('NFKC').trim().match(/^(\d{1,2})[:;](\d{2})(?:[:;]\d{2})?$/);
-  return m ? parseInt(m[1]) * 60 + parseInt(m[2]) : NaN;
+  if (!m || parseInt(m[1]) > 23 || parseInt(m[2]) > 59) return NaN;
+  return parseInt(m[1]) * 60 + parseInt(m[2]);
 }
 
 /**
@@ -509,22 +525,13 @@ export function generateStartListForLane(
   for (let courseIdx = 0; courseIdx < sortedCourses.length; courseIdx++) {
     const course = sortedCourses[courseIdx];
 
-    // Order entries
-    let orderedEntries: Entry[];
-    if (affiliationSplit) {
-      orderedEntries = shuffleAvoidingConsecutiveAffiliations(course.entries, maxShuffleAttempts, seed);
-    } else {
-      const rng = createRng(seed);
-      orderedEntries = shuffleArray(course.entries, rng);
-    }
-
-    // Apply position ("早め"/"遅め") and proximity ("近め") constraints
-    orderedEntries = applyOrderConstraints(
-      orderedEntries,
-      personPositionConstraints,
-      proximityGroups,
-      lane.interval
-    );
+    // Order entries, applying position ("早め"/"遅め") and proximity ("近め") constraints
+    const courseSeed = deriveSeed(seed, `order:${course.name}`);
+    const arrange = (list: Entry[]) =>
+      applyOrderConstraints(list, personPositionConstraints, proximityGroups, lane.interval);
+    const orderedEntries = affiliationSplit
+      ? shuffleAvoidingConsecutiveAffiliations(course.entries, maxShuffleAttempts, courseSeed, arrange)
+      : arrange(shuffleArray(course.entries, createRng(courseSeed)));
 
     // Generate start list entries
     for (let i = 0; i < orderedEntries.length; i++) {
@@ -570,6 +577,37 @@ export function generateStartListForLane(
 }
 
 /**
+ * コースに出る人を返す。分割したクラスは、ここで組に分ける
+ */
+function entriesOfCourse(
+  course: Course,
+  courses: Course[],
+  entries: Entry[],
+  constraints: Constraints,
+  seed: number,
+  rankings: Map<string, Map<string, number>>
+): Entry[] {
+  const classEntries = entries.filter((e) => e.className === course.originalClass);
+  if (!course.splitNumber) return classEntries;
+
+  const splitCount = courses.filter((c) => c.originalClass === course.originalClass).length;
+
+  // Use rankings if enabled for this class (from ranking_fetcher.py spec)
+  const useRanking = constraints.useRankingForSplit[course.originalClass] ?? false;
+  const classRankings = useRanking
+    ? rankings.get(extractBaseClass(course.originalClass)) || new Map()
+    : new Map();
+
+  const groups = splitClassByRanking(
+    classEntries,
+    splitCount,
+    classRankings,
+    deriveSeed(seed, `split:${course.originalClass}`)
+  );
+  return groups[course.splitNumber - 1] || [];
+}
+
+/**
  * Generate complete start list
  *
  * @param courses - Course definitions
@@ -605,28 +643,9 @@ export function generateStartList(
         const course = courses.find((c) => c.id === courseId);
         if (!course) continue;
 
-        // Get entries for this course
-        let courseEntries: Entry[];
-        if (course.splitNumber) {
-          // For split courses, we need to split the class entries
-          const classEntries = entries.filter((e) => e.className === course.originalClass);
-          const splitCount = courses.filter((c) => c.originalClass === course.originalClass).length;
-
-          // Use rankings if enabled for this class (from ranking_fetcher.py spec)
-          // Extract base class: "M21A" -> "M21"
-          const baseClass = course.originalClass.replace(/[AES].*$/i, '');
-          const useRanking = constraints.useRankingForSplit[course.originalClass] ?? false;
-          const classRankings = useRanking ? (rankings.get(baseClass) || new Map()) : new Map();
-
-          const groups = splitClassByRanking(classEntries, splitCount, classRankings, seed);
-          courseEntries = groups[course.splitNumber - 1] || [];
-        } else {
-          courseEntries = entries.filter((e) => e.className === course.originalClass);
-        }
-
         populatedCourses.push({
           ...course,
-          entries: courseEntries,
+          entries: entriesOfCourse(course, courses, entries, constraints, seed, rankings),
           startAreaId: area.id,
           laneId: lane.id,
         });
@@ -689,11 +708,17 @@ export function generateStartList(
  * @param courses - Course definitions (from Step 1; splits are honoured)
  * @param entries - All entries, in input order
  * @param generateStartNumbers - When false, no bib numbers are assigned
+ * @param constraints - Constraints including useRankingForSplit
+ * @param seed - Random seed for the class split
+ * @param rankings - Rankings map (baseClass -> normalizedName -> rank)
  */
 export function generatePracticeStartList(
   courses: Course[],
   entries: Entry[],
-  generateStartNumbers: boolean
+  generateStartNumbers: boolean,
+  constraints: Constraints,
+  seed: number,
+  rankings: Map<string, Map<string, number>> = new Map()
 ): StartListEntry[] {
   const startList: StartListEntry[] = [];
 
@@ -703,12 +728,9 @@ export function generatePracticeStartList(
   let bib = 1;
   for (const course of sortedCourses) {
     // Entries in the order they were read from the entry list
-    const courseEntries =
-      course.entries.length > 0
-        ? entries.filter((e) => course.entries.some((ce) => ce.id === e.id))
-        : entries.filter((e) => e.className === course.originalClass);
+    const members = new Set(entriesOfCourse(course, courses, entries, constraints, seed, rankings));
 
-    for (const entry of courseEntries) {
+    for (const entry of entries.filter((e) => members.has(e))) {
       startList.push({
         className: course.name,
         startNumber: generateStartNumbers ? bib++ : 0,
@@ -730,11 +752,13 @@ export function generatePracticeStartList(
 }
 
 /**
- * Check for conflicts in start list
+ * 生成したスタートリストで、直すか確かめてほしいところを探す
+ *
+ * @param courseNamesAvoidingClubs - 同じ所属の連続を避ける設定のコース名
  */
 export function checkConflicts(
   startList: StartListEntry[],
-  constraints: Constraints
+  courseNamesAvoidingClubs: Set<string>
 ): Conflict[] {
   const conflicts: Conflict[] = [];
 
@@ -747,120 +771,37 @@ export function checkConflicts(
     if (entries.length > 1) {
       conflicts.push({
         type: 'duplicate-number',
-        entries,
-        startTime: entries[0].startTime,
-        message: `ゼッケン番号 ${number} が重複しています（${entries.map((e) => `${e.className} ${e.name1}`).join('、')}）。Step 2 でレーンの番号を変えてください`,
+        message: `ゼッケン番号 ${number} が重複しています（${entries.map((e) => `${e.className} ${e.name1}`).join('、')}）。Step 2 でレーンの番号を変えてください。`,
       });
     }
   }
 
-  // Group entries by start time
-  const byTime: Map<string, StartListEntry[]> = new Map();
+  const late = startList.filter((e) => e.startTime >= '24:00:00');
+  if (late.length > 0) {
+    conflicts.push({
+      type: 'late-time',
+      message: `${late.length} 人のスタート時刻が 24:00 以降です（${late[0].className} ${late[0].name1} から）。Step 2 で開始時刻と間隔を確かめてください。`,
+    });
+  }
+
+  // 同じコースで続けて出る人どうしの所属
+  const byCourse: Map<string, StartListEntry[]> = new Map();
   for (const entry of startList) {
-    if (!byTime.has(entry.startTime)) {
-      byTime.set(entry.startTime, []);
-    }
-    byTime.get(entry.startTime)!.push(entry);
+    if (!courseNamesAvoidingClubs.has(entry.className)) continue;
+    if (!byCourse.has(entry.className)) byCourse.set(entry.className, []);
+    byCourse.get(entry.className)!.push(entry);
   }
-
-  // Check same-time club duplicates
-  if (!constraints.allowSameTimeClubDuplicates) {
-    for (const [time, entries] of byTime.entries()) {
-      // Filter by scope if needed
-      let filteredEntries = entries;
-      if (constraints.sameTimeClubScope === 'selected') {
-        filteredEntries = entries.filter(
-          (e) => constraints.sameTimeClubSelectedAreas.includes(e.startArea)
-        );
-      }
-
-      // Check for same-affiliation entries
-      const affiliationGroups: Map<string, StartListEntry[]> = new Map();
-      for (const entry of filteredEntries) {
-        const affiliations = parseAffiliationsFromEntry(entry);
-        for (const aff of affiliations) {
-          if (!affiliationGroups.has(aff)) {
-            affiliationGroups.set(aff, []);
-          }
-          affiliationGroups.get(aff)!.push(entry);
-        }
-      }
-
-      for (const [aff, affEntries] of affiliationGroups.entries()) {
-        if (affEntries.length > 1) {
-          conflicts.push({
-            type: 'same-time-club',
-            entries: affEntries,
-            startTime: time,
-            message: `同じ時刻 (${time}) に同じ所属 (${aff}) の選手が複数います`,
-          });
-        }
-      }
-    }
-  }
-
-  // Check same-lane club duplicates
-  if (constraints.allowSameLaneClubDuplicates !== 'allow') {
-    const timeWindow = constraints.sameLaneClubTimeWindow;
-
-    // Group entries by lane
-    const byLane: Map<string, StartListEntry[]> = new Map();
-    for (const entry of startList) {
-      const key = `${entry.startArea}-${entry.lane}`;
-      if (!byLane.has(key)) {
-        byLane.set(key, []);
-      }
-      byLane.get(key)!.push(entry);
-    }
-
-    for (const [, laneEntries] of byLane.entries()) {
-      // Filter by selected courses if needed
-      let filteredEntries = laneEntries;
-      if (constraints.allowSameLaneClubDuplicates === 'disallow-selected') {
-        filteredEntries = laneEntries.filter(
-          (e) => constraints.sameLaneClubSelectedCourses.includes(e.className)
-        );
-      }
-
-      // Sort by start time
-      filteredEntries.sort((a, b) => a.startTime.localeCompare(b.startTime));
-
-      // Check for same-affiliation entries within time window
-      for (let i = 0; i < filteredEntries.length; i++) {
-        const entry1 = filteredEntries[i];
-        const time1 = parseTimeToMinutes(entry1.startTime.substring(0, 5));
-        const affs1 = parseAffiliationsFromEntry(entry1);
-
-        for (let j = i + 1; j < filteredEntries.length; j++) {
-          const entry2 = filteredEntries[j];
-          const time2 = parseTimeToMinutes(entry2.startTime.substring(0, 5));
-
-          if (time2 - time1 > timeWindow) break;
-
-          const affs2 = parseAffiliationsFromEntry(entry2);
-          const commonAffs = affs1.filter((a) => affs2.includes(a));
-
-          if (commonAffs.length > 0) {
-            const existingConflict = conflicts.find(
-              (c) =>
-                c.type === 'same-lane-club' &&
-                c.lane === entry1.lane &&
-                c.entries.includes(entry1) &&
-                c.entries.includes(entry2)
-            );
-
-            if (!existingConflict) {
-              conflicts.push({
-                type: 'same-lane-club',
-                entries: [entry1, entry2],
-                startTime: entry1.startTime,
-                lane: entry1.lane,
-                startArea: entry1.startArea,
-                message: `同じレーン (${entry1.lane}) で ${timeWindow}分以内に同じ所属 (${commonAffs.join(', ')}) の選手がいます`,
-              });
-            }
-          }
-        }
+  for (const [className, entries] of byCourse) {
+    const sorted = [...entries].sort((a, b) => a.startTime.localeCompare(b.startTime));
+    for (let i = 0; i < sorted.length - 1; i++) {
+      const [first, second] = [sorted[i], sorted[i + 1]];
+      const affiliations = parseAffiliationsFromEntry(second);
+      const common = parseAffiliationsFromEntry(first).filter((a) => affiliations.includes(a));
+      if (common.length > 0) {
+        conflicts.push({
+          type: 'consecutive-club',
+          message: `${className}：${first.name1}（${first.startTime}）と ${second.name1}（${second.startTime}）は同じ所属で、続けて出ます。`,
+        });
       }
     }
   }

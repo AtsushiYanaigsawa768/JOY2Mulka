@@ -391,7 +391,7 @@ export async function generatePublicDocx(
 ): Promise<Blob> {
   const labels = LABELS[settings.language] || LABELS.en;
   return buildDocxBlob(startList, settings, {
-    title: settings.outputFolder || settings.competitionName || labels.startlist,
+    title: settings.competitionName || settings.outputFolder || labels.startlist,
     subtitle: labels.startlist,
     isRole: false,
   });
@@ -406,7 +406,7 @@ export async function generateRoleDocx(
 ): Promise<Blob> {
   const labels = LABELS[settings.language] || LABELS.en;
   return buildDocxBlob(startList, settings, {
-    title: settings.outputFolder || settings.competitionName || labels.role,
+    title: settings.competitionName || settings.outputFolder || labels.role,
     subtitle: labels.role,
     isRole: true,
   });

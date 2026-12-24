@@ -18,7 +18,7 @@ import argparse
 import json
 import os
 import sys
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 from typing import List, Dict, Any, Tuple, Optional
 
@@ -77,15 +77,26 @@ def validate_config(config: dict) -> bool:
     required_keys = ['output_folder', 'lanes']
     for key in required_keys:
         if key not in config:
-            print(f"Error: Missing required config key: {key}")
+            print(f"エラー: 設定ファイルに {key} がありません。書き足してください。")
             return False
 
     for lane_name, lane_config in config['lanes'].items():
         required_lane_keys = ['start_time', 'classes', 'start_number', 'interval']
         for key in required_lane_keys:
             if key not in lane_config:
-                print(f"Error: Missing key '{key}' in lane '{lane_name}'")
+                print(f"エラー: 設定ファイルの {lane_name} に {key} がありません。書き足してください。")
                 return False
+
+    lanes_of_class = defaultdict(list)
+    for lane_name, lane_config in config['lanes'].items():
+        for class_name in lane_config['classes']:
+            lanes_of_class[class_name].append(lane_name)
+    repeated = {cls: lanes for cls, lanes in lanes_of_class.items() if len(lanes) > 1}
+    for class_name, lanes in repeated.items():
+        print(f"エラー: {class_name} が {len(lanes)} 回書かれています（{', '.join(lanes)}）。"
+              f"classes に書くのは 1 回だけにしてください。")
+    if repeated:
+        return False
 
     return True
 
@@ -193,6 +204,9 @@ def main():
 
     args = parser.parse_args()
 
+    # A name the console cannot show must not stop the program
+    sys.stdout.reconfigure(errors='replace')
+
     # Load configuration
     print(f"Loading configuration from: {args.config}")
     config = load_config(args.config)
@@ -205,6 +219,12 @@ def main():
     entries = parse_entry_list(args.entry_list)
     print(f"Found {len(entries)} entries")
 
+    class_names = {e['class_name'] for e in entries}
+    for cls in config.get('splits', {}):
+        if cls not in class_names:
+            print(f"警告: splits の {cls} というクラスはエントリーリストにないので、分割しません。"
+                  f"エントリーリストと同じクラス名を書いてください。")
+
     # Get rankings if needed and not disabled
     rankings = {}
     if not args.no_ranking and 'splits' in config:
@@ -214,6 +234,8 @@ def main():
             for cls in split_classes:
                 if config['splits'][cls].get('use_ranking', True):
                     rankings[cls] = fetch_rankings(entries, cls)
+                    if not rankings[cls]:
+                        print(f"  警告: {cls} はランキングを使えないので、無作為に分けます。")
 
     # Get JOA registration data for competitor lookup
     print("Looking up JOA registration data...")
@@ -234,15 +256,10 @@ def main():
         e['class_name'] for e in entries if e['class_name'] not in lane_classes
     )
     if missing:
-        print(f"\nWarning: {sum(missing.values())} entries are NOT in the startlist "
-              f"because their class is not assigned to any lane:")
+        print(f"\n警告: 次の {sum(missing.values())} 人は、クラスがどのレーンにもないので、"
+              f"スタートリストに入りません。")
         for class_name, count in sorted(missing.items()):
-            print(f"  {class_name or '(no class)'}: {count}")
-
-    # Create output directory
-    output_folder = os.path.join(args.output_dir, config['output_folder'])
-    os.makedirs(output_folder, exist_ok=True)
-    print(f"Output directory: {output_folder}")
+            print(f"  {class_name or '（クラスが空）'}: {count} 人")
 
     # Generate startlist for each lane
     all_startlists = {}
@@ -250,15 +267,19 @@ def main():
         print(f"\nProcessing {lane_name}...")
 
         # For lanes, don't apply splits again (already applied)
-        startlist = generate_startlist(
-            entries=entries,
-            lane_config=lane_config,
-            class_overrides=config.get('class_overrides', {}),
-            splits_config={},  # Empty - splits already applied
-            rankings=rankings,
-            joa_data=joa_data,
-            seed=args.seed
-        )
+        try:
+            startlist = generate_startlist(
+                entries=entries,
+                lane_config=lane_config,
+                class_overrides=config.get('class_overrides', {}),
+                splits_config={},  # Empty - splits already applied
+                rankings=rankings,
+                joa_data=joa_data,
+                seed=args.seed
+            )
+        except ValueError as e:
+            print(f"エラー: {e} ファイルは作っていません。")
+            sys.exit(1)
 
         all_startlists[lane_name] = startlist
         print(f"  Generated {len(startlist)} start positions")
@@ -267,6 +288,30 @@ def main():
     combined_startlist = []
     for lane_name, startlist in all_startlists.items():
         combined_startlist.extend(startlist)
+
+    # Mulka identifies a runner by this number
+    by_number = defaultdict(list)
+    for lane_name, startlist in all_startlists.items():
+        for runner in startlist:
+            by_number[runner['start_number']].append(f"{lane_name} {runner['class_name']} {runner['name1']}")
+    duplicates = {n: runners for n, runners in by_number.items() if len(runners) > 1}
+    if duplicates:
+        print(f"\nエラー: 番号の重複が {len(duplicates)} 個あるので、ファイルは作っていません。")
+        for number, runners in sorted(duplicates.items())[:10]:
+            print(f"  {number}: {'、'.join(runners)}")
+        if len(duplicates) > 10:
+            print(f"  ほか {len(duplicates) - 10} 個")
+        print("各レーンが使う番号は次のとおりです。重ならないように start_number を変えてください。")
+        for lane_name, startlist in all_startlists.items():
+            if startlist:
+                numbers = [runner['start_number'] for runner in startlist]
+                print(f"  {lane_name}: {min(numbers)}〜{max(numbers)}")
+        sys.exit(1)
+
+    # Create output directory
+    output_folder = os.path.join(args.output_dir, config['output_folder'])
+    os.makedirs(output_folder, exist_ok=True)
+    print(f"Output directory: {output_folder}")
 
     # Sort by start time
     combined_startlist.sort(key=lambda x: x['start_time'])

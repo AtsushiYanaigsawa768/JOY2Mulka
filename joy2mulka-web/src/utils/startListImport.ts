@@ -1,12 +1,83 @@
 import Papa from 'papaparse';
 import { StartListEntry } from '../types';
-import { normalizeWhitespace, unguardFormula } from './csvParser';
+import { normalizeWhitespace, parseCardNumber, unguardFormula } from './csvParser';
 
 /** 読み込んだスタートリスト。列が無いファイル（練習会・ゼッケンなし）は出力でも列を出さない */
 export interface ImportedStartList {
   startList: StartListEntry[];
   hasStartNumber: boolean;
   hasStartTime: boolean;
+  /** 読み込んだファイルにはない項目。新しい Startlist.csv では空になる */
+  missingItems: string[];
+  /** TeX の見出しに書かれていた大会名（なければ ''） */
+  competitionName: string;
+}
+
+/** ダウンロードしたときのファイル名から、出力フォルダ名を取り出す（なければ ''） */
+export function outputNameFromFile(fileName: string): string {
+  const base = fileName.replace(/^.*\//, '').replace(/\.[^.]+$/, '').replace(/\s*\(\d+\)$/, '');
+  const name = base.replace(/_?(Public_|Role_)?Startlist$/i, '');
+  // 「ZIP の名前」か「名前_Startlist.csv」の形のときだけ使う。Competition は以前の版の初期値
+  if (name === 'Competition' || (name === base && !/\.zip$/i.test(fileName))) return '';
+  return name;
+}
+
+/** Public_Startlist.tex / Role_Startlist.tex の見出しに書かれた大会名 */
+export function competitionNameFromTex(content: string): string {
+  const m = content.match(/^\\fancyhead\[L\]\{\\small (.*)\}\s*$/m);
+  return m ? unescapeLatex(m[1]) : '';
+}
+
+/** 読み込んだファイルにない項目の知らせ */
+export function missingItemsText(items: string[]): string {
+  return `このファイルには${items.join('と')}がないので、新しい Startlist.csv では空になります。前に作った Startlist.csv があれば、そちらを読み込んでください。`;
+}
+
+/** 出力する前に知らせる問題（番号の重複、読めない番号と時刻、氏名やクラスのない行） */
+export function findStartListProblems(
+  startList: StartListEntry[],
+  { hasStartNumber, hasStartTime }: { hasStartNumber: boolean; hasStartTime: boolean }
+): string[] {
+  const problems: string[] = [];
+  const byNumber = new Map<number, StartListEntry[]>();
+  const label = (e: StartListEntry) =>
+    `${e.className || '（クラスなし）'} ${e.name1.trim() || '（氏名なし）'}`;
+
+  for (const entry of startList) {
+    const found: string[] = [];
+    if (!entry.className.trim()) found.push('クラスが空です');
+    if (!entry.name1.trim()) found.push('氏名が空です');
+    if (hasStartNumber) {
+      if (entry.startNumber > 0) {
+        byNumber.set(entry.startNumber, [...(byNumber.get(entry.startNumber) ?? []), entry]);
+      } else {
+        found.push('番号がないか、数字ではありません');
+      }
+    }
+    const time = normalizeTime(entry.startTime);
+    if (hasStartTime && !time) found.push('時刻が空です');
+    else if (hasStartTime && !/^\d{2}:[0-5]\d:[0-5]\d$/.test(time)) found.push(`時刻「${time}」を読み取れません`);
+    else if (hasStartTime && time >= '24:00:00') found.push(`時刻「${time}」が 24:00 以降です`);
+    if (found.length > 0) {
+      const number = entry.startNumber > 0 ? `（No. ${entry.startNumber}）` : '';
+      problems.push(`${label(entry)}${number}：${found.join('。')}。`);
+    }
+  }
+
+  for (const [number, entries] of byNumber) {
+    if (entries.length > 1) {
+      problems.push(`No. ${number} が重複しています（${entries.map(label).join('、')}）。`);
+    }
+  }
+  return problems;
+}
+
+/** 問題があるまま出力してよいかを聞く */
+export function confirmProblems(problems: string[]): boolean {
+  if (problems.length === 0) return true;
+  const shown = problems.slice(0, 10).map((p) => `・${p}`).join('\n');
+  const rest = problems.length > 10 ? `\n他 ${problems.length - 10} 件` : '';
+  return confirm(`直したほうがよいところが ${problems.length} 件あります。\n\n${shown}${rest}\n\nこのまま出力しますか？`);
 }
 
 /** "9:30" → "09:30:00"。文字列のまま比較しても時刻順になる形にそろえる */
@@ -51,14 +122,16 @@ export function parseStartListCsv(content: string): ImportedStartList {
   const startList = rows.slice(1).map((row) => {
     const get = (i: number) => unguardFormula(normalizeWhitespace(row[i] ?? ''));
     const cardNote = get(col.cardNote);
+    const startNumber = get(col.startNumber).normalize('NFKC');
     return {
       className: get(col.className),
-      startNumber: parseInt(get(col.startNumber)) || 0,
+      // 「1O3」のような番号を 1 と読まないように、数字だけのときに限る
+      startNumber: /^\d+$/.test(startNumber) ? parseInt(startNumber) : 0,
       name1: get(col.name1),
       name2: get(col.name2),
       affiliation: get(col.affiliation) || '-',
       startTime: normalizeTime(get(col.startTime)),
-      cardNumber: get(col.cardNumber),
+      cardNumber: parseCardNumber(get(col.cardNumber)),
       cardNote,
       joaNumber: get(col.joaNumber),
       isRental: cardNote.includes('レンタル'),
@@ -67,7 +140,17 @@ export function parseStartListCsv(content: string): ImportedStartList {
     };
   });
 
-  return { startList, hasStartNumber: col.startNumber >= 0, hasStartTime: col.startTime >= 0 };
+  const missingItems: string[] = [];
+  if (col.name2 < 0) missingItems.push('ふりがな');
+  if (col.joaNumber < 0) missingItems.push('競技者登録番号');
+
+  return {
+    startList,
+    hasStartNumber: col.startNumber >= 0,
+    hasStartTime: col.startTime >= 0,
+    missingItems,
+    competitionName: '',
+  };
 }
 
 /** outputFormatter の escapeLatex の逆変換 */
@@ -122,5 +205,15 @@ export function parseStartListTex(content: string): ImportedStartList {
   if (startList.length === 0) {
     throw new Error('TeXファイルから出走者を読み取れませんでした（ゼッケン番号と時刻のある表が必要です）');
   }
-  return { startList, hasStartNumber: true, hasStartTime: true };
+  return {
+    startList,
+    hasStartNumber: true,
+    hasStartTime: true,
+    missingItems: [
+      ...(startList.some((e) => e.name2) ? [] : ['ふりがな']),
+      '競技者登録番号',
+      ...(startList.some((e) => e.isRental) ? ['レンタルカードの番号'] : []),
+    ],
+    competitionName: competitionNameFromTex(content),
+  };
 }

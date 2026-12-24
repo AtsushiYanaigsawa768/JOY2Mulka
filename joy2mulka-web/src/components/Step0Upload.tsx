@@ -5,11 +5,12 @@ import {
   parseXLSXFile,
   readFileWithEncodingDetection,
   detectColumnMapping,
+  fillDittoClass,
   findRowsWithoutClass,
   parseEntries,
 } from '../utils/csvParser';
 import { Entry } from '../types';
-import ColumnMappingModal, { skippedRowsText } from './ColumnMappingModal';
+import ColumnMappingModal, { dittoRowsText, skippedRowsText } from './ColumnMappingModal';
 
 /**
  * Parse CSV/XLSX file with single header row (for non-JOY entry lists)
@@ -55,7 +56,7 @@ export default function Step0Upload() {
   const [isLoading, setIsLoading] = useState(false);
   const [preview, setPreview] = useState<string[][] | null>(null);
 
-  /** 読み込んだファイルについての知らせ（クラスが空の行、二重の読み込み） */
+  /** 読み込んだファイルについての知らせ（クラスが空の行、「〃」の行、二重の読み込み） */
   const [loadNotes, setLoadNotes] = useState<string[]>([]);
   const [fileName, setFileName] = useState('');
 
@@ -67,12 +68,13 @@ export default function Step0Upload() {
   } | null>(null);
 
   /** すでに読み込んだ人に newEntries を足す。気を付けることがあれば知らせる */
-  const addEntries = useCallback((name: string, newEntries: Entry[], rowsWithoutClass: number[]) => {
+  const addEntries = useCallback((name: string, newEntries: Entry[], rowsWithoutClass: number[], dittoRows: number[]) => {
     const key = (e: Entry) => `${e.className}\t${e.name1}`;
     const loaded = new Set(state.entries.map(key));
     const repeated = newEntries.filter((e) => loaded.has(key(e))).length;
     const notes: string[] = [];
     if (rowsWithoutClass.length > 0) notes.push(`${name}：${skippedRowsText(rowsWithoutClass)}`);
+    if (dittoRows.length > 0) notes.push(`${name}：${dittoRowsText(dittoRows)}`);
     if (repeated > 0) {
       notes.push(`${name}：${repeated} 人は、すでに読み込んだ人と氏名とクラスが同じです。同じファイルを 2 回読み込んだときは、「メニューに戻る」を押して、最初からやり直してください。`);
     }
@@ -119,7 +121,8 @@ export default function Step0Upload() {
       }
 
       // Parse entries with detected mapping
-      const entries = parseEntries(result.data, mapping);
+      const { data, rows: dittoRows } = fillDittoClass(result.data, mapping.class);
+      const entries = parseEntries(data, mapping);
 
       // If no entries parsed, also fall back to manual mapping
       if (entries.length === 0) {
@@ -141,7 +144,12 @@ export default function Step0Upload() {
       });
       dispatch({ type: 'SET_COLUMN_MAPPING', payload: mapping });
 
-      addEntries(file.name, entries, findRowsWithoutClass(result.data, mapping));
+      addEntries(
+        file.name,
+        entries,
+        findRowsWithoutClass(data, mapping),
+        dittoRows.map((i) => i + 3)
+      );
 
       // Set preview
       setPreview(result.data.slice(0, 50));
@@ -214,8 +222,8 @@ export default function Step0Upload() {
     e.target.value = '';
   }, [handleOtherFile]);
 
-  const handleMappingConfirm = useCallback((newEntries: Entry[], rowsWithoutClass: number[]) => {
-    addEntries(fileName, newEntries, rowsWithoutClass);
+  const handleMappingConfirm = useCallback((newEntries: Entry[], rowsWithoutClass: number[], dittoRows: number[]) => {
+    addEntries(fileName, newEntries, rowsWithoutClass, dittoRows);
 
     setShowMappingModal(false);
     setPendingFileData(null);
@@ -390,6 +398,7 @@ export default function Step0Upload() {
               className="field w-full"
               placeholder="例：第30回〇〇大会"
             />
+            <span className="hint mt-1 block">スタートリストの表題になります。</span>
           </label>
           <label>
             <span className="field-label">出力フォルダ名</span>
@@ -403,8 +412,9 @@ export default function Step0Upload() {
                 })
               }
               className="field w-full"
-              placeholder="例: Competition2024"
+              placeholder="空なら大会名"
             />
+            <span className="hint mt-1 block">ZIP とファイルの名前に使います。</span>
           </label>
           <label>
             <span className="field-label">言語</span>

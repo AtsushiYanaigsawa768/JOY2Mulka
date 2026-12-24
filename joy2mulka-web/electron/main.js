@@ -35,29 +35,6 @@ function getRankingUrl(baseClass, raceType = 'forest') {
   return urls[gender] || null;
 }
 
-// =============================================================================
-// Utility Functions (matching ranking_fetcher.py)
-// =============================================================================
-
-/**
- * Normalize name for matching
- * Removes whitespace and converts to lowercase
- */
-function normalizeName(name) {
-  if (!name) return '';
-  // Remove all types of whitespace (including Japanese full-width space)
-  return name.replace(/[\s\u3000]+/g, '').toLowerCase();
-}
-
-/**
- * Extract base class from class name
- * e.g., "M21A" -> "M21", "M21E" -> "M21", "M21S" -> "M21"
- */
-function extractBaseClass(className) {
-  // Remove A, E, S and any following characters
-  return className.replace(/[AES].*$/, '');
-}
-
 const ALLOWED_HOST = 'japan-o-entry.com';
 const REQUEST_TIMEOUT_MS = 30000;
 const MAX_RESPONSE_BYTES = 10 * 1024 * 1024;
@@ -134,9 +111,8 @@ async function fetchUrl(url, retries = 3) {
 /**
  * Parse ranking table from HTML
  * Looks for tables with ranking data (順位 and 氏名 columns)
- * Also extracts JOA numbers (登録番号) if available
  */
-function parseRankingTable(html, includeJoaNumber = false) {
+function parseRankingTable(html) {
   const rankings = [];
 
   // Find all tables
@@ -176,11 +152,9 @@ function parseRankingTable(html, includeJoaNumber = false) {
       if (headerIndices === null) {
         const rankIdx = cells.findIndex(c => c === '順位');
         const nameIdx = cells.findIndex(c => c === '氏名');
-        // JOA number column may be called 登録番号 or 競技者番号
-        const joaIdx = cells.findIndex(c => c === '登録番号' || c === '競技者番号' || c === 'JOA番号');
 
         if (rankIdx !== -1 && nameIdx !== -1) {
-          headerIndices = { rank: rankIdx, name: nameIdx, joa: joaIdx };
+          headerIndices = { rank: rankIdx, name: nameIdx };
           continue;
         }
       }
@@ -192,14 +166,7 @@ function parseRankingTable(html, includeJoaNumber = false) {
 
         const rank = parseInt(rankStr, 10);
         if (!isNaN(rank) && nameStr) {
-          const entry = { name: nameStr, rank };
-
-          // Include JOA number if requested and available
-          if (includeJoaNumber && headerIndices.joa !== -1 && cells[headerIndices.joa]) {
-            entry.joaNumber = cells[headerIndices.joa];
-          }
-
-          rankings.push(entry);
+          rankings.push({ name: nameStr, rank });
         }
       }
     }
@@ -218,9 +185,8 @@ function parseRankingTable(html, includeJoaNumber = false) {
  * @param {string} baseClass - Base class name (e.g., "M21", "W21")
  * @param {number} maxRank - Maximum rank to fetch (default 1000)
  * @param {string} raceType - Race type: "forest" or "sprint"
- * @param {boolean} includeJoaNumber - Whether to include JOA numbers
  */
-async function fetchClassRankings(baseClass, maxRank = 1000, raceType = 'forest', includeJoaNumber = false) {
+async function fetchClassRankings(baseClass, maxRank = 1000, raceType = 'forest') {
   const baseUrl = getRankingUrl(baseClass, raceType);
   if (!baseUrl) {
     console.log(`No ranking URL for class ${baseClass} (race type: ${raceType})`);
@@ -239,7 +205,7 @@ async function fetchClassRankings(baseClass, maxRank = 1000, raceType = 'forest'
 
     let pageRankings;
     try {
-      pageRankings = parseRankingTable(await fetchUrl(url), includeJoaNumber);
+      pageRankings = parseRankingTable(await fetchUrl(url));
     } catch (err) {
       // A partial list would split a class unfairly without anyone noticing
       throw new Error(`ランキングの取得に失敗しました（${page + 1}ページ目）: ${err.message}`);
@@ -264,113 +230,6 @@ async function fetchClassRankings(baseClass, maxRank = 1000, raceType = 'forest'
 
   console.log(`Retrieved ${allRankings.length} rankings for ${baseClass}`);
   return allRankings;
-}
-
-// JOA Registration lookup URL
-const JOA_REGISTRY_URL = "https://japan-o-entry.com/joaregist/openlist";
-
-/**
- * Parse JOA registration table from HTML
- * The openlist page has fixed columns:
- * Column 0: 競技者番号 (JOA number, e.g., "100-01-814")
- * Column 1: 氏名 (name)
- * Column 2: ふりがな
- * Column 3: 登録都道府県
- * etc.
- */
-function parseJoaRegistryTable(html) {
-  const registrations = [];
-
-  // Find all tables
-  const tableRegex = /<table[^>]*>([\s\S]*?)<\/table>/gi;
-  let tableMatch;
-
-  while ((tableMatch = tableRegex.exec(html)) !== null) {
-    const tableContent = tableMatch[1];
-
-    // Parse rows
-    const rowRegex = /<tr[^>]*>([\s\S]*?)<\/tr>/gi;
-    let rowMatch;
-
-    while ((rowMatch = rowRegex.exec(tableContent)) !== null) {
-      const rowContent = rowMatch[1];
-
-      // Parse cells (both th and td)
-      const cellRegex = /<t[hd][^>]*>([\s\S]*?)<\/t[hd]>/gi;
-      const cells = [];
-      let cellMatch;
-
-      while ((cellMatch = cellRegex.exec(rowContent)) !== null) {
-        // Strip HTML tags and trim
-        const cellText = cellMatch[1].replace(/<[^>]*>/g, '').trim();
-        cells.push(cellText);
-      }
-
-      // Need at least 2 columns (JOA number and name)
-      if (cells.length < 2) continue;
-
-      const joaNumber = cells[0];
-      const name = cells[1];
-
-      // Skip header rows or invalid data
-      // JOA numbers typically have format like "100-01-814" or similar numeric pattern
-      if (!joaNumber || !name) continue;
-      if (joaNumber === '競技者番号' || joaNumber === '登録番号' || joaNumber === '番号') continue;
-
-      // Check if joaNumber looks like a valid JOA number (contains digits)
-      if (!/\d/.test(joaNumber)) continue;
-
-      registrations.push({ name, joaNumber });
-    }
-
-    // If we found registrations in this table, return them
-    if (registrations.length > 0) {
-      console.log(`Found ${registrations.length} registrations in table`);
-      return registrations;
-    }
-  }
-
-  return registrations;
-}
-
-/**
- * Fetch JOA registration data from openlist
- * Returns a map of normalized names to JOA numbers
- */
-async function fetchJoaRegistry() {
-  console.log('Fetching JOA registration data from openlist...');
-
-  const registrations = parseJoaRegistryTable(await fetchUrl(JOA_REGISTRY_URL));
-  if (registrations.length === 0) {
-    throw new Error(
-      'JOA登録者の一覧が見つかりませんでした。japan-o-entry.com の登録者名簿は検索フォーム形式になっているため、' +
-      '番号を自動取得できません。番号はエントリーリスト側で入力してください。'
-    );
-  }
-
-  // Same name with different numbers = different people: assign neither
-  const joaMap = new Map();
-  const ambiguous = new Set();
-  for (const { name, joaNumber } of registrations) {
-    const normalizedName = normalizeName(name);
-    if (!normalizedName) continue;
-    if (joaMap.has(normalizedName) && joaMap.get(normalizedName) !== joaNumber) {
-      ambiguous.add(normalizedName);
-    }
-    joaMap.set(normalizedName, joaNumber);
-  }
-  for (const name of ambiguous) joaMap.delete(name);
-
-  console.log(`Retrieved ${joaMap.size} JOA registrations`);
-  return Object.fromEntries(joaMap);
-}
-
-/**
- * Fetch JOA numbers from openlist
- * Returns a single map of normalized names to JOA numbers (not per-class)
- */
-async function fetchJoaNumbers() {
-  return await fetchJoaRegistry();
 }
 
 // =============================================================================
@@ -430,17 +289,6 @@ ipcMain.handle('fetch-multiple-rankings', async (event, baseClasses, maxRank = 1
   } catch (err) {
     console.error('Error fetching rankings:', err);
     return { rankings: {}, error: err.message };
-  }
-});
-
-ipcMain.handle('fetch-joa-numbers', async (event) => {
-  try {
-    assertTrustedSender(event);
-    const joaNumbers = await fetchJoaNumbers();
-    return { joaNumbers };
-  } catch (err) {
-    console.error('Error fetching JOA numbers:', err);
-    return { joaNumbers: {}, error: err.message };
   }
 });
 

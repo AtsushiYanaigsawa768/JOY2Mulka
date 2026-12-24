@@ -1,6 +1,6 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useRef } from 'react';
 import { Entry } from '../types';
-import { normalizeWhitespace, parseAffiliation } from '../utils/csvParser';
+import { fillDittoClass, normalizeWhitespace, parseAffiliation, parseCardNumber } from '../utils/csvParser';
 
 /**
  * Simple column mapping for non-JOY entry lists
@@ -19,7 +19,7 @@ export interface SimpleColumnMapping {
 interface Props {
   isOpen: boolean;
   onClose: () => void;
-  onConfirm: (entries: Entry[], rowsWithoutClass: number[]) => void;
+  onConfirm: (entries: Entry[], rowsWithoutClass: number[], dittoRows: number[]) => void;
   data: string[][];
   columnNames: string[];
   existingEntryCount: number;
@@ -39,6 +39,12 @@ const FIELD_LABELS: { [key in keyof SimpleColumnMapping]: string } = {
 export function skippedRowsText(rows: number[]): string {
   const shown = rows.slice(0, 10).join('、');
   return `${rows.length} 人は、クラスが空なので読み込みません（${shown}${rows.length > 10 ? '、ほか' : ''} 行目）。`;
+}
+
+/** クラスが「〃」の行の知らせ */
+export function dittoRowsText(rows: number[]): string {
+  const shown = rows.slice(0, 10).join('、');
+  return `クラスが「〃」の ${rows.length} 行は、上の行と同じクラスにしました（${shown}${rows.length > 10 ? '、ほか' : ''} 行目）。違うときは、元のファイルのクラスを直して、最初から読み込んでください。`;
 }
 
 const REQUIRED_FIELDS: (keyof SimpleColumnMapping)[] = ['class', 'name1'];
@@ -75,6 +81,12 @@ export default function ColumnMappingModal({
       gender: null,
     };
 
+    // 「カードレンタル」より「カード番号」を優先する
+    const exactCard = columnNames.findIndex(
+      (col) => normalizeWhitespace(col).normalize('NFKC') === 'カード番号'
+    );
+    if (exactCard >= 0) newMapping.cardNumber = exactCard;
+
     columnNames.forEach((col, idx) => {
       const colLower = col.toLowerCase();
       const colNorm = normalizeWhitespace(col).normalize('NFKC'); // 「氏名１」→「氏名1」
@@ -96,7 +108,7 @@ export default function ColumnMappingModal({
         if (newMapping.affiliation === null) newMapping.affiliation = idx;
       }
       // Card number detection
-      else if (colNorm.includes('カード') || colNorm.includes('SI') || colNorm.includes('Eカード') || colLower.includes('card') || colLower.includes('si')) {
+      else if (!/レンタル|rental/i.test(colNorm) && (colNorm.includes('カード') || colLower.includes('card') || /(^|[^a-z])si([^a-z]|$)/.test(colNorm.toLowerCase()))) {
         if (newMapping.cardNumber === null) newMapping.cardNumber = idx;
       }
       // JOA number detection
@@ -113,12 +125,13 @@ export default function ColumnMappingModal({
   }, [columnNames]);
 
   // Parse entries based on current mapping
-  const { entries: parsedEntries, rowsWithoutClass } = useMemo(() => {
+  const { entries: parsedEntries, rowsWithoutClass, dittoRows } = useMemo(() => {
     const entries: Entry[] = [];
     const rowsWithoutClass: number[] = [];
     if (mapping.class === null || mapping.name1 === null) {
-      return { entries, rowsWithoutClass };
+      return { entries, rowsWithoutClass, dittoRows: [] };
     }
+    const { data: rows, rows: dittoRows } = fillDittoClass(data, mapping.class);
 
     let entryId = existingEntryCount;
 
@@ -128,8 +141,8 @@ export default function ColumnMappingModal({
       return val ? normalizeWhitespace(val) : '';
     };
 
-    for (let rowNum = 0; rowNum < data.length; rowNum++) {
-      const row = data[rowNum];
+    for (let rowNum = 0; rowNum < rows.length; rowNum++) {
+      const row = rows[rowNum];
       if (!row || row.every((cell) => !cell.trim())) {
         continue;
       }
@@ -145,6 +158,7 @@ export default function ColumnMappingModal({
 
       const affiliation = safeGet(row, mapping.affiliation);
       const affiliations = parseAffiliation(affiliation);
+      const card = safeGet(row, mapping.cardNumber);
 
       entries.push({
         id: `entry-${entryId++}`,
@@ -153,16 +167,16 @@ export default function ColumnMappingModal({
         name2: safeGet(row, mapping.name2),
         affiliation: affiliation && affiliation !== '-' ? affiliation : '',
         affiliations,
-        cardNumber: safeGet(row, mapping.cardNumber),
+        cardNumber: parseCardNumber(card),
         joaNumber: safeGet(row, mapping.joaNumber),
-        isRental: false,
+        isRental: card.includes('レンタル'),
         gender: safeGet(row, mapping.gender),
         rowNumber: rowNum + 2, // 1-indexed, after header row
         participantNumber: 1,
       });
     }
 
-    return { entries, rowsWithoutClass };
+    return { entries, rowsWithoutClass, dittoRows: dittoRows.map((i) => i + 2) };
   }, [data, mapping, existingEntryCount]);
 
   const canConfirm = mapping.class !== null && mapping.name1 !== null && parsedEntries.length > 0;
@@ -172,14 +186,20 @@ export default function ColumnMappingModal({
     setMapping((prev) => ({ ...prev, [field]: newVal }));
   };
 
+  // キーボードの操作が、後ろの画面ではなくこの画面に届くようにする
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (isOpen) dialogRef.current?.focus();
+  }, [isOpen]);
+
   if (!isOpen) return null;
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-gray-900/50 p-4">
-      <div role="dialog" aria-modal="true" aria-labelledby="mapping-title" className="flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-md bg-white shadow-xl">
+      <div ref={dialogRef} tabIndex={-1} onKeyDown={(e) => e.key === 'Escape' && onClose()} role="dialog" aria-modal="true" aria-labelledby="mapping-title" className="flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-md bg-white shadow-xl outline-none">
         {/* Header */}
         <div className="border-b border-gray-300 px-5 py-3">
-          <h2 id="mapping-title">カラムマッピング設定</h2>
+          <h2 id="mapping-title">列の指定</h2>
           <p className="lead">各項目に当たる列を選んでください。<span className="text-red-700">*</span> は必須です。</p>
         </div>
 
@@ -227,6 +247,9 @@ export default function ColumnMappingModal({
             </h3>
             {rowsWithoutClass.length > 0 && (
               <div className="notice-warn num mb-2">{skippedRowsText(rowsWithoutClass)}</div>
+            )}
+            {dittoRows.length > 0 && (
+              <div className="notice-warn num mb-2">{dittoRowsText(dittoRows)}</div>
             )}
             {parsedEntries.length === 0 ? (
               <div className="notice-warn">
@@ -317,11 +340,11 @@ export default function ColumnMappingModal({
               キャンセル
             </button>
             <button
-              onClick={() => onConfirm(parsedEntries, rowsWithoutClass)}
+              onClick={() => onConfirm(parsedEntries, rowsWithoutClass, dittoRows)}
               disabled={!canConfirm}
               className="btn-primary"
             >
-              インポート
+              読み込む
             </button>
           </div>
         </div>

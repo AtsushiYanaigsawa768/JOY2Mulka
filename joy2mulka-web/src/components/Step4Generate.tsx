@@ -1,15 +1,30 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useMemo } from 'react';
 import { useApp } from '../context/AppContext';
 import { generateStartList, generatePracticeStartList, checkConflicts } from '../utils/startlistGenerator';
 import { generateOutputFiles } from '../utils/outputFormatter';
-import { Conflict, StartListEntry } from '../types';
+import { rankingWarnings } from '../utils/rankingUtils';
+import { StartListEntry } from '../types';
 
 export default function Step4Generate() {
   const { state, dispatch, goToStep } = useApp();
   const [isGenerating, setIsGenerating] = useState(false);
   const [progress, setProgress] = useState(0);
-  const [conflicts, setConflicts] = useState<Conflict[]>([]);
-  const [previewData, setPreviewData] = useState<StartListEntry[]>([]);
+
+  // 画面を開き直しても出るように、生成済みのリストから毎回調べる
+  const conflicts = useMemo(() => {
+    // 練習会モードは時刻もレーンも無いので対象外
+    if (state.globalSettings.practiceMode) return [];
+    const courseIds = state.constraints.avoidSameClubConsecutive
+      ? state.startAreas.flatMap((a) => a.lanes.filter((l) => l.affiliationSplit).flatMap((l) => l.courseIds))
+      : [];
+    const names = state.courses.filter((c) => courseIds.includes(c.id)).map((c) => c.name);
+    return checkConflicts(state.startList, new Set(names)).filter(
+      (c) => c.type !== 'duplicate-number' || state.globalSettings.generateStartNumbers
+    );
+  }, [state.startList, state.startAreas, state.courses, state.constraints, state.globalSettings]);
+
+  const rankingNotices = rankingWarnings(state.classes, state.entries, state.constraints, state.rankings);
+  const hasSplit = state.courses.some((c) => c.splitNumber);
 
   const handleGenerate = useCallback(async () => {
     setIsGenerating(true);
@@ -28,7 +43,10 @@ export default function Step4Generate() {
         ? generatePracticeStartList(
             state.courses,
             state.entries,
-            state.globalSettings.generateStartNumbers
+            state.globalSettings.generateStartNumbers,
+            state.constraints,
+            state.globalSettings.seed,
+            state.rankings
           )
         : generateStartList(
             state.courses,
@@ -40,18 +58,13 @@ export default function Step4Generate() {
             state.globalSettings.personPositionConstraints,
             state.globalSettings.proximityGroups || []
           );
-      setProgress(60);
-      await new Promise((r) => setTimeout(r, 100));
-
-      // Check for conflicts (練習会モードは時刻が無いので競合検出の対象外)
-      setProgress(70);
-      const detectedConflicts = practiceMode
-        ? []
-        : checkConflicts(startList, state.constraints).filter(
-            (c) => c.type !== 'duplicate-number' || state.globalSettings.generateStartNumbers
-          );
-      setConflicts(detectedConflicts);
+      if (startList.length !== state.entries.length) {
+        throw new Error(
+          `エントリーは ${state.entries.length} 人ですが、スタートリストは ${startList.length} 人になりました。Step 1 のクラスの分け方と、Step 2 の配置を確かめてください`
+        );
+      }
       setProgress(80);
+      await new Promise((r) => setTimeout(r, 100));
 
       // Generate output files (includes async DOCX generation)
       const outputFiles = await generateOutputFiles(startList, state.globalSettings);
@@ -60,7 +73,6 @@ export default function Step4Generate() {
       // Store results
       dispatch({ type: 'SET_START_LIST', payload: startList });
       dispatch({ type: 'SET_OUTPUT_FILES', payload: outputFiles });
-      setPreviewData(startList);
       setProgress(100);
     } catch (error) {
       console.error('Generation error:', error);
@@ -80,7 +92,7 @@ export default function Step4Generate() {
   const showNumber = state.globalSettings.generateStartNumbers;
 
   // Group preview by lane
-  const previewByLane = previewData.reduce((acc, entry) => {
+  const previewByLane = state.startList.reduce((acc, entry) => {
     const key = state.globalSettings.practiceMode
       ? entry.className
       : `${entry.startArea} - ${entry.lane}`;
@@ -118,6 +130,12 @@ export default function Step4Generate() {
                   {state.globalSettings.generateStartNumbers ? '生成する' : '生成しない'}
                 </span>
               </div>
+              {hasSplit && (
+                <div>
+                  <span className="text-gray-600">乱数シード:</span>{' '}
+                  <span className="font-medium">{state.globalSettings.seed}</span>
+                </div>
+              )}
             </>
           ) : (
             <>
@@ -135,6 +153,10 @@ export default function Step4Generate() {
           )}
         </div>
       </div>
+
+      {rankingNotices.map((text) => (
+        <div key={text} className="notice-warn num mt-4">{text}</div>
+      ))}
 
       {/* Generate Button */}
       <div className="my-4">
@@ -165,18 +187,13 @@ export default function Step4Generate() {
         <div className="notice-warn mb-4">
           <div>
             <div>
-              <h4 className="num font-medium">{conflicts.length}件の競合が検出されました</h4>
+              <h4 className="num font-medium">確かめてほしいところが {conflicts.length} 件あります。</h4>
               <div className="mt-1 max-h-32 overflow-y-auto">
-                {conflicts.slice(0, 10).map((conflict, i) => (
+                {conflicts.map((conflict, i) => (
                   <p key={i} className="num">
                     ・{conflict.message}
                   </p>
                 ))}
-                {conflicts.length > 10 && (
-                  <p className="num">
-                    他 {conflicts.length - 10} 件...
-                  </p>
-                )}
               </div>
             </div>
           </div>
@@ -184,18 +201,18 @@ export default function Step4Generate() {
       )}
 
       {/* Success Message */}
-      {canProceed && conflicts.length === 0 && (
+      {canProceed && (
         <div className="notice-ok num mb-4">
           <div>
             <span>
-              {state.startList.length}件のスタートリストを生成しました
+              {state.startList.length}人のスタートリストを生成しました。
             </span>
           </div>
         </div>
       )}
 
       {/* Preview */}
-      {previewData.length > 0 && (
+      {canProceed && (
         <div className="mb-4">
           <h3 className="mb-1.5">プレビュー</h3>
 

@@ -5,7 +5,7 @@
  * Follows specifications from ranking_fetcher.py
  */
 
-import { Entry, RaceType } from '../types';
+import { ClassInfo, Constraints, Entry, RaceType } from '../types';
 import '../types/electron.d.ts';
 
 /**
@@ -170,6 +170,42 @@ export function getUniqueBaseClasses(classNames: string[]): string[] {
 export function hasRankingsAvailable(baseClass: string): boolean {
   const gender = baseClass.charAt(0).toUpperCase();
   return gender === 'M' || gender === 'W';
+}
+
+/**
+ * 「ランキング順で分ける」にしたのに、ランキングで分けられないクラスの知らせ
+ */
+export function rankingWarnings(
+  classes: ClassInfo[],
+  entries: Entry[],
+  constraints: Constraints,
+  rankings: Map<string, Map<string, number>>
+): string[] {
+  const chosen = classes
+    .filter((c) => c.shouldSplit && constraints.useRankingForSplit[c.name])
+    .map((c) => c.name);
+  const rankingOf = (name: string) => rankings.get(extractBaseClass(name));
+
+  const notFetched = chosen.filter((name) => !rankingOf(name)?.size);
+  const nobodyRanked = chosen.filter(
+    (name) =>
+      !notFetched.includes(name) &&
+      !entries.some((e) => e.className === name && lookupEntryRank(e, rankingOf(name)!) !== null)
+  );
+
+  const kind = constraints.raceType === 'forest' ? 'フォレスト' : 'スプリント';
+  const warnings: string[] = [];
+  if (notFetched.length > 0) {
+    warnings.push(
+      `${notFetched.join('、')} は、${kind}のランキングを取得していません。このまま生成すると、無作為に分けます。ランキング順に分けるには、Step 3 の【ランキングを取得】を押してください。`
+    );
+  }
+  if (nobodyRanked.length > 0) {
+    warnings.push(
+      `${nobodyRanked.join('、')} は、${kind}のランキングに載っている人がいません。このまま生成すると、無作為に分けます。`
+    );
+  }
+  return warnings;
 }
 
 /**

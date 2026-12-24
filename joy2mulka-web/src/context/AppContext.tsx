@@ -2,7 +2,8 @@ import React, { createContext, useContext, useReducer, ReactNode } from 'react';
 import { AppState, AppAction, Step, ClassInfo } from '../types';
 import { detectClasses } from '../utils/csvParser';
 
-const initialState: AppState = {
+/** シードは作業ごとに変える。いつも同じ値だと、申込順だけで出走順が決まってしまう */
+const createInitialState = (): AppState => ({
   appMode: 'create',
   step: 'menu',
   rawData: null,
@@ -19,21 +20,15 @@ const initialState: AppState = {
     maxShuffleAttempts: 1000,
     useRankingForSplit: {},
     raceType: 'forest',
-    allowSameTimeClubDuplicates: true,
-    sameTimeClubScope: 'all',
-    sameTimeClubSelectedAreas: [],
-    allowSameLaneClubDuplicates: 'allow',
-    sameLaneClubSelectedCourses: [],
-    sameLaneClubTimeWindow: 1,
   },
   globalSettings: {
     competitionName: '',
-    outputFolder: 'Competition',
+    outputFolder: '',
     language: 'ja',
     defaultStartTime: '11:00',
     defaultInterval: 1,
     interCourseGap: 0,
-    seed: 42,
+    seed: 1 + Math.floor(Math.random() * 999999),
     personPositionConstraints: [],
     proximityGroups: [],
     texTemplate: 'standard',
@@ -46,7 +41,7 @@ const initialState: AppState = {
   error: null,
   rankings: new Map(),
   rankingFetchStatus: 'idle',
-};
+});
 
 /** 生成結果に影響しない操作。これ以外の操作をしたら、生成済みのファイルは古いので破棄する */
 const KEEPS_OUTPUT: AppAction['type'][] = [
@@ -297,8 +292,14 @@ function reduce(state: AppState, action: AppAction): AppState {
       return { ...state, startAreas, courses };
     }
 
-    case 'SET_CONSTRAINTS':
-      return { ...state, constraints: { ...state.constraints, ...action.payload } };
+    case 'SET_CONSTRAINTS': {
+      const constraints = { ...state.constraints, ...action.payload };
+      const next = { ...state, constraints };
+      // フォレストとスプリントは別のランキングなので、取得済みのものは使えない
+      return constraints.raceType === state.constraints.raceType
+        ? next
+        : { ...next, rankings: new Map(), rankingFetchStatus: 'idle' };
+    }
 
     case 'SET_GLOBAL_SETTINGS':
       return { ...state, globalSettings: { ...state.globalSettings, ...action.payload } };
@@ -319,13 +320,16 @@ function reduce(state: AppState, action: AppAction): AppState {
       return { ...state, error: action.payload };
 
     case 'SET_RANKINGS':
-      return { ...state, rankings: action.payload };
+      // 取得中に種別を変えたり、最初からやり直したりしたときの結果は使わない
+      return state.rankingFetchStatus === 'loading' && action.payload.raceType === state.constraints.raceType
+        ? { ...state, rankings: action.payload.rankings, rankingFetchStatus: 'success' }
+        : state;
 
     case 'SET_RANKING_FETCH_STATUS':
       return { ...state, rankingFetchStatus: action.payload };
 
     case 'RESET':
-      return initialState;
+      return createInitialState();
 
     default:
       return state;
@@ -342,7 +346,7 @@ interface AppContextType {
 const AppContext = createContext<AppContextType | undefined>(undefined);
 
 export function AppProvider({ children }: { children: ReactNode }) {
-  const [state, dispatch] = useReducer(appReducer, initialState);
+  const [state, dispatch] = useReducer(appReducer, undefined, createInitialState);
 
   const goToStep = (step: Step) => {
     if (canProceedToStep(step)) {

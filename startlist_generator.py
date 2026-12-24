@@ -90,7 +90,9 @@ def split_class_by_ranking(
         List of lists, each containing entries for one group
     """
     if seed is not None:
-        random.seed(seed)
+        # Each class gets its own draw
+        class_name = entries[0].get('class_name', '') if entries else ''
+        random.seed(f'{seed}:split:{class_name}')
 
     # Separate ranked and unranked entries
     ranked_entries = []
@@ -167,7 +169,7 @@ def has_affiliation_overlap(entry1: Dict[str, Any], entry2: Dict[str, Any]) -> b
 def shuffle_avoiding_consecutive_affiliations(
     entries: List[Dict[str, Any]],
     max_attempts: int = 1000,
-    seed: Optional[int] = None
+    seed: Any = None
 ) -> List[Dict[str, Any]]:
     """
     Shuffle entries to avoid consecutive same-affiliation runners.
@@ -212,8 +214,8 @@ def shuffle_avoiding_consecutive_affiliations(
             break
 
     if best_conflicts > 0:
-        print(f"  Warning: Could not eliminate all consecutive affiliations "
-              f"({best_conflicts} conflicts remain)")
+        print(f"  警告: {entries[0].get('class_name', '')} では、同じ所属の人が続くところが "
+              f"{best_conflicts} か所残りました。")
 
     return best_result
 
@@ -274,6 +276,10 @@ def generate_startlist_for_class(
     if not entries:
         return []
 
+    # Without this, classes of the same size would all get the same order
+    if seed is not None:
+        seed = f'{seed}:order:{class_name}'
+
     # Shuffle avoiding consecutive affiliations if enabled
     if config.get('affiliation_split', True):
         ordered = shuffle_avoiding_consecutive_affiliations(entries, seed=seed)
@@ -292,6 +298,9 @@ def generate_startlist_for_class(
     for i, entry in enumerate(ordered):
         entry_time = start_time + timedelta(minutes=i * interval)
         entry_number = start_number + i
+        if entry_time.date() != datetime(1900, 1, 1).date():
+            raise ValueError(f'{class_name} のスタート時刻が 24:00 以降になります。'
+                             'start_time と interval を確かめてください。')
 
         startlist_entry = {
             'class_name': class_name,

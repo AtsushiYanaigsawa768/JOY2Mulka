@@ -14,6 +14,37 @@ export function normalizeWhitespace(text: string): string {
 }
 
 /**
+ * カード番号の欄を読む。「レンタル」「-」「なし」のように数字のない値は、番号ではない
+ */
+export function parseCardNumber(value: string): string {
+  const card = value.normalize('NFKC');
+  return /\d/.test(card) ? card : '';
+}
+
+/**
+ * クラスの欄の「〃」を、上の行のクラスに置き換える（JOY の一覧では「上の行と同じ」という印）。
+ * rows は置き換えた行の、data の中での位置
+ */
+export function fillDittoClass(
+  data: string[][],
+  classColumn: number | null
+): { data: string[][]; rows: number[] } {
+  const rows: number[] = [];
+  let above = '';
+  const filled = data.map((row, i) => {
+    if (classColumn === null || row.every((cell) => !cell.trim())) return row;
+    const isDitto = normalizeWhitespace(row[classColumn] ?? '') === '〃';
+    if (!isDitto) {
+      above = row[classColumn] ?? '';
+      return row;
+    }
+    if (above.trim()) rows.push(i);
+    return row.map((cell, j) => (j === classColumn ? above : cell));
+  });
+  return { data: filled, rows };
+}
+
+/**
  * Excel で開く CSV のセルが数式として実行されないようにする。
  * 氏名や所属は申込者が自由に入力できるため、先頭が = + - @ の値には ' を付ける。
  */
@@ -506,8 +537,8 @@ export function parseEntries(
     const affiliation = safeGet(row, mapping.affiliation);
     const rentalCountStr = safeGet(row, mapping.rentalCount, '0');
 
-    // Skip rows without class or with continuation marker
-    if (!className || className === '〃') {
+    // Skip rows without class
+    if (!className) {
       continue;
     }
 
@@ -520,7 +551,7 @@ export function parseEntries(
 
       const name2 = safeGet(row, pMapping.name2);
       const gender = safeGet(row, pMapping.gender);
-      const cardNumber = safeGet(row, pMapping.cardNumber);
+      const cardNumber = parseCardNumber(safeGet(row, pMapping.cardNumber));
       const joaNumber = safeGet(row, pMapping.joaNumber);
 
       // Determine if rental card

@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import { useApp } from '../context/AppContext';
 import { StartArea, Lane, Course, Entry, PersonPositionConstraint } from '../types';
+import NumberField from './NumberField';
 
 function generateId(): string {
   return Math.random().toString(36).substr(2, 9);
@@ -65,7 +66,7 @@ function PersonPositionConstraintEditor() {
 
   return (
     <div className="card">
-      <h3>人物位置制約</h3>
+      <h3>早め・遅めの指定</h3>
       <p className="hint mt-1">
         クラスの先頭20%（早め）か最後の20%（遅め）に置きます。所属ごとの指定は Step 3 でできます。
       </p>
@@ -109,7 +110,7 @@ function PersonPositionConstraintEditor() {
               </span>
               <button
                 onClick={() => handleRemoveConstraint(constraint.id)}
-                aria-label={`${constraint.personName}の制約を削除`}
+                aria-label={`${constraint.personName}の指定を削除`}
                 className="btn-remove"
               >
                 ×
@@ -262,7 +263,14 @@ export default function Step2AreaLanes() {
     dispatch({ type: 'SET_START_AREAS', payload: [...state.startAreas, newArea] });
   };
 
+  /** コースの入った枠を消すときは確かめる */
+  const confirmRemoval = (name: string, courseCount: number) =>
+    courseCount === 0 ||
+    confirm(`${name} を削除します。入っている ${courseCount} コースは、未配置に戻ります。よろしいですか？`);
+
   const removeStartArea = (areaId: string) => {
+    const area = state.startAreas.find((a) => a.id === areaId);
+    if (!area || !confirmRemoval(area.name, area.lanes.flatMap((l) => l.courseIds).length)) return;
     dispatch({
       type: 'SET_START_AREAS',
       payload: state.startAreas.filter((a) => a.id !== areaId),
@@ -298,7 +306,8 @@ export default function Step2AreaLanes() {
 
   const removeLane = (areaId: string, laneId: string) => {
     const area = state.startAreas.find((a) => a.id === areaId);
-    if (!area) return;
+    const lane = area?.lanes.find((l) => l.id === laneId);
+    if (!area || !lane || !confirmRemoval(`${area.name}・${lane.name}`, lane.courseIds.length)) return;
 
     updateStartArea(areaId, {
       lanes: area.lanes.filter((l) => l.id !== laneId),
@@ -322,15 +331,13 @@ export default function Step2AreaLanes() {
     setDraggedCourse(null);
   };
 
-  const handleDropOnLane = (areaId: string, laneId: string) => {
-    if (!draggedCourse) return;
-
+  const moveCourseToLane = (courseId: string, areaId: string, laneId: string) => {
     // Remove course from any existing lane
     const updatedAreas = state.startAreas.map((area) => ({
       ...area,
       lanes: area.lanes.map((lane) => ({
         ...lane,
-        courseIds: lane.courseIds.filter((id) => id !== draggedCourse),
+        courseIds: lane.courseIds.filter((id) => id !== courseId),
       })),
     }));
 
@@ -341,7 +348,7 @@ export default function Step2AreaLanes() {
             ...area,
             lanes: area.lanes.map((lane) =>
               lane.id === laneId
-                ? { ...lane, courseIds: [...lane.courseIds, draggedCourse] }
+                ? { ...lane, courseIds: [...lane.courseIds, courseId] }
                 : lane
             ),
           }
@@ -407,7 +414,7 @@ export default function Step2AreaLanes() {
     <div className="panel">
       <h2>Step 2: スタート設定</h2>
       <p className="lead">
-        この画面の「コース」は、クラスのことです（分けたクラスは、分けたあとの名前で出ます）。コースをレーンに割り当てます。右の未配置コースをレーンの枠にドラッグするか、自動配置を使ってください。
+        この画面の「コース」は、クラスのことです（分けたクラスは、分けたあとの名前で出ます）。コースをレーンに割り当てます。右の未配置コースをレーンの枠にドラッグするか、コースごとの一覧からレーンを選びます。自動配置も使えます。
       </p>
 
       <div className="mt-4 flex items-start gap-4">
@@ -449,7 +456,7 @@ export default function Step2AreaLanes() {
                 onAddLane={() => addLane(area.id)}
                 onRemoveLane={(laneId) => removeLane(area.id, laneId)}
                 onUpdateLane={(laneId, updates) => updateLane(area.id, laneId, updates)}
-                onDropCourse={(laneId) => handleDropOnLane(area.id, laneId)}
+                onDropCourse={(laneId) => draggedCourse && moveCourseToLane(draggedCourse, area.id, laneId)}
                 onRemoveCourse={(laneId, courseId) =>
                   removeCourseFromLane(area.id, laneId, courseId)
                 }
@@ -473,7 +480,7 @@ export default function Step2AreaLanes() {
               </span>
             </div>
             {unassignedCourses.length === 0 ? (
-              <p className="hint mt-1">すべて配置済み</p>
+              <p className="hint mt-1">すべて配置しました。</p>
             ) : (
               <div className="mt-2 max-h-72 space-y-1 overflow-y-auto">
                 {unassignedCourses.map((course) => (
@@ -481,6 +488,8 @@ export default function Step2AreaLanes() {
                     key={course.id}
                     course={course}
                     count={courseEntryCounts.get(course.id) || 0}
+                    startAreas={state.startAreas}
+                    onSelectLane={(areaId, laneId) => moveCourseToLane(course.id, areaId, laneId)}
                     onDragStart={() => handleDragStart(course.id)}
                     onDragEnd={handleDragEnd}
                     isDragging={draggedCourse === course.id}
@@ -494,19 +503,13 @@ export default function Step2AreaLanes() {
           <div className="card">
             <label>
               <span className="field-label">乱数シード</span>
-              <input
-                type="number"
+              <NumberField
                 value={state.globalSettings.seed}
-                onChange={(e) =>
-                  dispatch({
-                    type: 'SET_GLOBAL_SETTINGS',
-                    payload: { seed: parseInt(e.target.value) || 42 },
-                  })
-                }
+                onChange={(seed) => dispatch({ type: 'SET_GLOBAL_SETTINGS', payload: { seed } })}
                 className="field num w-full"
               />
             </label>
-            <p className="hint mt-1">同じ設定・同じシードなら、出走順も同じになります。</p>
+            <p className="hint mt-1">抽選に使う数字です。作業を始めるたびに変わります。同じデータ・同じ設定・同じシードなら、出走順も同じになります。</p>
           </div>
 
           {/* Person Position Constraints */}
@@ -687,21 +690,18 @@ function LaneRow({
         </label>
         <label>
           <span className="field-label">間隔(分)</span>
-          <input
-            type="number"
+          <NumberField
             value={lane.interval}
-            onChange={(e) => onUpdate({ interval: parseInt(e.target.value) || 2 })}
+            onChange={(interval) => onUpdate({ interval })}
             className="field field-sm num w-14"
           />
         </label>
         <label title="コースが終わってから次のコースが始まるまでに空ける時間">
           <span className="field-label">コース間(分)</span>
-          <input
-            type="number"
+          <NumberField
             value={lane.interCourseGap ?? 0}
-            onChange={(e) => onUpdate({ interCourseGap: parseInt(e.target.value) || 0 })}
+            onChange={(interCourseGap) => onUpdate({ interCourseGap })}
             className="field field-sm num w-16"
-            min={0}
           />
         </label>
         <label className="flex items-center gap-1.5 whitespace-nowrap pb-1.5 text-sm">
@@ -780,26 +780,46 @@ function LaneRow({
 interface CourseChipProps {
   course: Course;
   count: number;
+  startAreas: StartArea[];
+  onSelectLane: (areaId: string, laneId: string) => void;
   onDragStart: () => void;
   onDragEnd: () => void;
   isDragging: boolean;
 }
 
-function CourseChip({ course, count, onDragStart, onDragEnd, isDragging }: CourseChipProps) {
+function CourseChip({ course, count, startAreas, onSelectLane, onDragStart, onDragEnd, isDragging }: CourseChipProps) {
   return (
     <div
       draggable
       onDragStart={onDragStart}
       onDragEnd={onDragEnd}
-      className={`flex items-center justify-between rounded border border-gray-300 bg-white px-2.5 py-1 text-sm ${
+      className={`flex items-center gap-2 rounded border border-gray-300 bg-white py-1 pl-2.5 pr-1 text-sm ${
         isDragging ? 'opacity-50' : 'hover:border-accent-400 hover:bg-accent-50'
       }`}
     >
       <span className="font-medium">{course.name}</span>
-      <span className="num text-xs text-gray-600">
+      <span className="num mr-auto text-xs text-gray-600">
         {course.splitNumber ? '約' : ''}
         {count}名
       </span>
+      <select
+        aria-label={`${course.name}を置くレーン`}
+        value=""
+        onChange={(e) => {
+          const [areaId, laneId] = e.target.value.split('/');
+          onSelectLane(areaId, laneId);
+        }}
+        className="field field-sm w-[5.5rem] !py-0.5 !text-xs"
+      >
+        <option value="">レーン…</option>
+        {startAreas.flatMap((area) =>
+          area.lanes.map((lane) => (
+            <option key={lane.id} value={`${area.id}/${lane.id}`}>
+              {startAreas.length > 1 ? `${area.name}・${lane.name}` : lane.name}
+            </option>
+          ))
+        )}
+      </select>
     </div>
   );
 }

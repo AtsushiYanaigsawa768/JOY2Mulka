@@ -60,12 +60,6 @@ export interface Constraints {
   maxShuffleAttempts: number;
   useRankingForSplit: Record<string, boolean>;
   raceType: RaceType;  // forest or sprint (affects ranking URL)
-  allowSameTimeClubDuplicates: boolean;
-  sameTimeClubScope: 'all' | 'selected';
-  sameTimeClubSelectedAreas: string[];
-  allowSameLaneClubDuplicates: 'allow' | 'disallow-all' | 'disallow-selected';
-  sameLaneClubSelectedCourses: string[];
-  sameLaneClubTimeWindow: number;  // minutes
 }
 
 export interface StartListEntry {
@@ -84,11 +78,7 @@ export interface StartListEntry {
 }
 
 export interface Conflict {
-  type: 'same-time-club' | 'same-lane-club' | 'duplicate-number';
-  entries: StartListEntry[];
-  startTime: string;
-  lane?: string;
-  startArea?: string;
+  type: 'consecutive-club' | 'duplicate-number' | 'late-time';
   message: string;
 }
 
@@ -187,6 +177,7 @@ export interface ColumnMapping {
 
 export interface GlobalSettings {
   competitionName: string;
+  /** ZIP とファイル名の先頭に付ける名前。空なら大会名を使う */
   outputFolder: string;
   language: 'ja' | 'en';
   defaultStartTime: string;
@@ -251,6 +242,6 @@ export type AppAction =
   | { type: 'SET_START_AREAS'; payload: StartArea[] }
   | { type: 'SET_OUTPUT_FILES'; payload: OutputFiles }
   | { type: 'SET_ERROR'; payload: string | null }
-  | { type: 'SET_RANKINGS'; payload: Map<string, Map<string, number>> }
+  | { type: 'SET_RANKINGS'; payload: { raceType: RaceType; rankings: Map<string, Map<string, number>> } }
   | { type: 'SET_RANKING_FETCH_STATUS'; payload: 'idle' | 'loading' | 'success' | 'error' }
   | { type: 'RESET' };

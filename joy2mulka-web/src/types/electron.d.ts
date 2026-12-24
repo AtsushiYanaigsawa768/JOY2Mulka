@@ -19,11 +19,6 @@ export interface FetchMultipleRankingsResult {
   error?: string;
 }
 
-export interface FetchJoaNumbersResult {
-  joaNumbers: Record<string, string>;  // normalizedName -> joaNumber
-  error?: string;
-}
-
 export interface ElectronAPI {
   /**
    * Fetch rankings from JOA for a specific class
@@ -48,11 +43,6 @@ export interface ElectronAPI {
     maxRank?: number,
     raceType?: RaceType
   ) => Promise<FetchMultipleRankingsResult>;
-
-  /**
-   * Fetch JOA competitor numbers from openlist
-   */
-  fetchJoaNumbers: () => Promise<FetchJoaNumbersResult>;
 
   /**
    * Check if running in Electron environment

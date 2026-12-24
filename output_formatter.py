@@ -190,7 +190,7 @@ def write_startlist_csv(startlist: List[Dict[str, Any]], output_path: str) -> No
 
         for entry in startlist:
             # Determine card note
-            card_note = 'レンタル' if entry.get('is_rental', False) else 'my card'
+            card_note = 'レンタル' if entry.get('is_rental', False) else 'マイカード'
             if not entry.get('card_number'):
                 card_note = 'レンタル'
 
