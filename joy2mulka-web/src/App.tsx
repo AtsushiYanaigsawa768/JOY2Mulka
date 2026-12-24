@@ -109,9 +109,9 @@ function App() {
       case 'create':
         return 'エントリーリスト作成';
       case 'edit':
-        return 'エントリーリスト修正';
+        return 'スタートリスト修正';
       case 'update':
-        return 'エントリーリスト更新';
+        return 'スタートリスト更新';
       default:
         return '';
     }

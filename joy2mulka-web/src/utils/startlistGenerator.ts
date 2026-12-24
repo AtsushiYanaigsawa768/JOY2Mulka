@@ -101,6 +101,9 @@ export function splitClassByRanking(
   return groups;
 }
 
+/** 所属が無いことを表す言葉。同じ所属とは数えない */
+const NO_CLUB = '無所属';
+
 /** getAffiliationsForCheck の結果。並べ替えのたびに何度も使うので覚えておく */
 const affiliationsForCheck = new WeakMap<Entry, string[]>();
 
@@ -134,7 +137,7 @@ function getAffiliationsForCheck(entry: Entry): string[] {
  */
 function hasAffiliationOverlap(entry1: Entry, entry2: Entry): boolean {
   const affs2 = getAffiliationsForCheck(entry2);
-  return getAffiliationsForCheck(entry1).some((aff) => affs2.includes(aff));
+  return getAffiliationsForCheck(entry1).some((aff) => aff !== NO_CLUB && affs2.includes(aff));
 }
 
 /**
@@ -158,6 +161,7 @@ function minConsecutiveConflicts(entries: Entry[]): number {
   const counts = new Map<string, number>();
   for (const entry of entries) {
     for (const aff of new Set(getAffiliationsForCheck(entry))) {
+      if (aff === NO_CLUB) continue;
       counts.set(aff, (counts.get(aff) ?? 0) + 1);
     }
   }
@@ -862,7 +866,7 @@ function parseAffiliationsFromEntry(entry: StartListEntry): string[] {
   return aff
     .split(/[/,、]/)
     .map((a) => a.replace(/\d+$/, '').trim().toLowerCase())
-    .filter(Boolean);
+    .filter((a) => a && a !== NO_CLUB);
 }
 
 /**

@@ -132,6 +132,10 @@ def split_class_by_ranking(
     return groups
 
 
+#: Means "no club": people without a club do not belong together
+NO_CLUB = '無所属'
+
+
 def split_affiliations_for_check(entry: Dict[str, Any]) -> List[str]:
     """
     Get affiliations for checking consecutive runners.
@@ -147,7 +151,7 @@ def split_affiliations_for_check(entry: Dict[str, Any]) -> List[str]:
     result = []
     for aff in affiliations:
         aff_clean = re.sub(r'\d+$', '', aff).strip()
-        if aff_clean:
+        if aff_clean and aff_clean != NO_CLUB:
             result.append(aff_clean.lower())
 
     return result

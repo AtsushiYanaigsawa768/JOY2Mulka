@@ -122,7 +122,7 @@ export default function Step0Update() {
 
   return (
     <div className="panel">
-      <h2>エントリーリストの更新</h2>
+      <h2>スタートリストの更新</h2>
 
       {!parsedData ? (
         <>

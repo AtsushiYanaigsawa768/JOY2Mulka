@@ -71,7 +71,7 @@ export function missingItemsTexts({ startList, missingItems, hasStartNumber, has
   }
   if (hasStartTime && !startList.some((e) => e.lane)) {
     texts.push(
-      'このファイルからは、だれがどのレーンかが分かりません。公開用と役員用のリストにレーンの見出しは付きません。スタート用リストは、レーン別ではなく全員の時刻順（Start_ByTime）になります。レーン別にするには、作成したときの ZIP を【エントリーリストの修正】で読み込むか、その中の Public_Startlist.tex を直して【エントリーリストの更新】で読み込んでください。'
+      'このファイルからは、だれがどのレーンかが分かりません。公開用と役員用のリストにレーンの見出しは付きません。スタート用リストは、レーン別ではなく全員の時刻順（Start_ByTime）になります。レーン別にするには、作成したときの ZIP を【スタートリストの修正】で読み込むか、その中の Public_Startlist.tex を直して【スタートリストの更新】で読み込んでください。'
     );
   }
   return texts;

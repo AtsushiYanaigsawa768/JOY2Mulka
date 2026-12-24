@@ -17,13 +17,13 @@ const menuOptions: MenuOption[] = [
   },
   {
     mode: 'edit',
-    title: 'エントリーリストの修正',
+    title: 'スタートリストの修正',
     description: '作成済みのスタートリストを読み込み、出走順の入れ替え、選手の追加・削除、カード番号などの修正をします。',
     input: '生成時の .zip、Startlist.csv、Role_Startlist.csv',
   },
   {
     mode: 'update',
-    title: 'エントリーリストの更新',
+    title: 'スタートリストの更新',
     description: '手元で直したスタートリストを読み込み、中身は変えずに全形式のファイルを出力し直します。',
     input: 'Startlist.csv、Role_Startlist.csv、Public_Startlist.tex、Role_Startlist.tex',
   },

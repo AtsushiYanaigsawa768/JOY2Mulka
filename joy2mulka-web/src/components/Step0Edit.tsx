@@ -19,7 +19,7 @@ import { formatDateTime } from '../utils/drawRecord';
 import OutputSettings from './OutputSettings';
 
 /**
- * エントリーリストの修正画面。
+ * スタートリストの修正画面。
  *
  * ここでの中心的な考え方は「スタート枠（スロット）」と「出走者」を分けること。
  * クラス内の No. と スタート時刻 は枠に固定されていて動かない。
@@ -563,7 +563,7 @@ export default function Step0Edit() {
       });
       const correction =
         changedCount > 0
-          ? `\r\n修正: ${formatDateTime(new Date())} に、【エントリーリストの修正】で ${changedCount} 件を変えました。\r\n`
+          ? `\r\n修正: ${formatDateTime(new Date())} に、【スタートリストの修正】で ${changedCount} 件を変えました。\r\n`
           : '';
       const drawRecord = parsed?.drawRecord && parsed.drawRecord + correction;
       dispatch({ type: 'SET_OUTPUT_FILES', payload: { ...outputFiles, drawRecord } });
@@ -585,7 +585,7 @@ export default function Step0Edit() {
   if (!parsed) {
     return (
       <div className="panel">
-        <h2>エントリーリストの修正</h2>
+        <h2>スタートリストの修正</h2>
         <p className="lead mb-4">
           作成済みのスタートリストを直します。生成時の .zip、Startlist.csv、Role_Startlist.csv を読み込めます。
         </p>
@@ -636,7 +636,7 @@ export default function Step0Edit() {
     <div className="panel">
       <div className="flex items-start justify-between mb-4">
         <div>
-          <h2>エントリーリストの修正</h2>
+          <h2>スタートリストの修正</h2>
           <p className="num mt-1 text-sm text-gray-700">
             {parsed.fileName} ／ 全 {slots.length}名 ／ {parsed.classes.length}クラス
             {changedCount > 0 && (
