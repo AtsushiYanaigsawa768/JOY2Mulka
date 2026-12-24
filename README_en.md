@@ -44,12 +44,14 @@ New to running the timing and results desk? Start with the web guide (in Japanes
 | Textbook | [`docs/textbook/`](docs/textbook/) |
 | Sample files | [`sample/`](sample/README.md) |
 
-Run the app from source (Node.js required):
+Ask the person in charge of your event for the Windows executable (`JOY2Mulka-Portable.exe`).
+If they do not have it, run the app from source or build the file yourself (Node.js required):
 
 ```bash
 cd joy2mulka-web
 npm install
-npm run electron:dev
+npm run electron:dev    # start the app
+npm run electron:dist   # build JOY2Mulka-Portable.exe in joy2mulka-web/release
 ```
 
 ---

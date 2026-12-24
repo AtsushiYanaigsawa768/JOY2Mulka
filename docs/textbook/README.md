@@ -55,7 +55,7 @@ PDF は 3 つとも textbook 直下に置きます。ソースは `tex/`、画�
 | 第 2 部 | 前日準備（Step 17〜21） |
 | 第 3 部 | 当日運営（Step 22〜37） |
 | 第 4 部 | 事後処理（Step 38〜43） |
-| 第 5 部 | 用途別の運営パターン（ランキング対象大会・公認大会／練習会・フリースタート／リレー／スプリント／複数日／ゴール計セン） |
+| 第 5 部 | 用途別の運営パターン（ランキング対象大会・公認大会／練習会・フリースタート／リレー／スプリント／複数日／計センを 2 か所に分ける） |
 | 第 6 部 | 逆引き索引 |
 | 第 7 部 | 用語集＋ソフトウェア・資料の入手先 |
 
@@ -144,6 +144,7 @@ cp ../tmp/main.pdf ../tmp/practice.pdf ../tmp/minimal.pdf ..
 | Step 1 クラス分割／Step 2 レーン配置 | Step 11（レーン割） |
 | Step 3 制約設定／Step 4 生成・競合警告 | Step 12（シャッフル） |
 | Step 3 テンプレート／Done ダウンロード／修正モード／更新モード | Step 13（スタートリスト 4 種） |
+| 更新モード（レンタルカードの番号を入れる） | Step 14（レンタルカードの割り当て） |
 | 修正モード（当日版の作り直し） | Step 28（当日版のリストを配る） |
 | 練習会モード | 第 5 部 5.2（練習会・フリースタート） |
 
@@ -154,7 +155,7 @@ cp ../tmp/main.pdf ../tmp/practice.pdf ../tmp/minimal.pdf ..
 
 | フォルダ | 内容 | 参照している場所 |
 |---|---|---|
-| `sample/normal/` | `Course.csv` / `Class.csv` / `Startlist.csv` | Step 5・6・9・10 |
+| `sample/normal/` | `Course.csv` / `Class.csv` / `Startlist.csv` | Step 5・6・10・13 |
 | `sample/relay/` | `RelayClass.csv` / `RelayTeam.csv` / `Startlist.csv` / `Course.csv` | 第 5 部 5.3 |
 | `sample/role/` | 役職別スタートリスト 7 種（`.csv` と `.tex`） | Step 13 |
 

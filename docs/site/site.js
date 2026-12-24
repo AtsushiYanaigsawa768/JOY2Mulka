@@ -64,8 +64,8 @@
 
   function matches(e) {
     return Object.keys(DIMS).every(function (d) {
-      // リレーは、どちらを選んでいてもリフトアップ・パンチングスタートの設定を使わない
-      var v = d === 'start' && state.kind === 'relay' && state.start ? 'time' : state[d];
+      // リレーは、スタートの選択に関係なく、リフトアップ・パンチングスタートの設定を使わない
+      var v = d === 'start' && state.kind === 'relay' ? 'time' : state[d];
       return !v || !e.dataset[d] || e.dataset[d].split(' ').indexOf(v) !== -1;
     });
   }

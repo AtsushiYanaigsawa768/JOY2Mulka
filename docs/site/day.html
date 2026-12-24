@@ -23,7 +23,7 @@
 <header class="page">
 <h1>当日</h1>
 <p>朝の準備から、未帰還者が 0 人になるまでの手順です。22〜25 は、開場の前に終わらせます。開場すると、受付からの連絡と当日申込が同時に来ます。</p>
-<p>時間が足りないときは、メイン PC の時計合わせ（24 の 1 と 2）を最初にし、次にポ確のカード（25）を読みます。複数の PC をつなぐ作業（23）は後でもかまいません。1 台あれば読み取りは始められます。</p>
+<p>時間が足りないときは、メイン PC の時計合わせ（24）<span data-card="si siac">と、<span class="tag">SI・SIAC</span> スタートとフィニッシュのステーションの時計合わせ（24）</span>を最初にし、次にポ確のカード（25）を読みます。複数の PC をつなぐ作業（23）は後でもかまいません。1 台あれば読み取りは始められます。</p>
 </header>
 <noscript><p class="warn"><b>注意：</b>JavaScript が動かないため、手順を絞り込めません。このページには全部の手順が出ています。項目の頭の枠付きの文字（「Eカード」「タイムスタート」など）を見て、自分の大会に当てはまるものだけを読んでください。</p></noscript>
 <div id="choice" class="choice" hidden></div>
@@ -52,9 +52,9 @@
 <li>読み取りの列と、説明を受ける人の列が重ならない向きに置きます。</li>
 <li>コードは養生テープで床に留めます。メイン PC は、人が通らない場所に置きます。</li>
 <li>読み取り機を USB につないでから、Mulka2 を起動します。</li>
-<li>メイン PC の時計を合わせます（24 の 1 と 2）。</li>
+<li>メイン PC の時計を合わせます（24）。</li>
 <li>PC どうしをつなぎます（23）。PC が 1 台なら、起動メニューの【通信マネージャ】か【メインウインドウ】から、今日のイベントを開きます。</li>
-<li>サブ PC の時計を、メイン PC に合わせます（24 の 3）。</li>
+<li>サブ PC の時計を、メイン PC に合わせます（24）。</li>
 <li>人数が前日と同じか確かめます。</li>
 </ol>
 <figure><a href="img/mulka-main.png"><img src="img/mulka-main.png" width="1172" height="756" loading="lazy" alt="Mulka2 のメインウインドウ"></a><figcaption>メインウインドウ。当日の作業は、ほとんどこの画面でします<br><span>Mulka2 Ver.2.30a の画面を撮影（データは架空）</span></figcaption></figure>
@@ -154,7 +154,7 @@ w32tm /query /status</code></pre>
 <p>スタート時刻とゼッケン番号は、受付が一覧の空き行から順番に割り当てます。計センは、紙に書かれたとおりに入れます。</p>
 <ol>
 <li>メインウインドウの【入力/編集】→【当日申込入力】を開きます。</li>
-<li>ゼッケン番号を入れて【選択】を押します。空き行を作ってあれば、クラスや時刻が入った画面が出ます。</li>
+<li>ゼッケン番号を入れて【選択】を押します。空き行を作ってあれば、クラスやスタート時刻が入った画面が出ます。</li>
 <li>氏名、ふりがな、所属、カード番号を入れます。ほかにも空いている項目があれば入れます。</li>
 <li>カードを貸した人は、番号をレンタルカードリストに書きます。【カード備考】の欄があれば「レンタル」と入れます。</li>
 <li data-rank="rank"><span class="tag">ランキング対象大会</span> エリートランキング対象クラスで走る人は、【参考記録】にチェックを入れます（<a href="rules.html#ranking">規則</a>）。</li>
@@ -197,11 +197,12 @@ w32tm /query /status</code></pre>
 <h3 id="delay">運営の都合でスタートを遅らせたとき</h3>
 <p>バスの遅れやスタートの混雑など、運営の責任で遅れた人は、実際に出た時刻から計ります（<a href="https://www.orienteering.or.jp/archive/rule/rule_competition_20261205.pdf">競技規則 19.9</a>）。どの人が当てはまるかは、競技責任者が決めます。</p>
 <ul>
-<li data-start="time"><span class="tag">タイムスタート</span> 【入力/編集】→【スタート時刻一括変更】を開きます。「対象クラス」と「対象時刻」を選び、「遅らせる」の欄に時間を入れて【OK】を押します。1 人だけなら、その人の【競技者情報】→【スタート時刻変更】で直します。</li>
+<li data-start="time" data-kind="kojin prac"><span class="tag">タイムスタート</span><span class="tag">個人戦・練習会</span> 【入力/編集】→【スタート時刻一括変更】を開きます。「対象クラス」を選びます。「対象時刻」は、まだ誰も出ていなければ「全時刻」にします。もう出た人がいれば「指定時刻(変更前)」を選び、遅らせる人の元の時刻の範囲を入れます。時刻どおりに出た人を、範囲に入れないでください。入れると、その人の記録が実際より速くなります。「遅らせる」の欄に時間を入れて【OK】を押します。1 人だけなら、その人の【競技者情報】→【スタート時刻変更】で直します。</li>
+<li data-kind="relay"><span class="tag">リレー</span> メインウインドウの【リレー】→【スタート時刻・リスタート設定変更】で、1 走のスタート時刻を直します。</li>
 <li data-card="emit" data-start="lift"><span class="tag">Eカード</span><span class="tag">リフトアップ・パンチング</span> 記録は、カードを離してからの時間で出るので、遅れた時間を足さないでください。遅刻の警告が出た人について、本人の遅刻か、運営の都合かを、スタートの担当者に 1 人ずつ確かめます。</li>
 <li data-card="si siac" data-start="lift"><span class="tag">SI・SIAC</span><span class="tag">リフトアップ・パンチング</span> 記録は、スタートでパンチした時刻から出るので、時間を足さないでください。</li>
 </ul>
-<figure data-start="time"><a href="img/mulka-start-bulk-change.png"><img src="img/mulka-start-bulk-change.png" width="611" height="266" loading="lazy" alt="スタート時刻一括変更の画面。対象クラス、対象時刻、遅らせると早めるの欄がある"></a><figcaption><span class="tag">タイムスタート</span> 【スタート時刻一括変更】の画面。「指定時刻」には、変更する前の時刻の範囲を入れます<br><span>Mulka2 Ver.2.30a の画面を撮影（データは架空）</span></figcaption></figure>
+<figure data-start="time" data-kind="kojin prac"><a href="img/mulka-start-bulk-change.png"><img src="img/mulka-start-bulk-change.png" width="611" height="266" loading="lazy" alt="スタート時刻一括変更の画面。対象クラス、対象時刻、遅らせると早めるの欄がある"></a><figcaption><span class="tag">タイムスタート</span><span class="tag">個人戦・練習会</span> 【スタート時刻一括変更】の画面。開いたときは「全クラス」「全時刻」が選ばれています。「指定時刻」には、変更する前の時刻の範囲を入れます<br><span>Mulka2 Ver.2.30a の画面を撮影（データは架空）</span></figcaption></figure>
 <h3 id="replace">スタートリストを当日にまとめて直すとき</h3>
 <p>何人分も直すなら、CSV で直して入れ直せます。<span data-kind="kojin prac"><span class="tag">個人戦・練習会</span> 1〜2 人なら、上の表の方法で直します。</span><span data-kind="relay"><span class="tag">リレー</span> 1 人だけを直すときも、この方法を使います。</span></p>
 <ol>
@@ -213,7 +214,7 @@ w32tm /query /status</code></pre>
 <li>【新しいリストを読み込む】で、直した CSV を入れます。「スタートリストを更新しました」と出ます。</li>
 <li>変えた人の【競技者情報】を開き、氏名、クラス、コース、カード番号が合っているか見ます。</li>
 </ol>
-<figure><a href="img/mulka-startlist-replace-message.png"><img src="img/mulka-startlist-replace-message.png" width="403" height="145" loading="lazy" alt="「大会準備中のスタートリスト・クラス・コースの設定変更は、イベントマネージャを使用してください。」という知らせの画面"></a><figcaption>手順 2 で最初に出る知らせです。当日なら【OK】を押して先に進みます<br><span>Mulka2 Ver.2.30a の画面を撮影（データは架空）</span></figcaption></figure>
+<figure><a href="img/mulka-startlist-replace-message.png"><img src="img/mulka-startlist-replace-message.png" width="403" height="145" loading="lazy" alt="「大会準備中のスタートリスト・クラス・コースの設定変更は、イベントマネージャを使用してください。」という知らせの画面"></a><figcaption>【スタートリスト追加/差しかえ】を押すと、最初に出る知らせです。当日なら【OK】を押して先に進みます<br><span>Mulka2 Ver.2.30a の画面を撮影（データは架空）</span></figcaption></figure>
 <p class="warn"><b>注意：</b>この方法で入れた内容は、イベントマネージャでの操作より優先されます。このあとは、スタートリストをイベントマネージャで直さないでください。</p>
 <figure><a href="img/mulka-startlist-replace.png"><img src="img/mulka-startlist-replace.png" width="284" height="287" loading="lazy" alt="スタートリスト追加/差しかえの画面。現在のリストを出力、新しいリストを読み込むのボタンと、赤い注意書きがある"></a><figcaption>【スタートリスト追加/差しかえ】の画面。先に【現在のリストを出力】を押します。直してから【新しいリストを読み込む】を押します<br><span>Mulka2 Ver.2.30a の画面を撮影（データは架空）</span></figcaption></figure>
 <p class="src">出典：<a href="https://mulka2.com/mulka2/ja/index.php?title=%E9%81%85%E5%88%BB%E8%80%85%E3%81%AE%E5%AF%BE%E5%BF%9C">Mulka2 説明書「遅刻者の対応」</a>、Mulka2 Ver.2.30a の画面の文言</p>
@@ -236,7 +237,7 @@ w32tm /query /status</code></pre>
 <section class="step" id="s29">
 <h2><span class="no">29</span>コースの設定を直す</h2>
 <p class="when">間違いが見つかったとき</p>
-<p>競技が始まったら、イベントマネージャではなく、メインウインドウで直します。</p>
+<p>当日、メインウインドウで操作を始めたら、イベントマネージャは使いません。イベントマネージャで直しても、反映されないことがあります。メインウインドウで直します。</p>
 <ol>
 <li>直す内容を、競技責任者かコース設計者に確かめます。</li>
 <li>メインウインドウの【入力/編集】→【コース設定変更】を開きます。</li>
@@ -277,6 +278,7 @@ w32tm /query /status</code></pre>
 <li data-card="emit"><span class="tag">Eカード</span> OK の人だけ、バックアップラベルを外してかまいません。DNF、MP、DISQ、未登録、反応しないカードのラベルは、判定が決まるまで残してください。</li>
 <li data-card="siac"><span class="tag">SIAC</span> フィニッシュで電源が切れていない SIAC は、SIAC OFF で切ります。</li>
 <li>競技が終わるまで、読み取りの画面は開いたままにしてください。閉じてもカードは読めますが、MP に気付けません。</li>
+<li>30 分ごとくらいに、イベントフォルダを USB メモリに丸ごとコピーします。Mulka2 が動いている間にコピーできるか、前の週の練習で確かめておきます。</li>
 </ul>
 <p class="done"><b>できた状態：</b>フィニッシュした人数と、読んだ人数がだいたい同じです。</p>
 <p class="src">出典：<a href="https://mulka2.com/mulka2/ja/index.php?title=e-card/SI-Card%E3%81%AE%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A">Mulka2 説明書「e-card/SI-Cardの読み取り」</a></p>
@@ -287,7 +289,7 @@ w32tm /query /status</code></pre>
 <ol>
 <li>読み取りの列から離れた場所に案内します。説明は、読み取り係とは別の人がします。</li>
 <li>その人の【競技者情報】→【カード詳細・対応】を開き、通っていないコントロールの番号を見ます。</li>
-<li>走ったコースと、画面のコースが同じか聞きます。地図を見せてもらいます。違っていたら、正しいコースに直して再ペナチェックを実行します。</li>
+<li>走ったコースと、画面のコースが同じか聞きます。地図を見せてもらいます。違っていたら、正しいコースに直して再ペナチェックを実行します。<span data-kind="relay"><span class="tag">リレー</span> コースは CSV で直します（<a href="relay.html#during">リレー 4</a>）。</span></li>
 <li>全コントロール図を指して「3 番の 45 を通らず、近くの 46 を押している」のように説明します。</li>
 <li>本人が「確かに押した」と言うときは、次のもので確かめます。</li>
 </ol>
@@ -297,7 +299,7 @@ w32tm /query /status</code></pre>
 <li data-card="si"><span class="tag">SI（SIAC以外）</span> どちらも無いとき、本人が主催者の決めた料金を払って求めれば、主催者がステーションに残った記録を読みます。エラーの無い記録があれば、通過とみなします（<a href="https://www.orienteering.or.jp/archive/rule/rule_competition_20261205.pdf">競技規則 17.5</a>）。</li>
 <li data-card="siac"><span class="tag">SIAC</span> 差し込みでパンチした場合に限り、本人が主催者の決めた料金を払って求めれば、主催者がステーションに残った記録を読みます。この決まりは差し込み式についてのものです（<a href="https://www.orienteering.or.jp/archive/rule/rule_competition_20261205.pdf">競技規則 17.5</a>）。</li>
 </ul>
-<ol start="6"><li>通過が分かったら、競技責任者に確かめて、その人の【競技者情報】→【記録変更・遅刻対応】を開き、「手動変更」の欄に OK と入れます <span class="ask">要確認</span>。画面の判定が変わったか見てください。証拠が無ければ、DISQ のままにします。</li></ol>
+<ol start="6"><li>通過が分かったら、競技責任者に確かめて、その人の【競技者情報】→【記録変更・遅刻対応】を開き、「手動変更」の欄に OK と入れます <span class="ask">要確認</span>。画面の判定が変わったか見てください。証拠が無ければ、同じ「手動変更」の欄に DISQ と入れて、失格を確定します。</li></ol>
 <p>どんな証拠があれば通過と認めるかは、競技の前に競技責任者と決めて紙に書いておきます。迷ったら、計センだけで決めず、競技責任者に決めてもらいます。</p>
 <h3>OK と出ても、確かめるとき</h3>
 <ul>
@@ -348,6 +350,8 @@ w32tm /query /status</code></pre>
 <li data-card="emit"><span class="tag">Eカード</span> 【バックアップラベル表示】を押します。</li>
 <li data-card="emit"><span class="tag">Eカード</span> 真ん中の通過の記録を、下まで見ます。</li>
 <li data-card="emit"><span class="tag">Eカード</span> 1 番からフィニッシュまで全部あれば、【ペナチェック結果をOKにする】を押します。タイムは Mulka2 が計算します。</li>
+<li data-card="emit"><span class="tag">Eカード</span> 出たタイムを、予備の計時の時刻と比べます。途中で時計が止まった人は、合わないことがあります。合わなければ、手で入れます。</li>
+<li data-card="emit" data-start="lift"><span class="tag">Eカード</span><span class="tag">リフトアップ・パンチング</span> 起動を忘れた人は、本人とスタートの担当者に、出た時刻も聞きます。</li>
 <li data-card="emit"><span class="tag">Eカード</span> 抜けていれば、【ペナチェック結果をDISQにする】を押し、31 の説明をします。</li>
 </ol>
 <p>競技中は、30 分に 1 回くらい、【表示】→【注意事項リスト】を開き、判定が決まらずに残っている人がいないか見ます。</p>

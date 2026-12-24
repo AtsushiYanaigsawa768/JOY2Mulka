@@ -49,12 +49,14 @@ JapanO-Entry（JOY）のエントリーリストを読み込み、Mulka2 に取�
 | 計セン運営のテキストブック | [`docs/textbook/`](docs/textbook/)（本編120ページ／練習会版23ページ／最小手順シート1枚） |
 | 入出力ファイルのサンプル | [`sample/`](sample/README.md) |
 
-アプリは、ソースから次のように起動できます（Node.js が必要です）。
+Windows の実行ファイル（`JOY2Mulka-Portable.exe`）は、大会の担当者からもらってください。
+もらえないときは、ソースから起動するか、ソースから作ります（Node.js が必要です）。
 
 ```bash
 cd joy2mulka-web
 npm install
-npm run electron:dev
+npm run electron:dev    # アプリを起動します
+npm run electron:dist   # joy2mulka-web/release に JOY2Mulka-Portable.exe を作ります
 ```
 
 ---

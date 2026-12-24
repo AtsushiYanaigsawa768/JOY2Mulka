@@ -84,7 +84,7 @@
 <tr><td data-l="品目">Windows の PC</td><td data-l="数の目安">3</td><td data-l="注意">100 人までの大会なら 1〜2 台でもかまいません。持ち主が会場を離れるなら、ログインのパスワードを紙に書いてもらいます</td><td data-l=""></td></tr>
 <tr data-card="si siac"><td data-l="品目"><span class="tag">SI・SIAC</span> 読み取り機（メインステーション）</td><td data-l="数の目安">2</td><td data-l="注意">1 台は予備。予備が無いと、壊れたとき記録を出せなくなります</td><td data-l=""></td></tr>
 <tr data-card="emit"><td data-l="品目"><span class="tag">Eカード</span> 読み取り機（リーディングユニットか MTR）</td><td data-l="数の目安">2</td><td data-l="注意">1 台は予備。RS-232C→USB の変換アダプタとドライバが要ることがあります。MTR は電源ボタンを長押しして入れます</td><td data-l=""></td></tr>
-<tr data-card="si siac"><td data-l="品目"><span class="tag">SI・SIAC</span> SI マスタ、Service/OFF カード、連結棒</td><td data-l="数の目安">各 1</td><td data-l="注意">ステーションの設定に使います。連結棒は、ステーションを読み取り機に重ねるときに差す棒</td><td data-l=""></td></tr>
+<tr data-card="si siac"><td data-l="品目"><span class="tag">SI・SIAC</span> SI マスタ、Service/OFF カード、連結棒</td><td data-l="数の目安">各 1</td><td data-l="注意">SI マスタは、時計合わせだけに使います。Service/OFF カードと連結棒は、ステーションの設定と時計合わせに使います。連結棒は、ステーションを読み取り機に重ねるときに差す棒です</td><td data-l=""></td></tr>
 <tr data-card="si siac"><td data-l="品目"><span class="tag">SI・SIAC</span> クリア、チェック、フィニッシュのステーション</td><td data-l="数の目安">1 式</td><td data-l="注意">クリアとチェックはスタート地区に置きます</td><td data-l=""></td></tr>
 <tr data-card="si siac" data-start="lift"><td data-l="品目"><span class="tag">SI・SIAC</span><span class="tag">リフトアップ・パンチング</span> スタートのステーション</td><td data-l="数の目安">1 式</td><td data-l="注意">パンチングスタートで使います</td><td data-l=""></td></tr>
 <tr data-card="emit"><td data-l="品目"><span class="tag">Eカード</span> スタートユニット</td><td data-l="数の目安">1 式</td><td data-l="注意">カードを起動するユニット。どちらのスタート方式でも要ります</td><td data-l=""></td></tr>
@@ -215,7 +215,7 @@
 <li>直すファイルの拡張子を <code>.csv</code> に変えて、表計算ソフトで直します。<code>.dat</code> に戻します。</li>
 <li>Mulka2 を起動して、メインウインドウがエラー無しで開くか確かめます。</li>
 </ol>
-<p class="warn"><b>注意：</b>当日、メインウインドウで操作を始めたら使わないでください。</p>
+<p class="warn"><b>注意：</b>当日、メインウインドウで操作を始めたら、使わないでください。</p>
 </section>
 <section class="step" id="s8">
 <h2><span class="no">8</span>ステーション、ユニットを設定する</h2>
@@ -243,7 +243,7 @@
 <h3 data-card="siac"><span class="tag">SIAC</span> タッチフリーで使うステーション</h3>
 <ol>
 <li data-card="siac"><span class="tag">SIAC</span> 借りた機材は、変える前に【デフォルト値を登録】を押します。返すときに【デフォルト値に戻す】で戻せます。</li>
-<li data-card="siac"><span class="tag">SIAC</span> 動作モードを、ビーコンコントロールなど「ビーコン」の付くものに変えます。コード番号は変えないでください。</li>
+<li data-card="siac"><span class="tag">SIAC</span> 動作モードを、ビーコンコントロールなど「ビーコン」の付くものに変えます。コード番号は変えないでください。クリアとチェックの動作モードは変えません。差し込みで使います。</li>
 <li data-card="siac"><span class="tag">SIAC</span> 動作時間を 12 時間にします。タッチフリーのパンチでは、動作時間が延びないためです。</li>
 <li data-card="siac"><span class="tag">SIAC</span> クリアのコード番号を 1 にします。クリアで SIAC が反応せず、チェックで確実に電源が入ります。</li>
 </ol>
@@ -285,7 +285,7 @@
 </tbody></table></div>
 <ul>
 <li>当日申込に使う番号の範囲を決めます（例：9001〜9099）。試走する人も分けます（例：9901〜）。試走の人はクラスも「前走」などに分け、成績に混ざらないようにします。</li>
-<li>当日来そうな人数分だけ、番号とクラスだけを入れて氏名を空けた行（空き行）を作っておきます。当日は氏名を入れるだけで済みます。</li>
+<li>当日来そうな人数分だけ、氏名を空けた行（空き行）を用意します。番号とクラスを入れます。タイムスタートなら、スタート時刻も入れます。行を足すのは、<a href="#s13">13</a> でスタートリストができてからです。</li>
 <li>1 つのレーンに 100 人以上いるときは、全部の番号を 5 桁にそろえます。</li>
 </ul>
 <p class="warn"><b>注意：</b>番号を配ったあとは変えないでください。変えるなら、元のデータから作り直し、紙も全部作り直します。</p>
@@ -319,6 +319,8 @@
 <p class="when">1〜2 週間前</p>
 <ol>
 <li><a href="joy2mulka.html">JOY2Mulka の使い方</a>の手順で、スタートリストのファイル一式を作ります。使わない場合は、<a href="templates.html">ひな形</a>の <code>Startlist.csv</code> を書き換えます。</li>
+<li>できた <code>Startlist.csv</code> を表計算ソフトで開き、最後に、当日申込の空き行と、試走する人の行を足します（<a href="#s10">10</a>）。JOY2Mulka は、この行を作りません。試走する人のクラス（「前走」など）は、<code>Class.csv</code> にも書きます。</li>
+<li>【CSV UTF-8（コンマ区切り）】で、同じ名前で保存します。</li>
 <li>イベントマネージャでイベントを開き、画面の下の青い欄に <code>Startlist.csv</code> を入れます。【適用】を押します。</li>
 <li>【エントリーリスト】を開き、全員が出ているか確かめます。</li>
 <li>【クラス/コース】を開き、知らないクラスが増えていないか、コースが空のクラスが無いか見ます。大人数のクラスを分けた場合（M21A を M21A1 と M21A2 など）は、分けたあとのクラスにもコース、競技時間、入賞人数を入れます。</li>
@@ -334,7 +336,7 @@
 <tr><td data-l="渡す相手">フィニッシュ</td><td data-l="JOY2Mulka が作るファイル"><code>Finish_ByBib</code>（ゼッケン番号順、帰還の欄付き）、<code>Finish_ByStartTime</code>（スタート時刻順）</td><td data-l="部数の目安">フィニッシュに 2、計センに 1</td><td data-l=""></td></tr>
 <tr><td data-l="渡す相手">参加者</td><td data-l="JOY2Mulka が作るファイル"><code>Public_Startlist</code>（公開用）</td><td data-l="部数の目安">掲示する枚数</td><td data-l=""></td></tr>
 </tbody></table></div>
-<p class="done"><b>できた状態：</b>イベントマネージャに出た人数が、エントリーリストの人数と同じです。</p>
+<p class="done"><b>できた状態：</b>イベントマネージャに出た人数が、エントリーリストの人数に、足した行の数を加えた数と同じです。</p>
 <div class="fail"><p><b>失敗：</b>変更があったとき、1 種類の紙だけを直し、ほかの紙を直し忘れました。</p><p><b>どうする：</b>元のデータを直して、全部の紙を作り直します。紙には、作った日時を書きます。</p></div>
 </section>
 <section class="step" id="s14">
@@ -352,7 +354,8 @@
 <li>カードに、ゼッケン番号と氏名のラベルを貼ります。番号順に並べて箱に入れます。</li>
 <li>【エントリーリスト】の【ファイル出力】で一覧を出し、貸す人とカード番号のリスト（レンタルカードリスト）を作ります。当日申込用と予備のカードも、番号を書いておきます。</li>
 </ol>
-<figure><a href="img/mulka-edit-card.png"><img src="img/mulka-edit-card.png" width="932" height="546" loading="lazy" alt="イベント編集のカード割り当て。左に参加者の一覧、右下に読み取り機の選択、接続ボタン、カード備考の設定がある"></a><figcaption>「イベント編集」の【カード割り当て】。右下で読み取り機を選んで【接続】を押します<br><span>Mulka2 Ver.2.30a の画面を撮影（データは架空）</span></figcaption></figure>
+<figure><a href="img/mulka-edit-card.png"><img src="img/mulka-edit-card.png" width="932" height="546" loading="lazy" alt="イベント編集のカード割り当て。左に参加者の一覧、右下に読み取り機の選択、接続ボタン、カード備考の設定がある"></a><figcaption>「イベント編集」の【カード割り当て】。右下で読み取り機を選んで【接続】を押します。この絵は設定する前です。COM 番号と、「カード備考を自動設定する」のチェックと欄は、手順のとおりに直します<br><span>Mulka2 Ver.2.30a の画面を撮影（データは架空）</span></figcaption></figure>
+<p class="warn" data-kind="relay"><b>注意：</b><span class="tag">リレー</span> 割り当てた番号は、元の <code>Startlist.csv</code> にも書き写します。写さないと、あとで CSV を入れ直したときに消えます。</p>
 <p class="warn" data-kind="kojin prac"><b>注意：</b><span class="tag">個人戦・練習会</span> 13 で作った紙には、ここで割り当てた番号が入っていません。レンタルカードリストを、救護とフィニッシュにも渡します。</p>
 </section>
 <section class="step" id="s15">

@@ -52,15 +52,15 @@
 <tr data-card="emit"><td data-l="品目"><span class="tag">Eカード</span> フィニッシュ用のユニット</td><td data-l="数">1</td><td data-l="注意">番号を紙に書いておきます</td><td data-l=""></td></tr>
 <tr data-card="si siac"><td data-l="品目"><span class="tag">SI・SIAC</span> クリア、チェック、フィニッシュのステーション</td><td data-l="数">各 1</td><td data-l="注意">役割を液晶で見ます</td><td data-l=""></td></tr>
 <tr data-card="si siac" data-start="lift"><td data-l="品目"><span class="tag">SI・SIAC</span><span class="tag">リフトアップ・パンチング</span> スタートのステーション</td><td data-l="数">1</td><td data-l="注意">好きな時刻に出る練習会で使います</td><td data-l=""></td></tr>
-<tr data-card="si siac"><td data-l="品目"><span class="tag">SI・SIAC</span> Service/OFF カード、連結棒</td><td data-l="数">各 1</td><td data-l="注意">時計合わせと電源に使います</td><td data-l=""></td></tr>
-<tr data-card="siac"><td data-l="品目"><span class="tag">SIAC</span> SIAC TEST</td><td data-l="数">1〜2</td><td data-l="注意">会場とスタートに置きます</td><td data-l=""></td></tr>
+<tr data-card="si siac"><td data-l="品目"><span class="tag">SI・SIAC</span> Service/OFF カード、連結棒</td><td data-l="数">各 1</td><td data-l="注意">ステーションの設定と時計合わせ、使ったあとに眠らせるときに使います</td><td data-l=""></td></tr>
+<tr data-card="siac"><td data-l="品目"><span class="tag">SIAC</span> SIAC TEST</td><td data-l="数">2</td><td data-l="注意">会場とスタートに 1 台ずつ置きます</td><td data-l=""></td></tr>
 <tr><td data-l="品目">カード</td><td data-l="数">人数分と予備</td><td data-l="注意">番号順に並べます</td><td data-l=""></td></tr>
 <tr data-card="emit"><td data-l="品目"><span class="tag">Eカード</span> バックアップラベル</td><td data-l="数">人数分</td><td data-l="注意">氏名を書いておくと、氏名のラベルの代わりになります</td><td data-l=""></td></tr>
 <tr data-card="si siac"><td data-l="品目"><span class="tag">SI・SIAC</span> ピンパンチ</td><td data-l="数">コントロールの数</td><td data-l="注意">カードが読めないときの備え</td><td data-l=""></td></tr>
 <tr><td data-l="品目">全コントロール図、コース図</td><td data-l="数">1 部ずつ</td><td data-l="注意">通過漏れの説明に使います</td><td data-l=""></td></tr>
 <tr><td data-l="品目">紙、筆記用具、時計</td><td data-l="数">1 式</td><td data-l="注意">フィニッシュ時刻と困ったことを書きます</td><td data-l=""></td></tr>
 </tbody></table></div>
-<p>機材は、計センが前日までに点検します。くわしい手順は<a href="prepare.html#s8">準備 8</a> にあります。</p>
+<p>機材は、計センが 1 週間前までに点検します。くわしい手順は<a href="prepare.html#s8">準備 8</a> にあります。</p>
 <ul>
 <li data-card="si siac"><span class="tag">SI・SIAC</span> ステーションの番号、役割、動作時間、電池を SI Config+ で見ます。違っていたら直します。</li>
 <li data-card="emit"><span class="tag">Eカード</span> ユニットの番号が、地図とコースのデータに合っているか見ます。電池も確かめます。</li>
@@ -90,7 +90,7 @@
 <p class="when">前日まで</p>
 <ol>
 <li>申込の表を、JOY2Mulka で読み込みます（<a href="joy2mulka.html">使い方</a>）。【練習会モード（スタート時刻を割り当てない）】にチェックを入れます。【ゼッケン番号（スタートナンバー）を生成する】にもチェックが入っていることを確かめてください。数人なら、<a href="templates.html">ひな形</a>の <code>Startlist.csv</code> に直接書きます。</li>
-<li>当日来そうな人数分、氏名を空けた行を足します。番号は 9001 からにします。</li>
+<li>できた <code>Startlist.csv</code> を表計算ソフトで開き、当日来そうな人数分、氏名を空けた行（空き行）を足します。番号（9001 から）とクラスを入れます。<span data-start="time">スタート時刻を決める練習会では、スタート時刻も入れます。</span>【CSV UTF-8（コンマ区切り）】で保存します。</li>
 <li><code>Startlist.csv</code> を、画面の下の青い欄に入れて【適用】を押します。</li>
 <li>【クラス/コース】に、知らないクラスが増えていないか見ます。</li>
 <li>カードを貸す人は、【カード割り当て】で読み取り機につなぎ、カードを順に読んで番号を入れます。</li>
@@ -122,7 +122,7 @@
 <p class="when">受付の時間</p>
 <ol>
 <li>【入力/編集】→【当日申込入力】を開きます。</li>
-<li>空き行の番号を入れて【選択】を押し、氏名、クラス、カード番号を入れて【OK】を押します。</li>
+<li>空き行の番号を入れて【選択】を押します。クラスが入った画面が出ます。氏名、ふりがな、所属、カード番号を入れて【OK】を押します。</li>
 <li>貸したカードの番号と氏名を、紙の表にも書きます。</li>
 <li>救護用の名簿に、氏名を書き足します。</li>
 </ol>
@@ -146,6 +146,7 @@
 <li>【カード詳細・対応】で、通っていない番号を見ます。</li>
 <li>走ったコースと、画面のコースが同じか聞きます。違えば、正しいコースに直して再ペナチェックを実行します。</li>
 <li>地図で場所を指して説明します。</li>
+<li>通過の証拠が無ければ、その人の【記録変更・遅刻対応】を開き、「手動変更」の欄に DISQ と入れて、失格を確定します。</li>
 </ol>
 <h3>カードが読めない、未登録と出る</h3>
 <div class="tbl"><table class="stack">
@@ -153,7 +154,7 @@
 <tbody>
 <tr><td data-l="画面">反応しない</td><td data-l="すること">別のカードも読めなければ、予備の読み取り機に替えます。そのカードだけなら、バックアップラベルか地図のピンパンチで通過を見て、フィニッシュした時刻を聞きます。その人の【記録変更・遅刻対応】を開き、「手動変更」の欄にフィニッシュ時刻を入れます。<span data-start="lift">出た時刻は【スタート時刻変更】に入れます。</span>出た時刻も分からなければ、記録は出せません</td><td data-l=""></td></tr>
 <tr><td data-l="画面">未登録カード</td><td data-l="すること">ゼッケン番号を入れます。当日申込をしていない人なら、その場で氏名を入れます</td><td data-l=""></td></tr>
-<tr data-card="emit"><td data-l="画面"><span class="tag">Eカード</span> NO ACTIVATE</td><td data-l="すること">【バックアップラベル表示】で通過を見ます。全部あれば【ペナチェック結果をOKにする】</td><td data-l=""></td></tr>
+<tr data-card="emit"><td data-l="画面"><span class="tag">Eカード</span> NO ACTIVATE</td><td data-l="すること">【バックアップラベル表示】で通過を見ます。全部あれば【ペナチェック結果をOKにする】を押します。出たタイムを、フィニッシュ時刻の記録と比べます。合わなければ、手で入れます。<span data-start="lift">起動を忘れた人は、本人とスタートの担当者に、出た時刻も聞きます。</span></td><td data-l=""></td></tr>
 </tbody></table></div>
 <p>ほかのことは<a href="trouble.html">困ったとき</a>を見ます。</p>
 </section>
@@ -165,7 +166,7 @@
 <li>残った人が、来なかったのか、出て戻っていないのかを、受付とスタートの人に聞きます。</li>
 <li>来なかった人と、使わなかった空き行は、【入力/編集】→【欠席入力】で番号を入れます。空き行も未帰還者に数えられます。</li>
 <li>カードを読まずに帰った人がいないか、同じクラブの人に聞きます。</li>
-<li>出て、戻っていない人がいたら、催しの責任者にすぐ知らせます。</li>
+<li>出て、戻っていない人がいたら、練習会の責任者と救護係に、すぐ知らせます。氏名、クラス、スタートした時刻を伝えます。</li>
 </ol>
 <p class="done"><b>できた状態：</b>未帰還者が 0 人になりました。それまで、片付けを始めないでください。</p>
 </section>
@@ -174,7 +175,7 @@
 <p class="when">当日</p>
 <ol>
 <li>【表示】→【注意事項リスト】に残った人の判定を決めます。</li>
-<li>成績を見せます。PC の画面を見せるだけでもかまいません。Lap Center に載せるなら、参加者と責任者の了解をもらってから、<a href="after.html#s39">あと 39</a> の手順で載せます。</li>
+<li>成績を見せます。PC の画面を見せるだけでもかまいません。Lap Center に載せるなら、参加者と責任者の了解をもらってから、<a href="after.html#s39">あと 39</a> の手順で載せます。部内だけの練習会なら、【アップロード先】は【身内フォルダ】にします。</li>
 <li data-card="si siac"><span class="tag">SI・SIAC</span> ステーションを、Service/OFF カードで眠らせます。タッチフリーの設定のものを先にします。</li>
 <li>貸したカードを数えます。</li>
 <li>イベントフォルダをコピーして残します。</li>
