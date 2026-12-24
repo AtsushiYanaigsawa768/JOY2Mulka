@@ -208,12 +208,12 @@ async function fetchClassRankings(baseClass, maxRank = 1000, raceType = 'forest'
       pageRankings = parseRankingTable(await fetchUrl(url));
     } catch (err) {
       // A partial list would split a class unfairly without anyone noticing
-      throw new Error(`ランキングの取得に失敗しました（${page + 1}ページ目）: ${err.message}`);
+      throw new Error(`${page + 1}ページ目: ${err.message}`);
     }
 
     if (pageRankings.length === 0) {
       if (page === 0) {
-        throw new Error('ランキング表が見つかりません（サイトの構成が変わった可能性があります）');
+        throw new Error('ランキング表が見つかりません。サイトの構成が変わった可能性があります');
       }
       break; // past the last page
     }

@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useReducer, ReactNode } from 'react';
 import { AppState, AppAction, Step, ClassInfo } from '../types';
 import { detectClasses } from '../utils/csvParser';
+import { findDuplicateNames } from '../utils/laneGroups';
 
 /** シードは作業ごとに変える。いつも同じ値だと、申込順だけで出走順が決まってしまう */
 const createInitialState = (): AppState => ({
@@ -41,6 +42,8 @@ const createInitialState = (): AppState => ({
   error: null,
   rankings: new Map(),
   rankingFetchStatus: 'idle',
+  rankingFetchId: null,
+  rankingFetchError: '',
 });
 
 /** 生成結果に影響しない操作。これ以外の操作をしたら、生成済みのファイルは古いので破棄する */
@@ -51,12 +54,14 @@ const KEEPS_OUTPUT: AppAction['type'][] = [
   'SET_START_LIST',
   'SET_OUTPUT_FILES',
   'SET_ERROR',
-  'SET_RANKING_FETCH_STATUS',
+  'START_RANKING_FETCH',
+  'FAIL_RANKING_FETCH',
+  'CANCEL_RANKING_FETCH',
 ];
 
 function appReducer(state: AppState, action: AppAction): AppState {
   const next = reduce(state, action);
-  return KEEPS_OUTPUT.includes(action.type) ? next : { ...next, startList: [], outputFiles: null };
+  return next === state || KEEPS_OUTPUT.includes(action.type) ? next : { ...next, startList: [], outputFiles: null };
 }
 
 function reduce(state: AppState, action: AppAction): AppState {
@@ -298,7 +303,7 @@ function reduce(state: AppState, action: AppAction): AppState {
       // フォレストとスプリントは別のランキングなので、取得済みのものは使えない
       return constraints.raceType === state.constraints.raceType
         ? next
-        : { ...next, rankings: new Map(), rankingFetchStatus: 'idle' };
+        : { ...next, rankings: new Map(), rankingFetchStatus: 'idle', rankingFetchId: null };
     }
 
     case 'SET_GLOBAL_SETTINGS':
@@ -319,14 +324,22 @@ function reduce(state: AppState, action: AppAction): AppState {
     case 'SET_ERROR':
       return { ...state, error: action.payload };
 
+    case 'START_RANKING_FETCH':
+      return { ...state, rankingFetchStatus: 'loading', rankingFetchId: action.payload };
+
+    // 取得中に種別を変えたり、やめたり、最初からやり直したりしたときの結果とエラーは使わない
     case 'SET_RANKINGS':
-      // 取得中に種別を変えたり、最初からやり直したりしたときの結果は使わない
-      return state.rankingFetchStatus === 'loading' && action.payload.raceType === state.constraints.raceType
-        ? { ...state, rankings: action.payload.rankings, rankingFetchStatus: 'success' }
+      return action.payload.fetchId === state.rankingFetchId
+        ? { ...state, rankings: action.payload.rankings, rankingFetchStatus: 'success', rankingFetchId: null }
         : state;
 
-    case 'SET_RANKING_FETCH_STATUS':
-      return { ...state, rankingFetchStatus: action.payload };
+    case 'FAIL_RANKING_FETCH':
+      return action.payload.fetchId === state.rankingFetchId
+        ? { ...state, rankingFetchStatus: 'error', rankingFetchId: null, rankingFetchError: action.payload.reason }
+        : state;
+
+    case 'CANCEL_RANKING_FETCH':
+      return { ...state, rankingFetchStatus: state.rankings.size > 0 ? 'success' : 'idle', rankingFetchId: null };
 
     case 'RESET':
       return createInitialState();
@@ -366,6 +379,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
     // 練習会モードではスタート設定（Step 2）を行わないため、レーン配置は要求しない
     const practice = state.globalSettings.practiceMode;
+    const lanesReady = () => allCoursesAssigned() && findDuplicateNames(state.startAreas).length === 0;
+    // 取得が終わるとリストを作り直すことになるので、終わるかやめるまで Step 4 へ進めない
+    const fetching = state.rankingFetchStatus === 'loading';
 
     switch (step) {
       case 'menu':
@@ -378,11 +394,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
         return !practice && state.courses.length > 0;
       case 'step3':
         // All courses must be assigned to lanes
-        return practice ? state.courses.length > 0 : allCoursesAssigned();
+        return practice ? state.courses.length > 0 : lanesReady();
       case 'step4':
-        return practice ? state.courses.length > 0 : allCoursesAssigned();
+        return !fetching && (practice ? state.courses.length > 0 : lanesReady());
       case 'done':
-        return state.startList.length > 0;
+        return !fetching && state.startList.length > 0;
       default:
         return false;
     }

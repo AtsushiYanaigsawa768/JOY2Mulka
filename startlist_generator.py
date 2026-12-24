@@ -196,6 +196,7 @@ def shuffle_avoiding_consecutive_affiliations(
     # The entry order itself is never a candidate: the start order must be drawn by lot
     best_result = entries.copy()
     best_conflicts = float('inf')
+    unavoidable = min_consecutive_conflicts(entries)
 
     for attempt in range(max_attempts):
         # Shuffle entries
@@ -210,7 +211,7 @@ def shuffle_avoiding_consecutive_affiliations(
             best_result = result
             best_conflicts = conflicts
 
-        if conflicts == 0:
+        if conflicts <= unavoidable:
             break
 
     if best_conflicts > 0:
@@ -218,6 +219,15 @@ def shuffle_avoiding_consecutive_affiliations(
               f"{best_conflicts} か所残りました。")
 
     return best_result
+
+
+def min_consecutive_conflicts(entries: List[Dict[str, Any]]) -> int:
+    """Same-affiliation pairs that remain in any order: the largest affiliation decides."""
+    counts = defaultdict(int)
+    for entry in entries:
+        for aff in set(split_affiliations_for_check(entry)):
+            counts[aff] += 1
+    return max(0, 2 * max(counts.values(), default=0) - len(entries) - 1)
 
 
 def greedy_order_by_affiliation(entries: List[Dict[str, Any]]) -> List[Dict[str, Any]]:

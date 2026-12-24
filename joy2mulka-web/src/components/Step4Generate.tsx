@@ -58,9 +58,12 @@ export default function Step4Generate() {
             state.globalSettings.personPositionConstraints,
             state.globalSettings.proximityGroups || []
           );
-      if (startList.length !== state.entries.length) {
+      // 人数だけを比べると、同じ数の人が重なって抜けたときに気づけない
+      const people = new Set(startList.map((e) => e.entryId)).size;
+      if (people !== state.entries.length || startList.length !== people) {
+        const count = people !== state.entries.length ? people : startList.length;
         throw new Error(
-          `エントリーは ${state.entries.length} 人ですが、スタートリストは ${startList.length} 人になりました。Step 1 のクラスの分け方と、Step 2 の配置を確かめてください`
+          `エントリーは ${state.entries.length} 人ですが、スタートリストは ${count} 人になりました。Step 1 のクラスの分け方と、Step 2 の配置を確かめてください`
         );
       }
       setProgress(80);

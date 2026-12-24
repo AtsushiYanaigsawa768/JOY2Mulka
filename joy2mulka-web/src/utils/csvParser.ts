@@ -224,6 +224,48 @@ function tryEncodingJapanese(uint8: Uint8Array, from: Encoding.Encoding): string
   }
 }
 
+async function readBytes(file: File): Promise<Uint8Array> {
+  try {
+    return new Uint8Array(await file.arrayBuffer());
+  } catch (error) {
+    throw new Error(`ファイルを読み込めませんでした。フォルダではなくファイルを選んでいるか確かめて、もう一度選んでください（${errorText(error)}）`);
+  }
+}
+
+export function errorText(error: unknown): string {
+  return error instanceof Error ? error.message : String(error);
+}
+
+/**
+ * CSV を行と列に分ける。" が閉じていないと、そのあとの行が 1 つの欄にまとまって消えるので、読み込まない
+ */
+export function parseCsvRows(text: string, skipEmptyLines = false): string[][] {
+  const { data, errors } = Papa.parse<string[]>(text, { header: false, skipEmptyLines });
+  const broken = errors.find((e) => e.type === 'Quotes');
+  if (broken) {
+    throw new Error(
+      `CSV を読み取れませんでした。${(broken.row ?? 0) + 1} 行目の " の数が合いません。" を直してから、もう一度選んでください（${broken.message}）`
+    );
+  }
+  return data;
+}
+
+/** Excel ファイルの最初のシートを、行と列に分ける */
+export async function readXlsxRows(file: File): Promise<string[][]> {
+  const XLSX = await import('xlsx');
+  const bytes = await readBytes(file);
+  try {
+    const workbook = XLSX.read(bytes, { type: 'array' });
+    const sheet = workbook.Sheets[workbook.SheetNames[0]];
+    const rows: unknown[][] = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '' });
+    return rows.map((row) => row.map((cell) => String(cell)));
+  } catch (error) {
+    throw new Error(
+      `Excel ファイルを読み込めませんでした。パスワードが付いていれば外し、.xlsx か .csv で保存し直してから、もう一度選んでください（${errorText(error)}）`
+    );
+  }
+}
+
 /**
  * Read a file as ArrayBuffer and decode with automatic encoding detection.
  *
@@ -239,8 +281,7 @@ function tryEncodingJapanese(uint8: Uint8Array, from: Encoding.Encoding): string
  * EUC-KR, Windows-125x, ISO-8859-x and other WHATWG-listed encodings.
  */
 export async function readFileWithEncodingDetection(file: File): Promise<string> {
-  const buffer = await file.arrayBuffer();
-  const uint8 = new Uint8Array(buffer);
+  const uint8 = await readBytes(file);
 
   // -------- 1. BOM-based detection (highest confidence) --------
 
@@ -336,22 +377,14 @@ export async function parseCSVFile(file: File): Promise<{
   header: string[];
   columnNames: string[];
 }> {
-  const text = await readFileWithEncodingDetection(file);
+  return splitJoyRows(parseCsvRows(await readFileWithEncodingDetection(file)));
+}
 
-  // Use PapaParse
-  const result = Papa.parse<string[]>(text, {
-    header: false,
-    skipEmptyLines: false,
-  });
-
-  if (result.errors.length > 0) {
-    // Try to continue anyway
-    console.warn('CSV parse warnings:', result.errors);
-  }
-
-  const data = result.data;
+function splitJoyRows(data: string[][]): { data: string[][]; header: string[]; columnNames: string[] } {
   if (data.length < 3) {
-    throw new Error('JOYのエントリーリストには、見出しの 2 行と、3 行目からのデータが必要です');
+    throw new Error(
+      'JOYのエントリーリストには、見出しの 2 行と、3 行目からのデータが必要です。JOYから出力したファイルを選んでください'
+    );
   }
 
   // First row is group headers, second row is column names
@@ -370,44 +403,7 @@ export async function parseXLSXFile(file: File): Promise<{
   header: string[];
   columnNames: string[];
 }> {
-  const XLSX = await import('xlsx');
-
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-
-    reader.onload = (e) => {
-      try {
-        const data = new Uint8Array(e.target?.result as ArrayBuffer);
-        const workbook = XLSX.read(data, { type: 'array' });
-
-        // Get first sheet
-        const sheetName = workbook.SheetNames[0];
-        const sheet = workbook.Sheets[sheetName];
-
-        // Convert to array of arrays
-        const rows: string[][] = XLSX.utils.sheet_to_json(sheet, {
-          header: 1,
-          defval: '',
-        });
-
-        if (rows.length < 3) {
-          reject(new Error('JOYのエントリーリストには、見出しの 2 行と、3 行目からのデータが必要です'));
-          return;
-        }
-
-        const header = rows[0].map((cell) => normalizeWhitespace(String(cell)));
-        const columnNames = rows[1].map((cell) => normalizeWhitespace(String(cell)));
-        const dataRows = rows.slice(2).map((row) => row.map((cell) => String(cell)));
-
-        resolve({ data: dataRows, header, columnNames });
-      } catch (error) {
-        reject(error);
-      }
-    };
-
-    reader.onerror = () => reject(new Error('ファイルを読み込めませんでした'));
-    reader.readAsArrayBuffer(file);
-  });
+  return splitJoyRows(await readXlsxRows(file));
 }
 
 /**

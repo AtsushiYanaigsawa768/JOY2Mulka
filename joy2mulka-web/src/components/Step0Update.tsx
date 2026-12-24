@@ -1,11 +1,11 @@
 import { useState, useCallback } from 'react';
 import { useApp } from '../context/AppContext';
-import { readFileWithEncodingDetection } from '../utils/csvParser';
+import { errorText, readFileWithEncodingDetection } from '../utils/csvParser';
 import {
   ImportedStartList,
   confirmProblems,
   findStartListProblems,
-  missingItemsText,
+  missingItemsTexts,
   outputNameFromFile,
   parseStartListCsv,
   parseStartListTex,
@@ -55,9 +55,10 @@ export default function Step0Update() {
 
       const outputFolder = outputNameFromFile(file.name);
       const competitionName = imported.competitionName || outputFolder;
-      if (competitionName) {
-        dispatch({ type: 'SET_GLOBAL_SETTINGS', payload: { outputFolder, competitionName } });
-      }
+      dispatch({
+        type: 'SET_GLOBAL_SETTINGS',
+        payload: { outputFolder, competitionName, ...(imported.language && { language: imported.language }) },
+      });
       setIsLoading(false);
     } catch (error) {
       dispatch({ type: 'SET_ERROR', payload: error instanceof Error ? error.message : 'ファイルを読み込めませんでした' });
@@ -109,7 +110,7 @@ export default function Step0Update() {
     } catch (error) {
       dispatch({
         type: 'SET_ERROR',
-        payload: error instanceof Error ? error.message : '出力ファイル生成に失敗しました',
+        payload: `出力するファイルを作れませんでした。読み込んだファイルを確かめて、もう一度【変換してダウンロード】を押してください（${errorText(error)}）`,
       });
     } finally {
       setIsLoading(false);
@@ -173,9 +174,9 @@ export default function Step0Update() {
           <p className="num mt-1 text-sm text-gray-700">
             {parsedData.fileName} ／ {parsedData.startList.length}名 ／ {parsedData.classes.length}クラス
           </p>
-          {parsedData.missingItems.length > 0 && (
-            <div className="notice-warn mt-4">{missingItemsText(parsedData.missingItems)}</div>
-          )}
+          {missingItemsTexts(parsedData).map((text) => (
+            <div key={text} className="notice-warn mt-4">{text}</div>
+          ))}
           {parsedData.problems.length > 0 && (
             <div className="notice-warn num mt-4">
               <p className="font-medium">直したほうがよいところが {parsedData.problems.length} 件あります。元のファイルを直して、読み込み直してください。</p>

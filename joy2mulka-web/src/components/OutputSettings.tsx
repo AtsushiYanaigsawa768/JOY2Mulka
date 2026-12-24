@@ -2,14 +2,14 @@ import { useApp } from '../context/AppContext';
 import { GlobalSettings, TexTemplate } from '../types';
 import { TEX_TEMPLATES } from '../utils/outputFormatter';
 
-/** 修正・更新の画面で使う、大会名とファイル名と体裁の欄 */
+/** 修正・更新の画面で使う、大会名とファイル名と言語と体裁の欄 */
 export default function OutputSettings() {
   const { state, dispatch } = useApp();
-  const { competitionName, outputFolder, texTemplate } = state.globalSettings;
+  const { competitionName, outputFolder, language, texTemplate } = state.globalSettings;
   const update = (payload: Partial<GlobalSettings>) => dispatch({ type: 'SET_GLOBAL_SETTINGS', payload });
 
   return (
-    <div className="grid grid-cols-3 gap-4">
+    <div className="grid grid-cols-[2fr_2fr_1fr_1fr] gap-4">
       <label>
         <span className="field-label">大会名（表題）</span>
         <input
@@ -29,6 +29,17 @@ export default function OutputSettings() {
           className="field w-full"
           placeholder="空なら大会名"
         />
+      </label>
+      <label>
+        <span className="field-label">言語</span>
+        <select
+          value={language}
+          onChange={(e) => update({ language: e.target.value as GlobalSettings['language'] })}
+          className="field w-full"
+        >
+          <option value="ja">日本語</option>
+          <option value="en">English</option>
+        </select>
       </label>
       <label>
         <span className="field-label">.tex と .docx の体裁</span>

@@ -3,12 +3,13 @@ import { useApp } from '../context/AppContext';
 import JSZip from 'jszip';
 import { StartListEntry } from '../types';
 import { generateOutputFiles } from '../utils/outputFormatter';
-import { readFileWithEncodingDetection } from '../utils/csvParser';
+import { errorText, parseCardNumber, readFileWithEncodingDetection } from '../utils/csvParser';
 import {
   competitionNameFromTex,
   confirmProblems,
   findStartListProblems,
-  missingItemsText,
+  languageFromTex,
+  missingItemsTexts,
   normalizeTime,
   outputNameFromFile,
   parseStartListCsv,
@@ -50,7 +51,7 @@ interface ParsedFile {
   fileName: string;
   hasStartNumber: boolean;
   hasStartTime: boolean;
-  missingItems: string[];
+  missingTexts: string[];
 }
 
 const EMPTY_OCCUPANT: Occupant = {
@@ -136,7 +137,8 @@ export default function Step0Edit() {
 
   const parseCsvText = useCallback(
     (csvContent: string, fileName: string) => {
-      const { startList, hasStartNumber, hasStartTime, missingItems } = parseStartListCsv(csvContent);
+      const imported = parseStartListCsv(csvContent);
+      const { startList, hasStartNumber, hasStartTime } = imported;
       const parsedSlots: Slot[] = startList.map((entry, i) => ({ ...entry, rowId: `row-${i}` }));
 
       // クラス内はスタート時刻順（＝枠の順）に並べておく
@@ -149,9 +151,10 @@ export default function Step0Edit() {
 
       const classes = [...new Set(parsedSlots.map((s) => s.className))].sort();
 
-      setParsed({ slots: parsedSlots, classes, fileName, hasStartNumber, hasStartTime, missingItems });
+      setParsed({ slots: parsedSlots, classes, fileName, hasStartNumber, hasStartTime, missingTexts: missingItemsTexts(imported) });
       setSlots(parsedSlots);
       setHistory([]);
+      lastField.current = null;
       setSelectedClass(classes[0] || null);
       setSwapAnchor(null);
       setShowProblems(false);
@@ -159,15 +162,13 @@ export default function Step0Edit() {
     []
   );
 
-  /** 大会名と出力フォルダ名を、読み込んだファイルから引き継ぐ */
+  /** 大会名と出力フォルダ名を、読み込んだファイルから引き継ぐ。ファイルになければ空にする */
   const keepNames = useCallback(
     (outputFolder: string, competitionName: string) => {
-      if (outputFolder || competitionName) {
-        dispatch({
-          type: 'SET_GLOBAL_SETTINGS',
-          payload: { outputFolder, competitionName: competitionName || outputFolder },
-        });
-      }
+      dispatch({
+        type: 'SET_GLOBAL_SETTINGS',
+        payload: { outputFolder, competitionName: competitionName || outputFolder },
+      });
     },
     [dispatch]
   );
@@ -212,13 +213,15 @@ export default function Step0Edit() {
         if (!csvContent) {
           dispatch({
             type: 'SET_ERROR',
-            payload: 'ZIPファイルに Startlist.csv が見つかりません',
+            payload: 'ZIPファイルに Startlist.csv が見つかりません。JOY2Mulka が作った .zip を選んでください',
           });
           return;
         }
         parseCsvText(csvContent, fileName);
         const tex = Object.values(zip.files).find((f) => f.name.endsWith('Public_Startlist.tex'));
-        keepNames(outputNameFromFile(file.name), tex ? competitionNameFromTex(await tex.async('string')) : '');
+        const texContent = tex ? await tex.async('string') : '';
+        keepNames(outputNameFromFile(file.name), competitionNameFromTex(texContent));
+        if (texContent) dispatch({ type: 'SET_GLOBAL_SETTINGS', payload: { language: languageFromTex(texContent) } });
       } catch (error) {
         dispatch({ type: 'SET_ERROR', payload: error instanceof Error ? error.message : 'ファイルを読み込めませんでした' });
       } finally {
@@ -496,20 +499,24 @@ export default function Step0Edit() {
 
     setIsLoading(true);
     try {
-      const startList: StartListEntry[] = slots.map((s) => ({
-        className: s.className,
-        startNumber: s.startNumber,
-        name1: s.name1,
-        name2: s.name2,
-        affiliation: s.affiliation || '-',
-        startTime: normalizeTime(s.startTime),
-        cardNumber: s.cardNumber,
-        cardNote: s.isRental || !s.cardNumber ? 'レンタル' : 'マイカード',
-        joaNumber: s.joaNumber,
-        isRental: s.isRental || !s.cardNumber,
-        lane: '',
-        startArea: '',
-      }));
+      const startList: StartListEntry[] = slots.map((s) => {
+        const cardNumber = parseCardNumber(s.cardNumber);
+        const isRental = s.isRental || !cardNumber;
+        return {
+          className: s.className,
+          startNumber: s.startNumber,
+          name1: s.name1,
+          name2: s.name2,
+          affiliation: s.affiliation || '-',
+          startTime: normalizeTime(s.startTime),
+          cardNumber,
+          cardNote: isRental ? 'レンタル' : 'マイカード',
+          joaNumber: s.joaNumber,
+          isRental,
+          lane: '',
+          startArea: '',
+        };
+      });
 
       dispatch({ type: 'SET_START_LIST', payload: startList });
       const outputFiles = await generateOutputFiles(startList, {
@@ -522,7 +529,7 @@ export default function Step0Edit() {
     } catch (error) {
       dispatch({
         type: 'SET_ERROR',
-        payload: error instanceof Error ? error.message : '出力ファイル生成に失敗しました',
+        payload: `出力するファイルを作れませんでした。内容を確かめて、もう一度【ダウンロード画面へ】を押してください（${errorText(error)}）`,
       });
     } finally {
       setIsLoading(false);
@@ -602,9 +609,9 @@ export default function Step0Edit() {
         </button>
       </div>
 
-      {parsed.missingItems.length > 0 && (
-        <div className="notice-warn mb-4">{missingItemsText(parsed.missingItems)}</div>
-      )}
+      {parsed.missingTexts.map((text) => (
+        <div key={text} className="notice-warn mb-4">{text}</div>
+      ))}
 
       <div className="mb-4">
         <OutputSettings />

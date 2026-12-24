@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import { useApp } from '../context/AppContext';
 import { StartArea, Lane, Course, Entry, PersonPositionConstraint } from '../types';
+import { findDuplicateNames, nextFreeName } from '../utils/laneGroups';
 import NumberField from './NumberField';
 
 function generateId(): string {
@@ -246,7 +247,7 @@ export default function Step2AreaLanes() {
   const addStartArea = () => {
     const newArea: StartArea = {
       id: generateId(),
-      name: `スタート${state.startAreas.length + 1}`,
+      name: nextFreeName('スタート', state.startAreas.map((a) => a.name)),
       lanes: [
         {
           id: generateId(),
@@ -292,7 +293,7 @@ export default function Step2AreaLanes() {
 
     const newLane: Lane = {
       id: generateId(),
-      name: `Lane ${area.lanes.length + 1}`,
+      name: nextFreeName('Lane ', area.lanes.map((l) => l.name)),
       startTime: defaultStartTime,
       startNumber: 0,
       interval: defaultInterval,
@@ -409,6 +410,7 @@ export default function Step2AreaLanes() {
 
   // Check if all courses are assigned
   const allAssigned = unassignedCourses.length === 0;
+  const duplicateNames = findDuplicateNames(state.startAreas);
 
   return (
     <div className="panel">
@@ -526,7 +528,12 @@ export default function Step2AreaLanes() {
           {!allAssigned && (
             <span className="text-sm text-gray-700">未配置のコースが {unassignedCourses.length} 件あります</span>
           )}
-          <button onClick={() => goToStep('step3')} disabled={!allAssigned} className="btn-primary">
+          {duplicateNames.map(({ kind, name }) => (
+            <span key={`${kind}${name}`} className="text-sm text-red-700">
+              同じ名前の{kind}（{name || '名前なし'}）があります。名前を変えてください。
+            </span>
+          ))}
+          <button onClick={() => goToStep('step3')} disabled={!allAssigned || duplicateNames.length > 0} className="btn-primary">
             次へ →
           </button>
         </div>
@@ -749,7 +756,7 @@ function LaneRow({
                 >
                   ◀
                 </button>
-                <span className="font-medium">{course.name}</span>
+                <span className="break-all font-medium">{course.name}</span>
                 <span className="num ml-1 text-gray-600">({courseEntryCounts.get(course.id) || 0})</span>
                 <button
                   onClick={() => onReorderCourse(course.id, 'right')}
@@ -797,8 +804,8 @@ function CourseChip({ course, count, startAreas, onSelectLane, onDragStart, onDr
         isDragging ? 'opacity-50' : 'hover:border-accent-400 hover:bg-accent-50'
       }`}
     >
-      <span className="font-medium">{course.name}</span>
-      <span className="num mr-auto text-xs text-gray-600">
+      <span className="min-w-0 break-all font-medium">{course.name}</span>
+      <span className="num mr-auto shrink-0 text-xs text-gray-600">
         {course.splitNumber ? '約' : ''}
         {count}名
       </span>
@@ -809,7 +816,7 @@ function CourseChip({ course, count, startAreas, onSelectLane, onDragStart, onDr
           const [areaId, laneId] = e.target.value.split('/');
           onSelectLane(areaId, laneId);
         }}
-        className="field field-sm w-[5.5rem] !py-0.5 !text-xs"
+        className="field field-sm w-[5.5rem] shrink-0 !py-0.5 !text-xs"
       >
         <option value="">レーン…</option>
         {startAreas.flatMap((area) =>

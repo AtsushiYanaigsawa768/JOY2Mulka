@@ -200,6 +200,7 @@ export default function DoneScreen() {
           .tex は LuaLaTeX でコンパイルします（例:{' '}
           <code className="rounded bg-gray-100 px-1 font-mono text-xs">lualatex Public_Startlist.tex</code>
           ）。ltjsarticle と luatexja-ruby が要ります。.docx は Word か LibreOffice で開けます。
+          中国語や韓国語の文字、絵文字は、.tex から作った PDF に出ないことがあります。そのときは .docx を使ってください。
         </p>
       </div>
 

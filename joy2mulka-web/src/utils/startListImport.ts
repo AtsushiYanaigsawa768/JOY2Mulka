@@ -1,6 +1,5 @@
-import Papa from 'papaparse';
-import { StartListEntry } from '../types';
-import { normalizeWhitespace, parseCardNumber, unguardFormula } from './csvParser';
+import { GlobalSettings, StartListEntry } from '../types';
+import { normalizeWhitespace, parseCardNumber, parseCsvRows, unguardFormula } from './csvParser';
 
 /** 読み込んだスタートリスト。列が無いファイル（練習会・ゼッケンなし）は出力でも列を出さない */
 export interface ImportedStartList {
@@ -11,6 +10,8 @@ export interface ImportedStartList {
   missingItems: string[];
   /** TeX の見出しに書かれていた大会名（なければ ''） */
   competitionName: string;
+  /** TeX の見出しの言語（CSV では分からないので null） */
+  language: GlobalSettings['language'] | null;
 }
 
 /** ダウンロードしたときのファイル名から、出力フォルダ名を取り出す（なければ ''） */
@@ -28,9 +29,24 @@ export function competitionNameFromTex(content: string): string {
   return m ? unescapeLatex(m[1]) : '';
 }
 
+/** Public_Startlist.tex / Role_Startlist.tex の見出しの言語 */
+export function languageFromTex(content: string): GlobalSettings['language'] {
+  return /^\\fancyhead\[R\]\{\\small (Official )?Startlist\}/m.test(content) ? 'en' : 'ja';
+}
+
 /** 読み込んだファイルにない項目の知らせ */
-export function missingItemsText(items: string[]): string {
-  return `このファイルには${items.join('と')}がないので、新しい Startlist.csv では空になります。前に作った Startlist.csv があれば、そちらを読み込んでください。`;
+export function missingItemsTexts({ missingItems, hasStartNumber, hasStartTime }: ImportedStartList): string[] {
+  const texts: string[] = [];
+  if (missingItems.length > 0) {
+    texts.push(
+      `このファイルには${missingItems.join('と')}がないので、新しい Startlist.csv では空になります。前に作った Startlist.csv があれば、そちらを読み込んでください。`
+    );
+  }
+  const columns = [...(hasStartNumber ? [] : ['スタートナンバー']), ...(hasStartTime ? [] : ['スタート時刻'])];
+  if (columns.length > 0) {
+    texts.push(`このファイルには${columns.join('と')}の列がないので、出力するファイルにもその列はありません。`);
+  }
+  return texts;
 }
 
 /** 出力する前に知らせる問題（番号の重複、読めない番号と時刻、氏名やクラスのない行） */
@@ -88,19 +104,20 @@ export function normalizeTime(time: string): string {
 
 /** Startlist.csv / Role_Startlist.csv を列名で読み取る（両者は列の並びが違う） */
 export function parseStartListCsv(content: string): ImportedStartList {
-  const result = Papa.parse<string[]>(content.replace(/^\uFEFF/, ''), {
-    header: false,
-    skipEmptyLines: true,
-  });
-  if (result.errors.length > 0) {
-    throw new Error(`CSVを読み取れませんでした: ${result.errors[0].message}`);
+  const rows = parseCsvRows(content.replace(/^\uFEFF/, ''), true);
+  if (rows.length < 2) {
+    throw new Error('CSVにデータがありません。1 行目の見出しと、2 行目からの選手が入った Startlist.csv を選んでください');
   }
-
-  const rows = result.data;
-  if (rows.length < 2) throw new Error('CSVにデータがありません');
 
   const header = rows[0].map((h) => h.normalize('NFKC').replace(/[\s"]/g, ''));
   const column = (...names: string[]) => header.findIndex((h) => names.includes(h));
+
+  // 役職別のリスト（救護・スタート・フィニッシュ用）は、列が足りないので元に戻せない
+  if (column('カード') >= 0 && column('ふりがな', '姓(かな)', '帰還') >= 0) {
+    throw new Error(
+      'これは役職別のリスト（救護用・スタート用・フィニッシュ用）です。足りない項目があるので読み込めません。同じ ZIP に入っている Startlist.csv を選んでください'
+    );
+  }
 
   const col = {
     className: column('クラス'),
@@ -143,6 +160,7 @@ export function parseStartListCsv(content: string): ImportedStartList {
   const missingItems: string[] = [];
   if (col.name2 < 0) missingItems.push('ふりがな');
   if (col.joaNumber < 0) missingItems.push('競技者登録番号');
+  if (col.cardNumber < 0) missingItems.push('カード番号');
 
   return {
     startList,
@@ -150,6 +168,7 @@ export function parseStartListCsv(content: string): ImportedStartList {
     hasStartTime: col.startTime >= 0,
     missingItems,
     competitionName: '',
+    language: null,
   };
 }
 
@@ -203,7 +222,7 @@ export function parseStartListTex(content: string): ImportedStartList {
   }
 
   if (startList.length === 0) {
-    throw new Error('TeXファイルから出走者を読み取れませんでした（ゼッケン番号と時刻のある表が必要です）');
+    throw new Error('TeXファイルから出走者を読み取れませんでした（ゼッケン番号と時刻のある表が必要です）。Public_Startlist.tex か Role_Startlist.tex を選んでください');
   }
   return {
     startList,
@@ -215,5 +234,6 @@ export function parseStartListTex(content: string): ImportedStartList {
       ...(startList.some((e) => e.isRental) ? ['レンタルカードの番号'] : []),
     ],
     competitionName: competitionNameFromTex(content),
+    language: languageFromTex(content),
   };
 }

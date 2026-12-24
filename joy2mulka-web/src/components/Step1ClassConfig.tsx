@@ -29,7 +29,7 @@ export default function Step1ClassConfig() {
         // Split the class
         for (let i = 1; i <= cls.splitCount; i++) {
           courses.push({
-            id: `${cls.name}-${i}`,
+            id: `split:${i}:${cls.name}`,
             name: `${cls.name}${i}`,
             originalClass: cls.name,
             splitNumber: i,
@@ -40,7 +40,7 @@ export default function Step1ClassConfig() {
       } else {
         // No split
         courses.push({
-          id: cls.name,
+          id: `class:${cls.name}`,
           name: cls.name,
           originalClass: cls.name,
           entries: classEntries,

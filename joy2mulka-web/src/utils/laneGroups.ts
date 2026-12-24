@@ -1,4 +1,4 @@
-import { StartListEntry } from '../types';
+import { StartArea, StartListEntry } from '../types';
 
 /**
  * スタートリストをレーンごとに分け、見出しの順に並べる。
@@ -14,4 +14,24 @@ export function groupByLane(startList: StartListEntry[]): [string, StartListEntr
     groups.get(label)!.push(entry);
   }
   return [...groups].sort(([a], [b]) => a.localeCompare(b, 'ja', { numeric: true }));
+}
+
+/** 名前が同じスタートエリアと、同じエリアの中で名前が同じレーン（リストの見出しで見分けられない） */
+export function findDuplicateNames(startAreas: StartArea[]): { kind: 'スタートエリア' | 'レーン'; name: string }[] {
+  const repeated = (names: string[]) => [
+    ...new Set(names.map((n) => n.trim()).filter((n, i, all) => all.indexOf(n) !== i)),
+  ];
+  return [
+    ...repeated(startAreas.map((a) => a.name)).map((name) => ({ kind: 'スタートエリア' as const, name })),
+    ...startAreas.flatMap((a) =>
+      repeated(a.lanes.map((l) => l.name)).map((name) => ({ kind: 'レーン' as const, name }))
+    ),
+  ];
+}
+
+/** 「Lane 3」のように番号を付けた、まだ使っていない名前 */
+export function nextFreeName(prefix: string, names: string[]): string {
+  let n = names.length + 1;
+  while (names.includes(`${prefix}${n}`)) n++;
+  return `${prefix}${n}`;
 }

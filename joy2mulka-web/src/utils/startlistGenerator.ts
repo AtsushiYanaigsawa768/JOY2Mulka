@@ -100,11 +100,17 @@ export function splitClassByRanking(
   return groups;
 }
 
+/** getAffiliationsForCheck の結果。並べ替えのたびに何度も使うので覚えておく */
+const affiliationsForCheck = new WeakMap<Entry, string[]>();
+
 /**
  * Get affiliations for checking consecutive runners
  * Matches Python: split_affiliations_for_check
  */
 function getAffiliationsForCheck(entry: Entry): string[] {
+  const known = affiliationsForCheck.get(entry);
+  if (known) return known;
+
   let affiliations = entry.affiliations;
   if (!affiliations || affiliations.length === 0) {
     const aff = entry.affiliation;
@@ -114,9 +120,11 @@ function getAffiliationsForCheck(entry: Entry): string[] {
   }
 
   // Remove numeric suffixes and normalize
-  return affiliations.map((aff) =>
+  const result = affiliations.map((aff) =>
     aff.replace(/\d+$/, '').trim().toLowerCase()
   ).filter(Boolean);
+  affiliationsForCheck.set(entry, result);
+  return result;
 }
 
 /**
@@ -124,19 +132,8 @@ function getAffiliationsForCheck(entry: Entry): string[] {
  * Matches Python: has_affiliation_overlap
  */
 function hasAffiliationOverlap(entry1: Entry, entry2: Entry): boolean {
-  const affs1 = new Set(getAffiliationsForCheck(entry1));
-  const affs2 = new Set(getAffiliationsForCheck(entry2));
-
-  if (affs1.size === 0 || affs2.size === 0) {
-    return false;
-  }
-
-  for (const aff of affs1) {
-    if (affs2.has(aff)) {
-      return true;
-    }
-  }
-  return false;
+  const affs2 = getAffiliationsForCheck(entry2);
+  return getAffiliationsForCheck(entry1).some((aff) => affs2.includes(aff));
 }
 
 /**
@@ -151,6 +148,19 @@ function countConsecutiveConflicts(entries: Entry[]): number {
     }
   }
   return conflicts;
+}
+
+/**
+ * どう並べても残る連続の数。いちばん多い所属の人数だけで決まる
+ */
+function minConsecutiveConflicts(entries: Entry[]): number {
+  const counts = new Map<string, number>();
+  for (const entry of entries) {
+    for (const aff of new Set(getAffiliationsForCheck(entry))) {
+      counts.set(aff, (counts.get(aff) ?? 0) + 1);
+    }
+  }
+  return Math.max(0, 2 * Math.max(0, ...counts.values()) - entries.length - 1);
 }
 
 /**
@@ -205,6 +215,7 @@ export function shuffleAvoidingConsecutiveAffiliations(
   // The entry order itself is never a candidate: the start order must be drawn by lot
   let bestResult = entries;
   let bestConflicts = Infinity;
+  const unavoidable = minConsecutiveConflicts(entries);
 
   for (let attempt = 0; attempt < Math.max(1, maxAttempts); attempt++) {
     // Shuffle entries
@@ -219,7 +230,7 @@ export function shuffleAvoidingConsecutiveAffiliations(
       bestConflicts = conflicts;
     }
 
-    if (conflicts === 0) {
+    if (conflicts <= unavoidable) {
       break;
     }
   }
@@ -561,6 +572,7 @@ export function generateStartListForLane(
         isRental: entry.isRental || !entry.cardNumber,
         lane: lane.name,
         startArea: startArea.name,
+        entryId: entry.id,
       });
     }
 
@@ -744,6 +756,7 @@ export function generatePracticeStartList(
         isRental: entry.isRental || !entry.cardNumber,
         lane: '',
         startArea: '',
+        entryId: entry.id,
       });
     }
   }

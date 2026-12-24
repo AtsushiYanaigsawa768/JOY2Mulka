@@ -75,6 +75,8 @@ export interface StartListEntry {
   isRental: boolean;
   lane: string;
   startArea: string;
+  /** もとの Entry の id（読み込んだスタートリストにはない） */
+  entryId?: string;
 }
 
 export interface Conflict {
@@ -213,6 +215,10 @@ export interface AppState {
   error: string | null;
   rankings: Map<string, Map<string, number>>; // className -> (normalizedName -> rank)
   rankingFetchStatus: 'idle' | 'loading' | 'success' | 'error';
+  /** 結果を待っている取得の番号。これと違う番号の結果は使わない */
+  rankingFetchId: number | null;
+  /** 取得できなかった理由（ランキングのサイトや通信のエラー） */
+  rankingFetchError: string;
 }
 
 export type AppAction =
@@ -242,6 +248,8 @@ export type AppAction =
   | { type: 'SET_START_AREAS'; payload: StartArea[] }
   | { type: 'SET_OUTPUT_FILES'; payload: OutputFiles }
   | { type: 'SET_ERROR'; payload: string | null }
-  | { type: 'SET_RANKINGS'; payload: { raceType: RaceType; rankings: Map<string, Map<string, number>> } }
-  | { type: 'SET_RANKING_FETCH_STATUS'; payload: 'idle' | 'loading' | 'success' | 'error' }
+  | { type: 'START_RANKING_FETCH'; payload: number }
+  | { type: 'SET_RANKINGS'; payload: { fetchId: number; rankings: Map<string, Map<string, number>> } }
+  | { type: 'FAIL_RANKING_FETCH'; payload: { fetchId: number; reason: string } }
+  | { type: 'CANCEL_RANKING_FETCH' }
   | { type: 'RESET' };

@@ -13,6 +13,9 @@ import { TEX_TEMPLATES } from '../utils/outputFormatter';
 import NumberField from './NumberField';
 import { Entry, TexTemplate, PersonPositionConstraint, ProximityGroupConstraint } from '../types';
 
+/** 取得のたびに増やす番号。あとから届いた古い取得の結果を見分ける */
+let lastFetchId = 0;
+
 export default function Step3Constraints() {
   const { state, dispatch, goToStep } = useApp();
 
@@ -188,8 +191,6 @@ export default function Step3Constraints() {
     });
   };
 
-  // Count how many classes have ranking events enabled
-  const rankingEnabledCount = Object.values(state.constraints.useRankingForSplit).filter(Boolean).length;
   const splitClassCount = state.classes.filter((c) => c.shouldSplit).length;
 
   // Get classes that need rankings and their base classes
@@ -199,6 +200,7 @@ export default function Step3Constraints() {
     );
     return classes;
   }, [state.classes, state.constraints.useRankingForSplit]);
+  const rankingEnabledCount = classesNeedingRankings.length;
 
   const baseClassesForFetch = useMemo(() => {
     const baseClasses = new Set<string>();
@@ -256,7 +258,8 @@ export default function Step3Constraints() {
       return;
     }
 
-    dispatch({ type: 'SET_RANKING_FETCH_STATUS', payload: 'loading' });
+    const fetchId = ++lastFetchId;
+    dispatch({ type: 'START_RANKING_FETCH', payload: fetchId });
 
     try {
       // Pass race type to fetch the correct rankings (forest or sprint)
@@ -265,13 +268,12 @@ export default function Step3Constraints() {
         1000,
         state.constraints.raceType
       );
-      dispatch({ type: 'SET_RANKINGS', payload: { raceType: state.constraints.raceType, rankings } });
+      dispatch({ type: 'SET_RANKINGS', payload: { fetchId, rankings } });
     } catch (err) {
       console.error('Error fetching rankings:', err);
-      dispatch({ type: 'SET_RANKING_FETCH_STATUS', payload: 'error' });
       dispatch({
-        type: 'SET_ERROR',
-        payload: err instanceof Error ? err.message : 'ランキング取得に失敗しました',
+        type: 'FAIL_RANKING_FETCH',
+        payload: { fetchId, reason: err instanceof Error ? err.message : String(err) },
       });
     }
   }, [baseClassesForFetch, state.constraints.raceType, dispatch]);
@@ -490,11 +492,11 @@ export default function Step3Constraints() {
 
                 {state.rankingFetchStatus === 'error' && (
                   <div className="notice-error">
-                    ランキング取得に失敗しました
+                    ランキングを取得できませんでした。インターネットの接続を確かめて、もう一度【ランキングを取得】を押してください（{state.rankingFetchError}）。
                   </div>
                 )}
 
-                {rankingNotices.map((text) => (
+                {state.rankingFetchStatus !== 'loading' && rankingNotices.map((text) => (
                   <div key={text} className="notice-warn num mt-2">{text}</div>
                 ))}
 
@@ -1029,9 +1031,23 @@ export default function Step3Constraints() {
         >
           ← 戻る
         </button>
-        <button onClick={() => goToStep('step4')} className="btn-primary">
-          次へ →
-        </button>
+        <div className="flex items-center gap-3">
+          {state.rankingFetchStatus === 'loading' && (
+            <>
+              <span className="text-sm text-gray-700">ランキングを取得しています。終わるまでお待ちください。</span>
+              <button onClick={() => dispatch({ type: 'CANCEL_RANKING_FETCH' })} className="btn-secondary">
+                取得をやめる
+              </button>
+            </>
+          )}
+          <button
+            onClick={() => goToStep('step4')}
+            disabled={state.rankingFetchStatus === 'loading'}
+            className="btn-primary"
+          >
+            次へ →
+          </button>
+        </div>
       </div>
     </div>
   );

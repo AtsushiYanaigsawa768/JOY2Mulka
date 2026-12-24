@@ -3,6 +3,8 @@ import { useApp } from '../context/AppContext';
 import {
   parseCSVFile,
   parseXLSXFile,
+  parseCsvRows,
+  readXlsxRows,
   readFileWithEncodingDetection,
   detectColumnMapping,
   fillDittoClass,
@@ -19,29 +21,12 @@ async function parseSimpleFile(file: File): Promise<{
   data: string[][];
   columnNames: string[];
 }> {
-  let rows: string[][];
-
-  if (/\.xlsx?$/i.test(file.name)) {
-    const XLSX = await import('xlsx');
-    const buffer = await file.arrayBuffer();
-    const data = new Uint8Array(buffer);
-    const workbook = XLSX.read(data, { type: 'array' });
-    const sheetName = workbook.SheetNames[0];
-    const sheet = workbook.Sheets[sheetName];
-    rows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '' });
-    rows = rows.map((row: unknown[]) => row.map((cell) => String(cell)));
-  } else {
-    const Papa = await import('papaparse');
-    const text = await readFileWithEncodingDetection(file);
-    const result = Papa.default.parse<string[]>(text, {
-      header: false,
-      skipEmptyLines: false,
-    });
-    rows = result.data;
-  }
+  const rows = /\.xlsx?$/i.test(file.name)
+    ? await readXlsxRows(file)
+    : parseCsvRows(await readFileWithEncodingDetection(file));
 
   if (rows.length < 2) {
-    throw new Error('ファイルに、1 行目の見出しと、2 行目からのデータが必要です');
+    throw new Error('ファイルに、1 行目の見出しと、2 行目からのデータが必要です。ファイルの中身を確かめて、もう一度選んでください');
   }
 
   const columnNames = rows[0].map((cell) => String(cell).trim());
