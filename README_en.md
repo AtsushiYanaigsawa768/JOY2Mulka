@@ -31,7 +31,8 @@ JOY2Mulka is a tool designed to streamline orienteering competition management. 
 | **Early / Late** | Places a runner or a whole club in the first 20 % (early) or the last 20 % (late) of the class |
 | **Near** | Places chosen runners at close start times, never directly after each other, with a set number of minutes between them (less in small classes) |
 | **Bib Numbers** | First number of the lane plus the position in the lane; a lane with 100 or more runners gets 5 digits |
-| **Role Start Lists** | Seven lists for first aid, start and finish, each in its own order, as `.csv` and `.tex` |
+| **Role Start Lists** | Seven lists for first aid, start and finish, each in its own order, as `.csv` and `.tex` (six in practice mode) |
+| **Draw Record** | Keeps the random seed and the settings in `Draw_Record.txt`. It can contain names of runners who asked for an early, late or near start, so do not publish it |
 | **Bilingual LaTeX** | Switch between English and Japanese |
 | **Furigana Support** | Name readings for announcements |
 

@@ -156,6 +156,8 @@
 <li>何人も続くなら、【コース設定変更】で、フィニッシュの番号が実物と同じか見ます。</li>
 <li data-card="si siac"><span class="tag">SI・SIAC</span> SI と SIAC は、番号ではなく <code>F</code> が入っているか見ます。</li>
 <li>番号が合っていれば、フィニッシュの機材の故障です。予備に替えてもらいます。</li>
+<li data-card="si siac"><span class="tag">SI・SIAC</span> 渡す前に、計センが予備の役割を見て、時計を合わせ、SI カードを差し込んで起こします（<a href="day.html#s24">当日 24</a>）。</li>
+<li data-card="emit"><span class="tag">Eカード</span> 予備の番号が違うなら、【コース設定変更】でフィニッシュの番号も直します（<a href="day.html#s29">当日 29</a>）。前の番号で読んだ人の判定が変わらないか、必ず見ます <span class="ask">要確認</span>。</li>
 </ol>
 <p class="tell"><b>知らせる相手：</b>フィニッシュの係と競技責任者。フィニッシュの係には、予備の計時を続けるように頼みます。</p>
 </div>
@@ -243,7 +245,7 @@
 </div>
 <div class="fault" data-card="si siac"><h3><span class="tag">SI・SIAC</span> あるコントロールより前の記録が、全部消えている</h3>
 <ol>
-<li data-card="si siac"><span class="tag">SI・SIAC</span> そのコントロールのステーションが、クリアの設定になっています。すぐ正しいものに替えてもらいます。</li>
+<li data-card="si siac"><span class="tag">SI・SIAC</span> そのコントロールのステーションが、クリアの設定になっています。すぐ正しいものに替えてもらいます。渡す前に、計センが予備の役割を見て、時計を合わせ、SI カードを差し込んで起こします（<a href="day.html#s24">当日 24</a>）。</li>
 <li data-card="si siac"><span class="tag">SI・SIAC</span> 外したステーションは、記録を消さずに計センに持ってきてもらいます。</li>
 <li data-card="si siac"><span class="tag">SI・SIAC</span> それまでに通った人の扱いを、競技責任者に決めてもらいます。</li>
 </ol>
@@ -252,7 +254,7 @@
 <div class="fault" data-card="si siac"><h3><span class="tag">SI・SIAC</span> ステーションの反応が遅い、反応しない</h3>
 <ol>
 <li data-card="si siac"><span class="tag">SI・SIAC</span> 眠っている（スタンバイ）か、電池が切れています。差し込みでパンチして起こします。</li>
-<li data-card="si siac"><span class="tag">SI・SIAC</span> 起きなければ、同じ番号に設定した予備に替えてもらいます。</li>
+<li data-card="si siac"><span class="tag">SI・SIAC</span> 起きなければ、同じ番号に設定した予備に替えてもらいます。渡す前に、計センが予備の役割を見て、時計を合わせ、SI カードを差し込んで起こします（<a href="day.html#s24">当日 24</a>）。</li>
 <li data-card="si siac"><span class="tag">SI・SIAC</span> 替えるまで、ピンパンチを地図に押してもらいます。</li>
 </ol>
 <p class="tell"><b>知らせる相手：</b>コース設計者。</p>
@@ -345,10 +347,12 @@
 <li>直らなければ、<a href="templates.html">ひな形</a>を新しくダウンロードし、中身だけを貼り付けます。</li>
 </ol>
 </div>
-<div class="fault" data-q="カード番号 消えた"><h3>CSV を入れ直したら、割り当てたカード番号が消えた</h3>
+<div class="fault" data-q="カード番号 消えた"><h3>カード番号が消えた</h3>
+<p>カード番号の入っていない CSV を入れると、Mulka2 で割り当てた番号が消えます。</p>
 <ol>
 <li>当日、メインウインドウで操作を始める前なら、入れ直す前にコピーしたイベントフォルダを使います。どちらのイベントを使うかを、全員に伝えます。</li>
-<li>コピーが無ければ、レンタルカードリストを見て、番号を CSV に書き、イベントマネージャに入れ直します。Mulka2 が作る「Old」フォルダには、消えた番号は残っていません（<a href="prepare.html#reload">準備 3</a>）。</li>
+<li>操作を始める前で、コピーが無ければ、レンタルカードリストを見て、番号を CSV に書き、イベントマネージャに入れ直します。Mulka2 が作る「Old」フォルダには、消えた番号は残っていません（<a href="prepare.html#reload">準備 3</a>）。</li>
+<li>操作を始めたあとなら、コピーには戻さないでください。【スタートリスト追加/差しかえ】で、いまのリストを出します。消えた人の行だけを残し、レンタルカードリストを見て番号を書き、読み込みます（<a href="day.html#replace">当日 27</a>）。1〜2 人なら、<span data-kind="kojin prac"><span class="tag">個人戦・練習会</span> 【カード番号変更】で直します。</span><span data-kind="relay"><span class="tag">リレー</span> 同じ方法で直します。</span></li>
 </ol>
 </div>
 <div class="fault"><h3>「データエラー：スタートナンバーが指定されていません」と出る</h3>
@@ -406,9 +410,11 @@
 <h2>閉鎖の前後と、公開</h2>
 <div class="fault"><h3>未帰還者が減らない</h3>
 <ol>
-<li>スタートの担当者に、出走チェックのリストを持ってきてもらい、欠席を入れます。使わなかった当日申込の空き行も欠席にします。</li>
+<li>スタートの担当者に、出走チェックのリストを持ってきてもらいます。</li>
+<li>出ていないとスタートの担当者に確かめた人だけを、欠席にします。確かめられない人は、欠席にしないでください（<a href="day.html#s36">当日 36</a>）。</li>
+<li>使わなかった当日申込の空き行も、欠席にします。</li>
 <li>救護に、途中で帰った人を聞きます。</li>
-<li>同じクラブの人に、戻っていないか聞きます。</li>
+<li>同じクラブの人に、戻っていないか聞きます。戻っていれば、本人にカードを持ってきてもらいます。</li>
 <li>カードだけが届いた人は、読むとリストから消えています。紙に書いた氏名を見て、まだ誰も本人を見ていない人を加えます。</li>
 <li>まだ残る人は、まだ山にいるとみて、氏名、クラス、スタート時刻を渡します。</li>
 </ol>

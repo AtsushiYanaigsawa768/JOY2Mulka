@@ -237,17 +237,18 @@
 <section class="step" id="s8">
 <h2><span class="no">8</span>ステーション、ユニットを設定する</h2>
 <p class="when">前の週</p>
-<p>計センが、コントロール、スタート、フィニッシュに置く機材を、全部点検します。番号や役割が違えば、ここで直します。<span data-card="si siac"><span class="tag">SI・SIAC</span> ステーションの時計も、ここで合わせます。</span></p>
+<p>計センが、コントロール、スタート、フィニッシュに置く機材と予備を、全部点検します。番号や役割が違えば、ここで直します。<span data-card="si siac"><span class="tag">SI・SIAC</span> ステーションの時計も、ここで合わせます。</span></p>
 <p data-card="si siac"><span class="tag">SI・SIAC</span> SI のステーションは、PC に入れた SI Config+ で、番号や役割を設定します。</p>
 <h3 data-card="si siac"><span class="tag">SI・SIAC</span> 差し込みで使うステーション</h3>
 <ol>
 <li data-card="si siac"><span class="tag">SI・SIAC</span> 読み取り機（メインステーション）を PC の USB につなぎ、SI Config+ を起動します。左上の「デバイス」に出た読み取り機を選びます。</li>
 <li data-card="si siac"><span class="tag">SI・SIAC</span> 左の【ダイレクト】と書いたボタンを押して、【リモート】に切り替えます。【ダイレクト】のままだと、読み取り機そのものの設定が出ます。</li>
 <li data-card="si siac"><span class="tag">SI・SIAC</span> 設定するステーションに Service/OFF カードを差し込んで動かし、連結棒で読み取り機に重ねます。</li>
-<li data-card="si siac"><span class="tag">SI・SIAC</span> 借りた機材は、設定を変える前に【デフォルト値を登録】を押します。返すときに【デフォルト値に戻す】で戻せます。このボタンが無い機材は、いまの設定を紙に書いておきます。</li>
 <li data-card="si siac"><span class="tag">SI・SIAC</span> PC の時計を時報（117）に合わせてから、上の【時刻】を開きます。【時刻を確認】でずれを見て、【時刻をセット】で合わせます。</li>
-<li data-card="si siac"><span class="tag">SI・SIAC</span> 上の【設定】を開きます。コード番号（コントロールの番号）、動作モード（クリア、チェック、スタート、コントロール、フィニッシュ）、動作時間、電池を確かめ、違えば直します。電池は 3.28 V 以上、残り 50 % 以上が目安です。</li>
 <li data-card="si siac"><span class="tag">SI・SIAC</span> 前の大会の記録を【バックアップ消去】で消します。</li>
+<li data-card="si siac"><span class="tag">SI・SIAC</span> 上の【設定】を開きます。2 台目からは【読み取り】を押し、いま載せているステーションの内容に変わったか見ます。</li>
+<li data-card="si siac"><span class="tag">SI・SIAC</span> 借りた機材は、何も変えないうちに【デフォルト値を登録】を押します。画面に出ている内容が登録されます。返すときに【デフォルト値に戻す】で戻せます。このボタンが無い機材は、いまの設定を紙に書いておきます。</li>
+<li data-card="si siac"><span class="tag">SI・SIAC</span> コード番号（コントロールの番号）、動作モード（クリア、チェック、スタート、コントロール、フィニッシュ）、動作時間、電池を確かめ、違えば直します。電池は 3.28 V 以上、残り 50 % 以上が目安です。</li>
 <li data-card="si siac"><span class="tag">SI・SIAC</span> 【電源オフ】にチェックを入れて【適用】を押します。液晶の表示が消えたら、次のステーションに移ります。</li>
 <li data-card="si siac"><span class="tag">SI・SIAC</span> 全部終わったら、何台かに SI カードでパンチし、番号と役割が液晶に正しく出るか確かめます。見たあとは、Service/OFF カードで眠らせます。スタートのステーションは、Service/OFF カードで 2 回パンチします。</li>
 </ol>
@@ -345,7 +346,7 @@
 <li>同じ所属の人が続いていないか見ます。続いていたら、設定を変えて作り直します。</li>
 <li>早い時刻、遅い時刻の希望は、有利不利が出ない範囲で受けます。受けるかは競技責任者が決めます。</li>
 <li data-rank="rank kon"><span class="tag">ランキング対象・公認</span> 抽選の方法と結果を、競技責任者に確かめてもらいます。公認大会では、スタート順にイベントアドバイザーの承認も要ります（<a href="https://www.orienteering.or.jp/archive/rule/rule_competition_20261205.pdf">競技規則 9.2</a>）。</li>
-<li>使った「乱数シード」（抽選に使う数字）を紙に書いて残します。作業を始めるたびに、違う数字が入ります。同じデータ、同じ設定、同じ数字なら、同じ結果を作り直せます。</li>
+<li>抽選の記録を残します。JOY2Mulka では、ZIP の中の <code>Draw_Record.txt</code> に、乱数シード（抽選に使う数字）と設定が書いてあります。同じ版のソフト、同じデータ、同じ設定、同じ数字なら、同じ結果を作り直せます。頼まれた人の氏名が入ることがあるので、計センと競技責任者だけで見ます。</li>
 </ol>
 </section>
 <section class="step" id="s13" data-kind="kojin prac">
@@ -368,7 +369,7 @@
 <thead><tr><th scope="col">渡す相手</th><th scope="col">JOY2Mulka が作るファイル</th><th scope="col">部数の目安</th><th scope="col"></th></tr></thead>
 <tbody>
 <tr><td data-l="渡す相手">救護</td><td data-l="JOY2Mulka が作るファイル"><code>Rescue_ByBib</code>（ゼッケン番号順）、<code>Rescue_ByKana</code>（ふりがな順）、<code>Rescue_ByCard</code>（カード番号順）</td><td data-l="部数の目安">本部に 1、見回る人に 1 ずつ</td><td data-l=""></td></tr>
-<tr><td data-l="渡す相手">スタート</td><td data-l="JOY2Mulka が作るファイル"><code>Start_ByLaneTime</code>（レーン別・時刻順）、<code>Start_ByBib</code>（ゼッケン番号順）</td><td data-l="部数の目安">レーンの数の 2 倍</td><td data-l=""></td></tr>
+<tr><td data-l="渡す相手">スタート</td><td data-l="JOY2Mulka が作るファイル"><code>Start_ByLaneTime</code>（レーン別・時刻順。練習会モードでは出ません）、<code>Start_ByBib</code>（ゼッケン番号順）</td><td data-l="部数の目安">レーンの数の 2 倍</td><td data-l=""></td></tr>
 <tr><td data-l="渡す相手">フィニッシュ</td><td data-l="JOY2Mulka が作るファイル"><code>Finish_ByBib</code>（ゼッケン番号順、帰還の欄付き）、<code>Finish_ByStartTime</code>（スタート時刻順）</td><td data-l="部数の目安">フィニッシュに 2、計センに 1</td><td data-l=""></td></tr>
 <tr><td data-l="渡す相手">参加者</td><td data-l="JOY2Mulka が作るファイル"><code>Public_Startlist</code>（公開用）</td><td data-l="部数の目安">掲示する枚数</td><td data-l=""></td></tr>
 </tbody></table></div>

@@ -164,7 +164,7 @@ cp ../tmp/main.pdf ../tmp/practice.pdf ../tmp/minimal.pdf ..
 
 **`normal/` と `relay/` の CSV は UTF-8（BOM 付き）・CRLF。**
 イベントマネージャに入れる CSV はこの形式にします（本文では Step 5 の `Key` ボックス）。
-当日にメインウインドウの【スタートリスト追加/差しかえ】で読み込む CSV だけは Shift_JIS にします（Step 27）。詳しくは `sample/README.md` にあります。
+当日にメインウインドウの【スタートリスト追加/差しかえ】で読み込む CSV だけは Shift_JIS にします。Mulka2 から出したリストの、変える人の行だけを読み込みます（Step 27）。詳しくは `sample/README.md` にあります。
 
 ## ソフトウェアの入手先
 
