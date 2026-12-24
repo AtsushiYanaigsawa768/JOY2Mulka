@@ -62,29 +62,97 @@
 </section>
 <section class="step" id="s23">
 <h2><span class="no">23</span>PC どうしをつなぐ</h2>
-<p class="when">開場の前。PC が 1 台なら要りません</p>
+<p class="when">開場の前。PC が 1 台で、クラウドも使わないなら要りません</p>
 <div class="tbl"><table class="stack">
 <thead><tr><th scope="col">つなぎ方</th><th scope="col">使うとき</th><th scope="col">要るもの</th><th scope="col"></th></tr></thead>
 <tbody>
-<tr><td data-l="つなぎ方">会場の中だけでつなぎます</td><td data-l="使うとき">100 人を超える大会、係を分けるとき</td><td data-l="要るもの">ルータと LAN ケーブル</td><td data-l=""></td></tr>
+<tr><td data-l="つなぎ方">会場の中だけでつなぎます</td><td data-l="使うとき">100 人を超える大会、係を分けるとき</td><td data-l="要るもの">ルータ 1 台、LAN ケーブル（PC の台数と予備 1〜2 本）</td><td data-l=""></td></tr>
 <tr><td data-l="つなぎ方">クラウド</td><td data-l="使うとき">スタートやフィニッシュが離れているとき、スマートフォンで出走チェック（スタートに来た人に印を付けること）をするとき</td><td data-l="要るもの">インターネット、Mulka2 のライセンス</td><td data-l=""></td></tr>
 </tbody></table></div>
-<h3>会場の中だけでつなぐ</h3>
+<h3>PC の役割を決める</h3>
+<div class="tbl"><table class="stack">
+<thead><tr><th scope="col">呼び方</th><th scope="col">すること</th><th scope="col">通信マネージャで選ぶもの</th><th scope="col"></th></tr></thead>
+<tbody>
+<tr><td data-l="呼び方">メイン PC（1 台だけ）</td><td data-l="すること">イベントのデータを持ちます。カードの読み取りにも使えます</td><td data-l="通信マネージャで選ぶもの">【サーバモード】</td><td data-l=""></td></tr>
+<tr><td data-l="呼び方">サブ PC（残り全部）</td><td data-l="すること">当日申込、変更、印刷に使います。データはメイン PC から自動で届くので、前もって入れておく必要はありません</td><td data-l="通信マネージャで選ぶもの">【クライアントモード】</td><td data-l=""></td></tr>
+</tbody></table></div>
+<p>通信マネージャは、PC どうしの通信を受け持つ画面です。どの PC でも、起動メニューから最初に開きます。</p>
+<h3>ルータと PC をケーブルでつなぐ</h3>
 <ol>
-<li>全部の PC を、LAN ケーブルで同じルータの「LAN」の口につなぎます。</li>
-<li>メイン PC（データを持つ 1 台）で、起動メニューの【通信マネージャ】を押し、【サーバモード】で今日のイベントを選びます。【他のクライアントからの接続を受け付ける】にチェックを入れて【OK】を押します。</li>
-<li>メイン PC で「コマンドプロンプト」を開き、<code>ipconfig</code> と打って Enter を押します。<code>192.168.</code> で始まる番号（IP アドレス）を紙に書きます。</li>
-<li>ほかの PC（サブ PC）で【通信マネージャ】を押し、【クライアントモード】を選び、その番号を入れます。【データのバックアップ】にチェックを入れて【OK】を押します。</li>
-<li>全部の PC で、通信マネージャの【メインウインドウ】を押します。</li>
+<li>ルータの電源を入れます。</li>
+<li>ルータの差し込み口を見ます。「WAN」と書いてある口は使いません。</li>
+<li>LAN ケーブルで、全部の PC を、同じルータの「LAN」の口につなぎます。「LAN」の口なら、どれでもかまいません。</li>
+<li>つないだ口のランプが、点くか点滅しているか見ます。</li>
 </ol>
-<p class="warn"><b>注意：</b>ふだんの印刷は、メイン PC と読み取りの PC ではしないでください。印刷すると通信が遅れます。</p>
-<figure><a href="img/mulka-connect.png"><img src="img/mulka-connect.png" width="414" height="191" loading="lazy" alt="接続の画面。サーバモードとクライアントモードのタブがある"></a><figcaption>【通信マネージャ】の接続の画面。メイン PC は【サーバモード】、サブ PC は【クライアントモード】を選びます。2 台以上をつなぐときは、メイン PC の【他のクライアントからの接続を受け付ける】にチェックを入れます<br><span><a href="https://mulka2.com/mulka2/ja/index.php?title=%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF%E6%A7%8B%E7%AF%89%E6%96%B9%E6%B3%95">Mulka2</a> Ver.2.30a の画面を当サイトで撮影（データは架空）</span></figcaption></figure>
-<h3>クラウドを使う</h3>
+<p>無線（Wi-Fi）でもつながりますが、人が集まる場所では切れることがあります。計センの中の PC は、ケーブルでつなぎます。PC どうしをつなぐだけなら、インターネットは要りません。</p>
+<h3>メイン PC を始める</h3>
 <ol>
-<li>メイン PC の通信マネージャで、下のほうの「クラウドマネージャ」を見ます。サーバに「jp.mulka2.com」、ライセンスに自分のものを選び、【接続】を押します。</li>
-<li>「クラウドサーバに接続しました」と出たら、画面の URL とパスワードを、ほかの係に伝えます。</li>
+<li>起動メニューの【通信マネージャ】を押します。</li>
+<li>【サーバモード】のタブを開きます。</li>
+<li>「データフォルダを選択してください」の下で、今日のイベントを選びます。</li>
+<li>【他のクライアントからの接続を受け付ける】にチェックを入れます。チェックが無いと、サブ PC がつながりません。</li>
+<li>【標準のポートを使用する】は、チェックを入れたままにします。ポートは、通信に使う口の番号です。Mulka2 は 2035 番を使います。</li>
+<li>【OK】を押します。</li>
+<li>Windows が通信を許可するか聞いてきたら、許可します。</li>
+<li>「状態」が「オンライン」、「リスナー」が「動作中」になっているか見ます。リスナーは、ほかの PC からの接続を待つ働きです。「開始失敗」なら、<a href="trouble.html#t-net">サブ PC がメイン PC につながらない</a>の手順で直します。</li>
+</ol>
+<figure><a href="img/mulka-comm-server-dialog.png"><img src="img/mulka-comm-server-dialog.png" width="414" height="191" loading="lazy" alt="接続の画面の「サーバモード」。イベントの一覧の下に「他のクライアントからの接続を受け付ける」のチェックがある"></a><figcaption>メイン PC の【サーバモード】。今日のイベントを選び、【他のクライアントからの接続を受け付ける】にチェックを入れます<br><span><a href="https://mulka2.com/mulka2/ja/index.php?title=%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF%E6%A7%8B%E7%AF%89%E6%96%B9%E6%B3%95">Mulka2</a> Ver.2.30a の画面を当サイトで撮影（データは架空）</span></figcaption></figure>
+<figure><a href="img/mulka-comm-server.png"><img src="img/mulka-comm-server.png" width="760" height="590" loading="lazy" alt="メイン PC の通信マネージャ。リスナーが「動作中」になっている"></a><figcaption>メイン PC の通信マネージャ。左上の「状態」が「オンライン」、「リスナー」が「動作中」なら、サブ PC をつなげます。まだつないでいないので、右のネットワークツリーにはメイン PC だけが出ています。下の「クラウドマネージャ」は、クラウドを使うときの欄です<br><span><a href="https://mulka2.com/mulka2/ja/index.php?title=%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF%E6%A7%8B%E7%AF%89%E6%96%B9%E6%B3%95">Mulka2</a> Ver.2.30a の画面を当サイトで撮影（データは架空）</span></figcaption></figure>
+<h3>メイン PC の番号（IP アドレス）を調べる</h3>
+<ol>
+<li>メイン PC で、Windows のスタートボタンを押し、<code>cmd</code> と打って Enter を押します。黒い画面（コマンドプロンプト）が開きます。</li>
+<li><code>ipconfig</code> と打って Enter を押します。</li>
+<li>「イーサネット アダプター」の下の「IPv4 アドレス」を見ます。<code>192.168.0.101</code> のような番号です。</li>
+<li>番号を紙に書き、サブ PC を使う人に渡します。番号は、つなぎ直すと変わることがあります。当日の朝に調べます。</li>
+</ol>
+<h3>サブ PC をつなぐ</h3>
+<p>サブ PC を 1 台ずつつなぎます。</p>
+<ol>
+<li>起動メニューの【通信マネージャ】を押します。</li>
+<li>【クライアントモード】のタブを開きます。</li>
+<li>メイン PC の IP アドレスを入れます。</li>
+<li>【他のクライアントからの接続を受け付ける】【データのバックアップ】【標準のポートを使用する】の 3 つに、チェックを入れます。</li>
+<li>【OK】を押します。Windows が通信を許可するか聞いてきたら、許可します。</li>
+<li>「状態」が「オンライン」、「リスナー」が「動作中」になっているか見ます。</li>
+</ol>
+<figure><a href="img/mulka-comm-client-dialog.png"><img src="img/mulka-comm-client-dialog.png" width="414" height="191" loading="lazy" alt="接続の画面の「クライアントモード」。接続先の IP アドレスを入れる欄と、3 つのチェックがある"></a><figcaption>サブ PC の【クライアントモード】。接続先に、メイン PC の IP アドレスを入れます<br><span><a href="https://mulka2.com/mulka2/ja/index.php?title=%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF%E6%A7%8B%E7%AF%89%E6%96%B9%E6%B3%95">Mulka2</a> Ver.2.30a の画面を当サイトで撮影（データは架空）</span></figcaption></figure>
+<figure><a href="img/mulka-comm-client.png"><img src="img/mulka-comm-client.png" width="760" height="590" loading="lazy" alt="サブ PC の通信マネージャ。状態が「オンライン」になっている"></a><figcaption>サブ PC の通信マネージャ。「状態」が「オンライン」で、「接続先」にメイン PC の名前（計セン1）が出ています。この図は【他のクライアントからの接続を受け付ける】と【データのバックアップ】のチェックを外して撮ったので、「リスナー」と「自動バックアップ」が「停止中」です。チェックを入れると「動作中」と出ます。1 台の PC の中でつないで撮影したので、アドレスは 127.0.0.1 です。名前は架空です<br><span><a href="https://mulka2.com/mulka2/ja/index.php?title=%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF%E6%A7%8B%E7%AF%89%E6%96%B9%E6%B3%95">Mulka2</a> Ver.2.30a の画面を当サイトで撮影（データは架空）</span></figcaption></figure>
+<h3>全部つながったか確かめる</h3>
+<ol>
+<li>メイン PC の通信マネージャで、左の表を見ます。サブ PC ごとに 1 行増え、緑の印が付きます。</li>
+<li>右の「ネットワークツリー」で、つないだ PC が全部並んでいるか、台数を数えます。</li>
+<li>全部の PC で、通信マネージャの上のほうの「起動」の右にある【メインウインドウ】を押します。</li>
+<li>全部の PC で、同じイベントが開き、人数が同じか見ます。</li>
+<li>通信マネージャは、大会が終わるまで閉じないでください。閉じると、通信が切れます。</li>
+</ol>
+<figure><a href="img/mulka-comm-connected.png"><img src="img/mulka-comm-connected.png" width="760" height="590" loading="lazy" alt="メイン PC の通信マネージャ。ネットワークツリーに、つながったサブ PC が出ている"></a><figcaption>サブ PC がつながったあとの、メイン PC の通信マネージャ。左の表に、緑の印が付いたサブ PC の行（C01、計セン2）が増えます。右のネットワークツリーでは、計セン1 の下に計セン2 が出ます。1 台の PC の中でつないで撮影したので、アドレスは 127.0.0.1 です。名前は架空です<br><span><a href="https://mulka2.com/mulka2/ja/index.php?title=%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF%E6%A7%8B%E7%AF%89%E6%96%B9%E6%B3%95">Mulka2</a> Ver.2.30a の画面を当サイトで撮影（データは架空）</span></figcaption></figure>
+<h3>入れた内容の流れ</h3>
+<ol>
+<li>どれかの PC で、変更を入れるか、カードを読みます。</li>
+<li>内容がメイン PC に送られ、メイン PC に保存されます。</li>
+<li>メイン PC が、全部の PC に同じ内容を送ります。</li>
+<li>全部の PC の画面が変わります。</li>
+</ol>
+<p>だから、メイン PC が止まると、どの PC でも作業が進みません。メイン PC は、人が通らない場所に置き、電源を抜かないでください。ふだんの印刷も、メイン PC と読み取りの PC ではしません。印刷すると通信が遅れます。</p>
+<h3>クラウドを使う</h3>
+<p>クラウドは、インターネットの上で Mulka2 のデータを中継するサービスです。ライセンスが要ります。メイン PC をインターネットにつなげてから始めます。</p>
+<ol>
+<li>メイン PC を、上の手順で【サーバモード】にします。</li>
+<li>通信マネージャの下のほうの「クラウドマネージャ」を見ます。</li>
+<li>「クラウドサーバ」を選びます。当日は <code>jp.mulka2.com</code>、前の日までの練習は <code>test.mulka2.com</code> です。</li>
+<li>「ライセンス」で、自分のものを選びます。空なら、ライセンスが登録されていません。【接続】は押せません。</li>
+<li>【接続】を押します。「クラウドサーバに接続しました」と出るまで待ちます。</li>
+<li>「運営者用URL」と、【表示】を押すと出るパスワードを、ほかの係に伝えます。パスワードは、同じイベントなら変わりません。役員だけに知らせます。</li>
 <li>スタートの担当者に「つながらなくなったら紙に書き、計センに電話する」と伝えます。</li>
 </ol>
+<p>スマートフォンでは、運営者用URL を開いてパスワードを入れると、次のことができます。</p>
+<ul>
+<li>スタートで、出走チェック（来た人に印を付けること）をする</li>
+<li>受付で、カード番号を変える</li>
+<li>未帰還者と成績を見る</li>
+</ul>
+<p class="warn"><b>注意：</b>人が集まると、インターネットにつながりにくくなることがあります。出走チェックに使う紙のスタートリストも用意します。</p>
+<p>離れた場所の PC をクラウドでつなぐ方法は、<a href="types.html#two">計センを 2 か所に置く</a>にあります。成績を参加者に公開する設定は、<a href="after.html">終わったあと</a>にあります。</p>
 <p class="done"><b>できた状態：</b>1 台で入れた内容が、ほかの PC（クラウドならスマートフォン）にも出ます。</p>
 <p class="src">出典：<a href="https://mulka2.com/mulka2/ja/index.php?title=%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF%E6%A7%8B%E7%AF%89%E6%96%B9%E6%B3%95">Mulka2 説明書「ネットワーク構築方法」</a>、<a href="https://mulka2.com/mulka2/ja/index.php?title=%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9">Mulka2 説明書「クラウドサービス」</a></p>
 </section>
@@ -223,11 +291,11 @@ w32tm /query /status</code></pre>
 <ol>
 <li>【入力/編集】→【スタート時刻一括変更】を開きます。</li>
 <li>「対象クラス」を選びます。</li>
-<li>「対象時刻」を選びます。まだ誰も出ていなければ「全時刻」にします。もう出た人がいれば「指定時刻(変更前)」を選び、遅らせる人の元の時刻の範囲を入れます。</li>
+<li>「対象時刻」を選びます。まだ誰も出ていなければ「全時刻」にします。もう出た人がいれば「指定時刻(変更前)」を選び、遅らせる人の元の時刻の範囲を入れます。11:01 から 11:03 までと入れると、11:01 と 11:03 の人も変わります。</li>
 <li>時刻どおりに出た人が、範囲に入っていないか見ます。入れると、その人の記録が実際より速くなります。</li>
 <li>「遅らせる」の欄に、時間を入れます。15 分なら <code>0:15</code>、20 秒なら <code>0:00:20</code> です。<b><code>15</code> とだけ入れると、15 時間ずれます。</b></li>
 <li>【OK】を押します。「変更します。よろしいですか？」と出ます。ずらす時間は出ないので、入れた数字を見直してから進みます。</li>
-<li>メインウインドウのスタートリストで、時刻を見ます。違っていたら、同じ時間を「早める」に入れて戻します。「指定時刻(変更前)」を使ったなら、範囲には、いまスタートリストに出ている時刻を入れます（<span class="ask">要確認</span>）。</li>
+<li>メインウインドウのスタートリストで、時刻を見ます。違っていたら、同じ時間を「早める」に入れて戻します。「指定時刻(変更前)」を使ったなら、範囲には、いまスタートリストに出ている時刻を入れます。</li>
 </ol></li>
 <li data-start="time" data-kind="kojin prac"><span class="tag">タイムスタート</span><span class="tag">個人戦・練習会</span> 1 人だけなら、その人の【競技者情報】→【スタート時刻変更】で直します。</li>
 <li data-kind="relay"><span class="tag">リレー</span> メインウインドウの【リレー】→【スタート時刻・リスタート設定変更】で、1 走のスタート時刻を直します。</li>
@@ -354,10 +422,11 @@ w32tm /query /status</code></pre>
 <li data-card="emit"><span class="tag">Eカード</span> そのカードだけなら、MTR で読んでみます。</li>
 <li>カードが故障していたら、通過を確かめます。Eカードはバックアップラベル、SI と SIAC は地図のピンパンチの穴を見ます。</li>
 <li>フィニッシュの係に、予備の計時に残った時刻を聞きます。</li>
-<li>その人の【競技者情報】→【記録変更・遅刻対応】を開き、「手動変更」の欄にフィニッシュ時刻を入れます。欄の下に出る所要時間が正しいか見ます。違うときは、右の「時間表記」で【フィニッシュ時刻】を選びます。最後に【OK】を押します。</li>
+<li>その人の【競技者情報】→【記録変更・遅刻対応】を開き、右の「時間表記」で【フィニッシュ時刻】を選びます。「手動変更」の欄にフィニッシュ時刻を入れます。11 時 30 分 0 秒なら <code>113000</code> です。欄の下に出る所要時間が正しいか見て、【OK】を押します。</li>
 <li data-start="lift"><span class="tag">リフトアップ・パンチング</span> 決めたスタート時刻が無い人は、出た時刻も要ります。スタートの担当者に聞いて、【スタート時刻変更】で入れます。</li>
 <li>通過の証拠もフィニッシュ時刻も無ければ、競技責任者に決めてもらいます。</li>
 </ol>
+<figure><a href="img/mulka-record-finish-time.png"><img src="img/mulka-record-finish-time.png" width="608" height="375" loading="lazy" alt="記録変更・遅刻対応の画面。手動変更に 113000、時間表記にフィニッシュ時刻が選ばれ、下に 0:28:00 と出ている"></a><figcaption>【記録変更・遅刻対応】。スタートが 11:02:00 の人に、フィニッシュ時刻 11:30:00 を <code>113000</code> と入れたところです。欄の下に、所要時間の 0:28:00 が出ます<br><span><a href="https://mulka2.com/mulka2/ja/index.php/Mulka2">Mulka2</a> Ver.2.30a の画面を当サイトで撮影（データは架空）</span></figcaption></figure>
 <h3>未登録カードと出る</h3>
 <p>Mulka2 に入っていない番号のカードを読むと出ます。原因は、当日申込の入れ忘れか、カードの取り替えが多いです。</p>
 <ol>
@@ -478,7 +547,7 @@ w32tm /query /status</code></pre>
 <footer><div class="wrap">
 <p>略号：OK＝全部通過した、MP＝ミスパンチ（通っていないコントロールがある）、DISQ＝失格、DNF＝途中棄権、DNS＝欠席（出走していない）です。</p>
 <p>【 】は、画面のボタンやメニューの名前です。Mulka2 は Ver.2.30a の表示に合わせました。ほかの版では名前が違うことがあります。氏名・番号・時刻の例はすべて架空です。<span class="ask">要確認</span> は、出典で確かめられなかったことです。使う前に、分かる人に聞くか、コピーしたイベントで試してください。</p>
-<p>手順の出典：<a href="https://www.orienteering.or.jp/archive/rule/rule_competition_20261205.pdf">競技規則</a>、<a href="https://www.orienteering.or.jp/archive/rule/guideline_competition-rule_20261205.pdf">運用ガイドライン</a>、<a href="https://www.orienteering.or.jp/archive/rule/rule_japan_ranking_20261205.pdf">日本ランキング規則</a>、<a href="https://www.orienteering.or.jp/archive/rule/guideline_japan_ranking_20261205.pdf">ランキング対象大会の運用ガイドライン</a>（以上 2026 年 12 月 5 日の版）、<a href="https://www.orienteering.or.jp/archive/rule/rule_approved_event_20250224.pdf">公認大会開催に関する規則</a>、<a href="https://www.orienteering.or.jp/archive/rule/time_check_operation_manual.pdf">計時の基本</a>、<a href="https://mulka2.com/mulka2/ja/index.php?title=%E5%9F%BA%E6%9C%AC%E7%9A%84%E3%81%AA%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95">Mulka2 説明書</a>、<a href="../textbook/main.pdf">計算センター運営テキストブック（PDF）</a></p>
+<p>手順の出典：<a href="https://www.orienteering.or.jp/archive/rule/rule_competition_20261205.pdf">競技規則</a>、<a href="https://www.orienteering.or.jp/archive/rule/guideline_competition-rule_20261205.pdf">運用ガイドライン</a>、<a href="https://www.orienteering.or.jp/archive/rule/rule_japan_ranking_20261205.pdf">日本ランキング規則</a>、<a href="https://www.orienteering.or.jp/archive/rule/guideline_japan_ranking_20261205.pdf">ランキング対象大会の運用ガイドライン</a>（以上 2026 年 12 月 5 日の版。いまの版は <a href="https://www.orienteering.or.jp/rule/">JOA の規則のページ</a>）、<a href="https://www.orienteering.or.jp/archive/rule/rule_approved_event_20250224.pdf">公認大会開催に関する規則</a>、<a href="https://www.orienteering.or.jp/archive/rule/time_check_operation_manual.pdf">計時の基本</a>、<a href="https://mulka2.com/mulka2/ja/index.php?title=%E5%9F%BA%E6%9C%AC%E7%9A%84%E3%81%AA%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95">Mulka2 説明書</a>、<a href="../textbook/main.pdf">計算センター運営テキストブック（PDF）</a></p>
 </div></footer>
 <script src="site.js"></script>
 </body>

@@ -375,24 +375,29 @@ SI システム運営マニュアル & SI Config+ の詳しい使い方。設定
   \footnotesize オリエンテーリングクラブ サン・スーシ。複製・配布が認められています。 \\
 JOY2Mulka & エントリーリストの整形・スタートリスト生成（Step 9〜13） &
   \url{https://github.com/AtsushiYanaigsawa768/JOY2Mulka}\newline
-  \footnotesize ソースとサンプルデータがあります。Windows の実行ファイル（\texttt{JOY2Mulka-Portable.exe}）は，大会の担当者からもらいます。
-  もらえないときは，\texttt{joy2mulka-web} フォルダで \texttt{npm install}，\texttt{npm run electron:dist} の順に実行すると，\texttt{release} フォルダにできます（Node.js が必要です）。
+  \footnotesize ソースとサンプルデータがあります。Windows の実行ファイル（\texttt{JOY2Mulka-Portable.exe}）は，
+  \url{https://github.com/AtsushiYanaigsawa768/JOY2Mulka/releases/latest} からダウンロードします（Step 2）。
+  3.0.0 以降を使ってください。それより前の版には，抽選が行われないことがある不具合があります。
+  自分で作るときは，\texttt{joy2mulka-web} フォルダで \texttt{npm install}，\texttt{npm run electron:dist} の順に実行すると，\texttt{release} フォルダにできます（Node.js が必要です）。
   サンプルデータは \texttt{sample/} にあります。 \\
 JOA 競技者番号 & 公認大会の登録番号の照合（Step 9）\tRANK &
   \url{https://japan-o-entry.com/joaregist/openlist} \\
 JOA ランキング & クラスを分けるときに，各組の実力をそろえるため（Step 9・12）\tRANK &
-  \footnotesize フォレスト：
-  \url{https://japan-o-entry.com/ranking/ranking/ranking_index/5/39}（男子）／
-  \url{https://japan-o-entry.com/ranking/ranking/ranking_index/5/46}（女子）\newline
-  スプリント：
-  \url{https://japan-o-entry.com/ranking/ranking/ranking_index/17/85}（男子）／
-  \url{https://japan-o-entry.com/ranking/ranking/ranking_index/17/86}（女子） \\
+  \url{https://japan-o-entry.com/ranking/ranking/ranking_index}\newline
+  \footnotesize エリートフォレストかエリートスプリントを選び，次に男子（または総合）か女子を選びます。 \\
 日本標準時 & PC の時計が合っているかの確認（Step 24） &
   \url{https://www.nict.go.jp/JST/JST5.html}\newline
   \footnotesize NTP サーバは \texttt{ntp.nict.jp}。 \\
 \bottomrule
 \end{longtable}
 \end{center}
+
+\begin{Note}[競技規則とガイドラインの版]
+本書が引用する JOA の競技規則，運用ガイドライン，日本ランキング規則は，\textbf{2026 年 12 月 5 日の版}です。
+規則は改正されます。いまの版は，いつも次のページに載っています。\par
+\url{https://www.orienteering.or.jp/rule/}\par
+大会の前に，新しい版が出ていないかをこのページで確かめます。出ていれば，新しい版に従います。
+\end{Note}
 
 \begin{Note}[インストーラも PC に保存しておく]
 当日に使う PC には，Mulka2 と（SI なら）SI Config+ の\textbf{インストーラ}も保存しておきます。

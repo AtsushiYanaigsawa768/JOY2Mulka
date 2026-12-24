@@ -1,13 +1,13 @@
 # 計算センター運営テキストブック
 
-`Mulka2 / JOY2Mulka による計算センター運営テキストブック`（日本語・A4・129 ページ）の
+`Mulka2 / JOY2Mulka による計算センター運営テキストブック`（日本語・A4・134 ページ）の
 LaTeX ソースです。
 
 ## フォルダ構成
 
 ```
 docs/textbook/
-├── main.pdf          本編（129 ページ）
+├── main.pdf          本編（134 ページ）
 ├── practice.pdf      練習会版（24 ページ）
 ├── minimal.pdf       練習会 最小手順シート（A4 表裏 1 枚）
 ├── tex/              LaTeX ソース
@@ -34,7 +34,7 @@ PDF は 3 つとも textbook 直下に置きます。ソースは `tex/`、画�
 | フォルダ | 内容 | 追跡 |
 |---|---|---|
 | `image/joy2mulka/` | JOY2Mulka の画面 13 点 | する |
-| `image/own/` | 自分たちで撮影した Mulka2 の画面 13 点と SI Config+ の画面 2 点 | する |
+| `image/own/` | 自分たちで撮影した Mulka2 の画面 19 点と SI Config+ の画面 2 点 | する |
 
 ## 成果物
 
@@ -42,7 +42,7 @@ PDF は 3 つとも textbook 直下に置きます。ソースは `tex/`、画�
 
 | ファイル | 内容 |
 |---|---|
-| `main.pdf` | 本編・完成版 PDF（129 ページ） |
+| `main.pdf` | 本編・完成版 PDF（134 ページ） |
 | `practice.pdf` | **練習会版**（24 ページ）。練習会に必要な範囲だけを、本編と同じ細かさで書いたもの |
 | `minimal.pdf` | **練習会 最小手順シート**（A4 表裏 1 枚）。当日持ち歩き用 |
 
@@ -72,8 +72,8 @@ PDF は 3 つとも textbook 直下に置きます。ソースは `tex/`、画�
 巻頭に「全 Step 早見表」、巻末に「逆引き」があります。
 分量が多いので、通読は最初の 1 回だけを想定し、以後は早見表と逆引きから引く構成です。
 
-図解は TikZ で自作しました（32 点）。ほかに、自分たちで撮影した画面が 26 点あります
-（Mulka2 12・SI Config+ 2・JOY2Mulka 12）。
+図解は TikZ で自作しました（32 点）。ほかに、自分たちで撮影した画面が 32 点あります
+（Mulka2 18・SI Config+ 2・JOY2Mulka 12）。
 本文の例に出てくる人名・所属・カード番号・ゼッケン番号・時刻は、すべて架空のダミーデータです。
 画像の撮り方と置き場所は「画像について」を見てください。
 
@@ -143,9 +143,9 @@ cp ../tmp/main.pdf ../tmp/practice.pdf ../tmp/minimal.pdf ..
 | ゼッケン番号の計算式 | Step 10（ゼッケン番号の設計） |
 | Step 1 クラス分割／Step 2 レーン配置 | Step 11（レーン割） |
 | Step 3 制約設定／Step 4 生成・確かめるところの知らせ | Step 12（シャッフル） |
-| Step 3 テンプレート／Done ダウンロード／修正モード／更新モード | Step 13（スタートリスト 4 種） |
-| 更新モード（レンタルカードの番号を入れる） | Step 14（レンタルカードの割り当て） |
-| 修正モード（当日版の作り直し） | Step 28（当日版のリストを配る） |
+| Step 3 テンプレート／Done ダウンロード／スタートリストの修正／スタートリストの更新 | Step 13（スタートリスト 4 種） |
+| スタートリストの更新（レンタルカードの番号を入れる） | Step 14（レンタルカードの割り当て） |
+| スタートリストの修正（当日版の作り直し） | Step 28（当日版のリストを配る） |
 | 練習会モード | 第 5 部 5.2（練習会・フリースタート） |
 
 ## サンプルデータ
@@ -185,7 +185,7 @@ SI システム運営マニュアル・JOY2Mulka・JOA 競技者番号／ラン�
 
 ### Mulka2 と SI Config+
 
-`image/own/` に 15 点あります。**すべて自分たちで撮影した画面**で、写っているデータは架空です。
+`image/own/` に 21 点あります。**すべて自分たちで撮影した画面**で、写っているデータは架空です。
 元の画像は `docs/site/img/` にあります。
 
 | ファイル名 | 画面 | 本編 | 練習会版 |
@@ -198,7 +198,13 @@ SI システム運営マニュアル・JOY2Mulka・JOA 競技者番号／ラン�
 | `siconfig-time.png` | SI Config+ の【時刻】 | Step 8 | |
 | `mulka-edit-entry.png` | エントリーリスト | Step 13 | |
 | `mulka-edit-card.png` | カード割り当て | Step 14 | |
+| `mulka-comm-server-dialog.png` | 接続（サーバモード） | Step 23 | |
+| `mulka-comm-server.png` | 通信マネージャ（メイン PC） | Step 23 | |
+| `mulka-comm-client-dialog.png` | 接続（クライアントモード） | Step 23 | |
+| `mulka-comm-client.png` | 通信マネージャ（サブ PC） | Step 23 | |
+| `mulka-comm-connected.png` | 通信マネージャ（つながったあとのメイン PC） | Step 23 | |
 | `mulka-record-late.png` | 記録変更・遅刻対応 | Step 27 | |
+| `mulka-record-finish-time.png` | 記録変更・遅刻対応（フィニッシュ時刻を入れたところ） | Step 32 | |
 | `mulka-runner-info.png` | 競技者情報 | Step 27 | |
 | `mulka-start-bulk-change.png` | スタート時刻一括変更 | Step 27 | |
 | `mulka-startlist-replace.png` | スタートリスト追加/差しかえ | Step 27 | |

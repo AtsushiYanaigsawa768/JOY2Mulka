@@ -5,7 +5,6 @@
 **Convert JapanO-Entry (JOY) Entry Lists to Mulka Startlist Format**
 
 [![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)](https://www.python.org/)
-[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![LuaLaTeX](https://img.shields.io/badge/LaTeX-LuaLaTeX-orange.svg)](https://www.luatex.org/)
 
 **English** | [日本語](README.md)
@@ -26,13 +25,13 @@ JOY2Mulka is a tool designed to streamline orienteering competition management. 
 |---------|-------------|
 | **Multi-lane Support** | Configure start times, classes, and intervals per lane |
 | **Class Splitting** | Auto-split classes (e.g., M21A → M21A1, M21A2) |
-| **Ranking Distribution** | Fair group distribution using JOA rankings |
-| **Affiliation Separation** | Prevent consecutive same-club runners. The start order is always drawn by lot (except in practice mode) |
+| **Ranking Distribution** | Fair group distribution using JOA rankings. The desktop app fetches them from the site. If that fails, or in the browser version, load a table with the headings `順位` (rank) and `氏名` (name) as `.csv` or `.xlsx` |
+| **Affiliation Separation** | Prevent consecutive same-club runners. Runners whose club is `無所属` (no club) are not treated as one club. The start order is always drawn by lot (except in practice mode) |
 | **Early / Late** | Places a runner or a whole club in the first 20 % (early) or the last 20 % (late) of the class |
 | **Near** | Places chosen runners at close start times, never directly after each other, with a set number of minutes between them (less in small classes) |
 | **Bib Numbers** | First number of the lane plus the position in the lane; a lane with 100 or more runners gets 5 digits |
 | **Role Start Lists** | Seven lists for first aid, start and finish, each in its own order, as `.csv` and `.tex` (six in practice mode) |
-| **Draw Record** | Keeps the app version, the random seed and the settings in `Draw_Record.txt`, and the ranks used for classes split by ranking. It can contain names of runners who asked for an early, late or near start, so do not publish it |
+| **Draw Record** | Keeps the app version, the random seed and the settings in `Draw_Record.txt`, and the ranks used for classes split by ranking, with whether they were fetched or read from a file. It can contain names of runners who asked for an early, late or near start, so do not publish it |
 | **Bilingual LaTeX** | Switch between English and Japanese |
 | **Furigana Support** | Name readings for announcements |
 
@@ -49,8 +48,18 @@ New to running the timing and results desk? Start with the web guide (in Japanes
 | Textbook | [`docs/textbook/`](docs/textbook/) |
 | Sample files | [`sample/`](sample/README.md) |
 
-Ask the person in charge of your event for the Windows executable (`JOY2Mulka-Portable.exe`).
-If they do not have it, run the app from source or build the file yourself (Node.js required):
+### Get the app (Windows)
+
+1. Open the [latest release](https://github.com/AtsushiYanaigsawa768/JOY2Mulka/releases/latest).
+2. Under **Assets**, click `JOY2Mulka-Portable.exe` to download it.
+3. Double-click the downloaded file. No installation is needed.
+4. Windows may show a SmartScreen warning because the file is not signed. Click **More info**, then **Run anyway**, only if you downloaded the file from the page above.
+
+Use version 3.0.0 or later. Earlier versions have a bug: in some cases they do not draw the start order by lot.
+
+### Run from source or build it yourself
+
+Use this on a Mac, or if you want to build the file yourself (Node.js required):
 
 ```bash
 cd joy2mulka-web
@@ -270,6 +279,7 @@ Unranked runners:
 2. Greedy algorithm to avoid consecutive same-club
 3. "/" and "," separators treated as multiple affiliations
 4. Trailing numbers ignored (ClubA1 = ClubA)
+5. Runners whose club is `無所属` (no club) are not treated as one club, so they can follow each other
 
 ---
 

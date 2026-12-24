@@ -238,10 +238,11 @@
 <li>どれもずれていなければ、<a href="#t-startclock">スタートの時計</a>を見ます。</li>
 <li>ずれた時間と、いつからずれていたかを、競技責任者に見せて、記録をどう直すか決めてもらいます。</li>
 <li data-card="emit" data-start="time"><span class="tag">Eカード</span><span class="tag">タイムスタート</span> 直すと決まったら、ずれていた間に読んだ人の、正しいフィニッシュ時刻を計算します。時計が進んでいたなら、ずれた時間を引き、遅れていたなら足します。</li>
-<li data-card="emit" data-start="time"><span class="tag">Eカード</span><span class="tag">タイムスタート</span> 1 人ずつ【記録変更・遅刻対応】を開き、「手動変更」の欄に、計算した時刻を入れます。右の「時間表記」は【フィニッシュ時刻】にします。欄の下に出る所要時間を見て、【OK】を押します（<a href="day.html#s32">当日 32</a>）。この直し方は <span class="ask">要確認</span> です。先に、コピーしたイベントで 1 人分を試します。</li>
+<li data-card="emit" data-start="time"><span class="tag">Eカード</span><span class="tag">タイムスタート</span> 1 人ずつ【記録変更・遅刻対応】を開き、「手動変更」の欄に、計算した時刻を入れます。11 時 30 分 0 秒なら <code>113000</code> です。右の「時間表記」は【フィニッシュ時刻】にします。欄の下に出る所要時間を見て、【OK】を押します。すでにカードを読んだ人では、直したあとに、成績の記録が正しくなったかも見ます。</li>
 <li data-card="si siac"><span class="tag">SI・SIAC</span> 直すと決まったら、ずれていた間にフィニッシュした人の、正しいフィニッシュ時刻を計算します。時計が進んでいたなら、ずれた時間を引き、遅れていたなら足します。</li>
-<li data-card="si siac"><span class="tag">SI・SIAC</span> 1 人ずつ【記録変更・遅刻対応】を開き、「手動変更」の欄に、計算した時刻を入れます。右の「時間表記」は【フィニッシュ時刻】にします。欄の下に出る所要時間を見て、【OK】を押します（<a href="day.html#s32">当日 32</a>）。この直し方は <span class="ask">要確認</span> です。先に、コピーしたイベントで 1 人分を試します。</li>
+<li data-card="si siac"><span class="tag">SI・SIAC</span> 1 人ずつ【記録変更・遅刻対応】を開き、「手動変更」の欄に、計算した時刻を入れます。11 時 30 分 0 秒なら <code>113000</code> です。右の「時間表記」は【フィニッシュ時刻】にします。欄の下に出る所要時間を見て、【OK】を押します。すでにカードを読んだ人では、直したあとに、成績の記録が正しくなったかも見ます。</li>
 </ol>
+<figure data-start="time"><a href="img/mulka-record-finish-time.png"><img src="img/mulka-record-finish-time.png" width="608" height="375" loading="lazy" alt="記録変更・遅刻対応の画面。手動変更に 113000、時間表記にフィニッシュ時刻が選ばれ、下に 0:28:00 と出ている"></a><figcaption><span class="tag">タイムスタート</span> 【記録変更・遅刻対応】。スタートが 11:02:00 の人に、フィニッシュ時刻 11:30:00 を <code>113000</code> と入れたところです。欄の下に、所要時間の 0:28:00 が出ます<br><span><a href="https://mulka2.com/mulka2/ja/index.php/Mulka2">Mulka2</a> Ver.2.30a の画面を当サイトで撮影（データは架空）</span></figcaption></figure>
 <p class="warn"><b>注意：</b>決まる前に時計だけを直すと、前に読んだ人と後の人で、ずれ方が変わります。時計を直した時刻を必ず書きます。</p>
 <p class="tell"><b>知らせる相手：</b>競技責任者。決まるまで、成績を「途中の成績」として掲示します。</p>
 </div>
@@ -253,7 +254,7 @@
 <li>どの人の記録を、どう直すかを、競技責任者に決めてもらいます。運営の都合で遅れた人は、実際に出た時刻から計ります（<a href="https://www.orienteering.or.jp/archive/rule/rule_competition_20261205.pdf">競技規則 19.9</a>）。</li>
 <li data-start="time" data-kind="kojin prac"><span class="tag">タイムスタート</span><span class="tag">個人戦・練習会</span> 直すと決まったら、【スタート時刻一括変更】を開きます（<a href="day.html#delay">当日 27</a>）。「指定時刻(変更前)」に、ずれた時計で出た人の、元のスタート時刻の範囲を入れます。</li>
 <li data-start="time" data-kind="kojin prac"><span class="tag">タイムスタート</span><span class="tag">個人戦・練習会</span> 時計が遅れていたなら「遅らせる」、進んでいたなら「早める」に、ずれた時間を入れます。20 秒なら <code>0:00:20</code>、15 分なら <code>0:15</code> です。<code>20</code> とだけ入れると、20 時間ずれます。</li>
-<li data-start="time" data-kind="kojin prac"><span class="tag">タイムスタート</span><span class="tag">個人戦・練習会</span> 終わったら、メインウインドウのスタートリストで時刻を見ます。違っていたら、同じ時間を反対の欄に入れて戻します。</li>
+<li data-start="time" data-kind="kojin prac"><span class="tag">タイムスタート</span><span class="tag">個人戦・練習会</span> 終わったら、メインウインドウのスタートリストで時刻を見ます。違っていたら、同じ時間を反対の欄に入れて戻します。戻すときの「指定時刻(変更前)」には、いまスタートリストに出ている時刻の範囲を入れます。</li>
 <li data-kind="relay"><span class="tag">リレー</span> 直すと決まったら、【リレー】→【スタート時刻・リスタート設定変更】で、1 走のスタート時刻を直します。</li>
 <li data-card="emit" data-start="lift"><span class="tag">Eカード</span><span class="tag">リフトアップ・パンチング</span> 記録は、カードを離してからの時間で出ます。スタートの時計がずれていても、記録は直しません。</li>
 </ol>
@@ -312,7 +313,7 @@
 <li>読み取りを止めます。カードを読み取り機にのせないように、列の人に伝えます。</li>
 <li>同じ PC を再起動し、通信マネージャの【サーバモード】で同じイベントを開きます。それまでの記録は <code>Changes.dat</code> に残っています。</li>
 <li>起動しなければ、その PC からイベントフォルダを取り出し、別の PC で開きます。</li>
-<li>取り出せなければ、いちばん新しいコピーを、別の PC で開きます。30 分ごとに USB メモリに取ったもの（<a href="day.html#s30">当日 30</a>）と、サブ PC にできたもの（接続のとき【データのバックアップ】にチェックを入れたもの）を比べます。サブ PC のコピーの置き場所は <span class="ask">要確認</span> です。前の週に確かめておきます。</li>
+<li>取り出せなければ、いちばん新しいコピーを、別の PC で開きます。30 分ごとに USB メモリに取ったもの（<a href="day.html#s30">当日 30</a>）と、サブ PC にできたもの（接続のとき【データのバックアップ】にチェックを入れたもの）を比べます。サブ PC のコピーは、ふつうは「ドキュメント」の中の <code>Mulka2\AutoBackup</code> にあります。時刻ごとにフォルダが分かれています。前の週の練習で、そこにできているか見ておきます。</li>
 <li>コピーが 1 つも無いときだけ、前日に配った ZIP で始めます。</li>
 <li>別の PC に替えたら、カードを読む前に、その PC の時計を基準に合わせます（<a href="day.html#s24">当日 24</a>）。</li>
 <li>通信マネージャの【サーバモード】で開きます。ほかの PC は、新しい IP アドレスでつなぎ直します（<a href="day.html#s23">当日 23</a>）。</li>
@@ -333,12 +334,27 @@
 <li data-card="emit" data-start="time"><span class="tag">Eカード</span><span class="tag">タイムスタート</span> 記録が無い人は、カードを読み直さず、予備の計時に残ったフィニッシュ時刻を手で入れてください（<a href="day.html#s32">当日 32</a>）。</li>
 </ol>
 </div>
-<div class="fault"><h3>サブ PC がメイン PC につながらない</h3>
+<div class="fault" id="t-net"><h3>サブ PC がメイン PC につながらない</h3>
 <ol>
 <li>サブ PC に入れた IP アドレスが、メイン PC の番号と同じか見ます。</li>
-<li>メイン PC の通信マネージャで、「リスナー」が「動作中」か見ます。「開始失敗」なら、【標準のポートを使用する】を外して <code>3035</code> などに変えます。サブ PC では <code>192.168.0.101:3035</code> のように、後ろに付けて入れます。</li>
-<li>LAN ケーブルが、ルータの「WAN」ではなく「LAN」の口に入っているか見ます。</li>
-<li>Windows のファイアウォールで、Mulka2 を許可します。</li>
+<li>LAN ケーブルが、ルータの「WAN」ではなく「LAN」の口に入っているか見ます。口のランプが消えていれば、別の口か、予備のケーブルに替えます。</li>
+<li>両方の PC で <code>ipconfig</code> を打ち、IP アドレスを見ます（<a href="day.html#s23">当日 23</a>）。どちらも <code>192.168.</code> で始まっていれば、ルータにつながっています。<code>169.254.</code> で始まるか、番号が出なければ、ルータにつながっていません。</li>
+<li>メイン PC の通信マネージャで、「リスナー」が「動作中」か見ます。「停止中」なら、つなぐときに【他のクライアントからの接続を受け付ける】のチェックが無かったので、つなぎ直します。「開始失敗」なら、ほかのソフトが同じポート（2035 番）を使っています。次のように番号を変えます。
+<ol>
+<li>通信マネージャのメニューの【ネットワーク】→【切断】を押します。</li>
+<li>【ネットワーク】→【接続】を押します。</li>
+<li>【標準のポートを使用する】のチェックを外し、番号を <code>3035</code> にします（1025〜65535 の数字なら使えます）。</li>
+<li>【OK】を押し、「動作中」になったか見ます。また「開始失敗」なら、別の番号にします。</li>
+<li>サブ PC では、<code>192.168.0.101:3035</code> のように、IP アドレスの後ろにコロンと番号を付けて入れます。</li>
+</ol></li>
+<li>Windows のファイアウォール（通信を止める機能）で、Mulka2 を許可します。メイン PC とサブ PC の両方で見ます。
+<ol>
+<li>Windows の検索で「ファイアウォールによるアプリケーションの許可」を開きます。</li>
+<li>一覧に Mulka2 があれば、チェックを入れます。</li>
+<li>無ければ、Mulka2 のフォルダの <code>MulkaMenu2.exe</code> を足します。</li>
+</ol></li>
+<li>ウイルス対策ソフトが入っていれば、その設定でも Mulka2 を許可します。</li>
+<li>サブ PC の「リスナー」だけが「開始失敗」で、【メインウインドウ】を押すと「接続が受け付けられませんでした」と出るときは、そのサブ PC の通信マネージャを閉じます。メインウインドウの【ネットワーク】→【接続】で、メイン PC の IP アドレスを入れます。</li>
 <li>直らなければ、読み取りはメイン PC だけで続けます。</li>
 </ol>
 <p class="src">出典：<a href="https://mulka2.com/mulka2/ja/index.php?title=%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF%E6%A7%8B%E7%AF%89%E6%96%B9%E6%B3%95">Mulka2 説明書「ネットワーク構築方法」</a></p>
@@ -347,7 +363,7 @@
 <ol>
 <li>スタートと会場に「紙で続ける」と電話で伝えます。</li>
 <li>カードの読み取りは、会場の PC だけで続けられます。</li>
-<li>PC のインターネットを見て、つながったら通信マネージャで【接続】を押します。</li>
+<li>PC がインターネットにつながっているか見ます。つながったら、通信マネージャのクラウドマネージャで【接続】を押します。「クラウドサーバに接続しました」と出れば、直っています。</li>
 <li>切れている間の変更と欠席を、紙から計センが入れます。スマートフォンで入れた分が入っているかも見ます。</li>
 </ol>
 <p class="tell"><b>知らせる相手：</b>スタート、フィニッシュ、受付の担当者。</p>
@@ -480,7 +496,7 @@
 <footer><div class="wrap">
 <p>略号：OK＝全部通過した、MP＝ミスパンチ（通っていないコントロールがある）、DISQ＝失格、DNF＝途中棄権、DNS＝欠席（出走していない）です。</p>
 <p>【 】は、画面のボタンやメニューの名前です。Mulka2 は Ver.2.30a の表示に合わせました。ほかの版では名前が違うことがあります。氏名・番号・時刻の例はすべて架空です。<span class="ask">要確認</span> は、出典で確かめられなかったことです。使う前に、分かる人に聞くか、コピーしたイベントで試してください。</p>
-<p>手順の出典：<a href="https://www.orienteering.or.jp/archive/rule/rule_competition_20261205.pdf">競技規則</a>、<a href="https://www.orienteering.or.jp/archive/rule/guideline_competition-rule_20261205.pdf">運用ガイドライン</a>、<a href="https://www.orienteering.or.jp/archive/rule/rule_japan_ranking_20261205.pdf">日本ランキング規則</a>、<a href="https://www.orienteering.or.jp/archive/rule/guideline_japan_ranking_20261205.pdf">ランキング対象大会の運用ガイドライン</a>（以上 2026 年 12 月 5 日の版）、<a href="https://www.orienteering.or.jp/archive/rule/rule_approved_event_20250224.pdf">公認大会開催に関する規則</a>、<a href="https://www.orienteering.or.jp/archive/rule/time_check_operation_manual.pdf">計時の基本</a>、<a href="https://mulka2.com/mulka2/ja/index.php?title=%E5%9F%BA%E6%9C%AC%E7%9A%84%E3%81%AA%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95">Mulka2 説明書</a>、<a href="../textbook/main.pdf">計算センター運営テキストブック（PDF）</a></p>
+<p>手順の出典：<a href="https://www.orienteering.or.jp/archive/rule/rule_competition_20261205.pdf">競技規則</a>、<a href="https://www.orienteering.or.jp/archive/rule/guideline_competition-rule_20261205.pdf">運用ガイドライン</a>、<a href="https://www.orienteering.or.jp/archive/rule/rule_japan_ranking_20261205.pdf">日本ランキング規則</a>、<a href="https://www.orienteering.or.jp/archive/rule/guideline_japan_ranking_20261205.pdf">ランキング対象大会の運用ガイドライン</a>（以上 2026 年 12 月 5 日の版。いまの版は <a href="https://www.orienteering.or.jp/rule/">JOA の規則のページ</a>）、<a href="https://www.orienteering.or.jp/archive/rule/rule_approved_event_20250224.pdf">公認大会開催に関する規則</a>、<a href="https://www.orienteering.or.jp/archive/rule/time_check_operation_manual.pdf">計時の基本</a>、<a href="https://mulka2.com/mulka2/ja/index.php?title=%E5%9F%BA%E6%9C%AC%E7%9A%84%E3%81%AA%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95">Mulka2 説明書</a>、<a href="../textbook/main.pdf">計算センター運営テキストブック（PDF）</a></p>
 </div></footer>
 <script src="site.js"></script>
 </body>
