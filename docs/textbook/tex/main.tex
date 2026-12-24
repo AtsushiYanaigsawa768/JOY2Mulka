@@ -144,17 +144,20 @@
 \newcommand{\shot}[3][0.94]{%
   \begin{Fig}%
   \fcolorbox{rulec}{white}{\includegraphics[width=#1\textwidth]{#2}}%
-  \figcap{#3}%
+  \par\nobreak\vspace{2pt}\centering{\sffamily\footnotesize
+    \refstepcounter{figno}図 \thefigno\quad #3}%
+  \par\nobreak\vspace{1pt}{\sffamily\scriptsize\color{rulec}\href{https://github.com/AtsushiYanaigsawa768/JOY2Mulka}{JOY2Mulka} の画面を本書で撮影（データは架空）}%
+  \par\vspace{6pt}%
   \end{Fig}}
 
 % 自分たちで撮影した Mulka2 の画面：\mshot[幅]{ファイル}{説明}
 % 画像は ../image/own/ に置く。
 \newcommand{\mshot}[3][0.86]{%
-  \ownshot{#1}{#2}{#3}{Mulka2 Ver.2.30a の画面を撮影（データは架空）}}
+  \ownshot{#1}{#2}{#3}{\href{https://mulka2.com/mulka2/ja/index.php/Mulka2}{Mulka2} Ver.2.30a の画面を本書で撮影（データは架空）}}
 
 % 自分たちで撮影した SI Config+ の画面：\sishot[幅]{ファイル}{説明}
 \newcommand{\sishot}[3][0.62]{%
-  \ownshot{#1}{#2}{#3}{SPORTident Config+ v2.12.0 の画面を撮影（機材は未接続）}}
+  \ownshot{#1}{#2}{#3}{\href{https://www.sportident.com/support/downloads}{SPORTident Config+} v2.12.0 の画面を本書で撮影（機材は未接続）}}
 
 \newcommand{\ownshot}[4]{%
   \begin{Fig}%

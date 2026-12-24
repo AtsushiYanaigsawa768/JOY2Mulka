@@ -91,19 +91,19 @@
 <li>カードを貸す人の番号も、<code>Startlist.csv</code> に書いておきます。<a href="prepare.html#s14">準備 14</a> の画面で割り当てた番号は、CSV を入れ直すと消えます。</li>
 <li>変更の届けを紙でもらい、CSV を直します。ゼッケン番号とコースは変えず、氏名と所属を直します。違うカードを使うときだけ、カード番号も直します。</li>
 <li>イベントマネージャでイベントを開きます。</li>
-<li>CSV は【CSV UTF-8（コンマ区切り）】で保存します。画面の下の青い欄に、<code>Course.csv</code>、<code>RelayClass.csv</code>、<code>RelayTeam.csv</code>、<code>Startlist.csv</code> の順に入れます。</li>
+<li>CSV は【CSV UTF-8（コンマ区切り）】で保存します。画面の下の青い欄に、<code>Course.csv</code>、<code>RelayClass.csv</code>、<code>RelayTeam.csv</code>、<code>Startlist.csv</code> の順に入れます。この名前のファイルだけが読まれます。「大会名_Startlist.csv」や「Startlist (1).csv」は、何も出ずに無視されます。</li>
 <li>「上書きしますか？」と出たら【はい】を押します。</li>
 <li>【適用】を押します。</li>
 <li>クラスの「競技時間」が空なら、右の【制限時間】で全部のクラスに入れます。</li>
 <li>【OK】を押します。</li>
 </ol>
-<figure><a href="img/mulka-relay-edit.png"><img src="img/mulka-relay-edit.png" width="932" height="546" loading="lazy" alt="イベント編集の画面。Relay1走、Relay2走、Relay3走 のクラスと、a、b、c のコースが並ぶ"></a><figcaption>4 つのファイルを入れたあとの「イベント編集」。クラスは「Relay1走」のように走順ごとに並びます。クラスの「コース」の欄は空のままでかまいません（コースは 1 人ずつ <code>Startlist.csv</code> で決めます）<br><span>Mulka2 Ver.2.30a の画面を撮影（データは架空）</span></figcaption></figure>
+<figure><a href="img/mulka-relay-edit.png"><img src="img/mulka-relay-edit.png" width="932" height="546" loading="lazy" alt="イベント編集の画面。Relay1走、Relay2走、Relay3走 のクラスと、a、b、c のコースが並ぶ"></a><figcaption>4 つのファイルを入れたあとの「イベント編集」。クラスは「Relay1走」のように走順ごとに並びます。クラスの「コース」の欄は空のままでかまいません（コースは 1 人ずつ <code>Startlist.csv</code> で決めます）<br><span><a href="https://mulka2.com/mulka2/ja/index.php?title=%E3%83%AA%E3%83%AC%E3%83%BC">Mulka2</a> Ver.2.30a の画面を当サイトで撮影（データは架空）</span></figcaption></figure>
 <ol start="10"><li>メインウインドウを開きます。画面を右クリックして「リレーリザルトリスト」を選び、チームの数、走る順番、氏名、カード番号が合っているか見ます。</li></ol>
-<figure><a href="img/mulka-relay-main.png"><img src="img/mulka-relay-main.png" width="1172" height="756" loading="lazy" alt="リレーのチームと走者が表示されたメインウインドウ"></a><figcaption>リレーのイベントを開いたメインウインドウ<br><span>Mulka2 Ver.2.30a の画面を撮影（データは架空）</span></figcaption></figure>
+<figure><a href="img/mulka-relay-main.png"><img src="img/mulka-relay-main.png" width="1172" height="756" loading="lazy" alt="リレーのチームと走者が表示されたメインウインドウ"></a><figcaption>リレーのイベントを開いたメインウインドウ<br><span><a href="https://mulka2.com/mulka2/ja/index.php?title=%E3%83%AA%E3%83%AC%E3%83%BC">Mulka2</a> Ver.2.30a の画面を当サイトで撮影（データは架空）</span></figcaption></figure>
 <p class="done"><b>できた状態：</b>変えたチームが、届けのとおりになっています。ほかのチームは変わっていません。</p>
 <div class="fail"><p><b>失敗：</b>「定義されていないクラス名が使用されています」などのエラーが出ます。</p><p><b>どうする：</b>3 つのファイルで、クラス名の全角と半角、走順の書き方、ゼッケン番号が同じか見ます。直して、4 つのファイルをもう一度入れます。</p></div>
 <div class="fail"><p><b>失敗：</b>「データエラー：メンバーが指定されていません」と出て、どのチームにも走る人がいません。</p><p><b>どうする：</b><code>RelayTeam.csv</code> の 1 行目を見ます。走る人の列は <code>スタートナンバー:1</code>、<code>スタートナンバー:2</code> と書きます。<code>:1</code> だけでは読まれません。直して入れ直します。</p></div>
-<figure><a href="img/mulka-relay-error.png"><img src="img/mulka-relay-error.png" width="508" height="274" loading="lazy" alt="「メンバーが指定されていません」というデータエラーの画面"></a><figcaption><code>RelayTeam.csv</code> の項目名が違うときのエラー<br><span>Mulka2 Ver.2.30a の画面を撮影（データは架空）</span></figcaption></figure>
+<figure><a href="img/mulka-relay-error.png"><img src="img/mulka-relay-error.png" width="508" height="274" loading="lazy" alt="「メンバーが指定されていません」というデータエラーの画面"></a><figcaption><code>RelayTeam.csv</code> の項目名が違うときのエラー<br><span><a href="https://mulka2.com/mulka2/ja/index.php?title=%E3%83%AA%E3%83%AC%E3%83%BC">Mulka2</a> Ver.2.30a の画面を当サイトで撮影（データは架空）</span></figcaption></figure>
 <div class="fail"><p><b>失敗：</b>直してもエラーが消えません。前のデータと食い違っています。</p><p><b>どうする：</b><code>.dat</code> を消さず、イベントマネージャの【新規作成】で新しいイベントを作り、4 つのファイルを入れます。古いイベントで入れた当日申込などは移らないので、当日にメインウインドウで操作を始める前に限ります。どちらのイベントを使うかを全員に伝え、古いほうの名前に「使わない」と付けます。</p></div>
 </section>
 <section class="step" id="during">
@@ -121,9 +121,9 @@
 <li>変えたチームの全員を開き、氏名、コース、カード番号を確かめます。</li>
 </ol>
 <p class="warn"><b>注意：</b>この方法で入れた内容は、イベントマネージャでの操作より優先されます。このあとの変更も、同じ方法で直します。</p>
-<figure><a href="img/mulka-startlist-replace.png"><img src="img/mulka-startlist-replace.png" width="284" height="287" loading="lazy" alt="スタートリスト追加/差しかえの画面。現在のリストを出力、新しいリストを読み込むのボタンと、赤い注意書きがある"></a><figcaption>【スタートリスト追加/差しかえ】の画面。先に【現在のリストを出力】を押します。直してから【新しいリストを読み込む】を押します<br><span>Mulka2 Ver.2.30a の画面を撮影（データは架空）</span></figcaption></figure>
+<figure><a href="img/mulka-startlist-replace.png"><img src="img/mulka-startlist-replace.png" width="284" height="287" loading="lazy" alt="スタートリスト追加/差しかえの画面。現在のリストを出力、新しいリストを読み込むのボタンと、赤い注意書きがある"></a><figcaption>【スタートリスト追加/差しかえ】の画面。先に【現在のリストを出力】を押します。直してから【新しいリストを読み込む】を押します<br><span><a href="https://mulka2.com/mulka2/ja/index.php/Mulka2">Mulka2</a> Ver.2.30a の画面を当サイトで撮影（データは架空）</span></figcaption></figure>
 <p>この手順は、Mulka2 Ver.2.30a のリレーのイベントで、走る人を 1 人替えて確かめました。前日までに、コピーしたイベントで 1 回練習しておきます。</p>
-<figure><a href="img/mulka-startlist-replace-done.png"><img src="img/mulka-startlist-replace-done.png" width="208" height="145" loading="lazy" alt="「スタートリストを更新しました」という知らせの画面"></a><figcaption>入れ直せたときの知らせ<br><span>Mulka2 Ver.2.30a の画面を撮影（データは架空）</span></figcaption></figure>
+<figure><a href="img/mulka-startlist-replace-done.png"><img src="img/mulka-startlist-replace-done.png" width="208" height="145" loading="lazy" alt="「スタートリストを更新しました」という知らせの画面"></a><figcaption>入れ直せたときの知らせ<br><span><a href="https://mulka2.com/mulka2/ja/index.php/Mulka2">Mulka2</a> Ver.2.30a の画面を当サイトで撮影（データは架空）</span></figcaption></figure>
 <h3>CSV では直せないとき</h3>
 <div class="tbl"><table class="stack">
 <thead><tr><th scope="col">直すこと</th><th scope="col">メニュー</th><th scope="col"></th></tr></thead>
@@ -131,8 +131,8 @@
 <tr><td data-l="直すこと">当日にオーダー（走る人と順番）を集める大会で、オーダーを入れるとき</td><td data-l="メニュー">【リレー】→【オーダー入力】。チームの番号を入れて【選択】を押し、走る人の氏名を入れて【OK】を押します。この画面にカード番号とコースの欄は無いので、1 人ずつ【競技者情報】を開いて確かめます</td><td data-l=""></td></tr>
 <tr><td data-l="直すこと">スタート時刻、繰り上げの時刻</td><td data-l="メニュー">【リレー】→【スタート時刻・リスタート設定変更】</td><td data-l=""></td></tr>
 </tbody></table></div>
-<figure><a href="img/mulka-relay-order.png"><img src="img/mulka-relay-order.png" width="823" height="582" loading="lazy" alt="リレーオーダー入力の画面。左にチームの走順と氏名、右に選んだ走者の氏名の欄がある"></a><figcaption>【リレーオーダー入力】の画面。チームの番号で選び、走る順に氏名を直します<br><span>Mulka2 Ver.2.30a の画面を撮影（データは架空）</span></figcaption></figure>
-<p>当日に走る順番を出してもらう大会は、前日までに、氏名を空けた <code>Startlist.csv</code> と、チームだけの <code>RelayTeam.csv</code> を入れておきます。</p>
+<figure><a href="img/mulka-relay-order.png"><img src="img/mulka-relay-order.png" width="823" height="582" loading="lazy" alt="リレーオーダー入力の画面。左にチームの走順と氏名、右に選んだ走者の氏名の欄がある"></a><figcaption>【リレーオーダー入力】の画面。チームの番号で選び、走る順に氏名を直します<br><span><a href="https://mulka2.com/mulka2/ja/index.php?title=%E3%83%AA%E3%83%AC%E3%83%BC">Mulka2</a> Ver.2.30a の画面を当サイトで撮影（データは架空）</span></figcaption></figure>
+<p>当日に走る順番を出してもらう大会は、前日までに、氏名だけを空けた <code>Startlist.csv</code> と、チームとゼッケン番号を書いた <code>RelayTeam.csv</code> を入れておきます。ゼッケン番号は、どちらのファイルでも空けないでください。</p>
 <p class="src">出典：<a href="https://mulka2.com/mulka2/ja/index.php?title=%E3%83%AA%E3%83%AC%E3%83%BC">Mulka2 説明書「リレー」</a>、Mulka2 Ver.2.30a の画面の文言</p>
 </section>
 <section class="step" id="read">

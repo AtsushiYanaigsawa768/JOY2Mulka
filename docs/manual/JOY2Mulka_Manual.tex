@@ -122,7 +122,8 @@
 \end{tcolorbox}
 
 \vfill
-{\small 対象バージョン: JOY2Mulka Web / デスクトップ版\quad ｜\quad 本書の作成日: 2026年12月25日}
+{\small 対象バージョン: JOY2Mulka Web / デスクトップ版\quad ｜\quad 本書の作成日: 2026年12月25日}\\[4pt]
+{\small 画面の写真は、\href{https://github.com/AtsushiYanaigsawa768/JOY2Mulka}{JOY2Mulka} に架空のデータを入れて、本書で撮影しました。}
 \end{titlepage}
 
 % =====================================================================
@@ -137,6 +138,8 @@ JOY2Mulka は、オリエンテーリング大会の\textbf{エントリーリ�
 
 クラスごとの並べ替え、同じ所属の人が続かないようにする調整、スタート時刻の割り当て、掲示用の清書を、まとめて行います。
 ファイルを作るのは計算センター（計セン）です。できた \fn{Startlist.csv} は、計センが Mulka2 に取り込みます。
+
+リレーのデータは作れません。リレーでは、CSV のひな形を書き換えます（Web の手引きの「リレー」）。
 
 \subsection{何ができるのか（機能一覧）}
 
@@ -674,13 +677,15 @@ Step 2 の「所属分散」と同じ設定です。ここで全レーン分を�
 「重複しているゼッケン番号が ○ 個あります。」と赤く出たら、このファイルは Mulka2 で使わないでください。
 Step 2 に戻り、レーンの番号を変えて生成し直します。
 
-Mulka2 に入れるときは、ファイル名を \fn{Startlist.csv} にします。
-Mulka2 は別の名前だと読み込まず、エラーも出しません。
-1 つずつダウンロードした \fn{2027haru\_Startlist.csv} のような名前は、\fn{Startlist.csv} に変えてください。
+Mulka2 で読み込まれる名前は \fn{Startlist.csv} だけです。
+\fn{2027haru\_Startlist.csv}（1 つずつダウンロードした名前）や \fn{Startlist (1).csv} は、何も出ずに無視されます。入れる前に \fn{Startlist.csv} に変えてください。
 ZIP の中のファイルは、はじめからこの名前です。
 
 この \fn{Startlist.csv} は、直さずに Mulka2（Ver.2.30a）に入ることを確かめました（367 人。通常と練習会モード）。
-コースは書いてないので、クラスのコースは空で出ます。\fn{Course.csv} と \fn{Class.csv} も Mulka2 に入れるか、Mulka2 の画面でコースを選んでください。
+コースは書いていないので、クラスのコースは空で出ます。\fn{Course.csv} と \fn{Class.csv} も Mulka2 に入れるか、Mulka2 の画面でコースを選んでください。
+
+当日申込を受ける大会では、入れる前に、氏名を空けた行を最後に足します。
+2 回目から入れ直すときは、先に Mulka2 のイベントフォルダを丸ごとコピーします。
 
 \shot[0.94]{13_done_latex.png}{ダウンロードの画面の下に出る、LaTeX / Word ファイルの説明}
 
@@ -1185,8 +1190,8 @@ pdfLaTeX / upLaTeX では通りません。 \\
 修正モードで時刻がずれてしまいました &
 \ui{元に戻す} で 50 手前まで戻せます。 \\
 
-Mulka2 に取り込めません &
-ファイル名が \fn{Startlist.csv} になっているか確認してください。違う名前だと、Mulka2 は何も言わずに無視します。
+Mulka2 に入れても、クラスも競技者も出ません &
+ファイル名が \fn{Startlist.csv} になっているか確認してください。\fn{2027haru\_Startlist.csv} や \fn{Startlist (1).csv} は、何も出ずに無視されます。
 当日にメインウインドウの【スタートリスト追加/差しかえ】で読み込むときだけは、Shift\_JIS で保存した CSV が必要です。 \\
 \bottomrule
 \end{longtable}

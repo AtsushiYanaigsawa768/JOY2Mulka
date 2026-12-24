@@ -120,7 +120,7 @@
 \Head{前日までにやること}
 
 \begin{enumerate}[leftmargin=*,topsep=0pt,itemsep=0.5pt]
-\item \textbf{機材を調整する}：\tSI\ SI Config+ で，番号・役割・動作時間・電池（3.28 V 以上，残量 50 \% 以上）を確かめます。
+\item \textbf{機材を調整する}：\tSI\ SI Config+ で，番号・役割・動作時間・電池（3.28 V 以上，残量 50 \% 以上）を確かめ，時計を合わせて，スタンバイに戻します。
       \tSIAC\ コントロールとフィニッシュの動作モードをビーコンにし（クリアとチェックは変えません），動作時間を 12 時間にします。
       \tEMIT\ 番号と電池を確かめ，スタートユニットを試します。
       Mulka2 にはじめから入っている「Sample」を開き，カードを 1 枚読みます。
@@ -136,7 +136,7 @@
       \textbf{リフトアップ/パンチスタート＝はい}，\textbf{パンチングフィニッシュ＝はい}にします。
       間違えると全員の記録が出ません。
 \item \textbf{参加者を入れる}：\texttt{Startlist.csv} の最後に，当日来そうな人数分，番号とクラスだけの行（当日申込枠）を足します。
-      ドロップ枠に入れ，知らないクラスが増えていないか見ます。スタート時刻は空欄でかまいません。
+      ドロップ枠に入れ（名前が\ \texttt{Startlist.csv}\ でないと，何も出ずに無視されます），知らないクラスが増えていないか見ます。スタート時刻は空欄でかまいません。
       入れ直すと，画面で割り当てたカード番号が消えるので，先にイベントフォルダを丸ごとコピーします。
 \item \textbf{レンタルカードを割り当てる}：イベントマネージャの【カード割り当て】で読み取り機に【接続】し，貸すカードを順に読みます。
       当日申込枠まで進んだら止めます。
@@ -160,8 +160,6 @@
       \texttt{RoleStartlists} フォルダの \texttt{Rescue\_ByKana} を救護用，\texttt{Rescue\_ByCard} を対応表にします。
       レンタルカードの番号は，割り当てたあとで手で書き足します。
 \end{enumerate}
-
-サンプル：\ \url{https://github.com/AtsushiYanaigsawa768/JOY2Mulka/tree/main/sample}
 \end{J2M}
 
 \newpage
@@ -178,7 +176,7 @@
 \rowline
 開場前 & 時計を合わせます &
   PC の時計を合わせます。\tSI\ SI Config+ でスタートとフィニッシュのステーションの時計も合わせます。
-  \textbf{合わせてから}，スタートとフィニッシュへ機材を渡します \\
+  渡すステーションの全部にカードを差し込み，起動します。\textbf{合わせてから}，スタートとフィニッシュへ機材を渡します \\
 \rowline
 開場前 & 担当者に頼みます &
   スタートの担当者に，\tEMIT\ スタートユニットにのせたカードを\textbf{出る瞬間に離す}こと，
@@ -191,9 +189,9 @@
   後ろに \texttt{USB} などが付いている COM 番号を選び，【接続】を押します \\
 \rowline
 開場前 & ポ確カードを読みます &
-  設置者には，出発前に\tEMIT\ カードの起動，\tSI\ クリアとチェックをしてもらいます。持ち帰ったポ確カードを読み，
-  \textbf{全コントロールが正しい番号で動いている}ことを確認します。
-  終わったらモードを\textbf{【競技カード読み取り】に戻し}，「接続しました」と出ているか見ます \\
+  設置者には，出発前に\tEMIT\ カードの起動，\tSI\ クリアとチェックをしてもらいます。
+  \tSI\ 全部のコントロールとフィニッシュに\textbf{カードを差し込んで}もらいます（ステーションが起動します）。
+  持ち帰ったカードを読み，番号が正しいか見ます。モードを\textbf{【競技カード読み取り】に戻し}，「接続しました」と出ているか見ます \\
 \rowline
 受付中 & 当日申込を入れます &
   【入力/編集】→【当日申込入力】を開きます。
@@ -273,16 +271,15 @@ PC が固まりました &
 \begin{Note}[練習会でも守ること]
 \begin{itemize}[leftmargin=*,itemsep=0pt]
 \item \textbf{レンタルカードは番号順に並べて渡し，回収したカードも番号順に並べます。}
-      足りない番号がすぐ分かります。
 \item \textbf{読めなかったカードと，後回しにした処理は，その場で紙に書きます。}
 \end{itemize}
 \end{Note}
 
 {\scriptsize
 入手先：
-Mulka2 \url{https://mulka2.com/mulka2/ja/index.php/Mulka2}／
-Lap Center \url{https://mulka2.com/lapcenter/}／
-JOY2Mulka \url{https://github.com/AtsushiYanaigsawa768/JOY2Mulka}
-この例に登場する人名・所属・カード番号・時刻は架空のものです。画面上のメニュー名はバージョンによって異なります。}
+Mulka2 \href{https://mulka2.com/mulka2/ja/index.php/Mulka2}{\texttt{mulka2.com/mulka2/ja/index.php/Mulka2}}／
+Lap Center \href{https://mulka2.com/lapcenter/}{\texttt{mulka2.com/lapcenter/}}／
+JOY2Mulka \href{https://github.com/AtsushiYanaigsawa768/JOY2Mulka}{\texttt{github.com/AtsushiYanaigsawa768/JOY2Mulka}}
+}
 
 \end{document}

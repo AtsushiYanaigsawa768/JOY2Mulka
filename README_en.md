@@ -16,7 +16,7 @@
 
 ## Overview
 
-JOY2Mulka is a tool designed to streamline orienteering competition management. It reads entry lists from JapanO-Entry (JOY) and automatically generates Mulka-compatible startlists.
+JOY2Mulka is a tool designed to streamline orienteering competition management. It reads entry lists from JapanO-Entry (JOY) and automatically generates Mulka-compatible startlists. It is for individual events and training events. It cannot make relay data.
 
 ---
 
@@ -28,6 +28,10 @@ JOY2Mulka is a tool designed to streamline orienteering competition management. 
 | **Class Splitting** | Auto-split classes (e.g., M21A → M21A1, M21A2) |
 | **Ranking Distribution** | Fair group distribution using JOA rankings |
 | **Affiliation Separation** | Prevent consecutive same-club runners. The start order is always drawn by lot (except in practice mode) |
+| **Early / Late** | Places a runner or a whole club in the first 20 % (early) or the last 20 % (late) of the class |
+| **Near** | Places chosen runners at close start times, never directly after each other, with a set number of minutes between them (less in small classes) |
+| **Bib Numbers** | First number of the lane plus the position in the lane; a lane with 100 or more runners gets 5 digits |
+| **Role Start Lists** | Seven lists for first aid, start and finish, each in its own order, as `.csv` and `.tex` |
 | **Bilingual LaTeX** | Switch between English and Japanese |
 | **Furigana Support** | Name readings for announcements |
 

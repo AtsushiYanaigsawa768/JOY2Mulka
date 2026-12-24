@@ -65,7 +65,8 @@
 <p>Mulka2 は、ファイルの名前を見て、何のデータかを決めます。名前が違うと、画面に何も出ないまま無視されます。</p>
 <ul>
 <li>使える名前は <code>Course.csv</code>、<code>Class.csv</code>、<code>Startlist.csv</code>、<code>RelayClass.csv</code>、<code>RelayTeam.csv</code> だけです。大文字と小文字もこのとおりにします。</li>
-<li>同じ名前のファイルを 2 回ダウンロードすると、<code>Course (1).csv</code> のような名前になります。入れる前に <code>Course.csv</code> に直します。</li>
+<li>スタートリストで読まれる名前は <code>Startlist.csv</code> だけです。「大会名_Startlist.csv」や「Startlist (1).csv」は、何も出ずに無視されます。</li>
+<li>同じ名前のファイルを 2 回ダウンロードすると、「(1)」が付きます。入れる前に「(1)」を消します。</li>
 <li>大会ごとに分けたいときは、ファイルの名前ではなく、フォルダの名前に大会名を付けます。</li>
 </ul>
 </section>
