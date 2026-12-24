@@ -18,6 +18,7 @@ import argparse
 import json
 import os
 import sys
+from collections import Counter
 from pathlib import Path
 from typing import List, Dict, Any, Tuple, Optional
 
@@ -226,6 +227,17 @@ def main():
         )
         for orig_class, split_classes in split_mapping.items():
             print(f"  {orig_class} -> {', '.join(split_classes)}")
+
+    # Entries whose class is in no lane would otherwise vanish silently
+    lane_classes = {cls for lane in config['lanes'].values() for cls in lane['classes']}
+    missing = Counter(
+        e['class_name'] for e in entries if e['class_name'] not in lane_classes
+    )
+    if missing:
+        print(f"\nWarning: {sum(missing.values())} entries are NOT in the startlist "
+              f"because their class is not assigned to any lane:")
+        for class_name, count in sorted(missing.items()):
+            print(f"  {class_name or '(no class)'}: {count}")
 
     # Create output directory
     output_folder = os.path.join(args.output_dir, config['output_folder'])

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JOY2Mulka の使い方｜計算センターの手引き</title>
+<meta name="description" content="エントリーリストから、Mulka2 に入れるスタートリストと、ほかの係に渡す紙を作る手順。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 10 10%27%3E%3Cpath fill=%27%23fff%27 d=%27M0 0h10v10z%27/%3E%3Cpath fill=%27%23ff7a1a%27 d=%27M10 0v10H0z%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="joy2mulka">
+<div class="top"><div class="wrap">
+<a class="home" href="../index.html">計算センターの手引き</a>
+<nav aria-label="おもなページ"><a href="schedule.html">日程</a>
+<a href="prepare.html">事前準備</a>
+<a href="eve.html">前日</a>
+<a href="day.html">当日</a>
+<a href="trouble.html">困ったとき</a></nav>
+<details class="more"><summary>全ページ</summary><ul><li><a href="../index.html">決める</a></li><li><a href="schedule.html">日程</a></li><li><a href="prepare.html">事前準備</a></li><li><a href="eve.html">前日</a></li><li><a href="day.html">当日</a></li><li><a href="after.html">終わったあと</a></li><li><a href="trouble.html">困ったとき</a></li><li><a href="rules.html">ランキング・公認の規則</a></li><li><a href="joy2mulka.html" aria-current="page">JOY2Mulka の使い方</a></li><li><a href="templates.html">CSV のひな形</a></li><li><a href="relay.html">リレー</a></li><li><a href="practice.html">練習会</a></li><li><a href="types.html">スプリント・複数日・2 か所</a></li></ul></details>
+</div></div>
+<div id="now" class="now" hidden></div>
+<main class="wrap">
+<header class="page">
+<h1>JOY2Mulka の使い方</h1>
+<p>JOY2Mulka は、エントリーリストを読み込み、スタート時刻とゼッケン番号を割り当てて、Mulka2 に入れる <code>Startlist.csv</code> と、救護・スタート・フィニッシュに渡す紙を作るソフトです。個人戦と練習会で使います。</p>
+<p>終わると、ZIP ファイルが 1 つできます。コースとクラスのファイル（<code>Course.csv</code>、<code>Class.csv</code>）は作らないので、<a href="templates.html">ひな形</a>から別に作ります。</p>
+</header>
+<noscript><p class="warn"><b>注意：</b>JavaScript が動かないため、手順を絞り込めません。このページには全部の手順が出ています。項目の頭の枠付きの文字（「Eカード」「タイムスタート」など）を見て、自分の大会に当てはまるものだけを読んでください。</p></noscript>
+<div id="choice" class="choice" hidden></div>
+<ol class="toc">
+<li><a href="#j0">始める前に</a></li>
+<li><a href="#j1"><b>Step 0</b>エントリーリストを読み込む</a></li>
+<li><a href="#j2"><b>Step 1</b>人数の多いクラスを分ける</a></li>
+<li><a href="#j3"><b>Step 2</b>レーンに並べる</a></li>
+<li><a href="#j4"><b>Step 3</b>スタート順の条件を決める</a></li>
+<li><a href="#j5"><b>Step 4</b>作って、確かめる</a></li>
+<li><a href="#j6"><b>出力</b>ダウンロードして、使う</a></li>
+<li><a href="#j7"><b>修正</b>あとから直す</a></li>
+<li><a href="#j8"><b>更新</b>表計算ソフトで直したファイルから作り直す</a></li>
+</ol>
+<section class="step" id="j0">
+<h2>始める前に</h2>
+<ul>
+<li>用意するもの：エントリーリストです。JapanO-Entry（JOY、申込サイト）から出した <code>.csv</code> か <code>.xlsx</code>、または部内で集めた表を使います。</li>
+<li>決めておくこと：レーンの数、スタート時刻、間隔、ゼッケン番号の範囲（<a href="prepare.html#s10">準備 10・11</a>）</li>
+<li>ランキングをソフトに調べさせるときは、デスクトップ版（Windows か Mac のアプリ）を使います。ブラウザで動く版では、調べる機能が動きません。競技者登録番号は、エントリーリストに書いておきます（<a href="prepare.html#s9">準備 9</a>）。</li>
+<li>ソフトは <a href="https://github.com/AtsushiYanaigsawa768/JOY2Mulka">GitHub の JOY2Mulka</a> で開発しています。実行ファイルの配り方は <span class="ask">要確認</span> です。団体の前任者か開発者に聞いてください。</li>
+<li data-kind="relay"><span class="tag">リレー</span> リレーのデータは作れません。<a href="relay.html">リレー</a>のページを見ます。</li>
+</ul>
+<p>最初の画面には 3 つの作業が並びます。</p>
+<figure><a href="img/joy2mulka-menu.png"><img src="img/joy2mulka-menu.png" width="1000" height="700" loading="lazy" alt="JOY2Mulka の最初の画面。エントリーリストの作成、修正、更新の 3 つが並ぶ"></a><figcaption>最初の画面<br><span>JOY2Mulka の画面を撮影（データは架空）</span></figcaption></figure>
+<div class="tbl"><table class="stack">
+<thead><tr><th scope="col">選ぶもの</th><th scope="col">いつ使うか</th><th scope="col"></th></tr></thead>
+<tbody>
+<tr><td data-l="選ぶもの"><b>エントリーリストの作成</b></td><td data-l="いつ使うか">はじめて作るとき。ふつうはこれを選びます</td><td data-l=""></td></tr>
+<tr><td data-l="選ぶもの"><b>エントリーリストの修正</b></td><td data-l="いつ使うか">作ったあとで、順番の入れ替え、カード番号の直し、人の追加をするとき</td><td data-l=""></td></tr>
+<tr><td data-l="選ぶもの"><b>エントリーリストの更新</b></td><td data-l="いつ使うか">表計算ソフトで直した <code>Startlist.csv</code> などから、全部のファイルを作り直すとき</td><td data-l=""></td></tr>
+</tbody></table></div>
+</section>
+<section class="step" id="j1">
+<h2><span class="no">Step 0</span>エントリーリストを読み込む</h2>
+<p class="when">画面の見出しは「Step 0: エントリーリストのアップロード」</p>
+<ol>
+<li>「エントリーリストの作成」を押します。</li>
+<li>JOY のファイルは、左の「JOYエントリーリスト」の欄に入れます。ドラッグしても、欄を押して選んでもかまいません。</li>
+<li>JOY 以外の表は、右の「その他のエントリーリスト」の欄に入れます。「カラムマッピング設定」の画面が開くので、クラス、氏名1、所属などがどの列かを選び、【インポート】を押します。</li>
+<li>「〇 件のエントリーを読み込みました」の人数が、申込の人数と同じか確かめます。続けて別のファイルを読み込むと、追加されます。</li>
+<li>黄色の知らせが出たら読みます。クラスが空の行は読み込まれないので、元の表にクラスを書いてから、読み込み直します。</li>
+<li>「クラス別人数」に、おかしなクラス名が無いか見ます。</li>
+<li>「大会設定」に、【大会名】と【出力フォルダ名】を入れます。大会名は各ページの上に、出力フォルダ名は紙の表題と ZIP の名前に使われます。</li>
+<li data-start="time"><span class="tag">タイムスタート</span> 「出力モード」は、どちらも元のまま（「練習会モード」はチェック無し、「ゼッケン番号（スタートナンバー）を生成する」はチェック有り）にします。</li>
+<li data-start="lift"><span class="tag">リフトアップ・パンチング</span> 好きな時刻に出る催しなら、【練習会モード（スタート時刻を割り当てない）】にチェックを入れます。スタート時刻が付かず、Step 2 は出ません。【ゼッケン番号（スタートナンバー）を生成する】にチェックが入っていることも確かめてください。時刻も決めておくなら、チェックを入れないでください。</li>
+<li>【次へ →】を押します。</li>
+</ol>
+<figure><a href="img/joy2mulka-step0-loaded.png"><img src="img/joy2mulka-step0-loaded.png" width="992" height="1128" loading="lazy" alt="Step 0 の画面。367 件のエントリーを読み込んだと表示され、クラス別人数、大会設定、出力モードが並ぶ"></a><figcaption>読み込んだあとの Step 0。緑の欄に人数、その下にクラスごとの人数が出ます。右下に【次へ →】があります<br><span>JOY2Mulka の画面を撮影（データは架空）</span></figcaption></figure>
+<p class="done"><b>できた状態：</b>読み込んだ人数と、申込担当から聞いた人数が同じです。</p>
+<p class="warn"><b>注意：</b>【ゼッケン番号（スタートナンバー）を生成する】は外さないでください。Mulka2 で当日申込や欠席を入れるとき、この番号を使います。ゼッケンを着けない催しでも、番号は残します。</p>
+</section>
+<section class="step" id="j2">
+<h2><span class="no">Step 1</span>人数の多いクラスを分ける</h2>
+<p class="when">画面の見出しは「Step 1: クラス設定」</p>
+<ol>
+<li>分けるクラスの【分割】にチェックを入れ、【分割数】を選びます。120 名以上のクラスをまとめて分けるなら【自動設定（120名以上を分割）】を押します。</li>
+<li>分けないなら、何も変えません。</li>
+<li>【次へ →】を押します。</li>
+</ol>
+<figure class="tall"><a href="img/joy2mulka-step1.png"><img src="img/joy2mulka-step1.png" width="992" height="1245" loading="lazy" alt="Step 1 の画面。クラスの一覧で M21A の分割にチェックが入り、結果に M21A1、M21A2 と出ている"></a><figcaption>Step 1。M21A（142 名）を 2 つに分けたところです。「結果」に分けたあとの名前が出ます<br><span>上のほうだけを表示。押すと全体が開きます。</span><br><span>JOY2Mulka の画面を撮影（データは架空）</span></figcaption></figure>
+<p>M21A を 2 つに分けると、M21A1 と M21A2 のような名前になります。Mulka2 のクラスにも同じ名前が要ります（<a href="prepare.html#s13">準備 13</a>）。</p>
+</section>
+<section class="step" id="j3">
+<h2><span class="no">Step 2</span>レーンに並べる</h2>
+<p class="when">画面の見出しは「Step 2: スタート設定」。練習会モードでは出ません</p>
+<ol>
+<li>この画面の「コース」は、クラスのことです（人数で分けたクラスは、分けたあとの名前で出ます）。走るコースが同じかどうかは、ソフトには分かりません。</li>
+<li>【+ レーン】を押して、レーンを必要な数だけ作ります。スタート地区が 2 か所あるなら【+ エリア追加】を押します。</li>
+<li>レーンごとに、【開始】（最初の人の時刻）、【間隔(分)】、【コース間(分)】（次のコースとの間に空ける時間）を入れます。</li>
+<li>【番号】に、ゼッケン番号の範囲の始まりを入れます。1100 と入れると、1101 から始まります。空にすると、1100、1200、1300 の順に付きます。</li>
+<li>右の「未配置コース」から、コースをレーンにドラッグします。【自動配置】を押すと、人数が均等になるように置かれます。</li>
+<li>自動配置を使ったら、次の 2 つを見て、手で直します。同じコースを走るクラスや、分けたクラス（M21A1 と M21A2 など）が、同じ時刻に出ないようにします。優勝設定時間の短いクラスを先にします。ソフトは、この 2 つを見ていません。</li>
+<li>同じ所属が続かないようにするレーンは、【所属分散】にチェックを入れます。</li>
+<li>早い時刻か遅い時刻に置きたい人がいれば、「人物位置制約」で選んで【追加】を押します。</li>
+<li>「すべて配置済み」と出たら、【次へ →】を押します。</li>
+<li>【乱数シード】の数字を、紙に書いて残します。</li>
+</ol>
+<figure><a href="img/joy2mulka-step2.png"><img src="img/joy2mulka-step2.png" width="992" height="1108" loading="lazy" alt="Step 2 の画面。左にレーンごとの設定とコース、右に未配置コース、乱数シード、人物位置制約がある"></a><figcaption>Step 2。スタート地区 2 か所、レーン 4 本に全部のコースを置いたところです。右に「すべて配置済み」と【乱数シード】が出ます<br><span>JOY2Mulka の画面を撮影（データは架空）</span></figcaption></figure>
+<p class="warn"><b>注意：</b>1 つのレーンが 100 人以上になると、そのレーンの番号だけが 5 桁になります。桁をそろえるには、100 人未満のレーンの【番号】に、1100 ではなく 11000 のような 5 桁を入れます。</p>
+</section>
+<section class="step" id="j4">
+<h2><span class="no">Step 3</span>スタート順の条件を決める</h2>
+<p class="when">画面の見出しは「Step 3: 制約設定」</p>
+<p>多くの項目は、元のままでかまいません。使うものだけ設定します。</p>
+<div class="tbl"><table class="stack">
+<thead><tr><th scope="col">項目</th><th scope="col">使うとき</th><th scope="col"></th></tr></thead>
+<tbody>
+<tr><td data-l="項目">同一クラブ連続回避</td><td data-l="使うとき">ふつうは有効のまま。同じ所属が続かない並びを探します</td><td data-l=""></td></tr>
+<tr><td data-l="項目">ランキング順分割</td><td data-l="使うとき">Step 1 で分けたクラスを、強さがそろうように分けるとき。クラスにチェックを入れ、【フォレスト（ロング/ミドル）】か【スプリント】を選び、【ランキングを取得】を押します</td><td data-l=""></td></tr>
+<tr data-rank="rank kon"><td data-l="項目"><span class="tag">ランキング対象・公認</span> JOA競技者番号</td><td data-l="使うとき">番号が空の人の数だけが出ます。登録者名簿のサイトが変わったため、ソフトは番号を調べられません。番号は、読み込む前にエントリーリストに書いておいてください（<a href="prepare.html#s9">準備 9</a>）</td><td data-l=""></td></tr>
+<tr><td data-l="項目">人物位置制約（早め・遅め）</td><td data-l="使うとき">個人や所属を、クラスの前のほうか後ろのほうに置くとき</td><td data-l=""></td></tr>
+<tr><td data-l="項目">近め（まとめて出走させる）</td><td data-l="使うとき">同じクラスの数人を、続けずに近くに置くとき</td><td data-l=""></td></tr>
+<tr><td data-l="項目">LaTeXテンプレート選択</td><td data-l="使うとき">紙の見た目を選びます</td><td data-l=""></td></tr>
+</tbody></table></div>
+<figure class="tall"><a href="img/joy2mulka-step3.png"><img src="img/joy2mulka-step3.png" width="992" height="2068" loading="lazy" alt="Step 3 の画面。全体設定、ランキング順分割、レーン別所属分散設定などの項目が縦に並ぶ"></a><figcaption>Step 3 の上のほうです。ブラウザの版では、【ランキングを取得】が押せません<br><span>上のほうだけを表示。押すと全体が開きます。</span><br><span>JOY2Mulka の画面を撮影（データは架空）</span></figcaption></figure>
+<p>最後に「設定サマリー」を見て、【次へ →】を押します。</p>
+</section>
+<section class="step" id="j5">
+<h2><span class="no">Step 4</span>作って、確かめる</h2>
+<p class="when">画面の見出しは「Step 4: スタートリスト生成」</p>
+<ol>
+<li>【スタートリストを生成】を押します。</li>
+<li>「〇件の競合が検出されました」と出たら、内容を読みます。「ゼッケン番号 〇 が重複しています」なら、【← 戻る】で Step 2 まで戻り、レーンの【番号】を変えて作り直します。同じ所属の人が同じ時刻や近い時刻に出るという知らせなら、そのままでよいかを決め、直すなら条件を変えて作り直します。</li>
+<li>「プレビュー」で、最初の人の時刻、間隔、番号が決めたとおりか確かめます。</li>
+<li>【ダウンロードへ →】を押します。</li>
+</ol>
+<figure><a href="img/joy2mulka-step4.png"><img src="img/joy2mulka-step4.png" width="992" height="1101" loading="lazy" alt="Step 4 の画面。367 件のスタートリストを生成したという表示と、レーンごとのプレビューがある"></a><figcaption>Step 4。生成したあと、レーンごとの時刻と番号を確かめます。右下に【ダウンロードへ →】があります<br><span>JOY2Mulka の画面を撮影（データは架空）</span></figcaption></figure>
+<p class="done"><b>できた状態：</b>「〇件のスタートリストを生成しました」の数が、申込の人数と同じです。</p>
+</section>
+<section class="step" id="j6">
+<h2><span class="no">出力</span>ダウンロードして、使う</h2>
+<p class="when">画面の見出しは「ダウンロード」</p>
+<ol>
+<li>【すべてをZIPでダウンロード】を押します。</li>
+<li>ZIP を右クリックして【すべて展開】を選びます。</li>
+<li>中の <code>Startlist.csv</code> を、名前を変えずに Mulka2 に入れます（<a href="prepare.html#s13">準備 13</a>）。</li>
+<li>紙を印刷します。<code>.docx</code> は Word で開けます。<code>.tex</code> は LuaLaTeX で PDF にします。<code>RoleStartlists</code> の中の <code>.csv</code> は、表計算ソフトで開いて印刷できます。</li>
+</ol>
+<figure class="tall"><a href="img/joy2mulka-done.png"><img src="img/joy2mulka-done.png" width="992" height="1345" loading="lazy" alt="ダウンロードの画面。ファイルの一覧と、役職別スタートリストの一覧が並ぶ"></a><figcaption>ダウンロードの画面。右上の【すべてをZIPでダウンロード】を押します<br><span>上のほうだけを表示。押すと全体が開きます。</span><br><span>JOY2Mulka の画面を撮影（データは架空）</span></figcaption></figure>
+<div class="tbl"><table class="stack">
+<thead><tr><th scope="col">ファイル</th><th scope="col">使い道</th><th scope="col"></th></tr></thead>
+<tbody>
+<tr><td data-l="ファイル"><code>Startlist.csv</code></td><td data-l="使い道">Mulka2 に入れます</td><td data-l=""></td></tr>
+<tr><td data-l="ファイル"><code>Public_Startlist</code>（.docx、.tex）</td><td data-l="使い道">参加者に見せます</td><td data-l=""></td></tr>
+<tr><td data-l="ファイル"><code>Role_Startlist</code>（.csv、.docx、.tex）</td><td data-l="使い道">運営の全員が見ます。チェックの欄付き</td><td data-l=""></td></tr>
+<tr><td data-l="ファイル"><code>Class_Summary.csv</code></td><td data-l="使い道">クラスごとの人数</td><td data-l=""></td></tr>
+<tr><td data-l="ファイル"><code>RoleStartlists</code> の中</td><td data-l="使い道">救護、スタート、フィニッシュに渡す紙。並び順を変えた 7 種類（<a href="prepare.html#s13">準備 13</a>）</td><td data-l=""></td></tr>
+</tbody></table></div>
+<p class="warn"><b>注意：</b>個別の【ダウンロード】で保存すると、ファイル名の頭に別の文字が付くことがあります。Mulka2 に入れるファイルの名前は、<code>Startlist.csv</code> に直します。</p>
+</section>
+<section class="step" id="j7">
+<h2><span class="no">修正</span>あとから直す</h2>
+<p class="when">「エントリーリストの修正」</p>
+<ol>
+<li>最初の画面で「エントリーリストの修正」を押し、作ったときの ZIP か <code>Startlist.csv</code> を読み込みます。</li>
+<li>クラスを選びます。順番を変えるときは【▲】【▼】【先頭】【最後】、2 人を入れ替えるときは両方の【⇄】を押します。動くのは人だけで、番号と時刻は元の位置に残ります。</li>
+<li>氏名、カード番号などは、表の中で直します。</li>
+<li>人を足すときは【＋ このクラスの最後に1行追加】を押し、時刻と番号を確かめます。次のクラスの最初の人と同じ時刻になることがあります。重なったら、時刻を直してください。</li>
+<li>【ダウンロード画面へ →】を押し、全部のファイルをダウンロードし直します。間違いに気付いたら、【← 修正に戻る】で直せます。</li>
+</ol>
+<figure><a href="img/joy2mulka-edit.png"><img src="img/joy2mulka-edit.png" width="992" height="939" loading="lazy" alt="エントリーリストの修正画面。クラスのボタンと、出走する人の表、操作のボタンがある"></a><figcaption>「エントリーリストの修正」。上でクラスを選び、右の「操作」のボタンで順番を変えます。【×】は、押すと後ろの人の時刻が変わります<br><span>JOY2Mulka の画面を撮影（データは架空）</span></figcaption></figure>
+<div class="fail"><p><b>失敗：</b>欠席の人を【×】で消したら、後ろの全員が 1 つずつ早い時刻になり、配った紙と合わなくなりました。</p><p><b>どうする：</b>【↩ 元に戻す】を押します。欠席の人は消さず、氏名の後ろに「(欠席)」と書きます。</p></div>
+<p class="warn"><b>注意：</b>当日、メインウインドウで操作を始めたあとは、ここで作った <code>Startlist.csv</code> をイベントマネージャに入れないでください。当日の変更は Mulka2 に直接入れるか、<a href="day.html#s27">当日 27</a> の「まとめて直す」を使います。ここで作り直すのは、配る紙だけにします。</p>
+</section>
+<section class="step" id="j8">
+<h2><span class="no">更新</span>表計算ソフトで直したファイルから作り直す</h2>
+<p class="when">「エントリーリストの更新」</p>
+<ol>
+<li>最初の画面で「エントリーリストの更新」を押し、直した <code>Startlist.csv</code> を読み込みます。</li>
+<li>人数とクラスを見ます。中身は変えられません。</li>
+<li>【変換してダウンロード →】を押します。</li>
+</ol>
+<figure><a href="img/joy2mulka-update.png"><img src="img/joy2mulka-update.png" width="1000" height="700" loading="lazy" alt="エントリーリストの更新画面。読み込み結果の表と、クラスの一覧がある"></a><figcaption>「エントリーリストの更新」。読み込んだ人数、クラスを確かめて【変換してダウンロード →】を押します<br><span>JOY2Mulka の画面を撮影（データは架空）</span></figcaption></figure>
+</section>
+<div class="next"><a href="../index.html">← 決める（最初のページ）</a><a href="trouble.html">困ったとき →</a></div>
+</main>
+<footer><div class="wrap">
+<p>略号：OK＝全部通過した、MP＝ミスパンチ（通っていないコントロールがある）、DISQ＝失格、DNF＝途中棄権、DNS＝欠席（出走していない）です。</p>
+<p>【 】は、画面のボタンやメニューの名前です。Mulka2 は Ver.2.30a の表示に合わせました。ほかの版では名前が違うことがあります。氏名・番号・時刻の例はすべて架空です。<span class="ask">要確認</span> は、出典で確かめられなかったことです。使う前に、分かる人に聞くか、コピーしたイベントで試してください。</p>
+<p>手順の出典：<a href="https://www.orienteering.or.jp/archive/rule/rule_competition_20261205.pdf">競技規則</a>、<a href="https://www.orienteering.or.jp/archive/rule/guideline_competition-rule_20261205.pdf">運用ガイドライン</a>、<a href="https://www.orienteering.or.jp/archive/rule/rule_japan_ranking_20261205.pdf">日本ランキング規則</a>、<a href="https://www.orienteering.or.jp/archive/rule/guideline_japan_ranking_20261205.pdf">ランキング対象大会の運用ガイドライン</a>（以上 2026 年 12 月 5 日の版）、<a href="https://www.orienteering.or.jp/archive/rule/rule_approved_event_20250224.pdf">公認大会開催に関する規則</a>、<a href="https://www.orienteering.or.jp/archive/rule/time_check_operation_manual.pdf">計時の基本</a>、<a href="https://mulka2.com/mulka2/ja/index.php?title=%E5%9F%BA%E6%9C%AC%E7%9A%84%E3%81%AA%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95">Mulka2 説明書</a>、<a href="../textbook/main.pdf">計算センター運営テキストブック（PDF）</a></p>
+</div></footer>
+<script src="site.js"></script>
+</body>
+</html>

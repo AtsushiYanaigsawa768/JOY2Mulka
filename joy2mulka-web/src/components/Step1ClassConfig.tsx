@@ -72,39 +72,62 @@ export default function Step1ClassConfig() {
   }, 0);
 
   return (
-    <div className="bg-white rounded-lg shadow p-6">
-      <h2 className="text-lg font-semibold mb-4">Step 1: クラス設定</h2>
-
-      <div className="mb-4 text-sm text-gray-600">
-        検出されたクラスの分割設定を行います。
-        分割する場合は、ランキング順で均等に振り分けられます。
+    <div className="panel">
+      <div className="flex items-end justify-between gap-4">
+        <div>
+          <h2>Step 1: クラス設定</h2>
+          <p className="lead">
+            人数の多いクラスを分割します。ランキング順で分けるか無作為に分けるかは Step 3 で選びます。
+          </p>
+        </div>
+        <p className="num shrink-0 text-sm text-gray-700">
+          合計: {totalParticipants}名 / {state.classes.length}クラス → 分割後: {totalCourses}コース
+        </p>
       </div>
 
-      {/* Summary */}
-      <div className="mb-4 bg-blue-50 border border-blue-200 rounded-lg p-3">
-        <div className="flex items-center justify-between">
-          <span className="text-blue-700">
-            合計: {totalParticipants}名 / {state.classes.length}クラス
-          </span>
-          <span className="text-blue-600 text-sm">
-            → 分割後: {totalCourses}コース
-          </span>
-        </div>
+      {/* Bulk Actions */}
+      <div className="mb-2 mt-4 flex gap-2">
+        <button
+          onClick={() => {
+            const updated = state.classes.map((cls) => ({
+              ...cls,
+              shouldSplit: cls.count >= 120,
+              splitCount: cls.count >= 240 ? 3 : 2,
+            }));
+            dispatch({ type: 'SET_CLASSES', payload: updated });
+          }}
+          className="btn-secondary btn-sm"
+        >
+          自動設定（120名以上を分割）
+        </button>
+        <button
+          onClick={() => {
+            const updated = state.classes.map((cls) => ({
+              ...cls,
+              shouldSplit: false,
+              splitCount: 2,
+            }));
+            dispatch({ type: 'SET_CLASSES', payload: updated });
+          }}
+          className="btn-secondary btn-sm"
+        >
+          すべてリセット
+        </button>
       </div>
 
       {/* Class Table */}
-      <div className="overflow-x-auto border rounded-lg">
-        <table className="min-w-full text-sm">
-          <thead className="bg-gray-50">
+      <div className="overflow-x-auto rounded border border-gray-300">
+        <table className="data-table">
+          <thead>
             <tr>
-              <th className="px-4 py-2 text-left font-medium text-gray-700">クラス名</th>
-              <th className="px-4 py-2 text-center font-medium text-gray-700">人数</th>
-              <th className="px-4 py-2 text-center font-medium text-gray-700">分割</th>
-              <th className="px-4 py-2 text-center font-medium text-gray-700">分割数</th>
-              <th className="px-4 py-2 text-left font-medium text-gray-700">結果</th>
+              <th>クラス名</th>
+              <th className="!text-right">人数</th>
+              <th className="!text-center">分割</th>
+              <th>分割数</th>
+              <th className="w-1/2">結果</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-gray-200">
+          <tbody>
             {sortedClasses.map((cls) => (
               <ClassRow
                 key={cls.name}
@@ -117,49 +140,12 @@ export default function Step1ClassConfig() {
         </table>
       </div>
 
-      {/* Bulk Actions */}
-      <div className="mt-4 flex gap-2">
-        <button
-          onClick={() => {
-            const updated = state.classes.map((cls) => ({
-              ...cls,
-              shouldSplit: cls.count >= 120,
-              splitCount: cls.count >= 240 ? 3 : 2,
-            }));
-            dispatch({ type: 'SET_CLASSES', payload: updated });
-          }}
-          className="text-sm text-blue-600 hover:text-blue-800"
-        >
-          自動設定（120名以上を分割）
-        </button>
-        <span className="text-gray-300">|</span>
-        <button
-          onClick={() => {
-            const updated = state.classes.map((cls) => ({
-              ...cls,
-              shouldSplit: false,
-              splitCount: 2,
-            }));
-            dispatch({ type: 'SET_CLASSES', payload: updated });
-          }}
-          className="text-sm text-gray-600 hover:text-gray-800"
-        >
-          すべてリセット
-        </button>
-      </div>
-
       {/* Navigation */}
-      <div className="mt-6 flex justify-between">
-        <button
-          onClick={() => goToStep('step0')}
-          className="px-6 py-2 rounded-md font-medium text-gray-600 hover:text-gray-800"
-        >
+      <div className="action-bar">
+        <button onClick={() => goToStep('step0')} className="btn-secondary">
           ← 戻る
         </button>
-        <button
-          onClick={handleNext}
-          className="px-6 py-2 rounded-md font-medium bg-blue-600 text-white hover:bg-blue-700"
-        >
+        <button onClick={handleNext} className="btn-primary">
           次へ →
         </button>
       </div>
@@ -187,25 +173,25 @@ function ClassRow({ classInfo, onToggleSplit, onSplitCountChange }: ClassRowProp
     : count;
 
   return (
-    <tr className="hover:bg-gray-50">
-      <td className="px-4 py-2 font-medium">{name}</td>
-      <td className="px-4 py-2 text-center">{count}名</td>
-      <td className="px-4 py-2 text-center">
-        <label className="inline-flex items-center">
-          <input
-            type="checkbox"
-            checked={shouldSplit}
-            onChange={onToggleSplit}
-            className="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
-          />
-        </label>
+    <tr className={shouldSplit ? 'bg-accent-50' : 'hover:bg-gray-50'}>
+      <td className="font-medium">{name}</td>
+      <td className="num text-right">{count}名</td>
+      <td className="text-center">
+        <input
+          type="checkbox"
+          aria-label={`${name}を分割する`}
+          checked={shouldSplit}
+          onChange={onToggleSplit}
+          className="align-middle"
+        />
       </td>
-      <td className="px-4 py-2 text-center">
+      <td className="h-9">
         {shouldSplit ? (
           <select
+            aria-label={`${name}の分割数`}
             value={splitCount}
             onChange={(e) => onSplitCountChange(parseInt(e.target.value))}
-            className="border border-gray-300 rounded px-2 py-1 text-sm focus:ring-blue-500 focus:border-blue-500"
+            className="field field-sm !py-0.5"
           >
             {[2, 3, 4, 5, 6].map((n) => (
               <option key={n} value={n}>
@@ -214,18 +200,12 @@ function ClassRow({ classInfo, onToggleSplit, onSplitCountChange }: ClassRowProp
             ))}
           </select>
         ) : (
-          <span className="text-gray-400">-</span>
+          <span className="text-gray-500">-</span>
         )}
       </td>
-      <td className="px-4 py-2">
-        <span className={shouldSplit ? 'text-blue-600' : 'text-gray-500'}>
-          {splitPreview}
-        </span>
-        {shouldSplit && (
-          <span className="text-gray-400 text-xs ml-2">
-            (各約{perSplitCount}名)
-          </span>
-        )}
+      <td>
+        <span className={shouldSplit ? 'font-medium' : 'text-gray-600'}>{splitPreview}</span>
+        {shouldSplit && <span className="num ml-2 text-xs text-gray-600">(各約{perSplitCount}名)</span>}
       </td>
     </tr>
   );

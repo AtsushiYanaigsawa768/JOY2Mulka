@@ -47,7 +47,9 @@ export default function Step4Generate() {
       setProgress(70);
       const detectedConflicts = practiceMode
         ? []
-        : checkConflicts(startList, state.constraints);
+        : checkConflicts(startList, state.constraints).filter(
+            (c) => c.type !== 'duplicate-number' || state.globalSettings.generateStartNumbers
+          );
       setConflicts(detectedConflicts);
       setProgress(80);
 
@@ -69,7 +71,7 @@ export default function Step4Generate() {
     } finally {
       setIsGenerating(false);
     }
-  }, [state.courses, state.startAreas, state.entries, state.constraints, state.globalSettings, dispatch]);
+  }, [state.courses, state.startAreas, state.entries, state.constraints, state.globalSettings, state.rankings, dispatch]);
 
   const canProceed = state.startList.length > 0;
 
@@ -88,33 +90,30 @@ export default function Step4Generate() {
   }, {} as Record<string, StartListEntry[]>);
 
   return (
-    <div className="bg-white rounded-lg shadow p-6">
-      <h2 className="text-lg font-semibold mb-4">Step 4: スタートリスト生成</h2>
-
-      <div className="mb-4 text-sm text-gray-600">
-        設定に基づいてスタートリストを生成します。生成後にプレビューで確認できます。
-      </div>
+    <div className="panel">
+      <h2>Step 4: スタートリスト生成</h2>
+      <p className="lead">生成したら、下のプレビューで内容を確かめてください。</p>
 
       {/* Generation Summary */}
-      <div className="mb-6 bg-gray-50 border rounded-lg p-4">
-        <h3 className="font-medium mb-2">生成設定サマリー</h3>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+      <div className="card mt-4 bg-gray-50">
+        <h3 className="mb-2">生成設定サマリー</h3>
+        <div className="num grid grid-cols-4 gap-4 text-sm">
           <div>
-            <span className="text-gray-500">エントリー数:</span>{' '}
+            <span className="text-gray-600">エントリー数:</span>{' '}
             <span className="font-medium">{state.entries.length}名</span>
           </div>
           <div>
-            <span className="text-gray-500">コース数:</span>{' '}
+            <span className="text-gray-600">コース数:</span>{' '}
             <span className="font-medium">{state.courses.length}</span>
           </div>
           {state.globalSettings.practiceMode ? (
             <>
               <div>
-                <span className="text-gray-500">出力モード:</span>{' '}
+                <span className="text-gray-600">出力モード:</span>{' '}
                 <span className="font-medium">練習会（時刻なし・入力順）</span>
               </div>
               <div>
-                <span className="text-gray-500">ゼッケン番号:</span>{' '}
+                <span className="text-gray-600">ゼッケン番号:</span>{' '}
                 <span className="font-medium">
                   {state.globalSettings.generateStartNumbers ? '生成する' : '生成しない'}
                 </span>
@@ -123,13 +122,13 @@ export default function Step4Generate() {
           ) : (
             <>
               <div>
-                <span className="text-gray-500">レーン数:</span>{' '}
+                <span className="text-gray-600">レーン数:</span>{' '}
                 <span className="font-medium">
                   {state.startAreas.reduce((sum, a) => sum + a.lanes.length, 0)}
                 </span>
               </div>
               <div>
-                <span className="text-gray-500">乱数シード:</span>{' '}
+                <span className="text-gray-600">乱数シード:</span>{' '}
                 <span className="font-medium">{state.globalSettings.seed}</span>
               </div>
             </>
@@ -138,15 +137,11 @@ export default function Step4Generate() {
       </div>
 
       {/* Generate Button */}
-      <div className="mb-6">
+      <div className="my-4">
         <button
           onClick={handleGenerate}
           disabled={isGenerating}
-          className={`w-full py-3 rounded-lg font-medium text-lg transition-colors ${
-            isGenerating
-              ? 'bg-gray-300 text-gray-500 cursor-not-allowed'
-              : 'bg-green-600 text-white hover:bg-green-700'
-          }`}
+          className="btn-primary px-8 py-2"
         >
           {isGenerating ? '生成中...' : 'スタートリストを生成'}
         </button>
@@ -154,34 +149,31 @@ export default function Step4Generate() {
         {/* Progress Bar */}
         {isGenerating && (
           <div className="mt-2">
-            <div className="h-2 bg-gray-200 rounded-full overflow-hidden">
+            <div className="h-2 bg-gray-200 rounded overflow-hidden">
               <div
-                className="h-full bg-green-500 transition-all duration-300"
+                className="h-full bg-accent-500 transition-all duration-300"
                 style={{ width: `${progress}%` }}
               />
             </div>
-            <p className="text-sm text-gray-500 mt-1 text-center">{progress}%</p>
+            <p className="num mt-1 text-xs text-gray-600">{progress}%</p>
           </div>
         )}
       </div>
 
       {/* Conflicts Warning */}
       {conflicts.length > 0 && (
-        <div className="mb-6 bg-yellow-50 border border-yellow-200 rounded-lg p-4">
-          <div className="flex items-start">
-            <span className="text-yellow-500 mr-2">⚠️</span>
+        <div className="notice-warn mb-4">
+          <div>
             <div>
-              <h4 className="font-medium text-yellow-800">
-                {conflicts.length}件の競合が検出されました
-              </h4>
-              <div className="mt-2 max-h-32 overflow-y-auto">
+              <h4 className="num font-medium">{conflicts.length}件の競合が検出されました</h4>
+              <div className="mt-1 max-h-32 overflow-y-auto">
                 {conflicts.slice(0, 10).map((conflict, i) => (
-                  <p key={i} className="text-sm text-yellow-700">
-                    • {conflict.message}
+                  <p key={i} className="num">
+                    ・{conflict.message}
                   </p>
                 ))}
                 {conflicts.length > 10 && (
-                  <p className="text-sm text-yellow-600">
+                  <p className="num">
                     他 {conflicts.length - 10} 件...
                   </p>
                 )}
@@ -193,10 +185,9 @@ export default function Step4Generate() {
 
       {/* Success Message */}
       {canProceed && conflicts.length === 0 && (
-        <div className="mb-6 bg-green-50 border border-green-200 rounded-lg p-4">
-          <div className="flex items-center">
-            <span className="text-green-500 mr-2">✓</span>
-            <span className="text-green-700">
+        <div className="notice-ok num mb-4">
+          <div>
+            <span>
               {state.startList.length}件のスタートリストを生成しました
             </span>
           </div>
@@ -205,40 +196,40 @@ export default function Step4Generate() {
 
       {/* Preview */}
       {previewData.length > 0 && (
-        <div className="mb-6">
-          <h3 className="font-medium mb-3">プレビュー</h3>
+        <div className="mb-4">
+          <h3 className="mb-1.5">プレビュー</h3>
 
           {/* Preview Tabs by Lane */}
-          <div className="border rounded-lg overflow-hidden">
+          <div className="overflow-hidden rounded border border-gray-300">
             {Object.entries(previewByLane).map(([laneKey, entries]) => (
-              <details key={laneKey} className="border-b last:border-b-0">
-                <summary className="px-4 py-2 bg-gray-50 cursor-pointer hover:bg-gray-100">
+              <details key={laneKey} className="border-b border-gray-300 last:border-b-0">
+                <summary className="cursor-pointer bg-gray-50 px-3 py-1.5 text-sm hover:bg-gray-100">
                   <span className="font-medium">{laneKey}</span>
-                  <span className="text-gray-500 ml-2">({entries.length}名)</span>
+                  <span className="num ml-2 text-gray-600">({entries.length}名)</span>
                 </summary>
-                <div className="max-h-64 overflow-y-auto">
-                  <table className="min-w-full text-sm">
-                    <thead className="bg-gray-50 sticky top-0">
+                <div className="max-h-80 overflow-y-auto border-t border-gray-300">
+                  <table className="data-table">
+                    <thead>
                       <tr>
-                        {showNumber && <th className="px-3 py-2 text-left">No.</th>}
-                        {showTime && <th className="px-3 py-2 text-left">時刻</th>}
-                        <th className="px-3 py-2 text-left">クラス</th>
-                        <th className="px-3 py-2 text-left">氏名</th>
-                        <th className="px-3 py-2 text-left">所属</th>
-                        <th className="px-3 py-2 text-left">カード</th>
+                        {showNumber && <th>No.</th>}
+                        {showTime && <th>時刻</th>}
+                        <th>クラス</th>
+                        <th>氏名</th>
+                        <th>所属</th>
+                        <th>カード</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-gray-200">
+                    <tbody>
                       {entries.slice(0, 50).map((entry, i) => (
                         <tr key={i} className="hover:bg-gray-50">
-                          {showNumber && <td className="px-3 py-1">{entry.startNumber}</td>}
-                          {showTime && <td className="px-3 py-1">{entry.startTime}</td>}
-                          <td className="px-3 py-1">{entry.className}</td>
-                          <td className="px-3 py-1">{entry.name1}</td>
-                          <td className="px-3 py-1">{entry.affiliation || '-'}</td>
-                          <td className="px-3 py-1">
+                          {showNumber && <td className="num">{entry.startNumber}</td>}
+                          {showTime && <td className="num">{entry.startTime}</td>}
+                          <td className="num">{entry.className}</td>
+                          <td className="num">{entry.name1}</td>
+                          <td className="num">{entry.affiliation || '-'}</td>
+                          <td className="num">
                             {entry.isRental ? (
-                              <span className="text-orange-500">レンタル</span>
+                              <span className="text-gray-600">レンタル</span>
                             ) : (
                               entry.cardNumber || '-'
                             )}
@@ -247,7 +238,7 @@ export default function Step4Generate() {
                       ))}
                       {entries.length > 50 && (
                         <tr>
-                          <td colSpan={4 + (showNumber ? 1 : 0) + (showTime ? 1 : 0)} className="px-3 py-2 text-center text-gray-500">
+                          <td colSpan={4 + (showNumber ? 1 : 0) + (showTime ? 1 : 0)} className="num text-center text-xs text-gray-600">
                             他 {entries.length - 50} 件...
                           </td>
                         </tr>
@@ -263,9 +254,9 @@ export default function Step4Generate() {
 
       {/* Statistics */}
       {canProceed && (
-        <div className="mb-6">
-          <h3 className="font-medium mb-3">クラス別統計</h3>
-          <div className="grid grid-cols-3 md:grid-cols-6 gap-2">
+        <div className="mb-4">
+          <h3 className="mb-1.5">クラス別統計</h3>
+          <div className="flex flex-wrap gap-1.5 text-sm">
             {Object.entries(
               state.startList.reduce((acc, e) => {
                 acc[e.className] = (acc[e.className] || 0) + 1;
@@ -273,11 +264,10 @@ export default function Step4Generate() {
               }, {} as Record<string, number>)
             )
               .sort(([a], [b]) => a.localeCompare(b))
-              .slice(0, 12)
               .map(([cls, count]) => (
-                <div key={cls} className="bg-gray-50 rounded p-2 text-sm text-center">
-                  <div className="font-medium">{cls}</div>
-                  <div className="text-gray-500">{count}名</div>
+                <div key={cls} className="num rounded border border-gray-200 px-2 py-0.5">
+                  <span className="font-medium">{cls}</span>
+                  <span className="ml-1.5 text-gray-600">{count}名</span>
                 </div>
               ))}
           </div>
@@ -285,21 +275,17 @@ export default function Step4Generate() {
       )}
 
       {/* Navigation */}
-      <div className="mt-6 flex justify-between">
+      <div className="action-bar">
         <button
           onClick={() => goToStep('step3')}
-          className="px-6 py-2 rounded-md font-medium text-gray-600 hover:text-gray-800"
+          className="btn-secondary"
         >
           ← 戻る
         </button>
         <button
           onClick={() => goToStep('done')}
           disabled={!canProceed}
-          className={`px-6 py-2 rounded-md font-medium transition-colors ${
-            canProceed
-              ? 'bg-blue-600 text-white hover:bg-blue-700'
-              : 'bg-gray-300 text-gray-500 cursor-not-allowed'
-          }`}
+          className="btn-primary"
         >
           ダウンロードへ →
         </button>

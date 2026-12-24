@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>前日｜計算センターの手引き</title>
+<meta name="description" content="大会の前日までに、計算センターがすること。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 10 10%27%3E%3Cpath fill=%27%23fff%27 d=%27M0 0h10v10z%27/%3E%3Cpath fill=%27%23ff7a1a%27 d=%27M10 0v10H0z%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="eve">
+<div class="top"><div class="wrap">
+<a class="home" href="../index.html">計算センターの手引き</a>
+<nav aria-label="おもなページ"><a href="schedule.html">日程</a>
+<a href="prepare.html">事前準備</a>
+<a href="eve.html" aria-current="page">前日</a>
+<a href="day.html">当日</a>
+<a href="trouble.html">困ったとき</a></nav>
+<details class="more"><summary>全ページ</summary><ul><li><a href="../index.html">決める</a></li><li><a href="schedule.html">日程</a></li><li><a href="prepare.html">事前準備</a></li><li><a href="eve.html" aria-current="page">前日</a></li><li><a href="day.html">当日</a></li><li><a href="after.html">終わったあと</a></li><li><a href="trouble.html">困ったとき</a></li><li><a href="rules.html">ランキング・公認の規則</a></li><li><a href="joy2mulka.html">JOY2Mulka の使い方</a></li><li><a href="templates.html">CSV のひな形</a></li><li><a href="relay.html">リレー</a></li><li><a href="practice.html">練習会</a></li><li><a href="types.html">スプリント・複数日・2 か所</a></li></ul></details>
+</div></div>
+<div id="now" class="now" hidden></div>
+<main class="wrap">
+<header class="page">
+<h1>前日</h1>
+<p>前日までに終える作業です。終わったときに、コントロールとデータが合っていて、全員の PC で同じイベントが開き、紙と機材が車に積まれている状態にします。</p>
+</header>
+<noscript><p class="warn"><b>注意：</b>JavaScript が動かないため、手順を絞り込めません。このページには全部の手順が出ています。項目の頭の枠付きの文字（「Eカード」「タイムスタート」など）を見て、自分の大会に当てはまるものだけを読んでください。</p></noscript>
+<div id="choice" class="choice" hidden></div>
+<ol class="toc">
+<li><a href="#s17"><b>17</b>試走とポ確のカードを読む</a></li>
+<li><a href="#s18"><b>18</b>カードが読めないときの備えをする</a></li>
+<li><a href="#s19"><b>19</b>イベントのデータを配る</a></li>
+<li><a href="#s20"><b>20</b>紙を印刷する</a></li>
+<li><a href="#s21"><b>21</b>積み込みと最後の確認</a></li>
+</ol>
+<section class="step" id="s17">
+<h2><span class="no">17</span>試走とポ確のカードを読む</h2>
+<p class="when">前日まで</p>
+<p>「試走」は、本番の前にコースを走って確かめることです。「ポ確」は、コントロールが正しい場所に、正しい番号で置かれているかを回って確かめることです。どちらもカードを持って回り、計センがそのカードを読みます。</p>
+<ol>
+<li>レンタルカードとは別の、専用のカードを渡します。</li>
+<li data-card="emit"><span class="tag">Eカード</span> 出発の前に、スタートユニットでカードを起動してもらいます。</li>
+<li data-card="si siac"><span class="tag">SI・SIAC</span> 出発の前に、クリアとチェックをしてもらいます。ピンパンチも、全部のコントロールで紙に押してもらいます（18 で使います）。</li>
+<li data-card="siac"><span class="tag">SIAC</span> 全部のコントロールで、差し込みとタッチフリーの両方をパンチしてもらいます。ステーションは差し込みで起きます。</li>
+<li>戻ったら、Mulka2 の読み取りの画面で、モード【試走カード読み取り】を選んで読みます。</li>
+<li>回ってきた人に、回った順番を言ってもらい、画面の番号と順番を比べます。</li>
+<li>フィニッシュまでパンチしていれば、フィニッシュの時刻が画面に出ているか見ます。</li>
+<li>読み終わったら、読み取りのモードを【競技カード読み取り】に戻します。</li>
+<li>全部合ったら、競技責任者に知らせます。</li>
+</ol>
+<p class="done"><b>できた状態：</b>全部のコースで、カードの記録と Mulka2 のコースが同じになりました。フィニッシュの時刻も出ました。</p>
+<div class="fail"><p><b>失敗：</b>ミスパンチ（MP）と出たので、すぐに Mulka2 の番号を直しました。本当は機材の置き間違いで、正しいほうを壊しました。</p><p><b>どうする：</b>先に、設置した人に聞いて、どれが違うのかを決めます。機材を置く場所の間違いなら、置き直します。コースのデータの間違いなら、Mulka2 を直します。</p></div>
+<p>「フィニッシュ不通過」と出るのは、フィニッシュの機材をまだ置いていないか、パンチしなかったときです。置いたあとで、もう一度確かめます。</p>
+<h3>故障した機材を取り替えるとき</h3>
+<ol>
+<li data-card="si siac"><span class="tag">SI・SIAC</span> 予備のステーションに、故障したものと同じ番号を設定して置きます。地図も Mulka2 も変えなくて済みます。</li>
+<li data-card="emit"><span class="tag">Eカード</span> ユニットの番号は変えられないので、違う番号の予備を置くことになります。下の 3 に進みます。</li>
+<li>違う番号のものを置いたら、Mulka2 のコースの番号を直します（前日までは<a href="prepare.html#s5">準備 5</a>、当日は<a href="day.html#s29">当日 29</a>）。機材には、地図と同じ番号のシールを貼ります。</li>
+<li>番号が変わったことを、公式の掲示で参加者に知らせます。</li>
+</ol>
+<p class="src">出典：<a href="https://mulka2.com/mulka2/ja/index.php?title=%E8%A9%A6%E8%B5%B0%E3%83%BB%E3%83%9D%E7%A2%BA">Mulka2 説明書「試走・ポ確」</a></p>
+</section>
+<section class="step" id="s18">
+<h2><span class="no">18</span>カードが読めないときの備えをする</h2>
+<p class="when">前日まで</p>
+<p>カードが読めない人は、100 人に 1 人くらい出ます（<a href="https://www.orienteering.or.jp/archive/rule/time_check_operation_manual.pdf">JOA「スタート・フィニッシュの運営と計時の基本」 9 章</a>）。その人のために「コントロールを通ったこと」と「フィニッシュした時刻」を、カードのほかにも残します。</p>
+<h3>コントロールを通ったこと</h3>
+<ul>
+<li data-card="emit"><span class="tag">Eカード</span> 全部のカードに、バックアップラベルが付いているか見ます。パンチすると、ユニットが穴を開けます。</li>
+<li data-card="si siac"><span class="tag">SI・SIAC</span> 「ピンパンチの一覧表」を作ります。設置した人に、全部のコントロールのピンパンチを 1 枚の紙に押してもらい、横に番号を書きます。コピーして計センに置きます。当日の朝に作ってもかまいません。</li>
+</ul>
+<h3>フィニッシュした時刻（予備の計時）</h3>
+<p>どれか 1 つ以上を、フィニッシュの係と決めます。</p>
+<div class="tbl"><table class="stack">
+<thead><tr><th scope="col">方法</th><th scope="col">人数</th><th scope="col">注意</th><th scope="col"></th></tr></thead>
+<tbody>
+<tr><td data-l="方法">紙に、フィニッシュした時刻とカード番号を書きます</td><td data-l="人数">1〜2</td><td data-l="注意">小さな大会なら、これで足ります</td><td data-l=""></td></tr>
+<tr><td data-l="方法">プリンタ付きストップウォッチと、順番のシール</td><td data-l="人数">2</td><td data-l="注意">紙切れと紙詰まりに注意。雨の日はとくに</td><td data-l=""></td></tr>
+<tr><td data-l="方法">動画を撮ります。ゼッケン番号と時計が写るようにします</td><td data-l="人数">0〜1</td><td data-l="注意">その場ですぐに見られません。ほかの方法の補助にします</td><td data-l=""></td></tr>
+<tr><td data-l="方法">スマートフォンの、時刻を残すアプリ</td><td data-l="人数">1</td><td data-l="注意">前もって時計を合わせます</td><td data-l=""></td></tr>
+</tbody></table></div>
+<p class="done"><b>できた状態：</b>予備の計時をする人、方法、計センからの聞き方（電話か、取りに行くか）が決まりました。</p>
+</section>
+<section class="step" id="s19">
+<h2><span class="no">19</span>イベントのデータを配る</h2>
+<p class="when">前日</p>
+<ol>
+<li>Mulka2 を終了し、イベントフォルダを右クリックして ZIP にします。</li>
+<li>ファイル名に日時を入れます（例：<code>20270403_1930.zip</code>）。</li>
+<li>計センの全員に渡し、自分の PC の Mulka2 のデータフォルダに展開してもらいます。</li>
+<li>全員の PC で、メインウインドウを開き、人数を読み上げてもらいます。</li>
+</ol>
+<p class="done"><b>できた状態：</b>全員の PC で、同じイベントが開き、人数が同じでした。</p>
+<div class="fail"><p><b>失敗：</b>古いデータを使って大会を始めました。</p><p><b>どうする：</b>当日の朝も、全部の PC で人数を比べます。違ったら、前日に配った ZIP の日時を見ます。</p></div>
+</section>
+<section class="step" id="s20">
+<h2><span class="no">20</span>紙を印刷する</h2>
+<p class="when">前日</p>
+<p data-kind="relay"><span class="tag">リレー</span> リレーでは、<code>Startlist.csv</code> を表計算ソフトで開き、ゼッケン番号順などに並べ替えて印刷します。救護に渡す紙には、チーム名と走順も入れてください。</p>
+<div class="tbl"><table class="stack">
+<thead><tr><th scope="col">紙</th><th scope="col">渡す相手</th><th scope="col">注意</th><th scope="col"></th></tr></thead>
+<tbody>
+<tr><td data-l="紙">救護用リスト</td><td data-l="渡す相手">救護、見回る人</td><td data-l="注意">全員が載ったもの</td><td data-l=""></td></tr>
+<tr><td data-l="紙">格子入りの全コントロール図</td><td data-l="渡す相手">救護、見回る人</td><td data-l="注意">作るのが別の係なら、できているか確かめます。300 m くらいの間隔の線に、記号と番号を付けたものです。けが人の場所を伝えるのに使います</td><td data-l=""></td></tr>
+<tr><td data-l="紙">スタート用リスト</td><td data-l="渡す相手">スタート</td><td data-l="注意">レーンの数の 2 倍</td><td data-l=""></td></tr>
+<tr><td data-l="紙">フィニッシュ用リスト</td><td data-l="渡す相手">フィニッシュ、計セン</td><td data-l="注意">帰還の欄が付いたもの</td><td data-l=""></td></tr>
+<tr><td data-l="紙">公開用リスト</td><td data-l="渡す相手">会場とスタート地区に貼ります</td><td data-l="注意">見やすい大きさで</td><td data-l=""></td></tr>
+<tr><td data-l="紙">レンタルカードリスト</td><td data-l="渡す相手">計セン、受付、救護、フィニッシュ</td><td data-l="注意">カード番号順。回収したら印を付けます</td><td data-l=""></td></tr>
+<tr><td data-l="紙">当日申込の空き行の一覧</td><td data-l="渡す相手">受付、計セン</td><td data-l="注意">ゼッケン番号と時刻だけが入ったもの</td><td data-l=""></td></tr>
+<tr><td data-l="紙">カード番号の変更届</td><td data-l="渡す相手">受付、スタート</td><td data-l="注意">ゼッケン番号、氏名、新しいカード番号を書く欄</td><td data-l=""></td></tr>
+<tr><td data-l="紙">全コントロール図、各コース図</td><td data-l="渡す相手">計セン</td><td data-l="注意">通過漏れの説明に使います。3 部くらい</td><td data-l=""></td></tr>
+<tr data-card="si siac"><td data-l="紙"><span class="tag">SI・SIAC</span> ピンパンチの一覧表</td><td data-l="渡す相手">計セン</td><td data-l="注意">18 で作ったもの</td><td data-l=""></td></tr>
+<tr><td data-l="紙"><a href="trouble.html">困ったとき</a>のページ</td><td data-l="渡す相手">計セン</td><td data-l="注意">電波が無い会場のためです。ブラウザの印刷で出せます</td><td data-l=""></td></tr>
+</tbody></table></div>
+<p class="done"><b>できた状態：</b>渡す相手ごとに束ねました。全部の紙に、作った日時が入っています。</p>
+</section>
+<section class="step" id="s21">
+<h2><span class="no">21</span>積み込みと最後の確認</h2>
+<p class="when">前日</p>
+<ol>
+<li>機材の一覧を見て、実物を数えながら積みます。</li>
+<li>全部の PC を充電します。電源の無い会場なら、モバイルバッテリーも充電します。</li>
+<li>モバイル Wi-Fi を使うなら、PC をつないでみます。クラウドを使うなら「test.mulka2.com」につないで試します。</li>
+<li>PC の Windows の更新を済ませ、再起動します。当日の朝に更新が始まらないようにします。時刻の設定（日本、UTC+9）も見ます。</li>
+<li>プリンタを使うなら、1 枚印刷します。</li>
+<li>各係のチーフの電話番号を、紙に書いて持ちます。山ではデータ通信が不安定でも、電話なら通じることがあります。</li>
+<li>各 PC のログインのパスワードを紙に書き、計センのチーフが持ちます。</li>
+</ol>
+<h3>当日に計センが持って行くもの</h3>
+<ul>
+<li>PC と電源、読み取り機と予備、USB ケーブルの予備</li>
+<li data-card="emit"><span class="tag">Eカード</span> 変換アダプタ、バックアップラベルの予備</li>
+<li data-card="si siac"><span class="tag">SI・SIAC</span> Service/OFF カード、連結棒、SI マスタ</li>
+<li data-card="siac"><span class="tag">SIAC</span> SIAC TEST、SIAC Battery test、SIAC OFF</li>
+<li>ルータと LAN ケーブル、延長コード、養生テープ</li>
+<li>予備のカード、レンタルカード</li>
+<li>20 で印刷した紙、筆記用具、ビニール袋、カードを入れるかご</li>
+</ul>
+<p class="done"><b>できた状態：</b>一覧の全部を積みました。チーフの電話番号が手元にあります。</p>
+<div class="fail"><p><b>失敗：</b>PC の持ち主がコントロールの設置に行き、パスワードが分からないので、その PC を使えませんでした。</p><p><b>どうする：</b>前日にパスワードを紙でもらいます。</p></div>
+</section>
+<div class="next"><a href="prepare.html">← 事前準備</a><a href="day.html">次：当日 →</a></div>
+</main>
+<footer><div class="wrap">
+<p>略号：OK＝全部通過した、MP＝ミスパンチ（通っていないコントロールがある）、DISQ＝失格、DNF＝途中棄権、DNS＝欠席（出走していない）です。</p>
+<p>【 】は、画面のボタンやメニューの名前です。Mulka2 は Ver.2.30a の表示に合わせました。ほかの版では名前が違うことがあります。氏名・番号・時刻の例はすべて架空です。<span class="ask">要確認</span> は、出典で確かめられなかったことです。使う前に、分かる人に聞くか、コピーしたイベントで試してください。</p>
+<p>手順の出典：<a href="https://www.orienteering.or.jp/archive/rule/rule_competition_20261205.pdf">競技規則</a>、<a href="https://www.orienteering.or.jp/archive/rule/guideline_competition-rule_20261205.pdf">運用ガイドライン</a>、<a href="https://www.orienteering.or.jp/archive/rule/rule_japan_ranking_20261205.pdf">日本ランキング規則</a>、<a href="https://www.orienteering.or.jp/archive/rule/guideline_japan_ranking_20261205.pdf">ランキング対象大会の運用ガイドライン</a>（以上 2026 年 12 月 5 日の版）、<a href="https://www.orienteering.or.jp/archive/rule/rule_approved_event_20250224.pdf">公認大会開催に関する規則</a>、<a href="https://www.orienteering.or.jp/archive/rule/time_check_operation_manual.pdf">計時の基本</a>、<a href="https://mulka2.com/mulka2/ja/index.php?title=%E5%9F%BA%E6%9C%AC%E7%9A%84%E3%81%AA%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95">Mulka2 説明書</a>、<a href="../textbook/main.pdf">計算センター運営テキストブック（PDF）</a></p>
+</div></footer>
+<script src="site.js"></script>
+</body>
+</html>

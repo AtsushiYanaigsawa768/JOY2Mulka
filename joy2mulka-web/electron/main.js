@@ -1,6 +1,7 @@
 const { app, BrowserWindow, ipcMain } = require('electron');
 const path = require('path');
 const https = require('https');
+const { pathToFileURL } = require('url');
 
 // =============================================================================
 // JOA Ranking URLs (from ranking_fetcher.py)
@@ -57,49 +58,77 @@ function extractBaseClass(className) {
   return className.replace(/[AES].*$/, '');
 }
 
+const ALLOWED_HOST = 'japan-o-entry.com';
+const REQUEST_TIMEOUT_MS = 30000;
+const MAX_RESPONSE_BYTES = 10 * 1024 * 1024;
+const MAX_REDIRECTS = 5;
+
+/** One HTTPS GET, following redirects only within ALLOWED_HOST */
+function requestOnce(url, redirectsLeft = MAX_REDIRECTS) {
+  return new Promise((resolve, reject) => {
+    const { protocol, hostname } = new URL(url);
+    if (protocol !== 'https:' || hostname !== ALLOWED_HOST) {
+      reject(new Error(`許可されていない接続先です: ${protocol}//${hostname}`));
+      return;
+    }
+
+    const req = https.get(url, {
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
+      },
+    }, (res) => {
+      if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
+        res.resume();
+        if (redirectsLeft === 0) {
+          reject(new Error('リダイレクトが多すぎます'));
+          return;
+        }
+        resolve(requestOnce(new URL(res.headers.location, url).href, redirectsLeft - 1));
+        return;
+      }
+      if (res.statusCode !== 200) {
+        res.resume();
+        reject(new Error(`HTTP ${res.statusCode}`));
+        return;
+      }
+
+      const chunks = [];
+      let size = 0;
+      res.on('data', (chunk) => {
+        size += chunk.length;
+        if (size > MAX_RESPONSE_BYTES) {
+          reject(new Error('応答が大きすぎます'));
+          req.destroy();
+          return;
+        }
+        chunks.push(chunk);
+      });
+      res.on('end', () => resolve(Buffer.concat(chunks).toString('utf8')));
+      res.on('error', reject);
+    });
+
+    // Overall deadline: the `timeout` option only reports an idle socket
+    const timer = setTimeout(
+      () => req.destroy(new Error('接続がタイムアウトしました')),
+      REQUEST_TIMEOUT_MS
+    );
+    req.on('close', () => clearTimeout(timer));
+    req.on('error', reject);
+  });
+}
+
 /**
  * Fetch HTML content from URL
  */
-function fetchUrl(url, retries = 3) {
-  return new Promise((resolve, reject) => {
-    const attemptFetch = (attempt) => {
-      const options = {
-        headers: {
-          'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
-        },
-        rejectUnauthorized: false, // Handle certificate issues
-        timeout: 30000,
-      };
-
-      https.get(url, options, (res) => {
-        if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
-          // Handle redirects
-          attemptFetch(attempt);
-          return;
-        }
-
-        let data = '';
-        res.setEncoding('utf8');
-        res.on('data', (chunk) => { data += chunk; });
-        res.on('end', () => resolve(data));
-        res.on('error', (err) => {
-          if (attempt < retries) {
-            setTimeout(() => attemptFetch(attempt + 1), 2000);
-          } else {
-            reject(err);
-          }
-        });
-      }).on('error', (err) => {
-        if (attempt < retries) {
-          setTimeout(() => attemptFetch(attempt + 1), 2000);
-        } else {
-          reject(err);
-        }
-      });
-    };
-
-    attemptFetch(1);
-  });
+async function fetchUrl(url, retries = 3) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await requestOnce(url);
+    } catch (err) {
+      if (attempt >= retries) throw err;
+      await new Promise((r) => setTimeout(r, 2000));
+    }
+  }
 }
 
 /**
@@ -208,21 +237,29 @@ async function fetchClassRankings(baseClass, maxRank = 1000, raceType = 'forest'
   for (let page = 0; page < pagesNeeded; page++) {
     const url = page === 0 ? baseUrl : `${baseUrl}/${page}`;
 
+    let pageRankings;
     try {
-      const html = await fetchUrl(url);
-      const pageRankings = parseRankingTable(html, includeJoaNumber);
-
-      for (const entry of pageRankings) {
-        if (entry.rank <= maxRank) {
-          allRankings.push(entry);
-        }
-      }
-
-      // Be nice to the server
-      await new Promise(r => setTimeout(r, 500));
+      pageRankings = parseRankingTable(await fetchUrl(url), includeJoaNumber);
     } catch (err) {
-      console.log(`Warning: Failed to fetch page ${page}: ${err.message}`);
+      // A partial list would split a class unfairly without anyone noticing
+      throw new Error(`ランキングの取得に失敗しました（${page + 1}ページ目）: ${err.message}`);
     }
+
+    if (pageRankings.length === 0) {
+      if (page === 0) {
+        throw new Error('ランキング表が見つかりません（サイトの構成が変わった可能性があります）');
+      }
+      break; // past the last page
+    }
+
+    for (const entry of pageRankings) {
+      if (entry.rank <= maxRank) {
+        allRankings.push(entry);
+      }
+    }
+
+    // Be nice to the server
+    await new Promise(r => setTimeout(r, 500));
   }
 
   console.log(`Retrieved ${allRankings.length} rankings for ${baseClass}`);
@@ -303,24 +340,29 @@ function parseJoaRegistryTable(html) {
 async function fetchJoaRegistry() {
   console.log('Fetching JOA registration data from openlist...');
 
-  try {
-    const html = await fetchUrl(JOA_REGISTRY_URL);
-    const registrations = parseJoaRegistryTable(html);
-
-    const joaMap = {};
-    for (const { name, joaNumber } of registrations) {
-      const normalizedName = normalizeName(name);
-      if (normalizedName && joaNumber) {
-        joaMap[normalizedName] = joaNumber;
-      }
-    }
-
-    console.log(`Retrieved ${Object.keys(joaMap).length} JOA registrations`);
-    return joaMap;
-  } catch (err) {
-    console.error('Error fetching JOA registry:', err);
-    return {};
+  const registrations = parseJoaRegistryTable(await fetchUrl(JOA_REGISTRY_URL));
+  if (registrations.length === 0) {
+    throw new Error(
+      'JOA登録者の一覧が見つかりませんでした。japan-o-entry.com の登録者名簿は検索フォーム形式になっているため、' +
+      '番号を自動取得できません。番号はエントリーリスト側で入力してください。'
+    );
   }
+
+  // Same name with different numbers = different people: assign neither
+  const joaMap = new Map();
+  const ambiguous = new Set();
+  for (const { name, joaNumber } of registrations) {
+    const normalizedName = normalizeName(name);
+    if (!normalizedName) continue;
+    if (joaMap.has(normalizedName) && joaMap.get(normalizedName) !== joaNumber) {
+      ambiguous.add(normalizedName);
+    }
+    joaMap.set(normalizedName, joaNumber);
+  }
+  for (const name of ambiguous) joaMap.delete(name);
+
+  console.log(`Retrieved ${joaMap.size} JOA registrations`);
+  return Object.fromEntries(joaMap);
 }
 
 /**
@@ -335,8 +377,32 @@ async function fetchJoaNumbers() {
 // IPC Handlers
 // =============================================================================
 
+const INDEX_PATH = path.join(__dirname, '../dist/index.html');
+
+/** Only the bundled page may use the IPC API */
+function assertTrustedSender(event) {
+  const url = event.senderFrame ? event.senderFrame.url.split(/[?#]/)[0] : '';
+  if (url !== pathToFileURL(INDEX_PATH).href) {
+    throw new Error('Untrusted IPC sender');
+  }
+}
+
+function assertRankingArgs(baseClasses, maxRank, raceType) {
+  if (
+    !Array.isArray(baseClasses) ||
+    baseClasses.length > 200 ||
+    !baseClasses.every((c) => typeof c === 'string' && c.length <= 100) ||
+    !Number.isInteger(maxRank) || maxRank < 1 || maxRank > 5000 ||
+    (raceType !== 'forest' && raceType !== 'sprint')
+  ) {
+    throw new Error('Invalid ranking request');
+  }
+}
+
 ipcMain.handle('fetch-rankings', async (event, baseClass, maxRank = 1000, raceType = 'forest') => {
   try {
+    assertTrustedSender(event);
+    assertRankingArgs([baseClass], maxRank, raceType);
     const rankings = await fetchClassRankings(baseClass, maxRank, raceType);
     return { rankings };
   } catch (err) {
@@ -345,27 +411,31 @@ ipcMain.handle('fetch-rankings', async (event, baseClass, maxRank = 1000, raceTy
 });
 
 ipcMain.handle('fetch-multiple-rankings', async (event, baseClasses, maxRank = 1000, raceType = 'forest') => {
-  const results = {};
+  try {
+    assertTrustedSender(event);
+    assertRankingArgs(baseClasses, maxRank, raceType);
 
-  console.log(`Fetching rankings for race type: ${raceType}`);
-
-  // Fetch all in sequence to be nice to the server
-  for (const baseClass of baseClasses) {
-    try {
-      const rankings = await fetchClassRankings(baseClass, maxRank, raceType);
-      results[baseClass] = rankings;
-    } catch (err) {
-      console.error(`Error fetching ${baseClass}:`, err);
-      results[baseClass] = [];
+    // M20 and M21 share one list, so fetch each URL once.
+    // Sequential to be nice to the server.
+    const byUrl = new Map();
+    const rankings = {};
+    for (const baseClass of baseClasses) {
+      const url = getRankingUrl(baseClass, raceType);
+      if (!byUrl.has(url)) {
+        byUrl.set(url, await fetchClassRankings(baseClass, maxRank, raceType));
+      }
+      rankings[baseClass] = byUrl.get(url);
     }
+    return { rankings };
+  } catch (err) {
+    console.error('Error fetching rankings:', err);
+    return { rankings: {}, error: err.message };
   }
-
-  return results;
 });
 
-ipcMain.handle('fetch-joa-numbers', async () => {
+ipcMain.handle('fetch-joa-numbers', async (event) => {
   try {
-    console.log('Fetching JOA numbers from openlist...');
+    assertTrustedSender(event);
     const joaNumbers = await fetchJoaNumbers();
     return { joaNumbers };
   } catch (err) {
@@ -389,16 +459,23 @@ function createWindow() {
     webPreferences: {
       nodeIntegration: false,
       contextIsolation: true,
+      sandbox: true,
       preload: path.join(__dirname, 'preload.js'),
     },
     title: 'JOY2Mulka - スタートリスト生成ツール',
   });
 
-  // Load the built app
-  const indexPath = path.join(__dirname, '../dist/index.html');
-  console.log('Loading:', indexPath);
+  // The app is a single local page: never navigate away (e.g. a file dropped
+  // outside a drop zone), open windows, or grant web permissions.
+  const { webContents } = mainWindow;
+  webContents.on('will-navigate', (event) => event.preventDefault());
+  webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
+  webContents.session.setPermissionRequestHandler((_wc, _permission, callback) => callback(false));
 
-  mainWindow.loadFile(indexPath)
+  // Load the built app
+  console.log('Loading:', INDEX_PATH);
+
+  mainWindow.loadFile(INDEX_PATH)
     .then(() => {
       console.log('File loaded successfully');
     })

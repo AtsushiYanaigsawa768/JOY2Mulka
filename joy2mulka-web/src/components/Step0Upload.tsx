@@ -5,10 +5,11 @@ import {
   parseXLSXFile,
   readFileWithEncodingDetection,
   detectColumnMapping,
+  findRowsWithoutClass,
   parseEntries,
 } from '../utils/csvParser';
 import { Entry } from '../types';
-import ColumnMappingModal from './ColumnMappingModal';
+import ColumnMappingModal, { skippedRowsText } from './ColumnMappingModal';
 
 /**
  * Parse CSV/XLSX file with single header row (for non-JOY entry lists)
@@ -19,7 +20,7 @@ async function parseSimpleFile(file: File): Promise<{
 }> {
   let rows: string[][];
 
-  if (file.name.endsWith('.xlsx') || file.name.endsWith('.xls')) {
+  if (/\.xlsx?$/i.test(file.name)) {
     const XLSX = await import('xlsx');
     const buffer = await file.arrayBuffer();
     const data = new Uint8Array(buffer);
@@ -39,7 +40,7 @@ async function parseSimpleFile(file: File): Promise<{
   }
 
   if (rows.length < 2) {
-    throw new Error('ファイルには少なくとも2行（ヘッダー + データ）が必要です');
+    throw new Error('ファイルに、1 行目の見出しと、2 行目からのデータが必要です');
   }
 
   const columnNames = rows[0].map((cell) => String(cell).trim());
@@ -54,6 +55,10 @@ export default function Step0Upload() {
   const [isLoading, setIsLoading] = useState(false);
   const [preview, setPreview] = useState<string[][] | null>(null);
 
+  /** 読み込んだファイルについての知らせ（クラスが空の行、二重の読み込み） */
+  const [loadNotes, setLoadNotes] = useState<string[]>([]);
+  const [fileName, setFileName] = useState('');
+
   // Modal state for non-JOY column mapping
   const [showMappingModal, setShowMappingModal] = useState(false);
   const [pendingFileData, setPendingFileData] = useState<{
@@ -61,13 +66,31 @@ export default function Step0Upload() {
     columnNames: string[];
   } | null>(null);
 
+  /** すでに読み込んだ人に newEntries を足す。気を付けることがあれば知らせる */
+  const addEntries = useCallback((name: string, newEntries: Entry[], rowsWithoutClass: number[]) => {
+    const key = (e: Entry) => `${e.className}\t${e.name1}`;
+    const loaded = new Set(state.entries.map(key));
+    const repeated = newEntries.filter((e) => loaded.has(key(e))).length;
+    const notes: string[] = [];
+    if (rowsWithoutClass.length > 0) notes.push(`${name}：${skippedRowsText(rowsWithoutClass)}`);
+    if (repeated > 0) {
+      notes.push(`${name}：${repeated} 人は、すでに読み込んだ人と氏名とクラスが同じです。同じファイルを 2 回読み込んだときは、「メニューに戻る」を押して、最初からやり直してください。`);
+    }
+    setLoadNotes((prev) => [...prev, ...notes]);
+
+    // Merge with existing entries using MERGE_ENTRIES action
+    // This ensures reducer uses latest state (avoids stale closure issue)
+    dispatch({ type: 'MERGE_ENTRIES', payload: newEntries });
+  }, [state.entries, dispatch]);
+
   const handleFile = useCallback(async (file: File) => {
     setIsLoading(true);
+    setFileName(file.name);
     dispatch({ type: 'SET_ERROR', payload: null });
 
     try {
       let result;
-      if (file.name.endsWith('.xlsx') || file.name.endsWith('.xls')) {
+      if (/\.xlsx?$/i.test(file.name)) {
         result = await parseXLSXFile(file);
       } else {
         result = await parseCSVFile(file);
@@ -81,13 +104,15 @@ export default function Step0Upload() {
       const hasParticipantName = Object.values(mapping.participants).some(p => p.name1 !== null);
       const hasValidMapping = hasClassColumn && hasParticipantName;
 
+      // 「1人目」などの見出しがなければヘッダーは1行。2行目は選手なので読み直す
+      const fallback = Object.keys(mapping.participants).length > 0
+        ? { data: result.data, columnNames: result.columnNames }
+        : await parseSimpleFile(file);
+
       if (!hasValidMapping) {
         // Fall back to manual column mapping (show modal)
         console.log('JOY format detection failed, falling back to manual mapping');
-        setPendingFileData({
-          data: result.data,
-          columnNames: result.columnNames,
-        });
+        setPendingFileData(fallback);
         setShowMappingModal(true);
         setIsLoading(false);
         return;
@@ -99,10 +124,7 @@ export default function Step0Upload() {
       // If no entries parsed, also fall back to manual mapping
       if (entries.length === 0) {
         console.log('No entries parsed with JOY format, falling back to manual mapping');
-        setPendingFileData({
-          data: result.data,
-          columnNames: result.columnNames,
-        });
+        setPendingFileData(fallback);
         setShowMappingModal(true);
         setIsLoading(false);
         return;
@@ -119,9 +141,7 @@ export default function Step0Upload() {
       });
       dispatch({ type: 'SET_COLUMN_MAPPING', payload: mapping });
 
-      // Merge with existing entries using MERGE_ENTRIES action
-      // This ensures reducer uses latest state (avoids stale closure issue)
-      dispatch({ type: 'MERGE_ENTRIES', payload: entries });
+      addEntries(file.name, entries, findRowsWithoutClass(result.data, mapping));
 
       // Set preview
       setPreview(result.data.slice(0, 50));
@@ -134,7 +154,7 @@ export default function Step0Upload() {
     } finally {
       setIsLoading(false);
     }
-  }, [dispatch]);
+  }, [dispatch, addEntries]);
 
   const handleDrop = useCallback((e: React.DragEvent) => {
     e.preventDefault();
@@ -161,11 +181,13 @@ export default function Step0Upload() {
     if (files && files.length > 0) {
       handleFile(files[0]);
     }
+    e.target.value = '';
   }, [handleFile]);
 
   // Handler for non-JOY entry list (opens modal for column mapping)
   const handleOtherFile = useCallback(async (file: File) => {
     setIsLoading(true);
+    setFileName(file.name);
     dispatch({ type: 'SET_ERROR', payload: null });
 
     try {
@@ -192,14 +214,12 @@ export default function Step0Upload() {
     e.target.value = '';
   }, [handleOtherFile]);
 
-  // Merge entries from modal with existing entries using MERGE_ENTRIES action
-  // This ensures reducer uses latest state (avoids stale closure issue)
-  const handleMappingConfirm = useCallback((newEntries: Entry[]) => {
-    dispatch({ type: 'MERGE_ENTRIES', payload: newEntries });
+  const handleMappingConfirm = useCallback((newEntries: Entry[], rowsWithoutClass: number[]) => {
+    addEntries(fileName, newEntries, rowsWithoutClass);
 
     setShowMappingModal(false);
     setPendingFileData(null);
-  }, [dispatch]);
+  }, [fileName, addEntries]);
 
   const handleMappingClose = useCallback(() => {
     setShowMappingModal(false);
@@ -209,42 +229,37 @@ export default function Step0Upload() {
   const canProceed = state.entries.length > 0;
 
   return (
-    <div className="bg-white rounded-lg shadow p-6">
-      <h2 className="text-lg font-semibold mb-4">Step 0: エントリーリストのアップロード</h2>
+    <div className="panel">
+      <h2 className="mb-3">Step 0: エントリーリストのアップロード</h2>
 
       {/* File Upload Section */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+      <div className="grid grid-cols-2 gap-4">
         {/* JOY Entry List Upload */}
         <div
           onDrop={handleDrop}
           onDragOver={handleDragOver}
           onDragLeave={handleDragLeave}
-          className={`
-            border-2 border-dashed rounded-lg p-6 text-center transition-colors
-            ${isDragging ? 'border-blue-500 bg-blue-50' : 'border-gray-300'}
-            ${isLoading ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer hover:border-gray-400'}
-          `}
+          className={`dropzone ${isDragging ? 'dropzone-active' : ''} ${isLoading ? 'opacity-50' : ''}`}
         >
           <input
             type="file"
             id="file-input-joy"
             accept=".csv,.xlsx,.xls"
             onChange={handleFileInput}
-            className="hidden"
+            className="sr-only"
             disabled={isLoading}
           />
-          <label htmlFor="file-input-joy" className="cursor-pointer">
+          <label htmlFor="file-input-joy" className="block cursor-pointer px-4 py-5">
             <div className="flex flex-col items-center">
-              <span className="text-3xl mb-3">📋</span>
               {isLoading ? (
                 <p className="text-gray-600">読み込み中...</p>
               ) : (
                 <>
-                  <p className="font-medium text-gray-700 mb-1">JOYエントリーリスト</p>
-                  <p className="text-sm text-gray-500 mb-2">
-                    JOY形式のCSV/XLSXをドラッグ＆ドロップ
+                  <p className="text-sm font-semibold text-accent-700">JOYエントリーリスト</p>
+                  <p className="mt-1 text-sm">
+                    JOYから出力した .csv / .xlsx をドロップ、またはクリックして選択
                   </p>
-                  <p className="text-xs text-gray-400">チーム(組)・1人目 形式を自動検出</p>
+                  <p className="hint mt-0.5">列は自動で判別します</p>
                 </>
               )}
             </div>
@@ -253,31 +268,27 @@ export default function Step0Upload() {
 
         {/* Other Entry List Upload */}
         <div
-          className={`
-            border-2 border-dashed rounded-lg p-6 text-center transition-colors border-gray-300
-            ${isLoading ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer hover:border-gray-400'}
-          `}
+          className={`dropzone ${isLoading ? 'opacity-50' : ''}`}
         >
           <input
             type="file"
             id="file-input-other"
             accept=".csv,.xlsx,.xls"
             onChange={handleOtherFileInput}
-            className="hidden"
+            className="sr-only"
             disabled={isLoading}
           />
-          <label htmlFor="file-input-other" className="cursor-pointer">
+          <label htmlFor="file-input-other" className="block cursor-pointer px-4 py-5">
             <div className="flex flex-col items-center">
-              <span className="text-3xl mb-3">📄</span>
               {isLoading ? (
                 <p className="text-gray-600">読み込み中...</p>
               ) : (
                 <>
-                  <p className="font-medium text-gray-700 mb-1">その他のエントリーリスト</p>
-                  <p className="text-sm text-gray-500 mb-2">
-                    JOY以外の形式をクリックして選択
+                  <p className="text-sm font-semibold text-accent-700">その他のエントリーリスト</p>
+                  <p className="mt-1 text-sm">
+                    部内で集めた .csv / .xlsx など。クリックして選択
                   </p>
-                  <p className="text-xs text-gray-400">カラム対応を手動設定</p>
+                  <p className="hint mt-0.5">次の画面で、どの列が氏名やクラスかを指定します</p>
                 </>
               )}
             </div>
@@ -287,58 +298,54 @@ export default function Step0Upload() {
 
       {/* Parsing Results */}
       {state.entries.length > 0 && (
-        <div className="mt-6">
-          <div className="bg-green-50 border border-green-200 rounded-lg p-4 mb-4">
-            <div className="flex items-center">
-              <span className="text-green-500 mr-2">✓</span>
-              <span className="text-green-700">
-                {state.entries.length} 件のエントリーを読み込みました
-                （{state.classes.length} クラス）
+        <div className="mt-4">
+          <div className="notice-ok num mb-4">
+            <div>
+              <span>
+                {state.entries.length} 件のエントリーを読み込みました（{state.classes.length} クラス）。続けて読み込むと追加されます。
               </span>
             </div>
           </div>
 
+          {loadNotes.map((text, i) => (
+            <div key={i} className="notice-warn num mb-4">{text}</div>
+          ))}
+
           {/* Column Mapping Summary */}
-          <div className="mb-4">
-            <h3 className="font-medium mb-2">検出されたカラム:</h3>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-2 text-sm">
-              <div className="bg-gray-50 p-2 rounded">
-                <span className="text-gray-500">クラス:</span>{' '}
-                {state.columnMapping?.class != null ? `列 ${state.columnMapping.class + 1}` : '未検出'}
-              </div>
-              <div className="bg-gray-50 p-2 rounded">
-                <span className="text-gray-500">所属:</span>{' '}
-                {state.columnMapping?.affiliation != null ? `列 ${state.columnMapping.affiliation + 1}` : '未検出'}
-              </div>
-              <div className="bg-gray-50 p-2 rounded">
-                <span className="text-gray-500">参加者数:</span>{' '}
-                {Object.keys(state.columnMapping?.participants || {}).length}
-              </div>
-            </div>
-          </div>
+          {state.columnMapping && (
+            <p className="num mb-4 text-sm text-gray-700">
+              判別した列: クラス{' '}
+              {state.columnMapping.class != null ? `${state.columnMapping.class + 1}列目` : '見つかりません'}
+              ／所属{' '}
+              {state.columnMapping.affiliation != null
+                ? `${state.columnMapping.affiliation + 1}列目`
+                : '見つかりません'}
+              ／選手の欄 1行につき{Object.keys(state.columnMapping.participants).length}人分
+            </p>
+          )}
 
           {/* Preview Table */}
           {preview && preview.length > 0 && (
             <div className="mb-4">
-              <h3 className="font-medium mb-2">プレビュー (最初の50行):</h3>
-              <div className="overflow-x-auto border rounded-lg max-h-64 overflow-y-auto">
-                <table className="min-w-full text-sm">
-                  <thead className="bg-gray-50 sticky top-0">
+              <h3 className="mb-1.5">元データ (最初の20行・左から10列)</h3>
+              <div className="max-h-56 overflow-auto rounded border border-gray-300">
+                <table className="data-table">
+                  <thead>
                     <tr>
-                      <th className="px-2 py-1 text-left text-xs font-medium text-gray-500">#</th>
+                      <th>#</th>
                       {state.columnNamesRow.slice(0, 10).map((col, i) => (
-                        <th key={i} className="px-2 py-1 text-left text-xs font-medium text-gray-500 truncate max-w-32">
+                        <th key={i} className="truncate max-w-32">
                           {col || `列${i + 1}`}
                         </th>
                       ))}
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-gray-200">
+                  <tbody>
                     {preview.slice(0, 20).map((row, i) => (
                       <tr key={i} className="hover:bg-gray-50">
-                        <td className="px-2 py-1 text-gray-400">{i + 1}</td>
+                        <td className="num text-gray-500">{i + 1}</td>
                         {row.slice(0, 10).map((cell, j) => (
-                          <td key={j} className="px-2 py-1 truncate max-w-32" title={cell}>
+                          <td key={j} className="whitespace-nowrap truncate max-w-32" title={cell}>
                             {cell || '-'}
                           </td>
                         ))}
@@ -352,32 +359,25 @@ export default function Step0Upload() {
 
           {/* Class Summary */}
           <div className="mb-4">
-            <h3 className="font-medium mb-2">クラス別人数:</h3>
-            <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-2">
-              {state.classes.slice(0, 12).map((cls) => (
-                <div key={cls.name} className="bg-gray-50 p-2 rounded text-sm">
+            <h3 className="mb-1.5">クラス別人数</h3>
+            <ul className="flex flex-wrap gap-1.5 text-sm">
+              {state.classes.map((cls) => (
+                <li key={cls.name} className="num rounded border border-gray-200 px-2 py-0.5">
                   <span className="font-medium">{cls.name}</span>
-                  <span className="text-gray-500 ml-2">{cls.count}名</span>
-                </div>
+                  <span className="ml-1.5 text-gray-600">{cls.count}名</span>
+                </li>
               ))}
-              {state.classes.length > 12 && (
-                <div className="bg-gray-50 p-2 rounded text-sm text-gray-500">
-                  他 {state.classes.length - 12} クラス...
-                </div>
-              )}
-            </div>
+            </ul>
           </div>
         </div>
       )}
 
       {/* Global Settings */}
-      <div className="mt-6 border-t pt-4">
-        <h3 className="font-medium mb-3">大会設定:</h3>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              大会名
-            </label>
+      <div className="mt-5 border-t border-gray-200 pt-4">
+        <h3 className="mb-2">大会設定</h3>
+        <div className="grid grid-cols-3 gap-4">
+          <label>
+            <span className="field-label">大会名</span>
             <input
               type="text"
               value={state.globalSettings.competitionName}
@@ -387,14 +387,12 @@ export default function Step0Upload() {
                   payload: { competitionName: e.target.value },
                 })
               }
-              className="w-full border border-gray-300 rounded-md px-3 py-2 text-sm focus:ring-blue-500 focus:border-blue-500"
-              placeholder="例: 第30回大会"
+              className="field w-full"
+              placeholder="例：第30回〇〇大会"
             />
-          </div>
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              出力フォルダ名
-            </label>
+          </label>
+          <label>
+            <span className="field-label">出力フォルダ名</span>
             <input
               type="text"
               value={state.globalSettings.outputFolder}
@@ -404,14 +402,12 @@ export default function Step0Upload() {
                   payload: { outputFolder: e.target.value },
                 })
               }
-              className="w-full border border-gray-300 rounded-md px-3 py-2 text-sm focus:ring-blue-500 focus:border-blue-500"
+              className="field w-full"
               placeholder="例: Competition2024"
             />
-          </div>
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              言語
-            </label>
+          </label>
+          <label>
+            <span className="field-label">言語</span>
             <select
               value={state.globalSettings.language}
               onChange={(e) =>
@@ -420,48 +416,41 @@ export default function Step0Upload() {
                   payload: { language: e.target.value as 'ja' | 'en' },
                 })
               }
-              className="w-full border border-gray-300 rounded-md px-3 py-2 text-sm focus:ring-blue-500 focus:border-blue-500"
+              className="field w-full"
             >
               <option value="ja">日本語</option>
               <option value="en">English</option>
             </select>
-          </div>
+          </label>
         </div>
 
         {/* 出力モード */}
-        <div className="mt-4 border rounded-lg p-4 bg-gray-50">
-          <h4 className="font-medium text-sm text-gray-800 mb-3">出力モード</h4>
+        <div className="card mt-4 bg-gray-50">
+          <h4 className="mb-2 text-sm font-semibold">出力モード</h4>
 
-          <label className="flex items-start gap-3 cursor-pointer">
+          <label className="flex cursor-pointer items-start gap-2">
             <input
               type="checkbox"
               checked={state.globalSettings.practiceMode}
               onChange={(e) =>
                 dispatch({
                   type: 'SET_GLOBAL_SETTINGS',
-                  payload: {
-                    practiceMode: e.target.checked,
-                    // 練習会では既定でゼッケンも振らない
-                    generateStartNumbers: e.target.checked
-                      ? false
-                      : state.globalSettings.generateStartNumbers,
-                  },
+                  payload: { practiceMode: e.target.checked },
                 })
               }
-              className="mt-1 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+              className="mt-0.5"
             />
             <span>
-              <span className="text-sm font-medium text-gray-800">
+              <span className="block text-sm font-medium">
                 練習会モード（スタート時刻を割り当てない）
               </span>
-              <span className="block text-xs text-gray-500 mt-0.5">
-                スタート時刻を設定せず、エントリーの入力順のままクラスごとに出力します。
-                スタートエリア・レーンの設定（Step 2）は省略されます。
+              <span className="hint block">
+                クラスごとに、エントリーリストの順のまま出力します。Step 2（スタート設定）は飛ばします。
               </span>
             </span>
           </label>
 
-          <label className="flex items-start gap-3 cursor-pointer mt-3">
+          <label className="flex cursor-pointer items-start gap-2 mt-3">
             <input
               type="checkbox"
               checked={state.globalSettings.generateStartNumbers}
@@ -471,14 +460,14 @@ export default function Step0Upload() {
                   payload: { generateStartNumbers: e.target.checked },
                 })
               }
-              className="mt-1 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+              className="mt-0.5"
             />
             <span>
-              <span className="text-sm font-medium text-gray-800">
+              <span className="block text-sm font-medium">
                 ゼッケン番号（スタートナンバー）を生成する
               </span>
-              <span className="block text-xs text-gray-500 mt-0.5">
-                外すと、すべての出力からスタートナンバーの列が取り除かれます。
+              <span className="hint block">
+                外すと、どのファイルにも番号の列が付きません。Mulka2 で使うファイルを作るときは、外さないでください。
               </span>
             </span>
           </label>
@@ -486,17 +475,11 @@ export default function Step0Upload() {
       </div>
 
       {/* Navigation */}
-      <div className="mt-6 flex justify-end">
+      <div className="action-bar !justify-end">
         <button
           onClick={() => goToStep('step1')}
           disabled={!canProceed}
-          className={`
-            px-6 py-2 rounded-md font-medium transition-colors
-            ${canProceed
-              ? 'bg-blue-600 text-white hover:bg-blue-700'
-              : 'bg-gray-300 text-gray-500 cursor-not-allowed'
-            }
-          `}
+          className="btn-primary"
         >
           次へ →
         </button>

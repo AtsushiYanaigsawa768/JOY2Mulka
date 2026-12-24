@@ -46,7 +46,7 @@ JOY2Mulkaは、オリエンテーリング大会の運営を効率化するツ�
 ### 1. インストール
 
 ```bash
-pip install pandas
+pip install pandas lxml
 ```
 
 ### 2. 実行
@@ -154,6 +154,22 @@ python joy2mulka.py sample/sample_entrylist.csv sample/config.json --output-dir 
 | `start_number` | 開始ナンバー | `1100` |
 | `interval` | スタート間隔（分） | `2` |
 | `affiliation_split` | 所属分離 | `true` |
+
+</details>
+
+<details>
+<summary><b>クラス別の上書き設定（<code>class_overrides</code>・任意）</b></summary>
+
+クラス名をキーにして、レーン設定の `start_time`・`start_number`・`interval`・`affiliation_split` を上書きします。
+
+```json
+"class_overrides": {
+    "M21AS": { "start_time": "10:30", "interval": 3 }
+}
+```
+
+`start_time` を指定したクラスはその時刻から始まり、レーンの時刻は進みません（`start_number` と連番も同様）。
+分割するクラスは、分割後の名前（例: `M21A1`）で指定します。
 
 </details>
 

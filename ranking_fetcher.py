@@ -12,10 +12,10 @@ Used to:
 
 import re
 import time
+from io import StringIO
 from typing import List, Dict, Any, Optional
 from urllib.request import urlopen, Request
 from urllib.error import URLError, HTTPError
-import ssl
 
 # Try to import pandas for HTML table parsing
 try:
@@ -26,13 +26,10 @@ except ImportError:
     print("Warning: pandas not available. Ranking lookup disabled.")
 
 
-# JOA Ranking URLs
+# JOA Ranking URLs by gender (forest; same as joy2mulka-web/electron/main.js)
 RANKING_BASE_URLS = {
-    'M21': "https://japan-o-entry.com/ranking/ranking/ranking_index/5/39",
-    'W21': "https://japan-o-entry.com/ranking/ranking/ranking_index/5/40",
-    'M20': "https://japan-o-entry.com/ranking/ranking/ranking_index/5/41",
-    'W20': "https://japan-o-entry.com/ranking/ranking/ranking_index/5/42",
-    # Add more class rankings as needed
+    'M': "https://japan-o-entry.com/ranking/ranking/ranking_index/5/39",
+    'W': "https://japan-o-entry.com/ranking/ranking/ranking_index/5/46",
 }
 
 # JOA Registration lookup URL
@@ -52,14 +49,6 @@ def normalize_name(name: str) -> str:
     return name.lower()
 
 
-def create_ssl_context():
-    """Create SSL context that handles certificate issues."""
-    ctx = ssl.create_default_context()
-    ctx.check_hostname = False
-    ctx.verify_mode = ssl.CERT_NONE
-    return ctx
-
-
 def fetch_url(url: str, retries: int = 3) -> Optional[str]:
     """
     Fetch URL content with retry logic.
@@ -72,8 +61,7 @@ def fetch_url(url: str, retries: int = 3) -> Optional[str]:
     for attempt in range(retries):
         try:
             req = Request(url, headers=headers)
-            ctx = create_ssl_context()
-            with urlopen(req, context=ctx, timeout=30) as response:
+            with urlopen(req, timeout=30) as response:
                 return response.read().decode('utf-8')
         except (URLError, HTTPError) as e:
             print(f"  Attempt {attempt + 1}/{retries} failed for {url}: {e}")
@@ -82,22 +70,23 @@ def fetch_url(url: str, retries: int = 3) -> Optional[str]:
     return None
 
 
-def pick_ranking_table(url: str) -> Optional['pd.DataFrame']:
+def get_ranking_url(base_class: str) -> Optional[str]:
+    """Get the ranking URL for a class from its gender (first letter M or W)."""
+    return RANKING_BASE_URLS.get(base_class[:1].upper())
+
+
+def pick_ranking_table(html: str) -> Optional['pd.DataFrame']:
     """
-    Extract ranking table from JOA ranking page.
+    Extract ranking table from the HTML of a JOA ranking page.
     Looks for tables with '順位' and '氏名' columns.
     """
-    if not HAS_PANDAS:
-        return None
-
     try:
-        dfs = pd.read_html(url)
-        for df in dfs:
-            cols = set(map(str, df.columns))
-            if {'順位', '氏名'}.issubset(cols):
-                return df[['順位', '氏名']]
-    except Exception as e:
-        print(f"  Error parsing ranking table: {e}")
+        dfs = pd.read_html(StringIO(html))
+    except ValueError:  # "No tables found"
+        return None
+    for df in dfs:
+        if {'順位', '氏名'}.issubset(set(map(str, df.columns))):
+            return df[['順位', '氏名']]
     return None
 
 
@@ -116,37 +105,44 @@ def fetch_class_rankings(base_class: str, max_rank: int = 1000) -> Dict[str, int
         print("  Pandas not available, skipping ranking fetch")
         return {}
 
-    if base_class not in RANKING_BASE_URLS:
+    base_url = get_ranking_url(base_class)
+    if base_url is None:
         print(f"  No ranking URL configured for class {base_class}")
         return {}
 
-    base_url = RANKING_BASE_URLS[base_class]
     rankings = {}
 
     # Calculate number of pages (50 entries per page)
     pages_needed = (max_rank + 49) // 50
 
-    print(f"  Fetching rankings for {base_class} ({pages_needed} pages)...")
+    print(f"  Fetching rankings for {base_class} (up to {pages_needed} pages)...")
 
     for page in range(pages_needed):
         url = base_url if page == 0 else f"{base_url}/{page}"
 
+        html = fetch_url(url)
         try:
-            df = pick_ranking_table(url)
-            if df is not None:
-                for _, row in df.iterrows():
-                    try:
-                        rank = int(row['順位'])
-                        name = str(row['氏名'])
-                        if rank <= max_rank:
-                            normalized = normalize_name(name)
-                            if normalized:
-                                rankings[normalized] = rank
-                    except (ValueError, KeyError):
-                        continue
-            time.sleep(0.5)  # Be nice to the server
-        except Exception as e:
-            print(f"  Warning: Failed to fetch page {page}: {e}")
+            df = pick_ranking_table(html) if html is not None else None
+        except ImportError as e:
+            print(f"  ERROR: cannot parse the ranking page: {e}")
+            return {}
+        if html is None or (page == 0 and df is None):
+            # A partial ranking would split the class unfairly without anyone noticing
+            print(f"  ERROR: Failed to get ranking page {page + 1} for {base_class}. "
+                  f"The ranking is NOT used; the class is split at random.")
+            return {}
+        if df is None or df.empty:
+            break  # Past the last page
+
+        for _, row in df.iterrows():
+            try:
+                rank = int(row['順位'])
+            except ValueError:
+                continue
+            normalized = normalize_name(str(row['氏名']))
+            if rank <= max_rank and normalized:
+                rankings[normalized] = rank
+        time.sleep(0.5)  # Be nice to the server
 
     print(f"  Retrieved {len(rankings)} rankings for {base_class}")
     return rankings

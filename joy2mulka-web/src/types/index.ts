@@ -45,7 +45,7 @@ export interface Lane {
   id: string;
   name: string;
   startTime: string;
-  startNumber: number;
+  startNumber: number;  // 0 = 自動（1100, 1200, …）
   interval: number;  // minutes between entries
   interCourseGap: number;  // minutes gap between courses
   affiliationSplit: boolean;
@@ -84,7 +84,7 @@ export interface StartListEntry {
 }
 
 export interface Conflict {
-  type: 'same-time-club' | 'same-lane-club';
+  type: 'same-time-club' | 'same-lane-club' | 'duplicate-number';
   entries: StartListEntry[];
   startTime: string;
   lane?: string;

@@ -78,7 +78,7 @@ def detect_encoding(file_path: str) -> str:
     for encoding in encodings:
         try:
             with open(file_path, 'r', encoding=encoding) as f:
-                f.read(1024)
+                f.read()
             return encoding
         except (UnicodeDecodeError, UnicodeError):
             continue
@@ -192,6 +192,9 @@ def parse_entry_list(file_path: str) -> List[Dict[str, Any]]:
     data_rows = rows[2:]
 
     indices = find_column_indices(header_row, column_names_row)
+    participant_numbers = sorted(
+        int(key[1:-len('_name1')]) for key in indices if re.fullmatch(r'p\d+_name1', key)
+    )
 
     def safe_get(row: List[str], idx: Optional[int], default: str = "") -> str:
         """Safely get value from row by index."""
@@ -216,7 +219,7 @@ def parse_entry_list(file_path: str) -> List[Dict[str, Any]]:
             pass
 
         # Parse each participant in the row
-        for p_num in range(1, 6):
+        for p_num in participant_numbers:
             prefix = f'p{p_num}_'
 
             name1 = safe_get(row, indices.get(f'{prefix}name1'))

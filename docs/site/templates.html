@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSV のひな形｜計算センターの手引き</title>
+<meta name="description" content="Mulka2 に入れる CSV のひな形。ダウンロードして、自分の大会の内容に書き換える。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 10 10%27%3E%3Cpath fill=%27%23fff%27 d=%27M0 0h10v10z%27/%3E%3Cpath fill=%27%23ff7a1a%27 d=%27M10 0v10H0z%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="templates">
+<div class="top"><div class="wrap">
+<a class="home" href="../index.html">計算センターの手引き</a>
+<nav aria-label="おもなページ"><a href="schedule.html">日程</a>
+<a href="prepare.html">事前準備</a>
+<a href="eve.html">前日</a>
+<a href="day.html">当日</a>
+<a href="trouble.html">困ったとき</a></nav>
+<details class="more"><summary>全ページ</summary><ul><li><a href="../index.html">決める</a></li><li><a href="schedule.html">日程</a></li><li><a href="prepare.html">事前準備</a></li><li><a href="eve.html">前日</a></li><li><a href="day.html">当日</a></li><li><a href="after.html">終わったあと</a></li><li><a href="trouble.html">困ったとき</a></li><li><a href="rules.html">ランキング・公認の規則</a></li><li><a href="joy2mulka.html">JOY2Mulka の使い方</a></li><li><a href="templates.html" aria-current="page">CSV のひな形</a></li><li><a href="relay.html">リレー</a></li><li><a href="practice.html">練習会</a></li><li><a href="types.html">スプリント・複数日・2 か所</a></li></ul></details>
+</div></div>
+<div id="now" class="now" hidden></div>
+<main class="wrap">
+<header class="page">
+<h1>CSV のひな形</h1>
+<p>Mulka2 に入れるファイルのひな形です。ダウンロードして、自分の大会の内容に書き換えて使います。中の氏名や番号は、全部架空のものです。</p>
+<p><code>Course.csv</code> の中身は、スタート方式とカードの種類で変わります。<a href="../index.html#decide">最初のページ</a>で選んでいれば、合うものだけが出ます。</p>
+</header>
+<noscript><p class="warn"><b>注意：</b>JavaScript が動かないため、手順を絞り込めません。このページには全部の手順が出ています。項目の頭の枠付きの文字（「Eカード」「タイムスタート」など）を見て、自分の大会に当てはまるものだけを読んでください。</p></noscript>
+<div id="choice" class="choice" hidden></div>
+<ol class="toc">
+<li data-kind="kojin prac"><a href="#files"><b>1</b>個人戦、練習会のひな形</a></li>
+<li data-kind="relay"><a href="#relay-files"><b>2</b>リレーのひな形</a></li>
+<li><a href="#name"><b>3</b>ファイルの名前を変えない</a></li>
+<li><a href="#edit"><b>4</b>書き換えて保存する</a></li>
+<li><a href="#course"><b>5</b>Course.csv の書き方</a></li>
+<li data-kind="kojin prac"><a href="#class"><b>6</b>Class.csv の書き方</a></li>
+<li data-kind="kojin prac"><a href="#startlist"><b>7</b>Startlist.csv の書き方</a></li>
+<li data-kind="relay"><a href="#relay-cols"><b>8</b>リレーの CSV の書き方</a></li>
+</ol>
+<section class="step" id="files" data-kind="kojin prac">
+<h2><span class="no">1</span><span class="tag">個人戦・練習会</span> 個人戦、練習会のひな形</h2>
+<p class="when">3 つともダウンロードします</p>
+<h3 data-card="emit" data-start="time"><span class="tag">Eカード</span><span class="tag">タイムスタート</span> Eカード・タイムスタート</h3>
+<div class="dl" data-card="emit" data-start="time"><a href="templates/emit-time/Course.csv" download>Course.csv</a><a href="templates/emit-time/Class.csv" download>Class.csv</a><a href="templates/emit-time/Startlist.csv" download>Startlist.csv</a></div>
+<h3 data-card="emit" data-start="lift"><span class="tag">Eカード</span><span class="tag">リフトアップ・パンチング</span> Eカード・リフトアップスタート</h3>
+<div class="dl" data-card="emit" data-start="lift"><a href="templates/emit-liftup/Course.csv" download>Course.csv</a><a href="templates/emit-liftup/Class.csv" download>Class.csv</a><a href="templates/emit-liftup/Startlist.csv" download>Startlist.csv</a></div>
+<h3 data-card="si siac" data-start="time"><span class="tag">SI・SIAC</span><span class="tag">タイムスタート</span> SI、SIAC・タイムスタート</h3>
+<div class="dl" data-card="si siac" data-start="time"><a href="templates/si-time/Course.csv" download>Course.csv</a><a href="templates/si-time/Class.csv" download>Class.csv</a><a href="templates/si-time/Startlist.csv" download>Startlist.csv</a></div>
+<h3 data-card="si siac" data-start="lift"><span class="tag">SI・SIAC</span><span class="tag">リフトアップ・パンチング</span> SI、SIAC・パンチングスタート</h3>
+<div class="dl" data-card="si siac" data-start="lift"><a href="templates/si-punch/Course.csv" download>Course.csv</a><a href="templates/si-punch/Class.csv" download>Class.csv</a><a href="templates/si-punch/Startlist.csv" download>Startlist.csv</a></div>
+<p data-start="lift"><span class="tag">リフトアップ・パンチング</span> リフトアップスタートとパンチングスタートの <code>Startlist.csv</code> は、スタート時刻を空けてあります。時刻も決めておく大会は、時刻を入れてかまいません。</p>
+</section>
+<section class="step" id="relay-files" data-kind="relay">
+<h2><span class="no">2</span><span class="tag">リレー</span> リレーのひな形</h2>
+<p class="when">4 つともダウンロードします</p>
+<h3 data-card="emit" data-kind="relay"><span class="tag">Eカード</span><span class="tag">リレー</span> Eカード</h3>
+<div class="dl" data-card="emit" data-kind="relay"><a href="templates/relay-emit/Course.csv" download>Course.csv</a><a href="templates/relay-emit/RelayClass.csv" download>RelayClass.csv</a><a href="templates/relay-emit/RelayTeam.csv" download>RelayTeam.csv</a><a href="templates/relay-emit/Startlist.csv" download>Startlist.csv</a></div>
+<h3 data-card="si siac" data-kind="relay"><span class="tag">SI・SIAC</span><span class="tag">リレー</span> SI、SIAC</h3>
+<div class="dl" data-card="si siac" data-kind="relay"><a href="templates/relay-si/Course.csv" download>Course.csv</a><a href="templates/relay-si/RelayClass.csv" download>RelayClass.csv</a><a href="templates/relay-si/RelayTeam.csv" download>RelayTeam.csv</a><a href="templates/relay-si/Startlist.csv" download>Startlist.csv</a></div>
+<p>使う順番は<a href="relay.html">リレー</a>に書きました。</p>
+</section>
+<section class="step" id="name">
+<h2><span class="no">3</span>ファイルの名前を変えない</h2>
+<p class="when">ダウンロードの前に読みます</p>
+<p>Mulka2 は、ファイルの名前を見て、何のデータかを決めます。名前が違うと、画面に何も出ないまま無視されます。</p>
+<ul>
+<li>使える名前は <code>Course.csv</code>、<code>Class.csv</code>、<code>Startlist.csv</code>、<code>RelayClass.csv</code>、<code>RelayTeam.csv</code> だけです。大文字と小文字もこのとおりにします。</li>
+<li>同じ名前のファイルを 2 回ダウンロードすると、<code>Course (1).csv</code> のような名前になります。入れる前に <code>Course.csv</code> に直します。</li>
+<li>大会ごとに分けたいときは、ファイルの名前ではなく、フォルダの名前に大会名を付けます。</li>
+</ul>
+</section>
+<section class="step" id="edit">
+<h2><span class="no">4</span>書き換えて保存する</h2>
+<p class="when">表計算ソフトで開きます</p>
+<ol>
+<li>ファイルを Excel などで開きます。</li>
+<li>1 行目（項目名）は変えないでください。列の順番も変えないでください。<code>Startlist.csv</code> の「氏名１」は、数字が全角です。</li>
+<li>2 行目からを、自分の大会の内容に書き換えます。使わない行は、行ごと消します。</li>
+<li>Excel では【名前を付けて保存】で【CSV UTF-8（コンマ区切り）】を選びます。ただの【CSV（コンマ区切り）】を選ぶと、文字化けすることがあります。</li>
+<li>イベントマネージャに入れます（<a href="prepare.html#s5">準備 5</a>）。</li>
+</ol>
+<p class="warn"><b>注意：</b>当日の【スタートリスト追加/差しかえ】に入れる CSV だけは、保存の種類が違います。【CSV（コンマ区切り）】で保存します（<a href="day.html#replace">当日 27</a>）。</p>
+<p>ひな形は、文字コード UTF-8（BOM 付き）、改行 CRLF で保存してあります。</p>
+<p class="done"><b>できた状態：</b>Mulka2 に入れたとき、クラス名や氏名が文字化けせずに出ました。</p>
+</section>
+<section class="step" id="course">
+<h2><span class="no">5</span>Course.csv の書き方</h2>
+<p class="when">コースごとのコントロールの並び</p>
+<div class="tbl"><table class="stack">
+<thead><tr><th scope="col">列</th><th scope="col">書くこと</th><th scope="col"></th></tr></thead>
+<tbody>
+<tr><td data-l="列">コース</td><td data-l="書くこと">コースの名前。<code>Class.csv</code> と同じ書き方にします</td><td data-l=""></td></tr>
+<tr><td data-l="列">距離</td><td data-l="書くこと">km。例：4.2</td><td data-l=""></td></tr>
+<tr><td data-l="列">登距離</td><td data-l="書くこと">m。例：145</td><td data-l=""></td></tr>
+<tr><td data-l="列">コントロール数</td><td data-l="書くこと">スタートとフィニッシュは数えません。例：8</td><td data-l=""></td></tr>
+<tr data-start="time"><td data-l="列"><span class="tag">タイムスタート</span> S</td><td data-l="書くこと">空のまま。「リフトアップ/パンチスタート」が【いいえ】になります</td><td data-l=""></td></tr>
+<tr data-start="lift"><td data-l="列"><span class="tag">リフトアップ・パンチング</span> S</td><td data-l="書くこと"><code>0</code>。「リフトアップ/パンチスタート」が【はい】になります</td><td data-l=""></td></tr>
+<tr data-kind="relay"><td data-l="列"><span class="tag">リレー</span> S</td><td data-l="書くこと">空のまま。リレーでは、いつも【いいえ】</td><td data-l=""></td></tr>
+<tr><td data-l="列">1、2、3…</td><td data-l="書くこと">回る順に、置く機材の番号。同じ場所に 2 台置くなら <code>35/36</code></td><td data-l=""></td></tr>
+<tr data-card="emit"><td data-l="列"><span class="tag">Eカード</span> F</td><td data-l="書くこと">フィニッシュに置くユニットの番号。ひな形では <code>100</code>。自分の大会の番号に直します</td><td data-l=""></td></tr>
+<tr data-card="si siac"><td data-l="列"><span class="tag">SI・SIAC</span> F</td><td data-l="書くこと">半角の <code>F</code>。数字に直さないでください</td><td data-l=""></td></tr>
+</tbody></table></div>
+<p class="warn"><b>注意：</b>フィニッシュは、必ず「F」の列に書きます。コントロールの少ないコースは、間のマスを空けます。詰めて書くと、フィニッシュがコントロールとして読まれ、フィニッシュが空になります。</p>
+<p>コントロールが 9 個以上のコースがあるときは、「8」の列のあとに「9」「10」…の列を足し、いちばん右を「F」にします。全部のコースで「F」の列をそろえます。</p>
+</section>
+<section class="step" id="class" data-kind="kojin prac">
+<h2><span class="no">6</span><span class="tag">個人戦・練習会</span> Class.csv の書き方</h2>
+<p class="when">クラスと、走るコース</p>
+<div class="tbl"><table class="stack">
+<thead><tr><th scope="col">列</th><th scope="col">書くこと</th><th scope="col"></th></tr></thead>
+<tbody>
+<tr><td data-l="列">クラス</td><td data-l="書くこと">クラスの名前。<code>Startlist.csv</code> と 1 文字も違わないように書きます。全角と半角、大文字と小文字も区別されます</td><td data-l=""></td></tr>
+<tr><td data-l="列">コース</td><td data-l="書くこと">そのクラスが走るコース。<code>Course.csv</code> のコースの名前</td><td data-l=""></td></tr>
+<tr><td data-l="列">入賞人数</td><td data-l="書くこと">表彰する人数。表彰しないなら 0</td><td data-l=""></td></tr>
+<tr><td data-l="列">競技時間</td><td data-l="書くこと">例：<code>3:00:00</code>（3 時間）。空にすると、時間を超えても順位が付きます</td><td data-l=""></td></tr>
+</tbody></table></div>
+<p>ひな形の「前走」は、本番の前に試走する人のクラスです。使わなければ消します。</p>
+</section>
+<section class="step" id="startlist" data-kind="kojin prac">
+<h2><span class="no">7</span><span class="tag">個人戦・練習会</span> Startlist.csv の書き方</h2>
+<p class="when">出走する人</p>
+<div class="tbl"><table class="stack">
+<thead><tr><th scope="col">列</th><th scope="col">書くこと</th><th scope="col"></th></tr></thead>
+<tbody>
+<tr><td data-l="列">クラス</td><td data-l="書くこと"><code>Class.csv</code> にある名前</td><td data-l=""></td></tr>
+<tr><td data-l="列">スタートナンバー</td><td data-l="書くこと">ゼッケン番号。同じ番号を 2 人に付けないでください</td><td data-l=""></td></tr>
+<tr><td data-l="列">氏名１</td><td data-l="書くこと">漢字の氏名。当日申込用の空き行では、空にします</td><td data-l=""></td></tr>
+<tr><td data-l="列">氏名2</td><td data-l="書くこと">ふりがな</td><td data-l=""></td></tr>
+<tr><td data-l="列">所属</td><td data-l="書くこと">クラブ名など</td><td data-l=""></td></tr>
+<tr data-start="time"><td data-l="列"><span class="tag">タイムスタート</span> スタート時刻</td><td data-l="書くこと">例：<code>11:02:00</code></td><td data-l=""></td></tr>
+<tr data-start="lift"><td data-l="列"><span class="tag">リフトアップ・パンチング</span> スタート時刻</td><td data-l="書くこと">好きな時刻に出る催しなら、空のまま</td><td data-l=""></td></tr>
+<tr><td data-l="列">カード番号</td><td data-l="書くこと">自分のカードを使う人の番号。貸す人は空にし、あとで割り当てます（<a href="prepare.html#s14">準備 14</a>）</td><td data-l=""></td></tr>
+<tr><td data-l="列">カード備考</td><td data-l="書くこと">貸す人は「レンタル」。読み取りのときに、違う音を鳴らせます</td><td data-l=""></td></tr>
+<tr><td data-l="列">競技者登録番号</td><td data-l="書くこと">競技者登録をしている人の番号。無ければ空</td><td data-l=""></td></tr>
+</tbody></table></div>
+</section>
+<section class="step" id="relay-cols" data-kind="relay">
+<h2><span class="no">8</span><span class="tag">リレー</span> リレーの CSV の書き方</h2>
+<h3>RelayClass.csv（リレーのクラス）</h3>
+<div class="tbl"><table class="stack">
+<thead><tr><th scope="col">列</th><th scope="col">書くこと</th><th scope="col"></th></tr></thead>
+<tbody>
+<tr><td data-l="列">リレークラス名</td><td data-l="書くこと">例：Relay</td><td data-l=""></td></tr>
+<tr><td data-l="列">走者数</td><td data-l="書くこと">1 チームの人数。例：3</td><td data-l=""></td></tr>
+<tr><td data-l="列">スタート時刻</td><td data-l="書くこと">1 走が一斉に出る時刻</td><td data-l=""></td></tr>
+<tr><td data-l="列">タッチ禁止:2、タッチ禁止:3</td><td data-l="書くこと">この時刻を過ぎたら、2 走（3 走）へのタッチができません</td><td data-l=""></td></tr>
+<tr><td data-l="列">リスタート:2、リスタート:3</td><td data-l="書くこと">2 走（3 走）を繰り上げで出す時刻</td><td data-l=""></td></tr>
+</tbody></table></div>
+<p>4 人で走るなら、「タッチ禁止:4」「リスタート:4」の列を足します。<code>RelayTeam.csv</code> にも「スタートナンバー:4」を足します。</p>
+<h3>RelayTeam.csv（チーム）</h3>
+<div class="tbl"><table class="stack">
+<thead><tr><th scope="col">列</th><th scope="col">書くこと</th><th scope="col"></th></tr></thead>
+<tbody>
+<tr><td data-l="列">リレークラス名</td><td data-l="書くこと"><code>RelayClass.csv</code> と同じ名前</td><td data-l=""></td></tr>
+<tr><td data-l="列">チームナンバー</td><td data-l="書くこと">チームの番号。同じ番号を 2 チームに付けないでください</td><td data-l=""></td></tr>
+<tr><td data-l="列">チーム名、所属</td><td data-l="書くこと">成績に出る名前</td><td data-l=""></td></tr>
+<tr><td data-l="列">スタートナンバー:1、スタートナンバー:2、スタートナンバー:3</td><td data-l="書くこと">1 走、2 走、3 走のゼッケン番号。<code>Startlist.csv</code> と同じ番号。項目名を <code>:1</code> のように短くすると、エラーになります</td><td data-l=""></td></tr>
+</tbody></table></div>
+<h3>Startlist.csv（走る人）</h3>
+<div class="tbl"><table class="stack">
+<thead><tr><th scope="col">列</th><th scope="col">書くこと</th><th scope="col"></th></tr></thead>
+<tbody>
+<tr><td data-l="列">スタートナンバー</td><td data-l="書くこと">ゼッケン番号</td><td data-l=""></td></tr>
+<tr><td data-l="列">クラス</td><td data-l="書くこと">クラス名と走順。例：<code>Relay1走</code></td><td data-l=""></td></tr>
+<tr><td data-l="列">スタート時刻</td><td data-l="書くこと">1 走だけに書きます。2 走からは空</td><td data-l=""></td></tr>
+<tr><td data-l="列">氏名、所属</td><td data-l="書くこと">決まっていなければ氏名を空にします</td><td data-l=""></td></tr>
+<tr><td data-l="列">コース</td><td data-l="書くこと">その人が走るコース。走る人ごとに違ってかまいません</td><td data-l=""></td></tr>
+<tr><td data-l="列">カード番号、カード備考</td><td data-l="書くこと">個人戦と同じ</td><td data-l=""></td></tr>
+</tbody></table></div>
+<p class="src">出典：<a href="https://mulka2.com/mulka2/ja/index.php?title=%E3%83%AA%E3%83%AC%E3%83%BC">Mulka2 説明書「リレー」</a>、<a href="https://mulka2.com/mulka2/ja/index.php?title=%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88%E3%83%87%E3%83%BC%E3%82%BF%E3%81%AE%E4%BD%9C%E6%88%90">Mulka2 説明書「イベントデータの作成」</a></p>
+</section>
+<div class="next"><a href="../index.html">← 決める（最初のページ）</a><a href="trouble.html">困ったとき →</a></div>
+</main>
+<footer><div class="wrap">
+<p>略号：OK＝全部通過した、MP＝ミスパンチ（通っていないコントロールがある）、DISQ＝失格、DNF＝途中棄権、DNS＝欠席（出走していない）です。</p>
+<p>【 】は、画面のボタンやメニューの名前です。Mulka2 は Ver.2.30a の表示に合わせました。ほかの版では名前が違うことがあります。氏名・番号・時刻の例はすべて架空です。<span class="ask">要確認</span> は、出典で確かめられなかったことです。使う前に、分かる人に聞くか、コピーしたイベントで試してください。</p>
+<p>手順の出典：<a href="https://www.orienteering.or.jp/archive/rule/rule_competition_20261205.pdf">競技規則</a>、<a href="https://www.orienteering.or.jp/archive/rule/guideline_competition-rule_20261205.pdf">運用ガイドライン</a>、<a href="https://www.orienteering.or.jp/archive/rule/rule_japan_ranking_20261205.pdf">日本ランキング規則</a>、<a href="https://www.orienteering.or.jp/archive/rule/guideline_japan_ranking_20261205.pdf">ランキング対象大会の運用ガイドライン</a>（以上 2026 年 12 月 5 日の版）、<a href="https://www.orienteering.or.jp/archive/rule/rule_approved_event_20250224.pdf">公認大会開催に関する規則</a>、<a href="https://www.orienteering.or.jp/archive/rule/time_check_operation_manual.pdf">計時の基本</a>、<a href="https://mulka2.com/mulka2/ja/index.php?title=%E5%9F%BA%E6%9C%AC%E7%9A%84%E3%81%AA%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95">Mulka2 説明書</a>、<a href="../textbook/main.pdf">計算センター運営テキストブック（PDF）</a></p>
+</div></footer>
+<script src="site.js"></script>
+</body>
+</html>

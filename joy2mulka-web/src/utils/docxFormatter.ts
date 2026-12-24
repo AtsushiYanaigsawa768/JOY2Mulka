@@ -15,6 +15,7 @@ import {
   ShadingType,
 } from 'docx';
 import { StartListEntry, GlobalSettings, TexTemplate } from '../types';
+import { groupByLane } from './laneGroups';
 
 /**
  * A4 page dimensions in DXA (twentieths of a point).
@@ -269,27 +270,6 @@ async function buildDocxBlob(
   const contentWidth = A4_WIDTH_DXA - 2 * style.margin;
   const plan = buildColumnPlan(labels, settings, contentWidth);
 
-  // Group entries by lane, then by class.
-  // 練習会モードにはレーンが無いので、すべて一つのグループに入る。
-  const byLane: Map<string, Map<string, StartListEntry[]>> = new Map();
-  for (const entry of startList) {
-    const laneKey = practiceMode ? '' : `${entry.startArea} - ${entry.lane}`;
-    if (!byLane.has(laneKey)) {
-      byLane.set(laneKey, new Map());
-    }
-    const laneMap = byLane.get(laneKey)!;
-    if (!laneMap.has(entry.className)) {
-      laneMap.set(entry.className, []);
-    }
-    laneMap.get(entry.className)!.push(entry);
-  }
-
-  const sortedLanes = Array.from(byLane.keys()).sort((a, b) => {
-    const numA = parseInt(a.match(/\d+/)?.[0] || '999');
-    const numB = parseInt(b.match(/\d+/)?.[0] || '999');
-    return numA - numB || a.localeCompare(b);
-  });
-
   const children: (Paragraph | Table)[] = [];
 
   // Title
@@ -308,11 +288,13 @@ async function buildDocxBlob(
   );
   children.push(new Paragraph({ text: '' }));
 
-  for (const laneKey of sortedLanes) {
-    const classesInLane = byLane.get(laneKey)!;
+  for (const [laneName, laneEntries] of groupByLane(startList)) {
+    const classesInLane = new Map<string, StartListEntry[]>();
+    for (const entry of laneEntries) {
+      classesInLane.set(entry.className, [...(classesInLane.get(entry.className) ?? []), entry]);
+    }
 
-    if (laneKey) {
-      const laneName = laneKey.includes(' - ') ? laneKey.split(' - ')[1] : laneKey;
+    if (laneName) {
       children.push(
         new Paragraph({
           heading: HeadingLevel.HEADING_1,

@@ -1,9 +1,10 @@
 import { useState, useCallback, useMemo, useRef, useEffect } from 'react';
 import { useApp } from '../context/AppContext';
 import JSZip from 'jszip';
-import Papa from 'papaparse';
 import { StartListEntry } from '../types';
 import { generateOutputFiles } from '../utils/outputFormatter';
+import { readFileWithEncodingDetection } from '../utils/csvParser';
+import { normalizeTime, parseStartListCsv } from '../utils/startListImport';
 
 /**
  * エントリーリストの修正画面。
@@ -38,6 +39,8 @@ interface ParsedFile {
   slots: Slot[];
   classes: string[];
   fileName: string;
+  hasStartNumber: boolean;
+  hasStartTime: boolean;
 }
 
 const EMPTY_OCCUPANT: Occupant = {
@@ -64,26 +67,6 @@ function takeOccupant(slot: Slot): Occupant {
 
 function withOccupant(slot: Slot, occupant: Occupant): Slot {
   return { ...slot, ...occupant };
-}
-
-/** ヘッダー名から列番号を引く（Startlist.csv / Role_Startlist.csv 両対応） */
-function buildHeaderIndex(header: string[]): Record<string, number> {
-  const index: Record<string, number> = {};
-  header.forEach((name, i) => {
-    const key = (name || '').replace(/[\s　"]/g, '').replace(/１/g, '1').replace(/２/g, '2');
-    if (key && !(key in index)) index[key] = i;
-  });
-  return index;
-}
-
-function pick(row: string[], index: Record<string, number>, ...names: string[]): string {
-  for (const n of names) {
-    if (n in index) {
-      const v = row[index[n]];
-      if (v !== undefined) return v;
-    }
-  }
-  return '';
 }
 
 /** "HH:MM[:SS]" → 分。解釈できなければ null */
@@ -133,41 +116,9 @@ export default function Step0Edit() {
   // ------------------------------------------------------------------
 
   const parseCsvText = useCallback(
-    (csvContent: string, fileName: string): boolean => {
-      let text = csvContent;
-      if (text.charCodeAt(0) === 0xfeff) text = text.slice(1);
-
-      const result = Papa.parse<string[]>(text, { header: false, skipEmptyLines: true });
-      if (result.errors.length > 0) {
-        dispatch({ type: 'SET_ERROR', payload: `CSV解析エラー: ${result.errors[0].message}` });
-        return false;
-      }
-
-      const rows = result.data;
-      if (rows.length < 2) {
-        dispatch({ type: 'SET_ERROR', payload: 'CSVにデータがありません' });
-        return false;
-      }
-
-      // 列はヘッダー名で対応づける。Startlist.csv と Role_Startlist.csv は
-      // 列の並びが違うため、位置決め打ちだと役員用を読んだときに壊れる。
-      const index = buildHeaderIndex(rows[0]);
-      const parsedSlots: Slot[] = rows.slice(1).map((row, i) => {
-        const cardNote = pick(row, index, 'カード備考', '備考');
-        return {
-          rowId: `row-${i}`,
-          className: pick(row, index, 'クラス'),
-          startNumber: parseInt(pick(row, index, 'スタートナンバー', 'No.')) || 0,
-          name1: pick(row, index, '氏名1', '氏名'),
-          name2: pick(row, index, '氏名2'),
-          affiliation: pick(row, index, '所属') || '-',
-          startTime: pick(row, index, 'スタート時刻', '時刻'),
-          cardNumber: pick(row, index, 'カード番号'),
-          cardNote,
-          joaNumber: pick(row, index, '競技者登録番号'),
-          isRental: cardNote.includes('レンタル'),
-        };
-      });
+    (csvContent: string, fileName: string) => {
+      const { startList, hasStartNumber, hasStartTime } = parseStartListCsv(csvContent);
+      const parsedSlots: Slot[] = startList.map((entry, i) => ({ ...entry, rowId: `row-${i}` }));
 
       // クラス内はスタート時刻順（＝枠の順）に並べておく
       parsedSlots.sort(
@@ -179,13 +130,12 @@ export default function Step0Edit() {
 
       const classes = [...new Set(parsedSlots.map((s) => s.className))].sort();
 
-      setParsed({ slots: parsedSlots, classes, fileName });
+      setParsed({ slots: parsedSlots, classes, fileName, hasStartNumber, hasStartTime });
       setSlots(parsedSlots);
       setHistory([]);
       setSelectedClass(classes[0] || null);
-      return true;
     },
-    [dispatch]
+    []
   );
 
   const loadFile = useCallback(
@@ -194,7 +144,7 @@ export default function Step0Edit() {
       dispatch({ type: 'SET_ERROR', payload: null });
       try {
         if (file.name.toLowerCase().endsWith('.csv')) {
-          parseCsvText(await file.text(), file.name);
+          parseCsvText(await readFileWithEncodingDetection(file), file.name);
           return;
         }
 
@@ -231,7 +181,7 @@ export default function Step0Edit() {
         }
         parseCsvText(csvContent, fileName);
       } catch (error) {
-        dispatch({ type: 'SET_ERROR', payload: `ファイル読み込みエラー: ${error}` });
+        dispatch({ type: 'SET_ERROR', payload: error instanceof Error ? error.message : 'ファイルを読み込めませんでした' });
       } finally {
         setIsLoading(false);
       }
@@ -244,7 +194,7 @@ export default function Step0Edit() {
       e.preventDefault();
       setIsDragging(false);
       const file = Array.from(e.dataTransfer.files).find(
-        (f) => f.name.endsWith('.zip') || f.name.toLowerCase().endsWith('.csv')
+        (f) => f.name.toLowerCase().endsWith('.zip') || f.name.toLowerCase().endsWith('.csv')
       );
       if (file) loadFile(file);
       else
@@ -385,11 +335,16 @@ export default function Step0Edit() {
         if (lastMin !== null) startTime = minutesToTime(lastMin + Math.max(1, interval));
       }
 
+      // 直後の番号は次のクラスが使っていることがあるので、空いている番号まで進める
+      const usedNumbers = new Set(prev.map((s) => s.startNumber));
+      let startNumber = last ? last.startNumber + 1 : 0;
+      while (usedNumbers.has(startNumber)) startNumber++;
+
       const newSlot: Slot = {
         ...EMPTY_OCCUPANT,
         rowId: `row-new-${Date.now()}`,
         className: selectedClass,
-        startNumber: last ? last.startNumber + 1 : 0,
+        startNumber,
         startTime,
         affiliation: '-',
       };
@@ -493,9 +448,9 @@ export default function Step0Edit() {
         name1: s.name1,
         name2: s.name2,
         affiliation: s.affiliation || '-',
-        startTime: s.startTime,
+        startTime: normalizeTime(s.startTime),
         cardNumber: s.cardNumber,
-        cardNote: s.isRental || !s.cardNumber ? 'レンタル' : 'my card',
+        cardNote: s.isRental || !s.cardNumber ? 'レンタル' : 'マイカード',
         joaNumber: s.joaNumber,
         isRental: s.isRental || !s.cardNumber,
         lane: '',
@@ -503,7 +458,11 @@ export default function Step0Edit() {
       }));
 
       dispatch({ type: 'SET_START_LIST', payload: startList });
-      const outputFiles = await generateOutputFiles(startList, state.globalSettings);
+      const outputFiles = await generateOutputFiles(startList, {
+        ...state.globalSettings,
+        practiceMode: !parsed?.hasStartTime,
+        generateStartNumbers: parsed?.hasStartNumber ?? true,
+      });
       dispatch({ type: 'SET_OUTPUT_FILES', payload: outputFiles });
       dispatch({ type: 'SET_STEP', payload: 'done' });
     } catch (error) {
@@ -522,14 +481,11 @@ export default function Step0Edit() {
 
   if (!parsed) {
     return (
-      <div className="bg-white rounded-lg shadow p-6">
-        <h2 className="text-lg font-semibold mb-4">エントリーリストの修正</h2>
-        <div className="mb-4 text-sm text-gray-600">
-          既存のスタートリストを読み込んで修正します。
-          生成時にダウンロードした <code className="bg-gray-100 px-1 rounded">.zip</code> か、
-          <code className="bg-gray-100 px-1 rounded">Startlist.csv</code> /{' '}
-          <code className="bg-gray-100 px-1 rounded">Role_Startlist.csv</code> をそのまま使えます。
-        </div>
+      <div className="panel">
+        <h2>エントリーリストの修正</h2>
+        <p className="lead mb-4">
+          作成済みのスタートリストを直します。生成時の .zip、Startlist.csv、Role_Startlist.csv を読み込めます。
+        </p>
 
         <div
           onDragOver={(e) => {
@@ -538,19 +494,15 @@ export default function Step0Edit() {
           }}
           onDragLeave={() => setIsDragging(false)}
           onDrop={handleDrop}
-          className={`border-2 border-dashed rounded-lg p-12 text-center transition-colors ${
-            isDragging ? 'border-blue-500 bg-blue-50' : 'border-gray-300 hover:border-gray-400'
-          } ${isLoading ? 'opacity-50' : ''}`}
+          className={`dropzone px-4 py-10 ${isDragging ? 'dropzone-active' : ''} ${isLoading ? 'opacity-50' : ''}`}
         >
-          <div className="text-5xl mb-4">📦</div>
-          <p className="text-lg text-gray-700 mb-2">ZIP / CSV ファイルをドロップ</p>
-          <p className="text-sm text-gray-500 mb-4">または</p>
-          <label className="inline-block px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 cursor-pointer">
+          <p className="mb-3 text-sm">ZIP / CSV ファイルをドロップ、または</p>
+          <label className="btn-secondary cursor-pointer focus-within:ring-2 focus-within:ring-accent-500">
             ファイルを選択
             <input
               type="file"
               accept=".zip,.csv"
-              className="hidden"
+              className="sr-only"
               onChange={(e) => {
                 const file = e.target.files?.[0];
                 if (file) loadFile(file);
@@ -558,13 +510,13 @@ export default function Step0Edit() {
               disabled={isLoading}
             />
           </label>
-          {isLoading && <div className="mt-4 text-blue-600">読み込み中...</div>}
+          {isLoading && <div className="mt-3 text-sm">読み込み中...</div>}
         </div>
 
-        <div className="mt-6">
+        <div className="mt-5">
           <button
             onClick={() => goToStep('menu')}
-            className="px-6 py-2 rounded-md font-medium text-gray-600 hover:text-gray-800"
+            className="btn-secondary"
           >
             ← メニューに戻る
           </button>
@@ -576,53 +528,50 @@ export default function Step0Edit() {
   const swapAnchorSlot = swapAnchor ? slots.find((s) => s.rowId === swapAnchor) : null;
 
   return (
-    <div className="bg-white rounded-lg shadow p-6">
+    <div className="panel">
       <div className="flex items-start justify-between mb-4">
         <div>
-          <h2 className="text-lg font-semibold">エントリーリストの修正</h2>
-          <p className="text-sm text-gray-500 mt-1">
+          <h2>エントリーリストの修正</h2>
+          <p className="num mt-1 text-sm text-gray-700">
             {parsed.fileName} ／ 全 {slots.length}名 ／ {parsed.classes.length}クラス
             {changedCount > 0 && (
-              <span className="ml-2 text-amber-600 font-medium">変更 {changedCount}件</span>
+              <span className="ml-2 font-medium text-amber-800">変更 {changedCount}件</span>
             )}
           </p>
         </div>
         <button
           onClick={undo}
           disabled={history.length === 0}
-          className={`px-3 py-1.5 rounded-md text-sm font-medium border ${
-            history.length === 0
-              ? 'border-gray-200 text-gray-300 cursor-not-allowed'
-              : 'border-gray-300 text-gray-700 hover:bg-gray-50'
-          }`}
+          className="btn-secondary"
         >
           ↩ 元に戻す{history.length > 0 ? `（${history.length}）` : ''}
         </button>
       </div>
 
       {/* 検索 */}
-      <div className="mb-5 relative">
+      <div className="relative mb-4">
         <input
           type="text"
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           placeholder="名前・所属・カード番号で全クラスから検索…"
-          className="w-full border border-gray-300 rounded-md px-3 py-2 text-sm focus:ring-blue-500 focus:border-blue-500"
+          aria-label="選手の検索"
+          className="field w-full"
         />
         {searchResults.length > 0 && (
-          <ul className="absolute z-20 mt-1 w-full bg-white border border-gray-200 rounded-md shadow-lg max-h-72 overflow-y-auto">
+          <ul className="absolute z-30 mt-1 max-h-72 w-full overflow-y-auto rounded border border-gray-300 bg-white shadow-lg">
             {searchResults.map((s) => (
               <li key={s.rowId}>
                 <button
                   onClick={() => jumpTo(s)}
-                  className="w-full text-left px-3 py-2 text-sm hover:bg-blue-50 flex items-center gap-3"
+                  className="flex w-full items-center gap-3 px-3 py-1.5 text-left text-sm hover:bg-accent-50"
                 >
-                  <span className="font-mono text-xs text-gray-500 w-20 shrink-0">
+                  <span className="w-20 shrink-0 text-xs text-gray-700">
                     {s.className}
                   </span>
                   <span className="font-medium">{s.name1}</span>
-                  <span className="text-gray-500 truncate">{s.affiliation}</span>
-                  <span className="ml-auto font-mono text-xs text-gray-500 shrink-0">
+                  <span className="truncate text-gray-600">{s.affiliation}</span>
+                  <span className="num ml-auto shrink-0 text-xs text-gray-700">
                     {s.startTime}
                   </span>
                 </button>
@@ -634,16 +583,17 @@ export default function Step0Edit() {
 
       {/* クラス選択 */}
       <div className="mb-4">
-        <label className="block text-sm font-medium text-gray-700 mb-2">クラス</label>
-        <div className="flex flex-wrap gap-2">
+        <span className="field-label">クラス</span>
+        <div className="flex flex-wrap gap-1">
           {parsed.classes.map((cls) => (
             <button
               key={cls}
               onClick={() => setSelectedClass(cls)}
-              className={`px-3 py-1 rounded-md text-sm font-medium transition-colors ${
+              aria-pressed={selectedClass === cls}
+              className={`num rounded border px-2 py-0.5 text-sm ${
                 selectedClass === cls
-                  ? 'bg-blue-600 text-white'
-                  : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                  ? 'border-accent-600 bg-accent-600 font-medium text-white'
+                  : 'border-gray-300 bg-white hover:bg-gray-100'
               }`}
             >
               {cls} ({slots.filter((s) => s.className === cls).length})
@@ -653,15 +603,13 @@ export default function Step0Edit() {
       </div>
 
       {/* 操作の説明 */}
-      <div className="mb-3 bg-blue-50 border border-blue-200 rounded-lg px-4 py-3 text-sm text-blue-800">
-        <span className="font-medium">スタート時刻は枠に固定されています。</span>{' '}
-        「▲」「▼」「先頭」「最後」「順」で出走者だけが前後に動き、時刻と No. はその場に残ります。
-        <span className="mx-1">／</span>
-        <span className="font-medium">⇄</span> を2人に押すと、その2人のスタート時刻を入れ替えます。
-      </div>
+      <p className="mb-3 text-sm text-gray-700">
+        「▲」「▼」「先頭」「最後」「順」は選手だけを動かします。No. と時刻は元の位置に残ります。2人の位置を入れ替えるときは、それぞれの
+        ⇄ を押します。
+      </p>
 
       {swapAnchorSlot && (
-        <div className="mb-3 bg-amber-50 border border-amber-300 rounded-lg px-4 py-2 text-sm text-amber-800 flex items-center justify-between">
+        <div className="notice-warn mb-3 flex items-center justify-between">
           <span>
             <span className="font-medium">{swapAnchorSlot.name1}</span>（
             {swapAnchorSlot.startTime}）と入れ替える相手の <span className="font-medium">⇄</span>{' '}
@@ -669,7 +617,7 @@ export default function Step0Edit() {
           </span>
           <button
             onClick={() => setSwapAnchor(null)}
-            className="text-amber-700 hover:text-amber-900 font-medium"
+            className="btn-secondary btn-sm"
           >
             取り消し
           </button>
@@ -678,25 +626,25 @@ export default function Step0Edit() {
 
       {/* 一覧 */}
       {selectedClass && (
-        <div className="mb-6 border rounded-lg overflow-hidden">
-          <div className="max-h-[32rem] overflow-y-auto">
-            <table className="min-w-full divide-y divide-gray-200">
-              <thead className="bg-gray-50 sticky top-0 z-10">
+        <div className="overflow-hidden rounded border border-gray-300">
+          <div className="max-h-[60vh] overflow-y-auto">
+            <table className="data-table w-full table-fixed [&_td]:px-1 [&_th]:px-1.5">
+              <thead>
                 <tr>
-                  <th className="px-2 py-2 text-left text-xs font-medium text-gray-500 w-12">順</th>
-                  <th className="px-2 py-2 text-left text-xs font-medium text-gray-500">No.</th>
-                  <th className="px-2 py-2 text-left text-xs font-medium text-gray-500">時刻</th>
-                  <th className="px-2 py-2 text-left text-xs font-medium text-gray-500">氏名</th>
-                  <th className="px-2 py-2 text-left text-xs font-medium text-gray-500">ふりがな</th>
-                  <th className="px-2 py-2 text-left text-xs font-medium text-gray-500">所属</th>
-                  <th className="px-2 py-2 text-left text-xs font-medium text-gray-500">カード</th>
-                  <th className="px-2 py-2 text-center text-xs font-medium text-gray-500 whitespace-nowrap">
+                  <th className="w-10">順</th>
+                  <th className="w-[4.5rem]">No.</th>
+                  <th className="w-20">時刻</th>
+                  <th className="w-24">氏名</th>
+                  <th>ふりがな</th>
+                  <th>所属</th>
+                  <th className="w-[5.5rem]">カード</th>
+                  <th className="w-14 !px-0 !text-center">
                     レンタル
                   </th>
-                  <th className="px-2 py-2 text-left text-xs font-medium text-gray-500">操作</th>
+                  <th className="w-[14.75rem]">操作</th>
                 </tr>
               </thead>
-              <tbody className="bg-white divide-y divide-gray-200">
+              <tbody>
                 {classSlots.map((slot, idx) => {
                   const changed = isChanged(slot);
                   const highlighted = highlightId === slot.rowId;
@@ -709,7 +657,7 @@ export default function Step0Edit() {
                       }}
                       className={
                         highlighted
-                          ? 'bg-yellow-100'
+                          ? 'bg-amber-100'
                           : isAnchor
                           ? 'bg-amber-50'
                           : changed
@@ -717,70 +665,76 @@ export default function Step0Edit() {
                           : 'hover:bg-gray-50'
                       }
                     >
-                      <td className="px-2 py-2 text-sm text-gray-500">
+                      <td className="num !pl-2 text-gray-700">
                         {idx + 1}
-                        {changed && <span className="ml-1 text-amber-500">•</span>}
+                        {changed && <span title="変更あり" className="ml-0.5 text-amber-700">•</span>}
                       </td>
-                      <td className="px-2 py-2">
+                      <td>
                         <input
                           type="number"
+                          aria-label="No."
                           value={slot.startNumber}
                           onChange={(e) =>
                             editField(slot.rowId, 'startNumber', parseInt(e.target.value) || 0)
                           }
-                          className="w-20 border border-gray-300 rounded px-2 py-1 text-sm"
+                          className="field field-sm num w-full !px-1 !text-[13px]"
                         />
                       </td>
-                      <td className="px-2 py-2">
+                      <td>
                         <input
                           type="text"
+                          aria-label="時刻"
                           value={slot.startTime}
                           onChange={(e) => editField(slot.rowId, 'startTime', e.target.value)}
-                          className="w-24 border border-gray-300 rounded px-2 py-1 text-sm font-mono"
+                          className="field field-sm num w-full !px-1 !text-[13px]"
                         />
                       </td>
-                      <td className="px-2 py-2">
+                      <td>
                         <input
                           type="text"
+                          aria-label="氏名"
                           value={slot.name1}
                           onChange={(e) => editField(slot.rowId, 'name1', e.target.value)}
-                          className="w-32 border border-gray-300 rounded px-2 py-1 text-sm"
+                          className="field field-sm num w-full !px-1 !text-[13px]"
                         />
                       </td>
-                      <td className="px-2 py-2">
+                      <td>
                         <input
                           type="text"
+                          aria-label="ふりがな"
                           value={slot.name2}
                           onChange={(e) => editField(slot.rowId, 'name2', e.target.value)}
-                          className="w-32 border border-gray-300 rounded px-2 py-1 text-sm"
+                          className="field field-sm num w-full !px-1 !text-[13px]"
                         />
                       </td>
-                      <td className="px-2 py-2">
+                      <td>
                         <input
                           type="text"
+                          aria-label="所属"
                           value={slot.affiliation}
                           onChange={(e) => editField(slot.rowId, 'affiliation', e.target.value)}
-                          className="w-36 border border-gray-300 rounded px-2 py-1 text-sm"
+                          className="field field-sm num w-full !px-1 !text-[13px]"
                         />
                       </td>
-                      <td className="px-2 py-2">
+                      <td>
                         <input
                           type="text"
+                          aria-label="カード番号"
                           value={slot.cardNumber}
                           onChange={(e) => editField(slot.rowId, 'cardNumber', e.target.value)}
-                          className="w-24 border border-gray-300 rounded px-2 py-1 text-sm"
+                          className="field field-sm num w-full !px-1 !text-[13px]"
                         />
                       </td>
-                      <td className="px-2 py-2 text-center">
+                      <td className="text-center">
                         <input
                           type="checkbox"
+                          aria-label="レンタル"
                           checked={slot.isRental}
                           onChange={(e) => editField(slot.rowId, 'isRental', e.target.checked)}
-                          className="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
                         />
                       </td>
-                      <td className="px-2 py-2">
-                        <div className="flex items-center gap-1 whitespace-nowrap">
+                      <td>
+                        <div className="flex items-center gap-0.5 whitespace-nowrap">
                           <IconButton
                             label="▲"
                             title="1つ前へ（時刻はそのまま、前の人と入れ替え）"
@@ -817,7 +771,8 @@ export default function Step0Edit() {
                               if (!isNaN(v)) moveTo(slot.rowId, v - 1);
                               (e.target as HTMLInputElement).value = '';
                             }}
-                            className="w-14 border border-gray-300 rounded px-1 py-1 text-sm"
+                            aria-label="移動先の順番"
+                            className="field field-sm num w-10 !px-1 !py-0.5"
                           />
                           <IconButton
                             label="⇄"
@@ -858,10 +813,10 @@ export default function Step0Edit() {
             </table>
           </div>
 
-          <div className="border-t bg-gray-50 px-3 py-2">
+          <div className="border-t border-gray-300 bg-gray-50 px-3 py-1.5">
             <button
               onClick={appendSlot}
-              className="text-sm text-blue-600 hover:text-blue-800 font-medium"
+              className="btn-link"
             >
               ＋ このクラスの最後に1行追加
             </button>
@@ -870,7 +825,7 @@ export default function Step0Edit() {
       )}
 
       {/* ナビゲーション */}
-      <div className="flex justify-between">
+      <div className="action-bar">
         <button
           onClick={() => {
             if (changedCount === 0 || confirm('変更は破棄されます。よろしいですか？')) {
@@ -880,18 +835,14 @@ export default function Step0Edit() {
               setSelectedClass(null);
             }
           }}
-          className="px-6 py-2 rounded-md font-medium text-gray-600 hover:text-gray-800"
+          className="btn-secondary"
         >
           ← 別のファイルを選択
         </button>
         <button
           onClick={handleProceedToDownload}
           disabled={isLoading}
-          className={`px-6 py-2 rounded-md font-medium ${
-            isLoading
-              ? 'bg-gray-300 text-gray-500 cursor-not-allowed'
-              : 'bg-blue-600 text-white hover:bg-blue-700'
-          }`}
+          className="btn-primary"
         >
           {isLoading ? '生成中...' : 'ダウンロード画面へ →'}
         </button>
@@ -910,13 +861,13 @@ interface IconButtonProps {
 }
 
 function IconButton({ label, title, onClick, disabled, danger, active }: IconButtonProps) {
-  const base = 'px-2 py-1 text-xs rounded border transition-colors whitespace-nowrap';
+  const base = 'px-1.5 py-1 text-xs rounded border transition-colors whitespace-nowrap';
   const cls = disabled
     ? 'border-gray-200 bg-gray-50 text-gray-300 cursor-not-allowed'
     : active
-    ? 'border-amber-500 bg-amber-500 text-white'
+    ? 'border-accent-600 bg-accent-600 text-white'
     : danger
-    ? 'border-red-200 text-red-600 hover:bg-red-50'
+    ? 'border-gray-300 text-red-700 hover:bg-red-50'
     : 'border-gray-300 text-gray-700 hover:bg-gray-100';
 
   return (

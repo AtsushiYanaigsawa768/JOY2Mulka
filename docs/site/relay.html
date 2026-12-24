@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>リレー｜計算センターの手引き</title>
+<meta name="description" content="リレーで、個人戦と違うところ。4つのCSVの作り方と、メンバー変更のしかた。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 10 10%27%3E%3Cpath fill=%27%23fff%27 d=%27M0 0h10v10z%27/%3E%3Cpath fill=%27%23ff7a1a%27 d=%27M10 0v10H0z%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="relay">
+<div class="top"><div class="wrap">
+<a class="home" href="../index.html">計算センターの手引き</a>
+<nav aria-label="おもなページ"><a href="schedule.html">日程</a>
+<a href="prepare.html">事前準備</a>
+<a href="eve.html">前日</a>
+<a href="day.html">当日</a>
+<a href="trouble.html">困ったとき</a></nav>
+<details class="more"><summary>全ページ</summary><ul><li><a href="../index.html">決める</a></li><li><a href="schedule.html">日程</a></li><li><a href="prepare.html">事前準備</a></li><li><a href="eve.html">前日</a></li><li><a href="day.html">当日</a></li><li><a href="after.html">終わったあと</a></li><li><a href="trouble.html">困ったとき</a></li><li><a href="rules.html">ランキング・公認の規則</a></li><li><a href="joy2mulka.html">JOY2Mulka の使い方</a></li><li><a href="templates.html">CSV のひな形</a></li><li><a href="relay.html" aria-current="page">リレー</a></li><li><a href="practice.html">練習会</a></li><li><a href="types.html">スプリント・複数日・2 か所</a></li></ul></details>
+</div></div>
+<div id="now" class="now" hidden></div>
+<main class="wrap">
+<header class="page">
+<h1>リレー</h1>
+<p>リレーで、個人戦と違うところだけを書きました。書いていないことは、<a href="prepare.html">事前準備</a>から順に、個人戦と同じように進めます。</p>
+<p>リレーでは、1 走は同じ時刻に一斉に出て、2 走からは前の走者がフィニッシュした時刻に出ます。だから Mulka2 には、選手だけでなく「どのチームの何走か」も入れます。JOY2Mulka は使いません。</p>
+</header>
+<noscript><p class="warn"><b>注意：</b>JavaScript が動かないため、手順を絞り込めません。このページには全部の手順が出ています。項目の頭の枠付きの文字（「Eカード」「タイムスタート」など）を見て、自分の大会に当てはまるものだけを読んでください。</p></noscript>
+<div id="choice" class="choice" hidden></div>
+<ol class="toc">
+<li><a href="#rule"><b>1</b>いちばん大事なこと</a></li>
+<li><a href="#files"><b>2</b>4 つの CSV を作る</a></li>
+<li><a href="#before"><b>3</b>イベントマネージャに入れる、入れ直す</a></li>
+<li><a href="#during"><b>4</b>当日、操作を始めたあとに直す</a></li>
+<li><a href="#read"><b>5</b>カードを読む</a></li>
+<li><a href="#restart"><b>6</b>繰り上げスタート（リスタート）</a></li>
+<li><a href="#missing"><b>7</b>未帰還者を確かめる</a></li>
+</ol>
+<section class="step" id="rule">
+<h2><span class="no">1</span>いちばん大事なこと</h2>
+<p class="when">変更は、元の CSV を直して入れ直します</p>
+<ul>
+<li>メンバー、走る順番、カード番号が変わったら、Mulka2 の画面で 1 つずつ直さないでください。元の CSV を直して、入れ直します。画面で氏名だけを変えると、カード番号が合わなくなり、ほかの人の記録になることがあります。</li>
+<li>入れ直す場所は、時期で変わります。</li>
+</ul>
+<div class="tbl"><table class="stack">
+<thead><tr><th scope="col">時期</th><th scope="col"><code>Startlist.csv</code>（氏名、カード番号、コース）</th><th scope="col"><code>RelayTeam.csv</code>、<code>RelayClass.csv</code>（チーム、走る人数、時刻）</th><th scope="col"></th></tr></thead>
+<tbody>
+<tr><td data-l="時期">準備中（最初のスタートの前。メインウインドウで操作を始める前）</td><td data-l="`Startlist.csv`（氏名、カード番号、コース）"><a href="#before">イベントマネージャに入れ直します</a></td><td data-l="`RelayTeam.csv`、`RelayClass.csv`（チーム、走る人数、時刻）"><a href="#before">イベントマネージャに入れ直します</a></td><td data-l=""></td></tr>
+<tr><td data-l="時期">当日、操作を始めたあと</td><td data-l="`Startlist.csv`（氏名、カード番号、コース）"><a href="#during">メインウインドウの【スタートリスト追加/差しかえ】に入れ直します</a></td><td data-l="`RelayTeam.csv`、`RelayClass.csv`（チーム、走る人数、時刻）">CSV では入れ直せません。<a href="#during">【リレー】のメニュー</a>で直します</td><td data-l=""></td></tr>
+</tbody></table></div>
+<p class="warn"><b>注意：</b>カードを 1 枚でも読んだあとは、<code>.dat</code> ファイルを消さないでください。<code>Changes.dat</code> と <code>Personal.dat</code> に、その日の記録が入っています。</p>
+<p class="warn"><b>注意：</b>入れ直す前に、必ずイベントフォルダを丸ごとコピーします。</p>
+</section>
+<section class="step" id="files">
+<h2><span class="no">2</span>4 つの CSV を作る</h2>
+<p class="when">申込の締切後</p>
+<ol>
+<li><a href="templates.html#relay-files">ひな形のページ</a>から、カードの種類に合う 4 つのファイルをダウンロードします。</li>
+<li>自分の大会の内容に書き換えます。ファイルの名前と、1 行目の項目名は変えないでください。</li>
+</ol>
+<div class="tbl"><table class="stack">
+<thead><tr><th scope="col">ファイル</th><th scope="col">書くこと</th><th scope="col"></th></tr></thead>
+<tbody>
+<tr><td data-l="ファイル"><code>RelayClass.csv</code></td><td data-l="書くこと">リレーのクラスごとに、走る人数、1 走のスタート時刻、繰り上げの時刻</td><td data-l=""></td></tr>
+<tr><td data-l="ファイル"><code>RelayTeam.csv</code></td><td data-l="書くこと">チームごとに、番号、チーム名、所属、1 走から順にゼッケン番号</td><td data-l=""></td></tr>
+<tr><td data-l="ファイル"><code>Startlist.csv</code></td><td data-l="書くこと">1 人ずつ、ゼッケン番号、クラスと走順、氏名、コース、カード番号</td><td data-l=""></td></tr>
+<tr><td data-l="ファイル"><code>Course.csv</code></td><td data-l="書くこと">コースごとのコントロール番号の並び</td><td data-l=""></td></tr>
+</tbody></table></div>
+<ul>
+<li><code>Startlist.csv</code> のクラスは、クラス名のあとに走順を付けます。Relay クラスの 1 走なら <code>Relay1走</code> です。</li>
+<li>スタート時刻は、1 走だけに入れます。2 走からは、前の走者のフィニッシュ時刻が自動で入ります。</li>
+<li>ゼッケン番号は、チーム番号と走順で作り、全部 4 桁にします。チームが 9 までなら、<code>1001</code>（1 番チームの 1 走）のようにします。10 以上なら、チーム番号を 11 から始め、<code>1101</code>（11 番チームの 1 走）のようにします。</li>
+<li>個人戦も同じ日にするなら、個人戦の人も同じ <code>Startlist.csv</code> に書きます。クラスには実際のクラス名を書き、スタート時刻も入れます。<code>RelayClass.csv</code> と <code>RelayTeam.csv</code> には書かないでください。</li>
+</ul>
+<p class="warn" data-kind="relay"><b>注意：</b><span class="tag">リレー</span> リレーはリフトアップスタートではありません。<code>Course.csv</code> の S の列を空のままにします。「リレー競技で使用するコースがリフトアップ/パンチスタートに設定されています」と出たら、コースの設定を【いいえ】に直します（<a href="prepare.html#s6">準備 6</a>）。</p>
+<h3>カードの使い方を決める</h3>
+<div class="tbl"><table class="stack">
+<thead><tr><th scope="col">方式</th><th scope="col">内容</th><th scope="col">注意</th><th scope="col"></th></tr></thead>
+<tbody>
+<tr><td data-l="方式">事前に割り当てる</td><td data-l="内容">どのチームの何走が、何番のカードを使うかを先に決めます</td><td data-l="注意">読み取りが楽。走る人が変わっても、カードは決めたとおりに使ってもらいます。自分のカードを使う人がいると、変更のとき間違えやすくなります</td><td data-l=""></td></tr>
+<tr><td data-l="方式">自由に使う</td><td data-l="内容">どのカードを使ってもかまいません</td><td data-l="注意">カードを読むたびに、ゼッケン番号を打ち込みます。全員がゼッケンを着けます。打ち間違えると、直すのに時間がかかります</td><td data-l=""></td></tr>
+</tbody></table></div>
+<p class="src">出典：<a href="https://mulka2.com/mulka2/ja/index.php?title=%E3%83%AA%E3%83%AC%E3%83%BC">Mulka2 説明書「リレー」</a></p>
+</section>
+<section class="step" id="before">
+<h2><span class="no">3</span>イベントマネージャに入れる、入れ直す</h2>
+<p class="when">前日まで。遅くとも最初のスタートの前</p>
+<ol>
+<li>入れ直すときは、イベントフォルダを丸ごとコピーします。</li>
+<li>変更の届けを紙でもらい、CSV を直します。ゼッケン番号とコースは変えず、氏名と所属を直します。違うカードを使うときだけ、カード番号も直します。</li>
+<li>イベントマネージャでイベントを開きます。</li>
+<li>CSV は【CSV UTF-8（コンマ区切り）】で保存します。画面の下の青い欄に、<code>Course.csv</code>、<code>RelayClass.csv</code>、<code>RelayTeam.csv</code>、<code>Startlist.csv</code> の順に入れます。</li>
+<li>「上書きしますか？」と出たら【はい】を押します。</li>
+<li>【適用】、【OK】の順に押します。</li>
+</ol>
+<figure><a href="img/mulka-relay-edit.png"><img src="img/mulka-relay-edit.png" width="932" height="546" loading="lazy" alt="イベント編集の画面。Relay1走、Relay2走、Relay3走 のクラスと、a、b、c のコースが並ぶ"></a><figcaption>4 つのファイルを入れたあとの「イベント編集」。クラスは「Relay1走」のように走順ごとに並びます。クラスの「コース」の欄は空のままでかまいません（コースは 1 人ずつ <code>Startlist.csv</code> で決めます）<br><span>Mulka2 Ver.2.30a の画面を撮影（データは架空）</span></figcaption></figure>
+<ol start="7"><li>メインウインドウを開きます。画面を右クリックして「リレーリザルトリスト」を選び、チームの数、走る順番、氏名、カード番号が合っているか見ます。</li></ol>
+<figure><a href="img/mulka-relay-main.png"><img src="img/mulka-relay-main.png" width="1172" height="756" loading="lazy" alt="リレーのチームと走者が表示されたメインウインドウ"></a><figcaption>リレーのイベントを開いたメインウインドウ<br><span>Mulka2 Ver.2.30a の画面を撮影（データは架空）</span></figcaption></figure>
+<p class="done"><b>できた状態：</b>変えたチームが、届けのとおりになっています。ほかのチームは変わっていません。</p>
+<div class="fail"><p><b>失敗：</b>「定義されていないクラス名が使用されています」などのエラーが出ます。</p><p><b>どうする：</b>3 つのファイルで、クラス名の全角と半角、走順の書き方、ゼッケン番号が同じか見ます。直して、もう一度 4 から入れます。</p></div>
+<div class="fail"><p><b>失敗：</b>「データエラー：メンバーが指定されていません」と出て、どのチームにも走る人がいません。</p><p><b>どうする：</b><code>RelayTeam.csv</code> の 1 行目を見ます。走る人の列は <code>スタートナンバー:1</code>、<code>スタートナンバー:2</code> と書きます。<code>:1</code> だけでは読まれません。直して入れ直します。</p></div>
+<figure><a href="img/mulka-relay-error.png"><img src="img/mulka-relay-error.png" width="508" height="274" loading="lazy" alt="「メンバーが指定されていません」というデータエラーの画面"></a><figcaption><code>RelayTeam.csv</code> の項目名が違うときのエラー<br><span>Mulka2 Ver.2.30a の画面を撮影（データは架空）</span></figcaption></figure>
+<div class="fail"><p><b>失敗：</b>直してもエラーが消えません。前のデータと食い違っています。</p><p><b>どうする：</b><code>.dat</code> を消さず、イベントマネージャの【新規作成】で新しいイベントを作り、4 つのファイルを入れます。古いイベントで入れた当日申込などは移らないので、最初のスタートの前に限ります。どちらのイベントを使うかを全員に伝え、古いほうの名前に「使わない」と付けます。</p></div>
+</section>
+<section class="step" id="during">
+<h2><span class="no">4</span>当日、操作を始めたあとに直す</h2>
+<p class="when">受付の時間から競技中</p>
+<p>イベントマネージャは使わないでください。メインウインドウで直します。</p>
+<h3>氏名、カード番号、コースを直す</h3>
+<ol>
+<li>イベントフォルダを丸ごとコピーします。</li>
+<li>メインウインドウの【入力/編集】→【スタートリスト追加/差しかえ】を開きます。準備中はイベントマネージャを使うように、という知らせが出ます。当日なので先に進みます。</li>
+<li>【現在のリストを出力】で、いまのリストを CSV に出します。</li>
+<li>その CSV を Excel で開き、変える人の行だけを直します。変えない行は消してかまいません。1 行目の項目名は残します。</li>
+<li>【名前を付けて保存】→【CSV（コンマ区切り）(*.csv)】で保存します。<b>【CSV UTF-8】では入りません</b>。準備中にイベントマネージャに入れるときとは、種類が違います。</li>
+<li>【新しいリストを読み込む】で、直した CSV を入れます。「スタートリストを更新しました」と出ます。</li>
+<li>変えたチームの全員を開き、氏名、コース、カード番号を確かめます。</li>
+</ol>
+<p class="warn"><b>注意：</b>この方法で入れた内容は、イベントマネージャでの操作より優先されます。このあとの変更も、同じ方法で直します。</p>
+<figure><a href="img/mulka-startlist-replace.png"><img src="img/mulka-startlist-replace.png" width="284" height="287" loading="lazy" alt="スタートリスト追加/差しかえの画面。現在のリストを出力、新しいリストを読み込むのボタンと、赤い注意書きがある"></a><figcaption>【スタートリスト追加/差しかえ】の画面。先に【現在のリストを出力】を押します。直してから【新しいリストを読み込む】を押します<br><span>Mulka2 Ver.2.30a の画面を撮影（データは架空）</span></figcaption></figure>
+<p>この手順は、Mulka2 Ver.2.30a のリレーのイベントで、走る人を 1 人替えて確かめました。前日までに、コピーしたイベントで 1 回練習しておきます。</p>
+<figure><a href="img/mulka-startlist-replace-done.png"><img src="img/mulka-startlist-replace-done.png" width="208" height="145" loading="lazy" alt="「スタートリストを更新しました」という知らせの画面"></a><figcaption>入れ直せたときの知らせ<br><span>Mulka2 Ver.2.30a の画面を撮影（データは架空）</span></figcaption></figure>
+<h3>CSV を使わない場合</h3>
+<div class="tbl"><table class="stack">
+<thead><tr><th scope="col">直すこと</th><th scope="col">メニュー</th><th scope="col"></th></tr></thead>
+<tbody>
+<tr><td data-l="直すこと">1 人だけを急いで替えるとき、当日にオーダー（走る人と順番）を集めるとき</td><td data-l="メニュー">【リレー】→【オーダー入力】。チームの番号を入れて【選択】を押し、走る人の氏名を直して【OK】を押します。この画面にカード番号とコースの欄は無いので、1 人ずつ【競技者情報】を開いて確かめます</td><td data-l=""></td></tr>
+<tr><td data-l="直すこと">スタート時刻、繰り上げの時刻</td><td data-l="メニュー">【リレー】→【スタート時刻・リスタート設定変更】</td><td data-l=""></td></tr>
+</tbody></table></div>
+<figure><a href="img/mulka-relay-order.png"><img src="img/mulka-relay-order.png" width="823" height="582" loading="lazy" alt="リレーオーダー入力の画面。左にチームの走順と氏名、右に選んだ走者の氏名の欄がある"></a><figcaption>【リレーオーダー入力】の画面。チームの番号で選び、走る順に氏名を直します<br><span>Mulka2 Ver.2.30a の画面を撮影（データは架空）</span></figcaption></figure>
+<p>当日に走る順番を出してもらう大会は、前日までに、氏名を空けた <code>Startlist.csv</code> と、チームだけの <code>RelayTeam.csv</code> を入れておきます。</p>
+<p class="src">出典：<a href="https://mulka2.com/mulka2/ja/index.php?title=%E3%83%AA%E3%83%AC%E3%83%BC">Mulka2 説明書「リレー」</a>、Mulka2 Ver.2.30a の画面の文言</p>
+</section>
+<section class="step" id="read">
+<h2><span class="no">5</span>カードを読む</h2>
+<p class="when">競技中</p>
+<ol>
+<li>フィニッシュした人に、1 列に並んでもらいます。フィニッシュした順にカードを読みます。</li>
+<li>1 走から順に読みます。前の走者を読んでいないと、次の走者の記録を計算できません。</li>
+<li>未登録カードや読めないカードを、後回しにしないでください。後ろの走者の記録が全部止まります。</li>
+<li>2〜5 個の通過漏れが出たら、違う地図を取っていないか、その人の地図を見ます。</li>
+</ol>
+<ul>
+<li data-card="emit"><span class="tag">Eカード</span> フィニッシュ時刻は、カードを読んだときの PC の時計から計算されます。<b>朝に PC の時計を合わせます</b>（<a href="day.html#s24">当日 24</a>）。<b>Mulka2 が動いていないときに、カードを読み取り機にのせないでください</b>。カードの時計が止まり、記録を計算できなくなります。</li>
+<li data-card="emit"><span class="tag">Eカード</span> 読む前のカードを、スタートユニットにのせると、記録が消えます。次の走者が起動する場所と、フィニッシュした人が通る場所を分けます。消えたら、読めないカードと同じように、バックアップラベルと予備の計時で直します（<a href="day.html#s32">当日 32</a>）。</li>
+<li data-card="si siac"><span class="tag">SI・SIAC</span> フィニッシュした人が、読む前にクリアにパンチすると、記録が消えます。クリアは、これから走る人だけが通る場所に置きます。</li>
+<li>順位は、フィニッシュラインを通った順で決まります。順番を見る係と、予備の計時を必ず置きます（<a href="https://www.orienteering.or.jp/archive/rule/guideline_competition-rule_20261205.pdf">競技規則の運用ガイドライン 20.2</a>、<a href="https://www.orienteering.or.jp/archive/rule/rule_competition_20261205.pdf">競技規則 20.9</a>）。</li>
+</ul>
+<p>成績は「リザルトリスト」ではなく「リレーリザルトリスト」「リレー順位リスト」で見ます。</p>
+</section>
+<section class="step" id="restart">
+<h2><span class="no">6</span>繰り上げスタート（リスタート）</h2>
+<p class="when">決めた時刻が近づいたら</p>
+<p>前の走者が戻る前に、次の走者を一斉に出すことです。イベントアドバイザーの同意を得て、主催者が決めます（<a href="https://www.orienteering.or.jp/archive/rule/rule_competition_20261205.pdf">競技規則 19.12</a>）。</p>
+<ol>
+<li>【リレー】→【リスタート処理】を開き、【対象検索】を押します。</li>
+<li>対象の人のリストを印刷し、スタートの担当者に渡します。</li>
+<li>実際に出た人に、印を付けてもらいます。</li>
+<li>終わったら、リストを受け取り、同じ画面で【実行】を押します。</li>
+<li>対象なのに出なかった人を、欠席にします。</li>
+</ol>
+<p class="done"><b>できた状態：</b>繰り上げで出た人のスタート時刻が、決めた時刻になっています。</p>
+<p>繰り上げたチームの順位は、最後まで前の走者から直接つないだチームの後になります（<a href="https://www.orienteering.or.jp/archive/rule/rule_competition_20261205.pdf">競技規則 21.8</a>）。</p>
+</section>
+<section class="step" id="missing">
+<h2><span class="no">7</span>未帰還者を確かめる</h2>
+<p class="when">閉鎖の前後</p>
+<p>「どのチームの何走が、まだ戻っていないか」まで書いて、救護に渡します。前の走者が DISQ でも、まだ戻っていない人は数えます。手順は<a href="day.html#s36">当日 36</a> にあります。</p>
+</section>
+<div class="next"><a href="../index.html">← 決める（最初のページ）</a><a href="trouble.html">困ったとき →</a></div>
+</main>
+<footer><div class="wrap">
+<p>略号：OK＝全部通過した、MP＝ミスパンチ（通っていないコントロールがある）、DISQ＝失格、DNF＝途中棄権、DNS＝欠席（出走していない）です。</p>
+<p>【 】は、画面のボタンやメニューの名前です。Mulka2 は Ver.2.30a の表示に合わせました。ほかの版では名前が違うことがあります。氏名・番号・時刻の例はすべて架空です。<span class="ask">要確認</span> は、出典で確かめられなかったことです。使う前に、分かる人に聞くか、コピーしたイベントで試してください。</p>
+<p>手順の出典：<a href="https://www.orienteering.or.jp/archive/rule/rule_competition_20261205.pdf">競技規則</a>、<a href="https://www.orienteering.or.jp/archive/rule/guideline_competition-rule_20261205.pdf">運用ガイドライン</a>、<a href="https://www.orienteering.or.jp/archive/rule/rule_japan_ranking_20261205.pdf">日本ランキング規則</a>、<a href="https://www.orienteering.or.jp/archive/rule/guideline_japan_ranking_20261205.pdf">ランキング対象大会の運用ガイドライン</a>（以上 2026 年 12 月 5 日の版）、<a href="https://www.orienteering.or.jp/archive/rule/rule_approved_event_20250224.pdf">公認大会開催に関する規則</a>、<a href="https://www.orienteering.or.jp/archive/rule/time_check_operation_manual.pdf">計時の基本</a>、<a href="https://mulka2.com/mulka2/ja/index.php?title=%E5%9F%BA%E6%9C%AC%E7%9A%84%E3%81%AA%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95">Mulka2 説明書</a>、<a href="../textbook/main.pdf">計算センター運営テキストブック（PDF）</a></p>
+</div></footer>
+<script src="site.js"></script>
+</body>
+</html>

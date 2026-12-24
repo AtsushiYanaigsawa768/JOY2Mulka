@@ -3,20 +3,16 @@ import { useApp } from '../context/AppContext';
 import {
   isElectronAvailable,
   fetchRankingsForClasses,
-  fetchJoaNumbersFromOpenlist,
   extractBaseClass,
   hasRankingsAvailable,
   AVAILABLE_RANKING_GENDERS,
   normalizeName,
-  lookupEntryJoaNumber,
 } from '../utils/rankingUtils';
 import { TEX_TEMPLATES } from '../utils/outputFormatter';
 import { Entry, TexTemplate, PersonPositionConstraint, ProximityGroupConstraint } from '../types';
 
 export default function Step3Constraints() {
   const { state, dispatch, goToStep } = useApp();
-  const [joaFetchStatus, setJoaFetchStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
-  const [joaFetchStats, setJoaFetchStats] = useState<{ matched: number; total: number } | null>(null);
 
   // Person position constraint search state
   const [personSearchQuery, setPersonSearchQuery] = useState('');
@@ -243,7 +239,7 @@ export default function Step3Constraints() {
     if (!isElectronAvailable()) {
       dispatch({
         type: 'SET_ERROR',
-        payload: 'ランキング取得にはElectronアプリが必要です',
+        payload: 'ランキングの取得は、デスクトップアプリ版でのみ使えます',
       });
       return;
     }
@@ -277,124 +273,67 @@ export default function Step3Constraints() {
     }
   }, [baseClassesForFetch, state.constraints.raceType, dispatch]);
 
-  // JOA Number fetch section
   const entriesMissingJoaNumber = useMemo(() => {
     return state.entries.filter((e) => !e.joaNumber || e.joaNumber.trim() === '');
   }, [state.entries]);
 
-  // Fetch JOA numbers for entries missing them
-  const handleFetchJoaNumbers = useCallback(async () => {
-    if (!isElectronAvailable()) {
-      dispatch({
-        type: 'SET_ERROR',
-        payload: 'JOA番号取得にはElectronアプリが必要です',
-      });
-      return;
-    }
-
-    if (entriesMissingJoaNumber.length === 0) {
-      return;
-    }
-
-    setJoaFetchStatus('loading');
-
-    try {
-      // Fetch all JOA numbers from openlist
-      const joaNumbers = await fetchJoaNumbersFromOpenlist();
-
-      // Update entries with fetched JOA numbers
-      let matchedCount = 0;
-      const updatedEntries: Entry[] = state.entries.map((entry) => {
-        // Skip if already has JOA number
-        if (entry.joaNumber && entry.joaNumber.trim() !== '') {
-          return entry;
-        }
-
-        const joaNumber = lookupEntryJoaNumber(entry, joaNumbers);
-        if (joaNumber) {
-          matchedCount++;
-          return { ...entry, joaNumber };
-        }
-
-        return entry;
-      });
-
-      dispatch({ type: 'SET_ENTRIES', payload: updatedEntries });
-      setJoaFetchStats({ matched: matchedCount, total: entriesMissingJoaNumber.length });
-      setJoaFetchStatus('success');
-    } catch (err) {
-      console.error('Error fetching JOA numbers:', err);
-      setJoaFetchStatus('error');
-      dispatch({
-        type: 'SET_ERROR',
-        payload: err instanceof Error ? err.message : 'JOA番号取得に失敗しました',
-      });
-    }
-  }, [state.entries, entriesMissingJoaNumber.length, dispatch]);
-
   const isElectron = isElectronAvailable();
 
   return (
-    <div className="bg-white rounded-lg shadow p-6">
-      <h2 className="text-lg font-semibold mb-4">Step 3: 制約設定</h2>
+    <div className="panel">
+      <h2>Step 3: 制約設定</h2>
+      <p className="lead">
+        {practiceMode ? 'クラスの分け方と出力の体裁を決めます。' : '出走順の決め方と、出力の体裁を決めます。'}
+      </p>
 
-      <div className="mb-4 text-sm text-gray-600">
-        スタートリスト生成時の制約条件を設定します。
-      </div>
-
-      <div className="space-y-6">
+      <div className="mt-4 space-y-4">
         {/* Global Constraints */}
         {!practiceMode && (
-        <div className="border rounded-lg p-4">
-          <h3 className="font-medium mb-3">全体設定</h3>
-          <div className="space-y-4">
-            <label className="flex items-start gap-3">
+        <div className="card">
+          <h3 className="mb-2">全体設定</h3>
+          <div className="space-y-3">
+            <label className="flex items-start gap-2">
               <input
                 type="checkbox"
+                className="mt-0.5"
                 checked={state.constraints.avoidSameClubConsecutive}
                 onChange={(e) =>
                   updateConstraints({ avoidSameClubConsecutive: e.target.checked })
                 }
-                className="mt-0.5 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
               />
               <div>
-                <span className="font-medium">同一クラブ連続回避</span>
-                <p className="text-sm text-gray-500">
-                  同じクラブ・所属のエントリーが連続しないようにシャッフルします。
-                  完全に回避できない場合は最善を尽くします。
+                <span className="text-sm font-medium">同一クラブ連続回避</span>
+                <p className="hint">
+                  同じ所属の人が続かない並びを探します。見つからなければ、続く箇所がいちばん少ない並びを使います。
                 </p>
               </div>
             </label>
 
-            <div className="ml-6 pl-4 border-l-2 border-gray-200">
-              <label className="block mb-2">
-                <span className="text-sm text-gray-600">シャッフル最大試行回数:</span>
-                <input
-                  type="number"
-                  value={state.constraints.maxShuffleAttempts}
-                  onChange={(e) =>
-                    updateConstraints({ maxShuffleAttempts: parseInt(e.target.value) || 100 })
-                  }
-                  min={10}
-                  max={10000}
-                  className="ml-2 w-24 border border-gray-300 rounded px-2 py-1 text-sm"
-                />
-              </label>
-              <p className="text-xs text-gray-400">
-                大きい値ほど良い結果が得られますが、処理時間が増加します。
-              </p>
-            </div>
+            <label className="flex items-center gap-2 pl-6">
+              <span className="text-sm">シャッフル最大試行回数</span>
+              <input
+                type="number"
+                value={state.constraints.maxShuffleAttempts}
+                onChange={(e) =>
+                  updateConstraints({ maxShuffleAttempts: parseInt(e.target.value) || 100 })
+                }
+                min={10}
+                max={10000}
+                className="field field-sm num w-24"
+              />
+              <span className="hint">増やすと見つかりやすくなりますが、生成に時間がかかります。</span>
+            </label>
           </div>
         </div>
         )}
 
         {/* Ranking-based Split */}
         {splitClassCount > 0 && (
-          <div className="border rounded-lg p-4">
-            <h3 className="font-medium mb-3">ランキング順分割</h3>
-            <p className="text-sm text-gray-600 mb-4">
-              分割するクラスでランキング順による振り分けを行うかどうかを設定します。
-              ランキングを使用しない場合は、エントリー順で均等に振り分けます。
+          <div className="card">
+            <h3>ランキング順分割</h3>
+            <p className="hint mb-3 mt-1">
+              チェックしたクラスは、JOAランキングの上位から順に 1 組、2 組…と振り分けます。
+              ランキングにない人とチェックしないクラスは、人数がそろうように無作為に分けます。
             </p>
 
             <div className="mb-3 flex gap-2">
@@ -408,14 +347,13 @@ export default function Step3Constraints() {
                     });
                   updateConstraints({ useRankingForSplit: allEnabled });
                 }}
-                className="text-sm text-blue-600 hover:text-blue-800"
+                className="btn-secondary btn-sm"
               >
                 すべて有効
               </button>
-              <span className="text-gray-300">|</span>
               <button
                 onClick={() => updateConstraints({ useRankingForSplit: {} })}
-                className="text-sm text-gray-600 hover:text-gray-800"
+                className="btn-secondary btn-sm"
               >
                 すべて無効
               </button>
@@ -431,10 +369,10 @@ export default function Step3Constraints() {
                   return (
                     <label
                       key={cls.name}
-                      className={`flex items-center gap-2 p-2 rounded ${
-                        hasRanking ? 'bg-gray-50 hover:bg-gray-100' : 'bg-gray-100 opacity-60'
+                      className={`flex items-center gap-2 rounded border border-gray-200 px-2 py-1.5 ${
+                        hasRanking ? 'hover:bg-gray-50' : 'bg-gray-100 text-gray-600'
                       }`}
-                      title={hasRanking ? '' : `${baseClass}のランキングは利用不可`}
+                      title={hasRanking ? '' : 'JOAランキングがあるのは M・W で始まるクラスだけです'}
                     >
                       <input
                         type="checkbox"
@@ -448,18 +386,18 @@ export default function Step3Constraints() {
                           })
                         }
                         disabled={!hasRanking}
-                        className="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                       
                       />
                       <span className="text-sm">{cls.name}</span>
-                      <span className="text-xs text-gray-400">({cls.count}名)</span>
+                      <span className="num text-xs text-gray-600">({cls.count}名)</span>
                     </label>
                   );
                 })}
             </div>
 
             {splitClassCount > 0 && (
-              <p className="mt-2 text-sm text-gray-500">
-                {rankingEnabledCount} / {splitClassCount} クラスでランキング順分割を使用
+              <p className="hint num mt-2">
+                {rankingEnabledCount} / {splitClassCount} クラスでランキングを使います
               </p>
             )}
 
@@ -468,7 +406,7 @@ export default function Step3Constraints() {
               <div className="mt-4 pt-4 border-t border-gray-200">
                 {/* Race Type Selection */}
                 <div className="mb-4">
-                  <h4 className="font-medium text-sm mb-2">大会種別</h4>
+                  <h4 className="mb-1.5 text-sm font-medium">大会種別</h4>
                   <div className="flex gap-4">
                     <label className="flex items-center gap-2">
                       <input
@@ -477,7 +415,7 @@ export default function Step3Constraints() {
                         value="forest"
                         checked={state.constraints.raceType === 'forest'}
                         onChange={() => updateConstraints({ raceType: 'forest' })}
-                        className="text-blue-600 focus:ring-blue-500"
+                       
                       />
                       <span className="text-sm">フォレスト（ロング/ミドル）</span>
                     </label>
@@ -488,20 +426,17 @@ export default function Step3Constraints() {
                         value="sprint"
                         checked={state.constraints.raceType === 'sprint'}
                         onChange={() => updateConstraints({ raceType: 'sprint' })}
-                        className="text-blue-600 focus:ring-blue-500"
+                       
                       />
                       <span className="text-sm">スプリント</span>
                     </label>
                   </div>
-                  <p className="text-xs text-gray-400 mt-1">
-                    大会種別によって使用するランキングが異なります
-                  </p>
                 </div>
 
                 <div className="flex items-center justify-between mb-3">
                   <div>
-                    <h4 className="font-medium text-sm">JOAランキング取得</h4>
-                    <p className="text-xs text-gray-500">
+                    <h4 className="text-sm font-medium">JOAランキング取得</h4>
+                    <p className="hint">
                       対象: {baseClassesForFetch.join(', ') || 'なし'}{' '}
                       ({state.constraints.raceType === 'forest' ? 'フォレスト' : 'スプリント'}ランキング)
                     </p>
@@ -513,13 +448,7 @@ export default function Step3Constraints() {
                       state.rankingFetchStatus === 'loading' ||
                       baseClassesForFetch.length === 0
                     }
-                    className={`px-4 py-2 rounded text-sm font-medium transition-colors ${
-                      !isElectron || baseClassesForFetch.length === 0
-                        ? 'bg-gray-200 text-gray-400 cursor-not-allowed'
-                        : state.rankingFetchStatus === 'loading'
-                        ? 'bg-blue-300 text-white cursor-wait'
-                        : 'bg-blue-600 text-white hover:bg-blue-700'
-                    }`}
+                    className="btn-primary"
                   >
                     {state.rankingFetchStatus === 'loading'
                       ? '取得中...'
@@ -529,33 +458,32 @@ export default function Step3Constraints() {
 
                 {/* Ranking Status */}
                 {!isElectron && (
-                  <div className="bg-yellow-50 border border-yellow-200 rounded p-2 text-sm text-yellow-700">
-                    ランキング取得にはElectronアプリ版が必要です。
-                    ブラウザからはCORS制限により直接取得できません。
+                  <div className="notice-warn">
+                    ランキングの取得はデスクトップアプリ版でのみ使えます。
                   </div>
                 )}
 
                 {state.rankingFetchStatus === 'success' && state.rankings.size > 0 && (
-                  <div className="bg-green-50 border border-green-200 rounded p-2 text-sm text-green-700">
-                    <span className="font-medium">ランキング取得完了:</span>{' '}
-                    {rankingStats.totalMatched} / {rankingStats.totalEntries} 名がマッチ
+                  <div className="notice-ok num">
+                    <span className="font-medium">取得しました。</span>{' '}
+                    {rankingStats.totalMatched} / {rankingStats.totalEntries} 名がランキングと一致しました
                     {rankingStats.totalMatched < rankingStats.totalEntries && (
-                      <span className="text-yellow-600 ml-2">
-                        ({rankingStats.totalEntries - rankingStats.totalMatched}名は未登録)
+                      <span className="ml-2">
+                        ({rankingStats.totalEntries - rankingStats.totalMatched}名は一致なし)
                       </span>
                     )}
                   </div>
                 )}
 
                 {state.rankingFetchStatus === 'error' && (
-                  <div className="bg-red-50 border border-red-200 rounded p-2 text-sm text-red-700">
+                  <div className="notice-error">
                     ランキング取得に失敗しました
                   </div>
                 )}
 
                 {/* Available Genders Info */}
-                <p className="mt-2 text-xs text-gray-400">
-                  対応: {AVAILABLE_RANKING_GENDERS.join(', ')}クラス（M/Wで始まるクラス）
+                <p className="hint mt-2">
+                  ランキングがあるのは {AVAILABLE_RANKING_GENDERS.join('・')} で始まるクラスだけです。
                 </p>
               </div>
             )}
@@ -564,18 +492,17 @@ export default function Step3Constraints() {
 
         {/* Affiliation Split Per Lane */}
         {!practiceMode && (
-        <div className="border rounded-lg p-4">
-          <h3 className="font-medium mb-3">レーン別所属分散設定</h3>
-          <p className="text-sm text-gray-600 mb-4">
-            各レーンでの所属分散（同一クラブ連続回避）を個別に設定できます。
-            Step 2で設定した値が初期値として表示されています。
+        <div className="card">
+          <h3>レーン別所属分散設定</h3>
+          <p className="hint mb-3 mt-1">
+            チェックを外したレーンでは、同一クラブの連続を避けません。Step 2 の「所属分散」と同じ設定です。
           </p>
 
-          <div className="space-y-2 max-h-64 overflow-y-auto">
+          <div className="space-y-3">
             {state.startAreas.map((area) => (
-              <div key={area.id} className="border-l-2 border-blue-200 pl-3">
-                <h4 className="font-medium text-sm mb-1">{area.name}</h4>
-                <div className="space-y-1">
+              <div key={area.id}>
+                <h4 className="mb-1 text-xs font-medium text-gray-700">{area.name}</h4>
+                <div className="divide-y divide-gray-200 rounded border border-gray-200">
                   {area.lanes.map((lane) => {
                     const courseNames = lane.courseIds
                       .map((id) => state.courses.find((c) => c.id === id)?.name)
@@ -585,7 +512,7 @@ export default function Step3Constraints() {
                     return (
                       <label
                         key={lane.id}
-                        className="flex items-center gap-2 p-2 bg-gray-50 rounded text-sm"
+                        className="flex items-center gap-2 px-2.5 py-1.5 text-sm hover:bg-gray-50"
                       >
                         <input
                           type="checkbox"
@@ -605,11 +532,11 @@ export default function Step3Constraints() {
                             );
                             dispatch({ type: 'SET_START_AREAS', payload: updatedAreas });
                           }}
-                          className="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                         
                         />
-                        <span className="font-medium">{lane.name}</span>
+                        <span className="shrink-0 font-medium">{lane.name}</span>
                         {courseNames && (
-                          <span className="text-gray-400 text-xs">({courseNames})</span>
+                          <span className="text-xs text-gray-600">{courseNames}</span>
                         )}
                       </label>
                     );
@@ -621,101 +548,42 @@ export default function Step3Constraints() {
         </div>
         )}
 
-        {/* JOA Number Fetch Section */}
-        <div className="border rounded-lg p-4">
-          <h3 className="font-medium mb-3">JOA競技者番号取得</h3>
-          <p className="text-sm text-gray-600 mb-4">
-            エントリーリストにJOA競技者番号が含まれていない場合、JOA登録者リストから取得できます。
+        {/* JOA Number Section */}
+        <div className="card">
+          <h3>JOA競技者番号</h3>
+          <p className="mb-2 mt-1 text-sm">
+            <span>JOA番号未設定: </span>
+            <span className={entriesMissingJoaNumber.length > 0 ? 'num font-medium text-amber-800' : 'num'}>
+              {entriesMissingJoaNumber.length} / {state.entries.length} 名
+            </span>
           </p>
-
-          <div className="flex items-center justify-between mb-3">
-            <div>
-              <div className="text-sm">
-                <span className="text-gray-600">JOA番号未設定: </span>
-                <span className={entriesMissingJoaNumber.length > 0 ? 'text-orange-600 font-medium' : 'text-green-600'}>
-                  {entriesMissingJoaNumber.length} / {state.entries.length} 名
-                </span>
-              </div>
-              {entriesMissingJoaNumber.length > 0 && (
-                <p className="text-xs text-gray-500">
-                  取得元: japan-o-entry.com/joaregist/openlist
-                </p>
-              )}
-            </div>
-            <button
-              onClick={handleFetchJoaNumbers}
-              disabled={
-                !isElectron ||
-                joaFetchStatus === 'loading' ||
-                entriesMissingJoaNumber.length === 0
-              }
-              className={`px-4 py-2 rounded text-sm font-medium transition-colors ${
-                !isElectron || entriesMissingJoaNumber.length === 0
-                  ? 'bg-gray-200 text-gray-400 cursor-not-allowed'
-                  : joaFetchStatus === 'loading'
-                  ? 'bg-blue-300 text-white cursor-wait'
-                  : 'bg-blue-600 text-white hover:bg-blue-700'
-              }`}
-            >
-              {joaFetchStatus === 'loading' ? '取得中...' : 'JOA番号を取得'}
-            </button>
-          </div>
-
-          {/* Status Messages */}
-          {!isElectron && (
-            <div className="bg-yellow-50 border border-yellow-200 rounded p-2 text-sm text-yellow-700">
-              JOA番号取得にはElectronアプリ版が必要です。
-            </div>
-          )}
-
-          {joaFetchStatus === 'success' && joaFetchStats && (
-            <div className="bg-green-50 border border-green-200 rounded p-2 text-sm text-green-700">
-              <span className="font-medium">取得完了:</span>{' '}
-              {joaFetchStats.matched} / {joaFetchStats.total} 名のJOA番号を取得
-              {joaFetchStats.matched < joaFetchStats.total && (
-                <span className="text-yellow-600 ml-2">
-                  ({joaFetchStats.total - joaFetchStats.matched}名は未登録)
-                </span>
-              )}
-            </div>
-          )}
-
-          {joaFetchStatus === 'error' && (
-            <div className="bg-red-50 border border-red-200 rounded p-2 text-sm text-red-700">
-              JOA番号取得に失敗しました
-            </div>
-          )}
-
-          {entriesMissingJoaNumber.length === 0 && state.entries.length > 0 && (
-            <div className="bg-green-50 border border-green-200 rounded p-2 text-sm text-green-700">
-              すべてのエントリーにJOA番号が設定されています
-            </div>
-          )}
+          <p className="hint">
+            登録者名簿のサイトが変わったため、番号の自動取得はいまは使えません。番号は、エントリーリストに書いてから読み込んでください。
+          </p>
         </div>
 
         {/* Person Position Constraints */}
         {!practiceMode && (
-        <div className="border rounded-lg p-4">
-          <h3 className="font-medium mb-3">人物位置制約（早め・遅め）</h3>
-          <p className="text-sm text-gray-600 mb-4">
-            スタート順序を「前半」または「後半」に寄せます。
-            前半は先頭20%、後半は最後20%の位置です。
-            <strong>個人</strong>だけでなく<strong>所属ごと</strong>にも指定できます
-            （所属を指定すると、その所属の全員が対象になり、互いに連続しないように配置されます）。
+        <div className="card">
+          <h3>人物位置制約（早め・遅め）</h3>
+          <p className="hint mb-3 mt-1">
+            前半はクラスの先頭20%、後半は最後の20%に置きます。所属を指定すると、その所属の全員が対象です。
+            対象者が多いクラスでは、1 人おきに置けるところまで範囲を広げます。
           </p>
 
           {/* Add new constraint */}
-          <div className="mb-4">
+          <div className="mb-3 last:mb-0">
             <div className="flex gap-2 items-start">
               {/* Target type selector */}
               <div className="flex-shrink-0">
                 <select
+                  aria-label="指定する対象"
                   value={selectedTargetType}
                   onChange={(e) => {
                     setSelectedTargetType(e.target.value as 'person' | 'affiliation');
                     setPersonSearchQuery('');
                   }}
-                  className="border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="field"
                 >
                   <option value="person">個人</option>
                   <option value="affiliation">所属ごと</option>
@@ -725,9 +593,10 @@ export default function Step3Constraints() {
               {/* Position selector */}
               <div className="flex-shrink-0">
                 <select
+                  aria-label="寄せる側"
                   value={selectedPosition}
                   onChange={(e) => setSelectedPosition(e.target.value as 'early' | 'late')}
-                  className="border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="field"
                 >
                   <option value="early">前半（Early）</option>
                   <option value="late">後半（Late）</option>
@@ -770,13 +639,14 @@ export default function Step3Constraints() {
                       }
                     }
                   }}
+                  aria-label="対象者の検索"
                   placeholder={selectedTargetType === 'affiliation' ? '所属名で検索...' : '名前または所属で検索...'}
-                  className="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="field w-full"
                 />
 
                 {/* 所属の検索結果 */}
                 {selectedTargetType === 'affiliation' && showPersonSearchResults && affiliationSearchResults.length > 0 && (
-                  <div className="absolute z-10 w-full mt-1 bg-white border border-gray-300 rounded-lg shadow-lg max-h-64 overflow-y-auto">
+                  <div className="absolute z-30 mt-1 w-full rounded border border-gray-300 bg-white shadow-lg max-h-64 overflow-y-auto">
                     {affiliationSearchResults.map((aff) => {
                       const isAlreadyAdded = state.globalSettings.personPositionConstraints.some(
                         (c) => c.targetType === 'affiliation' && c.personName === aff
@@ -786,18 +656,18 @@ export default function Step3Constraints() {
                           key={aff}
                           onClick={() => !isAlreadyAdded && addAffiliationConstraint(aff)}
                           disabled={isAlreadyAdded}
-                          className={`w-full text-left px-3 py-2 text-sm border-b border-gray-100 last:border-b-0
+                          className={`w-full text-left px-3 py-1.5 text-sm border-b border-gray-200 last:border-b-0
                             ${isAlreadyAdded
-                              ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
-                              : 'hover:bg-blue-50 cursor-pointer'
+                              ? 'bg-gray-100 text-gray-600 cursor-not-allowed'
+                              : 'hover:bg-accent-50 cursor-pointer'
                             }`}
                         >
                           <div className="flex items-center justify-between">
                             <span className="font-medium">{aff}</span>
-                            <span className="text-xs text-gray-400">{countInAffiliation(aff)}名</span>
+                            <span className="num text-xs text-gray-600">{countInAffiliation(aff)}名</span>
                           </div>
                           {isAlreadyAdded && (
-                            <span className="text-xs text-orange-500">追加済み</span>
+                            <span className="text-xs">追加済み</span>
                           )}
                         </button>
                       );
@@ -807,7 +677,7 @@ export default function Step3Constraints() {
 
                 {/* Search results dropdown */}
                 {selectedTargetType === 'person' && showPersonSearchResults && personSearchResults.length > 0 && (
-                  <div className="absolute z-10 w-full mt-1 bg-white border border-gray-300 rounded-lg shadow-lg max-h-64 overflow-y-auto">
+                  <div className="absolute z-30 mt-1 w-full rounded border border-gray-300 bg-white shadow-lg max-h-64 overflow-y-auto">
                     {personSearchResults.map((entry) => {
                       // Check if already added
                       const isAlreadyAdded = state.globalSettings.personPositionConstraints.some(
@@ -818,25 +688,25 @@ export default function Step3Constraints() {
                           key={entry.id}
                           onClick={() => !isAlreadyAdded && addPersonConstraint(entry)}
                           disabled={isAlreadyAdded}
-                          className={`w-full text-left px-3 py-2 text-sm border-b border-gray-100 last:border-b-0
+                          className={`w-full text-left px-3 py-1.5 text-sm border-b border-gray-200 last:border-b-0
                             ${isAlreadyAdded
-                              ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
-                              : 'hover:bg-blue-50 cursor-pointer'
+                              ? 'bg-gray-100 text-gray-600 cursor-not-allowed'
+                              : 'hover:bg-accent-50 cursor-pointer'
                             }`}
                         >
                           <div className="flex items-center justify-between">
                             <div>
                               <span className="font-medium">{entry.name1}</span>
                               {entry.name2 && (
-                                <span className="text-gray-500 ml-2">({entry.name2})</span>
+                                <span className="ml-2 text-gray-600">({entry.name2})</span>
                               )}
                             </div>
-                            <div className="text-xs text-gray-400">
+                            <div className="text-xs text-gray-600">
                               {entry.className} / {entry.affiliation || '-'}
                             </div>
                           </div>
                           {isAlreadyAdded && (
-                            <span className="text-xs text-orange-500">追加済み</span>
+                            <span className="text-xs">追加済み</span>
                           )}
                         </button>
                       );
@@ -849,64 +719,50 @@ export default function Step3Constraints() {
                   (selectedTargetType === 'affiliation'
                     ? affiliationSearchResults.length === 0
                     : personSearchResults.length === 0) && (
-                  <div className="absolute z-10 w-full mt-1 bg-white border border-gray-300 rounded-lg shadow-lg p-3 text-sm text-gray-500">
+                  <div className="absolute z-30 mt-1 w-full rounded border border-gray-300 bg-white shadow-lg p-3 text-sm text-gray-500">
                     {selectedTargetType === 'affiliation' ? '該当する所属が見つかりません' : '該当する人物が見つかりません'}
                   </div>
                 )}
               </div>
             </div>
-            <p className="text-xs text-gray-400 mt-1">
-              {selectedTargetType === 'affiliation'
-                ? '所属名で検索できます。Enterキーで最初の候補を追加します。'
-                : '名前（漢字/かな）または所属で検索できます。Enterキーで最初の候補を追加します。'}
-            </p>
+            <p className="hint mt-1">Enter で先頭の候補を追加します。</p>
           </div>
 
           {/* Current constraints list */}
           {state.globalSettings.personPositionConstraints.length > 0 ? (
             <div className="space-y-2">
-              <h4 className="text-sm font-medium text-gray-700">設定済みの制約:</h4>
-              <div className="space-y-1">
+              <h4 className="text-xs font-medium text-gray-700">設定済みの制約</h4>
+              <div className="divide-y divide-gray-200 rounded border border-gray-200">
                 {state.globalSettings.personPositionConstraints.map((constraint) => {
                   // Find the entry for additional info
                   const entry = state.entries.find((e) => e.name1 === constraint.personName);
                   return (
                     <div
                       key={constraint.id}
-                      className={`flex items-center justify-between p-2 rounded ${
-                        constraint.position === 'early'
-                          ? 'bg-green-50 border border-green-200'
-                          : 'bg-orange-50 border border-orange-200'
-                      }`}
+                      className="flex items-center justify-between px-2.5 py-1 text-sm"
                     >
                       <div className="flex items-center gap-2">
-                        <span
-                          className={`px-2 py-0.5 rounded text-xs font-medium ${
-                            constraint.position === 'early'
-                              ? 'bg-green-200 text-green-800'
-                              : 'bg-orange-200 text-orange-800'
-                          }`}
-                        >
+                        <span className="badge">
                           {constraint.position === 'early' ? '前半' : '後半'}
                         </span>
-                        <span className="px-2 py-0.5 rounded text-xs font-medium bg-gray-200 text-gray-700">
+                        <span className="badge">
                           {constraint.targetType === 'affiliation' ? '所属' : '個人'}
                         </span>
                         <span className="font-medium">{constraint.personName}</span>
                         {constraint.targetType === 'affiliation' ? (
-                          <span className="text-xs text-gray-500">
+                          <span className="num text-xs text-gray-600">
                             （{countInAffiliation(constraint.personName)}名）
                           </span>
                         ) : entry && (
-                          <span className="text-xs text-gray-500">
+                          <span className="num text-xs text-gray-600">
                             ({entry.className} / {entry.affiliation || '-'})
                           </span>
                         )}
                       </div>
                       <button
                         onClick={() => removePersonConstraint(constraint.id)}
-                        className="text-red-500 hover:text-red-700 p-1"
-                        title="削除"
+                        className="btn-remove"
+                        aria-label={`${constraint.personName}の制約を削除`}
                       >
                         ✕
                       </button>
@@ -915,53 +771,49 @@ export default function Step3Constraints() {
                 })}
               </div>
             </div>
-          ) : (
-            <div className="text-sm text-gray-500 italic">
-              人物位置制約は設定されていません
-            </div>
-          )}
+          ) : null}
         </div>
         )}
 
         {/* 近め（proximity）グループ */}
         {!practiceMode && (
-        <div className="border rounded-lg p-4">
-          <h3 className="font-medium mb-3">近め（まとめて出走させる）</h3>
-          <p className="text-sm text-gray-600 mb-4">
-            指定した人たちを近い時間帯にまとめます（送迎・撮影・チーム単位の応援などに使います）。
-            まとめても<strong>連続はしません</strong>。最低でも指定した分数だけ間隔を空けます。
-            早め・遅めの制約と<strong>重複して設定できます</strong>
-            （メンバーの誰かに早め／遅めが付いていれば、グループごと前半／後半に寄せます）。
+        <div className="card">
+          <h3>近め（まとめて出走させる）</h3>
+          <p className="hint mb-3 mt-1">
+            同じクラスのメンバーを、最小間隔を空けて近くに並べます。別のクラスの人どうしはまとまりません。
+            メンバーに前半・後半の指定があれば、グループごとそちらに寄せます。
+            クラスの人数が少なくて収まらないときは、間隔を詰めます。
           </p>
 
           {/* メンバーを選ぶ */}
-          <div className="mb-3">
+          <div className="mb-3 last:mb-0">
             <div className="flex gap-2 items-center mb-2">
-              <label className="text-sm text-gray-700">最小間隔</label>
-              <input
-                type="number"
-                min={1}
-                max={60}
-                value={proximityGapMinutes}
-                onChange={(e) => setProximityGapMinutes(Math.max(1, parseInt(e.target.value) || 1))}
-                className="w-20 border border-gray-300 rounded px-2 py-1 text-sm"
-              />
-              <span className="text-sm text-gray-700">分</span>
-              <span className="text-xs text-gray-400">
-                （この分数以内に 2 人が並ぶことはありません。スタート間隔より短い値を入れても、連続はしません）
-              </span>
+              <label className="flex items-center gap-2 text-sm">
+                最小間隔
+                <input
+                  type="number"
+                  min={1}
+                  max={60}
+                  value={proximityGapMinutes}
+                  onChange={(e) => setProximityGapMinutes(Math.max(1, parseInt(e.target.value) || 1))}
+                  className="field field-sm num w-16"
+                />
+                分
+              </label>
+              <span className="hint">スタート間隔より短くしても、間に少なくとも 1 人は入れます。</span>
             </div>
 
             <input
               type="text"
               value={proximityMemberQuery}
               onChange={(e) => setProximityMemberQuery(e.target.value)}
+              aria-label="メンバーの検索"
               placeholder="メンバーを名前または所属で検索して追加..."
-              className="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="field w-full"
             />
 
             {proximityCandidates.length > 0 && (
-              <div className="mt-1 border border-gray-200 rounded-lg divide-y max-h-48 overflow-y-auto">
+              <div className="mt-1 max-h-48 divide-y divide-gray-200 overflow-y-auto rounded border border-gray-300">
                 {proximityCandidates.map((entry) => (
                   <button
                     key={entry.id}
@@ -969,11 +821,11 @@ export default function Step3Constraints() {
                       setProximityDraftMembers([...proximityDraftMembers, entry.name1]);
                       setProximityMemberQuery('');
                     }}
-                    className="w-full text-left px-3 py-2 text-sm hover:bg-blue-50"
+                    className="w-full px-3 py-1.5 text-left text-sm hover:bg-accent-50"
                   >
                     <span className="font-medium">{entry.name1}</span>
-                    {entry.name2 && <span className="text-gray-500 ml-2">({entry.name2})</span>}
-                    <span className="text-xs text-gray-400 ml-2">
+                    {entry.name2 && <span className="ml-2 text-gray-600">({entry.name2})</span>}
+                    <span className="ml-2 text-xs text-gray-600">
                       {entry.className} / {entry.affiliation || '-'}
                     </span>
                   </button>
@@ -988,14 +840,15 @@ export default function Step3Constraints() {
               {proximityDraftMembers.map((name) => (
                 <span
                   key={name}
-                  className="inline-flex items-center gap-1 bg-blue-50 border border-blue-200 rounded px-2 py-0.5 text-sm"
+                  className="inline-flex items-center gap-1 rounded border border-gray-300 bg-gray-50 pl-2 text-sm"
                 >
                   {name}
                   <button
                     onClick={() =>
                       setProximityDraftMembers(proximityDraftMembers.filter((m) => m !== name))
                     }
-                    className="text-red-500 hover:text-red-700"
+                    className="btn-remove"
+                    aria-label={`${name}を外す`}
                   >
                     ✕
                   </button>
@@ -1004,11 +857,7 @@ export default function Step3Constraints() {
               <button
                 onClick={addProximityGroup}
                 disabled={proximityDraftMembers.length < 2}
-                className={`px-3 py-1 rounded text-sm font-medium ${
-                  proximityDraftMembers.length >= 2
-                    ? 'bg-blue-600 text-white hover:bg-blue-700'
-                    : 'bg-gray-200 text-gray-400 cursor-not-allowed'
-                }`}
+                className="btn-primary btn-sm"
               >
                 このグループを追加
               </button>
@@ -1018,171 +867,150 @@ export default function Step3Constraints() {
           {/* 設定済みグループ */}
           {proximityGroups.length > 0 ? (
             <div className="space-y-1">
-              <h4 className="text-sm font-medium text-gray-700">設定済みの近めグループ:</h4>
+              <h4 className="text-xs font-medium text-gray-700">設定済みの近めグループ</h4>
               {proximityGroups.map((group) => (
                 <div
                   key={group.id}
-                  className="flex items-center justify-between p-2 rounded bg-blue-50 border border-blue-200"
+                  className="flex items-center justify-between rounded border border-gray-200 px-2.5 py-1"
                 >
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="px-2 py-0.5 rounded text-xs font-medium bg-blue-200 text-blue-800">
+                    <span className="badge num">
                       最低 {group.minGapMinutes} 分あける
                     </span>
                     <span className="text-sm font-medium">{group.members.join('・')}</span>
-                    <span className="text-xs text-gray-500">（{group.members.length}名）</span>
+                    <span className="num text-xs text-gray-600">（{group.members.length}名）</span>
                   </div>
                   <button
                     onClick={() => removeProximityGroup(group.id)}
-                    className="text-red-500 hover:text-red-700 p-1"
-                    title="削除"
+                    className="btn-remove"
+                    aria-label={`${group.label}のグループを削除`}
                   >
                     ✕
                   </button>
                 </div>
               ))}
             </div>
-          ) : (
-            <div className="text-sm text-gray-500 italic">近めグループは設定されていません</div>
-          )}
+          ) : null}
         </div>
         )}
 
         {/* TeX Template Selection */}
-        <div className="border rounded-lg p-4">
-          <h3 className="font-medium mb-3">LaTeXテンプレート選択</h3>
-          <p className="text-sm text-gray-600 mb-4">
-            生成されるスタートリスト（.tex）のデザインを選択してください。
-          </p>
+        <div className="card">
+          <h3>LaTeXテンプレート選択</h3>
+          <p className="hint mb-3 mt-1">.tex と .docx の体裁です。</p>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            {TEX_TEMPLATES.map((template) => (
-              <button
-                key={template.id}
-                onClick={() =>
-                  dispatch({
-                    type: 'SET_GLOBAL_SETTINGS',
-                    payload: { texTemplate: template.id as TexTemplate },
-                  })
-                }
-                className={`
-                  p-4 rounded-lg border-2 text-left transition-all
-                  ${
-                    state.globalSettings.texTemplate === template.id
-                      ? 'border-blue-500 bg-blue-50'
-                      : 'border-gray-200 hover:border-gray-300 hover:bg-gray-50'
-                  }
-                `}
-              >
-                <div className="flex items-start justify-between">
-                  <div>
-                    <h4 className="font-medium text-gray-900">{template.name}</h4>
-                    <p className="text-sm text-gray-500 mt-1">{template.description}</p>
-                    <p className="text-xs text-gray-400 mt-2">{template.preview}</p>
-                  </div>
-                  {state.globalSettings.texTemplate === template.id && (
-                    <span className="text-blue-500 text-lg">✓</span>
-                  )}
-                </div>
-              </button>
-            ))}
+          <div className="grid grid-cols-2 gap-2">
+            {TEX_TEMPLATES.map((template) => {
+              const selected = state.globalSettings.texTemplate === template.id;
+              return (
+                <label
+                  key={template.id}
+                  className={`flex cursor-pointer items-start gap-2.5 rounded border px-3 py-2 ${
+                    selected ? 'border-accent-600 bg-accent-50' : 'border-gray-300 hover:bg-gray-50'
+                  }`}
+                >
+                  <input
+                    type="radio"
+                    name="texTemplate"
+                    className="mt-0.5"
+                    checked={selected}
+                    onChange={() =>
+                      dispatch({
+                        type: 'SET_GLOBAL_SETTINGS',
+                        payload: { texTemplate: template.id as TexTemplate },
+                      })
+                    }
+                  />
+                  <span>
+                    <span className="block text-sm font-medium">{template.name}</span>
+                    <span className="block text-sm text-gray-700">{template.description}</span>
+                    <span className="hint block">{template.preview}</span>
+                  </span>
+                </label>
+              );
+            })}
           </div>
         </div>
 
         {/* Summary */}
-        <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-          <h3 className="font-medium text-blue-800 mb-2">設定サマリー</h3>
-          <ul className="text-sm text-blue-700 space-y-1">
+        <div className="card bg-gray-50">
+          <h3 className="mb-2">設定サマリー</h3>
+          <dl className="num grid grid-cols-3 gap-x-6 gap-y-1.5 text-sm [&_dd]:font-medium [&_dt]:text-xs [&_dt]:text-gray-600">
             {practiceMode ? (
-              <li>
-                • 出力モード:{' '}
-                <span className="text-green-600">練習会（スタート時刻なし・入力順）</span>
-              </li>
-            ) : (
-              <li>
-                • 同一クラブ連続回避:{' '}
-                {state.constraints.avoidSameClubConsecutive ? (
-                  <span className="text-green-600">有効</span>
-                ) : (
-                  <span className="text-gray-500">無効</span>
-                )}
-              </li>
-            )}
-            {splitClassCount > 0 && (
               <>
-                <li>
-                  • ランキング順分割: {rankingEnabledCount}/{splitClassCount} クラス
-                </li>
-                {state.rankings.size > 0 && (
-                  <li>
-                    • ランキングデータ:{' '}
-                    <span className="text-green-600">
-                      {rankingStats.totalMatched}/{rankingStats.totalEntries}名マッチ
-                    </span>
-                  </li>
-                )}
+                <div>
+                  <dt>出力モード</dt>
+                  <dd>練習会（時刻なし・入力順）</dd>
+                </div>
+                <div>
+                  <dt>ゼッケン番号</dt>
+                  <dd>{state.globalSettings.generateStartNumbers ? '生成する' : '生成しない'}</dd>
+                </div>
+              </>
+            ) : (
+              <>
+                <div>
+                  <dt>同一クラブ連続回避</dt>
+                  <dd>{state.constraints.avoidSameClubConsecutive ? '有効' : '無効'}</dd>
+                </div>
+                <div>
+                  <dt>所属分散レーン</dt>
+                  <dd>
+                    {state.startAreas.reduce(
+                      (sum, a) => sum + a.lanes.filter((l) => l.affiliationSplit).length,
+                      0
+                    )}
+                    /{state.startAreas.reduce((sum, a) => sum + a.lanes.length, 0)} レーン
+                  </dd>
+                </div>
+                <div>
+                  <dt>人物位置制約</dt>
+                  <dd>
+                    前半{state.globalSettings.personPositionConstraints.filter((c) => c.position === 'early').length}件、
+                    後半{state.globalSettings.personPositionConstraints.filter((c) => c.position === 'late').length}件
+                  </dd>
+                </div>
+                <div>
+                  <dt>近めグループ</dt>
+                  <dd>{proximityGroups.length}件</dd>
+                </div>
               </>
             )}
-            {practiceMode ? (
-              <li>
-                • ゼッケン番号:{' '}
-                {state.globalSettings.generateStartNumbers ? '生成する' : '生成しない'}
-              </li>
-            ) : (
-              <li>
-                • 所属分散レーン:{' '}
-                {state.startAreas.reduce(
-                  (sum, a) => sum + a.lanes.filter((l) => l.affiliationSplit).length,
-                  0
-                )}
-                /{state.startAreas.reduce((sum, a) => sum + a.lanes.length, 0)} レーン
-              </li>
+            {splitClassCount > 0 && (
+              <div>
+                <dt>ランキング順分割</dt>
+                <dd>
+                  {rankingEnabledCount}/{splitClassCount} クラス
+                  {state.rankings.size > 0 &&
+                    `（${rankingStats.totalMatched}/${rankingStats.totalEntries}名が一致）`}
+                </dd>
+              </div>
             )}
-            <li>
-              • JOA番号:{' '}
-              {entriesMissingJoaNumber.length === 0 ? (
-                <span className="text-green-600">全員設定済</span>
-              ) : (
-                <span className="text-orange-600">
-                  {state.entries.length - entriesMissingJoaNumber.length}/{state.entries.length}名設定
-                </span>
-              )}
-            </li>
-            <li>
-              • TeXテンプレート:{' '}
-              <span className="text-blue-600">
-                {TEX_TEMPLATES.find(t => t.id === state.globalSettings.texTemplate)?.name || '標準'}
-              </span>
-            </li>
-            {!practiceMode && (
-            <li>
-              • 人物位置制約:{' '}
-              {state.globalSettings.personPositionConstraints.length > 0 ? (
-                <span className="text-green-600">
-                  {state.globalSettings.personPositionConstraints.length}件設定
-                  （前半: {state.globalSettings.personPositionConstraints.filter(c => c.position === 'early').length}名,
-                  後半: {state.globalSettings.personPositionConstraints.filter(c => c.position === 'late').length}名）
-                </span>
-              ) : (
-                <span className="text-gray-500">なし</span>
-              )}
-            </li>
-            )}
-          </ul>
+            <div>
+              <dt>JOA番号</dt>
+              <dd>
+                {state.entries.length - entriesMissingJoaNumber.length}/{state.entries.length}名
+              </dd>
+            </div>
+            <div>
+              <dt>TeXテンプレート</dt>
+              <dd>
+                {TEX_TEMPLATES.find((t) => t.id === state.globalSettings.texTemplate)?.name || '標準'}
+              </dd>
+            </div>
+          </dl>
         </div>
       </div>
 
       {/* Navigation */}
-      <div className="mt-6 flex justify-between">
+      <div className="action-bar">
         <button
           onClick={() => goToStep(state.globalSettings.practiceMode ? 'step1' : 'step2')}
-          className="px-6 py-2 rounded-md font-medium text-gray-600 hover:text-gray-800"
+          className="btn-secondary"
         >
           ← 戻る
         </button>
-        <button
-          onClick={() => goToStep('step4')}
-          className="px-6 py-2 rounded-md font-medium bg-blue-600 text-white hover:bg-blue-700"
-        >
+        <button onClick={() => goToStep('step4')} className="btn-primary">
           次へ →
         </button>
       </div>

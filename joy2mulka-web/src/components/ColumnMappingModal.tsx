@@ -19,7 +19,7 @@ export interface SimpleColumnMapping {
 interface Props {
   isOpen: boolean;
   onClose: () => void;
-  onConfirm: (entries: Entry[]) => void;
+  onConfirm: (entries: Entry[], rowsWithoutClass: number[]) => void;
   data: string[][];
   columnNames: string[];
   existingEntryCount: number;
@@ -34,6 +34,12 @@ const FIELD_LABELS: { [key in keyof SimpleColumnMapping]: string } = {
   joaNumber: 'JOA競技者番号',
   gender: '性別',
 };
+
+/** クラスが空で読み込まない行の知らせ */
+export function skippedRowsText(rows: number[]): string {
+  const shown = rows.slice(0, 10).join('、');
+  return `${rows.length} 人は、クラスが空なので読み込みません（${shown}${rows.length > 10 ? '、ほか' : ''} 行目）。`;
+}
 
 const REQUIRED_FIELDS: (keyof SimpleColumnMapping)[] = ['class', 'name1'];
 
@@ -71,7 +77,7 @@ export default function ColumnMappingModal({
 
     columnNames.forEach((col, idx) => {
       const colLower = col.toLowerCase();
-      const colNorm = normalizeWhitespace(col);
+      const colNorm = normalizeWhitespace(col).normalize('NFKC'); // 「氏名１」→「氏名1」
 
       // Class detection
       if (colNorm === 'クラス' || colLower === 'class') {
@@ -94,7 +100,7 @@ export default function ColumnMappingModal({
         if (newMapping.cardNumber === null) newMapping.cardNumber = idx;
       }
       // JOA number detection
-      else if (colNorm.includes('JOA') || colNorm.includes('競技者番号') || colLower.includes('joa')) {
+      else if (colNorm.includes('JOA') || colNorm.includes('競技者番号') || colNorm.includes('競技者登録番号') || colLower.includes('joa')) {
         if (newMapping.joaNumber === null) newMapping.joaNumber = idx;
       }
       // Gender detection
@@ -107,12 +113,13 @@ export default function ColumnMappingModal({
   }, [columnNames]);
 
   // Parse entries based on current mapping
-  const parsedEntries = useMemo(() => {
+  const { entries: parsedEntries, rowsWithoutClass } = useMemo(() => {
+    const entries: Entry[] = [];
+    const rowsWithoutClass: number[] = [];
     if (mapping.class === null || mapping.name1 === null) {
-      return [];
+      return { entries, rowsWithoutClass };
     }
 
-    const entries: Entry[] = [];
     let entryId = existingEntryCount;
 
     const safeGet = (row: string[], idx: number | null): string => {
@@ -132,6 +139,7 @@ export default function ColumnMappingModal({
 
       // Skip rows without required fields
       if (!className || !name1) {
+        if (name1) rowsWithoutClass.push(rowNum + 2);
         continue;
       }
 
@@ -154,7 +162,7 @@ export default function ColumnMappingModal({
       });
     }
 
-    return entries;
+    return { entries, rowsWithoutClass };
   }, [data, mapping, existingEntryCount]);
 
   const canConfirm = mapping.class !== null && mapping.name1 !== null && parsedEntries.length > 0;
@@ -167,33 +175,32 @@ export default function ColumnMappingModal({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-      <div className="bg-white rounded-lg shadow-xl w-full max-w-4xl max-h-[90vh] overflow-hidden flex flex-col">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-gray-900/50 p-4">
+      <div role="dialog" aria-modal="true" aria-labelledby="mapping-title" className="flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-md bg-white shadow-xl">
         {/* Header */}
-        <div className="px-6 py-4 border-b bg-gray-50">
-          <h2 className="text-lg font-semibold">カラムマッピング設定</h2>
-          <p className="text-sm text-gray-600">CSVの列をエントリー項目に対応させてください</p>
+        <div className="border-b border-gray-300 px-5 py-3">
+          <h2 id="mapping-title">カラムマッピング設定</h2>
+          <p className="lead">各項目に当たる列を選んでください。<span className="text-red-700">*</span> は必須です。</p>
         </div>
 
         {/* Content */}
-        <div className="flex-1 overflow-y-auto p-6">
+        <div className="flex-1 space-y-5 overflow-y-auto p-5">
           {/* Column Mapping */}
-          <div className="mb-6">
-            <h3 className="font-medium mb-3">カラム対応設定</h3>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div>
+            <div className="grid grid-cols-4 gap-3">
               {(Object.keys(FIELD_LABELS) as (keyof SimpleColumnMapping)[]).map((field) => (
-                <div key={field}>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label key={field}>
+                  <span className="field-label">
                     {FIELD_LABELS[field]}
-                    {REQUIRED_FIELDS.includes(field) && <span className="text-red-500 ml-1">*</span>}
-                  </label>
+                    {REQUIRED_FIELDS.includes(field) && <span className="ml-1 text-red-700">*</span>}
+                  </span>
                   <select
                     value={mapping[field] ?? ''}
                     onChange={(e) => handleFieldChange(field, e.target.value)}
-                    className={`w-full border rounded-md px-3 py-2 text-sm ${
+                    className={`field w-full ${
                       REQUIRED_FIELDS.includes(field) && mapping[field] === null
-                        ? 'border-red-300 bg-red-50'
-                        : 'border-gray-300'
+                        ? '!border-red-600 bg-red-50'
+                        : ''
                     }`}
                   >
                     <option value="">-- 未選択 --</option>
@@ -203,55 +210,60 @@ export default function ColumnMappingModal({
                       </option>
                     ))}
                   </select>
-                </div>
+                </label>
               ))}
             </div>
           </div>
 
           {/* Preview */}
-          <div className="mb-4">
-            <h3 className="font-medium mb-2">
+          <div>
+            <h3 className="mb-2">
               プレビュー
               {parsedEntries.length > 0 && (
-                <span className="text-sm font-normal text-gray-600 ml-2">
+                <span className="num ml-2 font-normal text-gray-600">
                   ({parsedEntries.length}件検出)
                 </span>
               )}
             </h3>
+            {rowsWithoutClass.length > 0 && (
+              <div className="notice-warn num mb-2">{skippedRowsText(rowsWithoutClass)}</div>
+            )}
             {parsedEntries.length === 0 ? (
-              <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4 text-yellow-700">
-                必須項目（クラス、氏名1）を設定してください
+              <div className="notice-warn">
+                {mapping.class === null || mapping.name1 === null
+                  ? '「クラス」と「氏名1」の列を選んでください。'
+                  : 'クラスと氏名の両方が入っている行がありません。列の選択を確認してください。'}
               </div>
             ) : (
-              <div className="overflow-x-auto border rounded-lg max-h-64 overflow-y-auto">
-                <table className="min-w-full text-sm">
-                  <thead className="bg-gray-50 sticky top-0">
+              <div className="overflow-x-auto rounded border border-gray-300 max-h-64 overflow-y-auto">
+                <table className="data-table">
+                  <thead>
                     <tr>
-                      <th className="px-2 py-1 text-left text-xs font-medium text-gray-500">#</th>
-                      <th className="px-2 py-1 text-left text-xs font-medium text-gray-500">クラス</th>
-                      <th className="px-2 py-1 text-left text-xs font-medium text-gray-500">氏名1</th>
-                      <th className="px-2 py-1 text-left text-xs font-medium text-gray-500">氏名2</th>
-                      <th className="px-2 py-1 text-left text-xs font-medium text-gray-500">所属</th>
-                      <th className="px-2 py-1 text-left text-xs font-medium text-gray-500">カード</th>
-                      <th className="px-2 py-1 text-left text-xs font-medium text-gray-500">JOA</th>
+                      <th>#</th>
+                      <th>クラス</th>
+                      <th>氏名1</th>
+                      <th>氏名2</th>
+                      <th>所属</th>
+                      <th>カード</th>
+                      <th>JOA</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-gray-200">
+                  <tbody>
                     {parsedEntries.slice(0, 20).map((entry, i) => (
                       <tr key={i} className="hover:bg-gray-50">
-                        <td className="px-2 py-1 text-gray-400">{i + 1}</td>
-                        <td className="px-2 py-1">{entry.className}</td>
-                        <td className="px-2 py-1">{entry.name1}</td>
-                        <td className="px-2 py-1">{entry.name2 || '-'}</td>
-                        <td className="px-2 py-1 truncate max-w-32">{entry.affiliation || '-'}</td>
-                        <td className="px-2 py-1">{entry.cardNumber || '-'}</td>
-                        <td className="px-2 py-1">{entry.joaNumber || '-'}</td>
+                        <td className="num text-gray-500">{i + 1}</td>
+                        <td>{entry.className}</td>
+                        <td>{entry.name1}</td>
+                        <td>{entry.name2 || '-'}</td>
+                        <td className="truncate max-w-32">{entry.affiliation || '-'}</td>
+                        <td>{entry.cardNumber || '-'}</td>
+                        <td>{entry.joaNumber || '-'}</td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
                 {parsedEntries.length > 20 && (
-                  <div className="p-2 text-center text-sm text-gray-500 bg-gray-50">
+                  <div className="border-t border-gray-200 p-1.5 text-center text-xs text-gray-600">
                     他 {parsedEntries.length - 20} 件...
                   </div>
                 )}
@@ -261,25 +273,25 @@ export default function ColumnMappingModal({
 
           {/* Original Data Preview */}
           <div>
-            <h3 className="font-medium mb-2">元データ (最初の10行)</h3>
-            <div className="overflow-x-auto border rounded-lg max-h-48 overflow-y-auto">
-              <table className="min-w-full text-sm">
-                <thead className="bg-gray-50 sticky top-0">
+            <h3 className="mb-2">元データ (最初の10行・左から10列)</h3>
+            <div className="overflow-x-auto rounded border border-gray-300 max-h-48 overflow-y-auto">
+              <table className="data-table">
+                <thead>
                   <tr>
-                    <th className="px-2 py-1 text-left text-xs font-medium text-gray-500">#</th>
+                    <th>#</th>
                     {columnNames.slice(0, 10).map((col, i) => (
-                      <th key={i} className="px-2 py-1 text-left text-xs font-medium text-gray-500 truncate max-w-32">
+                      <th key={i} className="truncate max-w-32">
                         {col || `列${i + 1}`}
                       </th>
                     ))}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-gray-200">
+                <tbody>
                   {data.slice(0, 10).map((row, i) => (
                     <tr key={i} className="hover:bg-gray-50">
-                      <td className="px-2 py-1 text-gray-400">{i + 1}</td>
+                      <td className="num text-gray-500">{i + 1}</td>
                       {row.slice(0, 10).map((cell, j) => (
-                        <td key={j} className="px-2 py-1 truncate max-w-32" title={cell}>
+                        <td key={j} className="truncate max-w-32" title={cell}>
                           {cell || '-'}
                         </td>
                       ))}
@@ -292,26 +304,22 @@ export default function ColumnMappingModal({
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-4 border-t bg-gray-50 flex justify-between items-center">
-          <span className="text-sm text-gray-600">
+        <div className="flex items-center justify-between border-t border-gray-300 px-5 py-3">
+          <span className="num text-sm text-gray-700">
             {existingEntryCount > 0 && `既存: ${existingEntryCount}件 + `}
             追加: {parsedEntries.length}件
           </span>
-          <div className="flex gap-3">
+          <div className="flex gap-2">
             <button
               onClick={onClose}
-              className="px-4 py-2 border border-gray-300 rounded-md text-gray-700 hover:bg-gray-100"
+              className="btn-secondary"
             >
               キャンセル
             </button>
             <button
-              onClick={() => onConfirm(parsedEntries)}
+              onClick={() => onConfirm(parsedEntries, rowsWithoutClass)}
               disabled={!canConfirm}
-              className={`px-4 py-2 rounded-md font-medium ${
-                canConfirm
-                  ? 'bg-blue-600 text-white hover:bg-blue-700'
-                  : 'bg-gray-300 text-gray-500 cursor-not-allowed'
-              }`}
+              className="btn-primary"
             >
               インポート
             </button>

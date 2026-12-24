@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>計算センターの手引き</title>
+<meta name="description" content="オリエンテーリング大会の計算センターを担当する人のための手順書です。大会の形を4つ決めると、当てはまる手順だけを読めます。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 10 10%27%3E%3Cpath fill=%27%23fff%27 d=%27M0 0h10v10z%27/%3E%3Cpath fill=%27%23ff7a1a%27 d=%27M10 0v10H0z%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site/style.css">
+</head>
+<body data-page="index">
+<div class="top"><div class="wrap">
+<a class="home" href="./index.html" aria-current="page">計算センターの手引き</a>
+<nav aria-label="おもなページ"><a href="site/schedule.html">日程</a>
+<a href="site/prepare.html">事前準備</a>
+<a href="site/eve.html">前日</a>
+<a href="site/day.html">当日</a>
+<a href="site/trouble.html">困ったとき</a></nav>
+<details class="more"><summary>全ページ</summary><ul><li><a href="./index.html" aria-current="page">決める</a></li><li><a href="site/schedule.html">日程</a></li><li><a href="site/prepare.html">事前準備</a></li><li><a href="site/eve.html">前日</a></li><li><a href="site/day.html">当日</a></li><li><a href="site/after.html">終わったあと</a></li><li><a href="site/trouble.html">困ったとき</a></li><li><a href="site/rules.html">ランキング・公認の規則</a></li><li><a href="site/joy2mulka.html">JOY2Mulka の使い方</a></li><li><a href="site/templates.html">CSV のひな形</a></li><li><a href="site/relay.html">リレー</a></li><li><a href="site/practice.html">練習会</a></li><li><a href="site/types.html">スプリント・複数日・2 か所</a></li></ul></details>
+</div></div>
+<div id="now" class="now" hidden></div>
+<main><div class="map"><svg viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-20 90C140 20 260 150 420 90S700 10 860 80s240 40 380-20"/><path d="M-20 140C130 80 270 200 430 140S700 60 850 130s260 50 390-10"/><path d="M-20 200C120 150 280 250 440 195S690 120 840 185s270 60 400 0"/><path d="M850 300c60-60 190-60 230 0s10 130-90 140-200-80-140-140z"/><path d="M885 312c45-42 135-40 162 4s4 88-66 94-138-58-96-98z"/><path d="M-20 420c160-70 300 20 440-10s230 70 380 60 260 60 440 10"/><path d="M-20 470c160-70 300 20 440-10s230 70 380 60 260 60 440 10"/></svg>
+<div class="wrap">
+<h1>計算センターの手引き</h1>
+<p class="lead">オリエンテーリング大会の計算センター（以下「計セン」）を担当する人のための手順書です。計センは、競技者が持ち帰ったカードを読み取り、誰が、どのコースを、何分何秒で回ったかを確かめて、順位を出す係です。初めて担当する人が読むことを前提に書きました。</p>
+<p class="lead">最初に、大会の形を 4 つ決めます。決めると、このサイトは自分の大会に当てはまる手順だけを出します。</p>
+<ol class="four"><li><a href="#d-start">スタートの方式</a></li><li><a href="#d-card">カードの種類</a></li><li><a href="#d-rank">ランキング対象か、公認か</a></li><li><a href="#d-kind">個人戦、リレー、練習会</a></li></ol>
+</div></div>
+<div class="wrap">
+<noscript><p class="warn"><b>注意：</b>JavaScript が動かないため、手順を絞り込めません。このページには全部の手順が出ています。項目の頭の枠付きの文字（「Eカード」「タイムスタート」など）を見て、自分の大会に当てはまるものだけを読んでください。</p></noscript>
+<section class="step" id="first">
+<h2>はじめに知っておくこと</h2>
+<h3>計センがすること</h3>
+<ol>
+<li><b>大会の前：データを作ります。</b>参加者、クラス、コースの情報を、成績処理ソフト「Mulka2」に入れます。</li>
+<li><b>大会の前：機材を調整します。</b>コントロール、スタート、フィニッシュに置く機材を、全部点検します（<a href="site/prepare.html#s8">事前準備の 8</a>）。
+<ul>
+<li data-card="si siac"><span class="tag">SI・SIAC</span> ステーションに、番号、役割、動作時間を設定します。電池も確かめます。</li>
+<li data-card="emit"><span class="tag">Eカード</span> ユニットの番号、電池、動作を確かめます。</li>
+</ul></li>
+<li><b>当日の朝：時計を合わせて、機材を渡します。</b>PC とスタート地区の時計を合わせてから、スタート、フィニッシュ、受付の担当者に機材を渡します（<a href="site/day.html#s24">当日の 24</a>）。<span data-card="si siac"><span class="tag">SI・SIAC</span> ステーションの時計も合わせます。</span></li>
+<li><b>競技中：カードを読み取ります。</b>通っていないコントロールがある人には、理由を説明します。まだ戻っていない人（未帰還者）の名簿を、救護に渡します。</li>
+<li><b>終わったあと：</b>判定を確定し、成績を公開します。機材を返します。</li>
+</ol>
+<p>記録は Mulka2 が計算します。計センは、Mulka2 のデータと機材の設定を正しくし、両方が実際のコースと合っているかを確かめます。</p>
+<h3>始める前に用意するもの</h3>
+<ul>
+<li>人：3 人が目安（カードを読む人 2 人、通過漏れを説明する人 1 人）。</li>
+<li>Windows の PC と Mulka2：Mac だけでは動きません。ほかの機材は<a href="site/prepare.html#s2">事前準備の 2</a> に一覧があります。</li>
+<li>エントリーリスト（申込者の一覧）：申込担当からもらいます。</li>
+<li>コースごとのコントロール番号の並び：コース設計者からもらいます。</li>
+</ul>
+<h3>このサイトで使う言葉</h3>
+<div class="tbl"><table class="stack">
+<thead><tr><th scope="col">言葉</th><th scope="col">意味</th><th scope="col"></th></tr></thead>
+<tbody>
+<tr><td data-l="言葉">カード</td><td data-l="意味">競技者が持って走る電子の記録媒体。通ったコントロールが残ります</td><td data-l=""></td></tr>
+<tr><td data-l="言葉">コントロール</td><td data-l="意味">コースの途中にある、通過を記録する地点。番号が付いています</td><td data-l=""></td></tr>
+<tr><td data-l="言葉">ユニット／ステーション</td><td data-l="意味">コントロールなどに置く機材。Eカードでは「ユニット」、SI では「ステーション」と呼びます</td><td data-l=""></td></tr>
+<tr><td data-l="言葉">パンチ</td><td data-l="意味">カードを機材に差し込む（SIAC では近づける）ことです。通過が記録されます</td><td data-l=""></td></tr>
+<tr><td data-l="言葉">読み取り機</td><td data-l="意味">計センでカードを読む機材。PC につなぎます</td><td data-l=""></td></tr>
+<tr><td data-l="言葉">Mulka2</td><td data-l="意味">成績を計算する Windows のソフト</td><td data-l=""></td></tr>
+<tr><td data-l="言葉">JOY2Mulka</td><td data-l="意味">エントリーリストから、Mulka2 に入れるスタートリスト（出走する人と時刻の一覧）を作るソフト</td><td data-l=""></td></tr>
+<tr><td data-l="言葉">ゼッケン番号</td><td data-l="意味">競技者 1 人に 1 つ付ける番号。Mulka2 では「スタートナンバー」「ナンバー」と出ます</td><td data-l=""></td></tr>
+</tbody></table></div>
+</section>
+<section class="step" id="decide">
+<h2>大会の形を決める</h2>
+<p class="when">競技責任者と相談して、上から順に決めます。ボタンを押すと選べます。もう一度押すと取り消せます</p>
+<h3 id="d-start">1. スタートの方式</h3>
+<p class="lead-warn">日本ランキング対象大会は、タイムスタートにします（このサイトの推奨）。Eカードを使う大会では、とくにタイムスタートを勧めます。リフトアップスタートは、練習会などで使います。</p>
+<div class="pick" data-dim="start"></div>
+<div class="tbl"><table class="stack">
+<thead><tr><th scope="col">方式</th><th scope="col">競技者がすること</th><th scope="col">記録の計り方</th><th scope="col">使う場面</th><th scope="col"></th></tr></thead>
+<tbody>
+<tr><td data-l="方式"><b>タイムスタート</b></td><td data-l="競技者がすること">決められた時刻に出ます。スタートでは、計時のためのパンチをしません</td><td data-l="記録の計り方">スタートリストの時刻から計る</td><td data-l="使う場面">ランキング対象大会、公認大会など、スタート時刻を決める大会</td><td data-l=""></td></tr>
+<tr><td data-l="方式"><b>リフトアップスタート</b>（Eカード）</td><td data-l="競技者がすること">スタートユニットにのせたカードを、出る瞬間に離します</td><td data-l="記録の計り方">カードを離した時刻から計ります</td><td data-l="使う場面">練習会など、好きな時刻に出る催し</td><td data-l=""></td></tr>
+<tr><td data-l="方式"><b>パンチングスタート</b>（SI・SIAC）</td><td data-l="競技者がすること">出る瞬間に、スタートのステーションにパンチします</td><td data-l="記録の計り方">パンチした時刻から計る</td><td data-l="使う場面">同上</td><td data-l=""></td></tr>
+</tbody></table></div>
+<div class="why"><b>なぜタイムスタートを勧めるか</b>
+<p>スタートが混み合うと、決められた時刻に出られない人が続きます。そのときの計センの作業量が、方式で変わります。</p>
+<ul>
+<li><b>Eカードのリフトアップスタート</b>：カードに残るのは、離してからの経過時間だけです。本人の遅刻で遅れて出た人は、決められた時刻から計る規則（<a href="https://www.orienteering.or.jp/archive/rule/rule_competition_20261205.pdf">競技規則 19.9</a>）なので、計センが <b>1 人ずつ</b>、遅れた時間を手で足します。足し忘れると、実際より速い記録になります。</li>
+<li><b>Eカードのリフトアップスタート</b>：運営の都合で遅れた人には足してはいけません。誰の都合の遅れだったかも、1 人ずつ確かめることになります。</li>
+<li><b>タイムスタート</b>：本人の遅刻は、何も入力しなくてかまいません。Mulka2 が決められた時刻から計算します。</li>
+<li><b>タイムスタート</b>：運営の都合で遅らせたときは、Mulka2 の【スタート時刻一括変更】で、クラスや時刻を選んでまとめて直せます。</li>
+</ul>
+</div>
+<p class="src">出典：<a href="https://mulka2.com/mulka2/ja/index.php?title=%E9%81%85%E5%88%BB%E8%80%85%E3%81%AE%E5%AF%BE%E5%BF%9C">Mulka2 説明書「遅刻者の対応」</a>、<a href="https://www.orienteering.or.jp/archive/rule/rule_competition_20261205.pdf">競技規則 19.8・19.9</a>、Mulka2 Ver.2.30a の画面の文言</p>
+<details class="more-info"><summary>規則ではどうなっているか。Eカードでリフトアップスタートが多い理由</summary>
+<ul>
+<li>ランキング対象大会のうち「エリートランキング対象クラス」は、公平な抽選でスタート時刻を必ず事前に決めます（<a href="https://www.orienteering.or.jp/archive/rule/guideline_japan_ranking_20261205.pdf">ランキング対象大会の運用ガイドライン 2（第 9 章）</a>）。「年齢別ランキング」だけの対象クラスでは、事前に決めることが推奨です。</li>
+<li>規則が求めているのは、時刻を事前に決めることです。リフトアップスタートやパンチングスタートを禁止する文はありません。だからこのサイトも「推奨」と書いています。</li>
+<li>JOA の資料は、決められた時刻から計るのが基本だとしています。IOF のマニュアルも、リフトアップスタートとパンチングスタートを勧めていません（<a href="https://www.orienteering.or.jp/archive/rule/time_check_operation_manual.pdf">JOA「スタート・フィニッシュの運営と計時の基本」 3 章</a>）。</li>
+<li>同じ JOA の資料には、国内の Eカードの大会はリフトアップスタートが多いとも書いてあります。カードの起動忘れを防げて、成績の計算も簡単になるためです。タイムスタートにすると、PC の時計と起動の確認が大事になります。その手順は、当日の <a href="site/day.html#s24">24</a> に書きました。</li>
+</ul>
+</details>
+<h3 id="d-card">2. カードの種類</h3>
+<p>借りる機材と、参加者が持っているカードで決まります。Eカードと SI は別の会社の製品で、機材を混ぜて使えません。先に「Eカードか、SI か」を決め、SI なら「SIAC（タッチフリー）を使うか」を決めます。</p>
+<div class="pick" data-dim="card"></div>
+<div class="tbl"><table class="stack">
+<thead><tr><th scope="col">比べること</th><th scope="col">Eカード（EMIT）</th><th scope="col">SI（SIAC ではない）</th><th scope="col">SIAC</th><th scope="col"></th></tr></thead>
+<tbody>
+<tr><td data-l="比べること">パンチのしかた</td><td data-l="Eカード（EMIT）">カードをユニットにのせます</td><td data-l="SI（SIAC ではない）">カードをステーションに差し込みます</td><td data-l="SIAC">ステーションに近づけます（タッチフリー）。差し込みもできます</td><td data-l=""></td></tr>
+<tr><td data-l="比べること">時計がある場所</td><td data-l="Eカード（EMIT）">カードの中</td><td data-l="SI（SIAC ではない）">ステーションの中</td><td data-l="SIAC">ステーションの中</td><td data-l=""></td></tr>
+<tr><td data-l="比べること">カードに残るもの</td><td data-l="Eカード（EMIT）">番号と、起動してからの経過時間</td><td data-l="SI（SIAC ではない）">番号と、その時刻</td><td data-l="SIAC">番号と、その時刻</td><td data-l=""></td></tr>
+<tr><td data-l="比べること">当日に合わせる時計</td><td data-l="Eカード（EMIT）">PC</td><td data-l="SI（SIAC ではない）">PC とステーション</td><td data-l="SIAC">PC とステーション</td><td data-l=""></td></tr>
+<tr><td data-l="比べること">カードが読めないとき、通過を確かめるもの</td><td data-l="Eカード（EMIT）">バックアップラベル（カードに付けた紙）</td><td data-l="SI（SIAC ではない）">地図に押したピンパンチの穴</td><td data-l="SIAC">地図に押したピンパンチの穴</td><td data-l=""></td></tr>
+</tbody></table></div>
+<p>SIAC と、差し込みの SI カードは、同じ大会で一緒に使えます。両方の人がいる大会は「SIAC」を選びます。</p>
+<p class="src">出典：<a href="https://www.orienteering.or.jp/archive/rule/time_check_operation_manual.pdf">JOA「スタート・フィニッシュの運営と計時の基本」 2 章</a></p>
+<h3 id="d-rank">3. ランキング対象大会か、公認大会か</h3>
+<p>大会要項（参加者に配る案内）を見るか、競技責任者に聞きます。「日本ランキング対象大会」と「公認大会」は別の制度で、計センに求められることも違います。</p>
+<div class="pick" data-dim="rank"></div>
+<div class="tbl"><table class="stack">
+<thead><tr><th scope="col">種類</th><th scope="col">どういう大会か</th><th scope="col">計センに関わる規則</th><th scope="col"></th></tr></thead>
+<tbody>
+<tr><td data-l="種類"><b>日本ランキング対象大会</b></td><td data-l="どういう大会か">JOA の委員会が日本ランキングの対象に指定した大会です。公認大会ではありません</td><td data-l="計センに関わる規則">スタート時刻の事前指定、当日中の Lap Center への掲載、2 回目の出走は参考記録、など。<a href="site/rules.html#ranking">規則のページ</a></td><td data-l=""></td></tr>
+<tr><td data-l="種類"><b>公認大会</b></td><td data-l="どういう大会か">JOA が公認した大会（全日本大会を含む）。成績は日本ランキングにも使われます</td><td data-l="計センに関わる規則">競技規則を守ります。公式成績表と報告書を 1 か月以内に出す、など。<a href="site/rules.html#approved">規則のページ</a></td><td data-l=""></td></tr>
+<tr><td data-l="種類"><b>どちらでもない</b></td><td data-l="どういう大会か">練習会、部内の大会など</td><td data-l="計センに関わる規則">決まりは主催者が作ります。競技規則を参考にします</td><td data-l=""></td></tr>
+</tbody></table></div>
+<p class="src">出典：<a href="https://www.orienteering.or.jp/archive/rule/guideline_japan_ranking_20261205.pdf">ランキング対象大会の運用ガイドライン 1・2</a>、<a href="https://www.orienteering.or.jp/archive/rule/rule_japan_ranking_20261205.pdf">日本ランキング規則 3</a>、<a href="https://www.orienteering.or.jp/archive/rule/rule_approved_event_20250224.pdf">公認大会開催に関する規則 2・4.4</a></p>
+<h3 id="d-kind">4. 個人戦、リレー、練習会</h3>
+<div class="pick" data-dim="kind"></div>
+<div class="tbl"><table class="stack">
+<thead><tr><th scope="col">種類</th><th scope="col">変わること</th><th scope="col"></th></tr></thead>
+<tbody>
+<tr><td data-l="種類"><b>個人戦</b></td><td data-l="変わること">このサイトの標準の手順</td><td data-l=""></td></tr>
+<tr><td data-l="種類"><b>リレー</b></td><td data-l="変わること">入れるファイルが変わります。メンバーの変更は、元の CSV を直して入れ直します。<a href="site/relay.html">リレー</a></td><td data-l=""></td></tr>
+<tr><td data-l="種類"><b>練習会</b></td><td data-l="変わること">100 人以下、PC 1 台で、当日の申込が中心の催しです。準備から片付けまで<a href="site/practice.html">練習会のページ</a>だけで足ります</td><td data-l=""></td></tr>
+</tbody></table></div>
+</section>
+<section class="step" id="go">
+<h2>決めたら、ここから進む</h2>
+<p id="summary" class="summary" hidden></p>
+<div id="combo"></div>
+<div id="by-card">
+<h3>カードの種類から入る</h3>
+<div class="entry"><a href="site/schedule.html?card=emit"><b>Eカードの人はこちら</b><span>EMIT のカードとユニットを使います</span></a><a href="site/schedule.html?card=siac"><b>SIAC の人はこちら</b><span>SI のタッチフリーを使います。差し込みの人がいてもかまいません</span></a><a href="site/schedule.html?card=si"><b>SI（SIAC ではない）の人はこちら</b><span>SI の差し込みだけを使います</span></a></div>
+</div>
+<h3>読む順番</h3>
+<ol>
+<li data-rank="rank"><span class="tag">ランキング対象大会</span> <a href="site/rules.html#ranking">ランキング対象大会の規則</a>を読みます。申込や要項に関わる決まりがあるので、最初に読みます。</li>
+<li data-rank="kon"><span class="tag">公認大会</span> <a href="site/rules.html#approved">公認大会の規則</a>を読みます。</li>
+<li data-kind="prac"><span class="tag">練習会</span> <a href="site/practice.html">練習会</a>を読みます。準備から片付けまで、このページに順番に書いてあります。</li>
+<li data-kind="relay"><span class="tag">リレー</span> <a href="site/relay.html">リレー</a>を読みます。個人戦と違うところを先に知っておきます。</li>
+<li data-kind="kojin relay"><span class="tag">大会</span> <a href="site/schedule.html">日程</a>で、いつ何をするかを自分の大会の日付に直します。</li>
+<li data-kind="kojin relay"><span class="tag">大会</span> <a href="site/prepare.html">事前準備</a>を、日程に合わせて 1 から順に進めます。Mulka2 に入れるファイルは、<a href="site/templates.html">CSV のひな形</a>から作ります。</li>
+<li data-kind="kojin"><span class="tag">個人戦</span> スタートリストを作るときは、<a href="site/joy2mulka.html">JOY2Mulka の使い方</a>を見ます。</li>
+<li data-kind="kojin relay"><span class="tag">大会</span> <a href="site/eve.html">前日</a>、<a href="site/day.html">当日</a>、<a href="site/after.html">終わったあと</a>の順に進めます。</li>
+<li>当日は<a href="site/trouble.html">困ったとき</a>も開いておきます。見えている症状から、することを探せます。</li>
+</ol>
+<p>スプリント、複数日の大会、計センを 2 か所に置く大会は、<a href="site/types.html">種類ごとの違い</a>も読みます。</p>
+<h3 id="emit" data-card="emit"><span class="tag">Eカード</span> とくに気を付けること</h3>
+<ul>
+<li data-card="emit"><span class="tag">Eカード</span> 読み取り機に、変換アダプタ（RS-232C→USB）とドライバが要ることがあります。早めにつないで試します（<a href="site/prepare.html#s2">準備 2</a>）。</li>
+<li data-card="emit"><span class="tag">Eカード</span> スタートユニットが壊れると全員の記録が狂います。液晶付きのカードで確かめます（<a href="site/prepare.html#s8">準備 8</a>）。</li>
+<li data-card="emit" data-start="time"><span class="tag">Eカード</span><span class="tag">タイムスタート</span> 記録は PC の時計を使って計算されます。<b>カードを読む PC の時計を、当日の朝に必ず合わせます</b>（<a href="site/day.html#s24">当日 24</a>）。Mulka2 が動いていない状態で、カードを読み取り機にのせないでください。カードの時計が止まり、記録を計算できなくなります。</li>
+<li data-card="emit" data-start="lift"><span class="tag">Eカード</span><span class="tag">リフトアップ・パンチング</span> 遅刻した人の分は、計センが 1 人ずつ足します（<a href="site/day.html#s27">当日 27</a>）。</li>
+<li data-card="emit"><span class="tag">Eカード</span> バックアップラベルは、判定が決まるまで捨てないでください（<a href="site/day.html#s30">当日 30</a>）。</li>
+</ul>
+<h3 id="siac" data-card="siac"><span class="tag">SIAC</span> とくに気を付けること</h3>
+<ul>
+<li data-card="siac"><span class="tag">SIAC</span> ステーションをタッチフリーの設定にし、動作時間を 12 時間にします（<a href="site/prepare.html#s8">準備 8</a>）。</li>
+<li data-card="siac"><span class="tag">SIAC</span> SIAC は「チェック」で電源が入ります。会場とスタートに SIAC TEST を置き、近づけて反応するか試してもらいます（<a href="site/day.html#s25">当日 25</a>）。</li>
+<li data-card="siac"><span class="tag">SIAC</span> タッチフリーで反応しなくても、差し込めばパンチできます。大会案内に書いて参加者に知らせます。</li>
+<li data-card="siac"><span class="tag">SIAC</span> フィニッシュのそばを通るコースにしないでください。フィニッシュに反応すると SIAC の電源が切れます。コース設計者に確かめます。</li>
+</ul>
+<h3 id="si" data-card="si siac"><span class="tag">SI・SIAC</span> 差し込みの SI にも SIAC にも共通して、気を付けること</h3>
+<ul>
+<li data-card="si siac"><span class="tag">SI・SIAC</span> <b>フィニッシュのステーションの時計を、当日の朝に必ず合わせます</b>（<a href="site/day.html#s24">当日 24</a>）。ここがずれると、全員の記録がずれます。</li>
+<li data-card="si siac"><span class="tag">SI・SIAC</span> コントロールにクリア設定のステーションを置くと、来た人の記録が消えます。設置に出す前に、裏の液晶で役割を確かめます（<a href="site/prepare.html#s8">準備 8</a>）。</li>
+<li data-card="si siac"><span class="tag">SI・SIAC</span> スタート前のクリアとチェックを、参加者に必ずしてもらいます。していないカードには、記録が残らないことがあります。</li>
+<li data-card="si siac" data-start="time"><span class="tag">SI・SIAC</span><span class="tag">タイムスタート</span> 遅刻した人がいても、Mulka2 に遅れた時間を入れないでください。入れると記録が間違います（<a href="site/day.html#s27">当日 27</a>）。</li>
+</ul>
+</section>
+</main>
+<footer><div class="wrap">
+<p>略号：OK＝全部通過した、MP＝ミスパンチ（通っていないコントロールがある）、DISQ＝失格、DNF＝途中棄権、DNS＝欠席（出走していない）です。</p>
+<p>【 】は、画面のボタンやメニューの名前です。Mulka2 は Ver.2.30a の表示に合わせました。ほかの版では名前が違うことがあります。氏名・番号・時刻の例はすべて架空です。<span class="ask">要確認</span> は、出典で確かめられなかったことです。使う前に、分かる人に聞くか、コピーしたイベントで試してください。</p>
+<p>手順の出典：<a href="https://www.orienteering.or.jp/archive/rule/rule_competition_20261205.pdf">競技規則</a>、<a href="https://www.orienteering.or.jp/archive/rule/guideline_competition-rule_20261205.pdf">運用ガイドライン</a>、<a href="https://www.orienteering.or.jp/archive/rule/rule_japan_ranking_20261205.pdf">日本ランキング規則</a>、<a href="https://www.orienteering.or.jp/archive/rule/guideline_japan_ranking_20261205.pdf">ランキング対象大会の運用ガイドライン</a>（以上 2026 年 12 月 5 日の版）、<a href="https://www.orienteering.or.jp/archive/rule/rule_approved_event_20250224.pdf">公認大会開催に関する規則</a>、<a href="https://www.orienteering.or.jp/archive/rule/time_check_operation_manual.pdf">計時の基本</a>、<a href="https://mulka2.com/mulka2/ja/index.php?title=%E5%9F%BA%E6%9C%AC%E7%9A%84%E3%81%AA%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95">Mulka2 説明書</a>、<a href="textbook/main.pdf">計算センター運営テキストブック（PDF）</a></p>
+</div></footer>
+<script src="site/site.js"></script>
+</body>
+</html>

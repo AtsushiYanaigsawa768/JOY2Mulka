@@ -1,5 +1,7 @@
 import { StartListEntry, GlobalSettings, OutputFiles, TexTemplate, TexTemplateInfo, RoleVariantFile } from '../types';
 import { generatePublicDocx, generateRoleDocx } from './docxFormatter';
+import { guardFormula } from './csvParser';
+import { groupByLane } from './laneGroups';
 
 /**
  * Available TeX templates.
@@ -21,7 +23,7 @@ export const TEX_TEMPLATES: TexTemplateInfo[] = [
   {
     id: 'compact',
     name: 'コンパクト',
-    description: '2段組で紙面を節約する（大規模大会向け）',
+    description: '2段組で紙面を節約します（大規模大会向け）',
     preview: '8pt・2段組／余白10mm／1ページあたりの行数が約2倍',
   },
   {
@@ -61,24 +63,18 @@ function resolveTemplate(template: string | undefined): TexTemplate {
 function escapeLatex(text: string): string {
   if (!text) return '';
 
-  const replacements: [string, string][] = [
-    ['\\', '\\textbackslash{}'],
-    ['&', '\\&'],
-    ['%', '\\%'],
-    ['$', '\\$'],
-    ['#', '\\#'],
-    ['_', '\\_'],
-    ['{', '\\{'],
-    ['}', '\\}'],
-    ['~', '\\textasciitilde{}'],
-    ['^', '\\textasciicircum{}'],
-  ];
+  const named: Record<string, string> = {
+    '\\': '\\textbackslash{}',
+    '~': '\\textasciitilde{}',
+    '^': '\\textasciicircum{}',
+  };
 
-  for (const [old, newStr] of replacements) {
-    text = text.split(old).join(newStr);
-  }
-
-  return text;
+  // 1回の置換で済ませる（順に置換すると、挿入した {} まで変換してしまう）
+  return text
+    .replace(/[\r\n]+/g, ' ')
+    .replace(/[\\&%$#_{}~^]/g, (c) => named[c] ?? `\\${c}`)
+    // 行頭の [ や * は、直前の \\ の引数として読まれてしまう
+    .replace(/^[[*]/, (c) => `{${c}}`);
 }
 
 /**
@@ -123,7 +119,7 @@ export function generateMulkaCsv(
   ].join(',');
 
   const rows = startList.map((entry) => {
-    const cardNote = entry.isRental || !entry.cardNumber ? 'レンタル' : 'my card';
+    const cardNote = entry.isRental || !entry.cardNumber ? 'レンタル' : 'マイカード';
     return [
       entry.className,
       ...(cols.startNumber ? [entry.startNumber] : []),
@@ -183,7 +179,7 @@ export function generateRoleCsv(
       '', // Check-in column (empty)
       note,
     ]
-      .map((v) => `"${String(v).replace(/"/g, '""')}"`)
+      .map((v) => `"${guardFormula(String(v)).replace(/"/g, '""')}"`)
       .join(',');
   });
 
@@ -207,7 +203,9 @@ export function generateClassSummaryCsv(startList: StartListEntry[]): string {
   // Sort classes
   const sortedClasses = Object.keys(classCounts).sort();
 
-  const rows = sortedClasses.map((cls) => `${cls},${classCounts[cls]}`);
+  const rows = sortedClasses.map(
+    (cls) => `"${guardFormula(cls).replace(/"/g, '""')}",${classCounts[cls]}`
+  );
 
   // Add total
   const total = Object.values(classCounts).reduce((a, b) => a + b, 0);
@@ -538,38 +536,11 @@ function buildRow(
     entry.isRental || !entry.cardNumber ? labels.rental : escapeLatex(entry.cardNumber);
   const cells: string[] = [];
   if (cols.startNumber) cells.push(String(entry.startNumber));
-  if (cols.startTime) cells.push(entry.startTime);
+  if (cols.startTime) cells.push(escapeLatex(entry.startTime));
   cells.push(nameCell);
   cells.push(escapeLatex(entry.affiliation || '-'));
   cells.push(cardDisplay);
   return cells.join(' & ') + ' \\\\\n';
-}
-
-/**
- * Group the start list by lane (start area + lane) and then by class.
- * In 練習会モード there are no lanes, so everything lands in a single group.
- */
-function groupStartList(
-  startList: StartListEntry[],
-  practiceMode: boolean
-): Map<string, Map<string, StartListEntry[]>> {
-  const byLane: Map<string, Map<string, StartListEntry[]>> = new Map();
-  for (const entry of startList) {
-    const laneKey = practiceMode ? '' : `${entry.startArea} - ${entry.lane}`;
-    if (!byLane.has(laneKey)) byLane.set(laneKey, new Map());
-    const laneMap = byLane.get(laneKey)!;
-    if (!laneMap.has(entry.className)) laneMap.set(entry.className, []);
-    laneMap.get(entry.className)!.push(entry);
-  }
-  return byLane;
-}
-
-function sortLaneKeys(keys: string[]): string[] {
-  return [...keys].sort((a, b) => {
-    const numA = parseInt(a.match(/\d+/)?.[0] || '999');
-    const numB = parseInt(b.match(/\d+/)?.[0] || '999');
-    return numA - numB || a.localeCompare(b);
-  });
 }
 
 /**
@@ -603,13 +574,13 @@ function buildTex(
 
   if (spec.twoColumn) tex += '\\begin{multicols}{2}\n';
 
-  const byLane = groupStartList(startList, practiceMode);
+  for (const [laneName, laneEntries] of groupByLane(startList)) {
+    const classesInLane = new Map<string, StartListEntry[]>();
+    for (const entry of laneEntries) {
+      classesInLane.set(entry.className, [...(classesInLane.get(entry.className) ?? []), entry]);
+    }
 
-  for (const laneKey of sortLaneKeys(Array.from(byLane.keys()))) {
-    const classesInLane = byLane.get(laneKey)!;
-
-    if (laneKey) {
-      const laneName = laneKey.includes(' - ') ? laneKey.split(' - ')[1] : laneKey;
+    if (laneName) {
       tex += `\\laneheading{${escapeLatex(laneName)}}\n\n`;
     }
 
@@ -701,7 +672,7 @@ export const ROLE_LIST_VARIANTS: RoleListVariant[] = [
     role: '救護',
     fileBase: 'Rescue_ByBib',
     title: '救護用スタートリスト（ゼッケン番号順）',
-    purpose: 'ゼッケン番号から引く。全クラス通し。',
+    purpose: 'ゼッケン番号から探します。全クラスを通した並びです。',
     sortBy: 'startNumber',
     groupByLane: false,
   },
@@ -710,7 +681,7 @@ export const ROLE_LIST_VARIANTS: RoleListVariant[] = [
     role: '救護',
     fileBase: 'Rescue_ByKana',
     title: '救護用スタートリスト（ふりがな順）',
-    purpose: '名前しか分からないときに引く。全クラス通し。',
+    purpose: '名前しか分からないときに使います。全クラスを通した並びです。',
     sortBy: 'kana',
     groupByLane: false,
   },
@@ -719,7 +690,7 @@ export const ROLE_LIST_VARIANTS: RoleListVariant[] = [
     role: '救護',
     fileBase: 'Rescue_ByCard',
     title: '救護用スタートリスト（カード番号順）',
-    purpose: '拾得カードや読み取り記録から人を特定するときに引く。',
+    purpose: '拾ったカードや読み取りの記録から、誰のカードかを調べます。',
     sortBy: 'cardNumber',
     groupByLane: false,
   },
@@ -728,7 +699,7 @@ export const ROLE_LIST_VARIANTS: RoleListVariant[] = [
     role: 'スタート',
     fileBase: 'Start_ByLaneTime',
     title: 'スタート用リスト（レーン別・時刻順）',
-    purpose: '枠に立った人を呼ぶための本番用。姓のふりがなを大きく出す。',
+    purpose: 'スタート枠に並んだ人を呼ぶときに使います。姓のふりがなを大きく出します。',
     sortBy: 'startTime',
     groupByLane: true,
   },
@@ -737,7 +708,7 @@ export const ROLE_LIST_VARIANTS: RoleListVariant[] = [
     role: 'スタート',
     fileBase: 'Start_ByBib',
     title: 'スタート用リスト（ゼッケン番号順）',
-    purpose: '遅刻・枠違いの人をゼッケンから確認するための控え。',
+    purpose: '遅刻した人や、違う枠に来た人を、ゼッケン番号から確かめます。',
     sortBy: 'startNumber',
     groupByLane: false,
   },
@@ -746,7 +717,7 @@ export const ROLE_LIST_VARIANTS: RoleListVariant[] = [
     role: 'フィニッシュ',
     fileBase: 'Finish_ByBib',
     title: 'フィニッシュ用リスト（ゼッケン番号順）',
-    purpose: '戻ってきた人のゼッケンを見て消し込む本番用。',
+    purpose: '戻ってきた人のゼッケン番号を見て、印を付けます。',
     sortBy: 'startNumber',
     groupByLane: false,
   },
@@ -755,7 +726,7 @@ export const ROLE_LIST_VARIANTS: RoleListVariant[] = [
     role: 'フィニッシュ',
     fileBase: 'Finish_ByStartTime',
     title: 'フィニッシュ用リスト（スタート時刻順）',
-    purpose: '未帰還者を早い順に洗い出すための控え。',
+    purpose: 'まだ戻っていない人を、スタート時刻の早い順に調べます。',
     sortBy: 'startTime',
     groupByLane: false,
   },
@@ -779,9 +750,20 @@ interface RoleColumn {
   value: (entry: StartListEntry) => string;
 }
 
-function roleColumns(role: RoleName): RoleColumn[] {
+/** 割り当てていない項目（練習会の時刻、番号なしのゼッケン）の列は出さない */
+function roleColumns(role: RoleName, settings: GlobalSettings): RoleColumn[] {
+  const flags = columnFlags(settings);
+  return allRoleColumns(role).filter(
+    (c) =>
+      (flags.startNumber || c.header !== 'ゼッケン') &&
+      (flags.startTime || !['スタート', '時刻'].includes(c.header))
+  );
+}
+
+function allRoleColumns(role: RoleName): RoleColumn[] {
+  // 番号が分かっているレンタルカードは番号も出す（カード番号から人を探すため）
   const card = (e: StartListEntry) =>
-    e.isRental || !e.cardNumber ? 'レンタル' : e.cardNumber;
+    !e.cardNumber ? 'レンタル' : e.isRental ? `${e.cardNumber} (貸)` : e.cardNumber;
 
   if (role === '救護') {
     // どのキーからでも引けるよう、全項目を同じ大きさで載せる
@@ -852,7 +834,7 @@ export function generateRoleVariantTex(
   variant: RoleListVariant
 ): string {
   const spec = TEMPLATE_SPECS[resolveTemplate(settings.texTemplate)];
-  const columns = roleColumns(variant.role);
+  const columns = roleColumns(variant.role, settings);
 
   const colSpec = columns
     .map((c) => {
@@ -910,16 +892,9 @@ ${headerCells} \\\\
   const sorted = sortForVariant(startList, variant);
 
   if (variant.groupByLane && !settings.practiceMode) {
-    const byLane = new Map<string, StartListEntry[]>();
-    for (const entry of sorted) {
-      const key = `${entry.startArea} - ${entry.lane}`;
-      if (!byLane.has(key)) byLane.set(key, []);
-      byLane.get(key)!.push(entry);
-    }
-    for (const key of sortLaneKeys(Array.from(byLane.keys()))) {
-      const laneName = key.includes(' - ') ? key.split(' - ')[1] : key;
-      tex += `\\laneheading{${escapeLatex(laneName)}}\n\n`;
-      tex += table(byLane.get(key)!);
+    for (const [laneName, laneEntries] of groupByLane(sorted)) {
+      if (laneName) tex += `\\laneheading{${escapeLatex(laneName)}}\n\n`;
+      tex += table(laneEntries);
     }
   } else {
     tex += table(sorted);
@@ -932,16 +907,20 @@ ${headerCells} \\\\
 /** 役職用リスト 1 種類分の CSV（Excel でそのまま開ける） */
 export function generateRoleVariantCsv(
   startList: StartListEntry[],
+  settings: GlobalSettings,
   variant: RoleListVariant
 ): string {
-  const columns = roleColumns(variant.role);
-  const quote = (v: string) => `"${v.replace(/"/g, '""')}"`;
+  const columns = roleColumns(variant.role, settings);
+  const quote = (v: string) => `"${guardFormula(v).replace(/"/g, '""')}"`;
+  const laneOf = new Map(
+    groupByLane(startList).flatMap(([lane, list]) => list.map((e) => [e, lane] as const))
+  );
 
   const laneHeader = variant.groupByLane ? ['レーン'] : [];
   const header = [...laneHeader, ...columns.map((c) => c.header)].map(quote).join(',');
 
   const rows = sortForVariant(startList, variant).map((entry) => {
-    const laneCell = variant.groupByLane ? [entry.lane || ''] : [];
+    const laneCell = variant.groupByLane ? [laneOf.get(entry) ?? ''] : [];
     return [...laneCell, ...columns.map((c) => c.value(entry))].map(quote).join(',');
   });
 
@@ -960,7 +939,7 @@ export function generateRoleVariantFiles(
     purpose: variant.purpose,
     fileBase: variant.fileBase,
     tex: generateRoleVariantTex(startList, settings, variant),
-    csv: generateRoleVariantCsv(startList, variant),
+    csv: generateRoleVariantCsv(startList, settings, variant),
   }));
 }
 

@@ -21,7 +21,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
    * @param {string[]} baseClasses - Array of base class names
    * @param {number} maxRank - Maximum rank to fetch
    * @param {string} raceType - Race type: "forest" or "sprint" (default "forest")
-   * @returns {Promise<{[className: string]: Array<{name: string, rank: number}>}>}
+   * @returns {Promise<{rankings: {[className: string]: Array<{name: string, rank: number}>}, error?: string}>}
    */
   fetchMultipleRankings: (baseClasses, maxRank = 1000, raceType = 'forest') => {
     return ipcRenderer.invoke('fetch-multiple-rankings', baseClasses, maxRank, raceType);

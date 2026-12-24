@@ -1,3 +1,5 @@
+# GitHub only runs workflows in the repository root: move this file to
+# /.github/workflows/ to enable it.
 name: Build Electron App
 
 on:
@@ -6,6 +8,13 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: joy2mulka-web
 
 jobs:
   build-windows:
@@ -16,8 +25,9 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '24'
           cache: 'npm'
+          cache-dependency-path: joy2mulka-web/package-lock.json
 
       - name: Install dependencies
         run: npm ci
@@ -26,13 +36,13 @@ jobs:
         run: npm run build
 
       - name: Build Electron (Windows)
-        run: npx electron-builder --win
+        run: npx electron-builder --win --publish never
 
       - name: Upload Windows artifact
         uses: actions/upload-artifact@v4
         with:
           name: JOY2Mulka-Windows
-          path: release/JOY2Mulka-Portable.exe
+          path: joy2mulka-web/release/JOY2Mulka-Portable.exe
 
   build-mac:
     runs-on: macos-latest
@@ -42,8 +52,9 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '24'
           cache: 'npm'
+          cache-dependency-path: joy2mulka-web/package-lock.json
 
       - name: Install dependencies
         run: npm ci
@@ -52,16 +63,16 @@ jobs:
         run: npm run build
 
       - name: Build Electron (macOS)
-        run: npx electron-builder --mac
+        run: npx electron-builder --mac --publish never
 
       - name: Upload macOS DMG artifact
         uses: actions/upload-artifact@v4
         with:
           name: JOY2Mulka-macOS-dmg
-          path: release/*.dmg
+          path: joy2mulka-web/release/*.dmg
 
       - name: Upload macOS ZIP artifact
         uses: actions/upload-artifact@v4
         with:
           name: JOY2Mulka-macOS-zip
-          path: release/*.zip
+          path: joy2mulka-web/release/*.zip

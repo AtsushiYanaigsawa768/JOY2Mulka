@@ -191,8 +191,9 @@ def shuffle_avoiding_consecutive_affiliations(
     if seed is not None:
         random.seed(seed)
 
+    # The entry order itself is never a candidate: the start order must be drawn by lot
     best_result = entries.copy()
-    best_conflicts = count_consecutive_conflicts(entries)
+    best_conflicts = float('inf')
 
     for attempt in range(max_attempts):
         # Shuffle entries
@@ -368,8 +369,11 @@ def generate_startlist(
 
                 # Get config for this split class
                 config = get_effective_config(split_class_name, lane_config, class_overrides)
-                config['start_time'] = format_time(current_time).rsplit(':', 1)[0]  # HH:MM format
-                config['start_number'] = current_number
+                override = class_overrides.get(split_class_name, {})
+                if 'start_time' not in override:
+                    config['start_time'] = format_time(current_time).rsplit(':', 1)[0]  # HH:MM format
+                if 'start_number' not in override:
+                    config['start_number'] = current_number
 
                 split_startlist = generate_startlist_for_class(
                     group_entries, split_class_name, config, seed
@@ -377,10 +381,11 @@ def generate_startlist(
 
                 startlist.extend(split_startlist)
 
-                # Update tracking
-                if split_startlist:
-                    interval = int(config.get('interval', 1))
+                # Update tracking (a class with its own start does not use up the lane's)
+                interval = int(config.get('interval', 1))
+                if 'start_time' not in override:
                     current_time += timedelta(minutes=len(split_startlist) * interval)
+                if 'start_number' not in override:
                     current_number += len(split_startlist)
 
         else:
@@ -391,8 +396,11 @@ def generate_startlist(
                 continue
 
             config = get_effective_config(class_name, lane_config, class_overrides)
-            config['start_time'] = format_time(current_time).rsplit(':', 1)[0]
-            config['start_number'] = current_number
+            override = class_overrides.get(class_name, {})
+            if 'start_time' not in override:
+                config['start_time'] = format_time(current_time).rsplit(':', 1)[0]
+            if 'start_number' not in override:
+                config['start_number'] = current_number
 
             class_startlist = generate_startlist_for_class(
                 class_entries, class_name, config, seed
@@ -400,10 +408,11 @@ def generate_startlist(
 
             startlist.extend(class_startlist)
 
-            # Update tracking
-            if class_startlist:
-                interval = int(config.get('interval', 1))
+            # Update tracking (a class with its own start does not use up the lane's)
+            interval = int(config.get('interval', 1))
+            if 'start_time' not in override:
                 current_time += timedelta(minutes=len(class_startlist) * interval)
+            if 'start_number' not in override:
                 current_number += len(class_startlist)
 
     return startlist

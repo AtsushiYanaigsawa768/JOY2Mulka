@@ -55,22 +55,14 @@ export async function fetchRankingsForClass(
     return rankings;
   }
 
-  try {
-    const result = await window.electronAPI!.fetchRankings(baseClass, maxRank, raceType);
+  const result = await window.electronAPI!.fetchRankings(baseClass, maxRank, raceType);
+  if (result.error) throw new Error(result.error);
 
-    if (result.error) {
-      console.error(`Error fetching rankings for ${baseClass}:`, result.error);
-      return rankings;
+  for (const { name, rank } of result.rankings) {
+    const normalizedName = normalizeName(name);
+    if (normalizedName) {
+      rankings.set(normalizedName, rank);
     }
-
-    for (const { name, rank } of result.rankings) {
-      const normalizedName = normalizeName(name);
-      if (normalizedName) {
-        rankings.set(normalizedName, rank);
-      }
-    }
-  } catch (err) {
-    console.error(`Error fetching rankings for ${baseClass}:`, err);
   }
 
   return rankings;
@@ -98,21 +90,18 @@ export async function fetchRankingsForClasses(
   // Remove duplicates
   const uniqueClasses = [...new Set(baseClasses)];
 
-  try {
-    const results = await window.electronAPI!.fetchMultipleRankings(uniqueClasses, maxRank, raceType);
+  const result = await window.electronAPI!.fetchMultipleRankings(uniqueClasses, maxRank, raceType);
+  if (result.error) throw new Error(result.error);
 
-    for (const [baseClass, rankingList] of Object.entries(results)) {
-      const classRankings = new Map<string, number>();
-      for (const { name, rank } of rankingList) {
-        const normalizedName = normalizeName(name);
-        if (normalizedName) {
-          classRankings.set(normalizedName, rank);
-        }
+  for (const [baseClass, rankingList] of Object.entries(result.rankings)) {
+    const classRankings = new Map<string, number>();
+    for (const { name, rank } of rankingList) {
+      const normalizedName = normalizeName(name);
+      if (normalizedName) {
+        classRankings.set(normalizedName, rank);
       }
-      allRankings.set(baseClass, classRankings);
     }
-  } catch (err) {
-    console.error('Error fetching multiple rankings:', err);
+    allRankings.set(baseClass, classRankings);
   }
 
   return allRankings;
@@ -187,57 +176,3 @@ export function hasRankingsAvailable(baseClass: string): boolean {
  * Get available genders for ranking fetch
  */
 export const AVAILABLE_RANKING_GENDERS = ['M', 'W'];
-
-/**
- * Fetch JOA numbers from openlist
- * Returns a map: normalizedName -> joaNumber
- */
-export async function fetchJoaNumbersFromOpenlist(): Promise<Map<string, string>> {
-  const joaNumbers = new Map<string, string>();
-
-  if (!isElectronAvailable()) {
-    console.warn('JOA number fetch requires Electron environment');
-    return joaNumbers;
-  }
-
-  try {
-    const result = await window.electronAPI!.fetchJoaNumbers();
-
-    if (result.error) {
-      console.error('Error fetching JOA numbers:', result.error);
-      return joaNumbers;
-    }
-
-    for (const [normalizedName, joaNumber] of Object.entries(result.joaNumbers)) {
-      if (normalizedName && joaNumber) {
-        joaNumbers.set(normalizedName, joaNumber);
-      }
-    }
-  } catch (err) {
-    console.error('Error fetching JOA numbers:', err);
-  }
-
-  return joaNumbers;
-}
-
-/**
- * Look up JOA number for an entry
- */
-export function lookupEntryJoaNumber(
-  entry: Entry,
-  joaNumbers: Map<string, string>
-): string | null {
-  // Try name1 (kanji name) first
-  const name1Norm = normalizeName(entry.name1);
-  if (name1Norm && joaNumbers.has(name1Norm)) {
-    return joaNumbers.get(name1Norm)!;
-  }
-
-  // Try name2 (hiragana/katakana name)
-  const name2Norm = normalizeName(entry.name2);
-  if (name2Norm && joaNumbers.has(name2Norm)) {
-    return joaNumbers.get(name2Norm)!;
-  }
-
-  return null;
-}

@@ -10,6 +10,7 @@ Generates output files in various formats:
 
 import csv
 import os
+import re
 from typing import List, Dict, Any
 from collections import defaultdict
 
@@ -239,7 +240,28 @@ def write_role_startlist_csv(startlist: List[Dict[str, Any]], output_path: str) 
                 'チェックイン': '',
                 '備考': 'レンタル' if entry.get('is_rental', False) else ''
             }
-            writer.writerow(row)
+            writer.writerow({k: _csv_safe(v) for k, v in row.items()})
+
+
+def _csv_safe(value: Any) -> Any:
+    """Prefix cells that Excel would evaluate as a formula with an apostrophe."""
+    if isinstance(value, str) and re.match(r'[=+@\t\r]|-.', value):
+        return "'" + value
+    return value
+
+
+_LATEX_ESCAPES = {
+    '\\': r'\textbackslash{}',
+    '&': r'\&',
+    '%': r'\%',
+    '$': r'\$',
+    '#': r'\#',
+    '_': r'\_',
+    '{': r'\{',
+    '}': r'\}',
+    '~': r'\textasciitilde{}',
+    '^': r'\textasciicircum{}',
+}
 
 
 def escape_latex(text: str) -> str:
@@ -247,22 +269,13 @@ def escape_latex(text: str) -> str:
     if not text:
         return ''
 
-    # Characters that need escaping in LaTeX
-    replacements = [
-        ('\\', r'\textbackslash{}'),
-        ('&', r'\&'),
-        ('%', r'\%'),
-        ('$', r'\$'),
-        ('#', r'\#'),
-        ('_', r'\_'),
-        ('{', r'\{'),
-        ('}', r'\}'),
-        ('~', r'\textasciitilde{}'),
-        ('^', r'\textasciicircum{}'),
-    ]
+    # Single pass, so the braces of an inserted command are not escaped again
+    text = re.sub(r'\s*[\r\n]\s*', ' ', str(text))
+    text = re.sub(r'[\\&%$#_{}~^]', lambda m: _LATEX_ESCAPES[m.group()], text)
 
-    for old, new in replacements:
-        text = text.replace(old, new)
+    # After "\\", a leading [ or * would be read as an argument of the line break
+    if text[:1] in ('[', '*'):
+        text = '{' + text[0] + '}' + text[1:]
 
     return text
 
@@ -272,10 +285,13 @@ def get_lane_for_class(class_name: str, lanes_config: Dict[str, Any]) -> str:
     Find which lane a class belongs to.
     """
     for lane_name, lane_config in lanes_config.items():
-        classes = lane_config.get('classes', [])
-        # Check for exact match or if class is a split of configured class
-        for cls in classes:
-            if class_name == cls or class_name.startswith(cls):
+        if class_name in lane_config.get('classes', []):
+            return lane_name
+
+    # Otherwise the class may be a split of a configured class
+    for lane_name, lane_config in lanes_config.items():
+        for cls in lane_config.get('classes', []):
+            if class_name.startswith(cls):
                 return lane_name
     return ''
 
@@ -341,7 +357,7 @@ def write_public_startlist_tex(
                     start_time = entry.get('start_time', '')
                     name = escape_latex(entry.get('name1', ''))
                     affiliation = escape_latex(entry.get('affiliation', '-') or '-')
-                    card = entry.get('card_number', '')
+                    card = escape_latex(entry.get('card_number', ''))
                     if entry.get('is_rental', False) or not card:
                         card = labels['rental']
 
@@ -413,7 +429,7 @@ def write_role_startlist_tex(
                     name1 = escape_latex(entry.get('name1', ''))
                     name2 = escape_latex(entry.get('name2', ''))
                     affiliation = escape_latex(entry.get('affiliation', '-') or '-')
-                    card = entry.get('card_number', '')
+                    card = escape_latex(entry.get('card_number', ''))
                     if entry.get('is_rental', False) or not card:
                         card = 'レンタル'
 

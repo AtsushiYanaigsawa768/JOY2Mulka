@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>日程｜計算センターの手引き</title>
+<meta name="description" content="計算センターが、いつ何をするかの一覧。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 10 10%27%3E%3Cpath fill=%27%23fff%27 d=%27M0 0h10v10z%27/%3E%3Cpath fill=%27%23ff7a1a%27 d=%27M10 0v10H0z%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="schedule">
+<div class="top"><div class="wrap">
+<a class="home" href="../index.html">計算センターの手引き</a>
+<nav aria-label="おもなページ"><a href="schedule.html" aria-current="page">日程</a>
+<a href="prepare.html">事前準備</a>
+<a href="eve.html">前日</a>
+<a href="day.html">当日</a>
+<a href="trouble.html">困ったとき</a></nav>
+<details class="more"><summary>全ページ</summary><ul><li><a href="../index.html">決める</a></li><li><a href="schedule.html" aria-current="page">日程</a></li><li><a href="prepare.html">事前準備</a></li><li><a href="eve.html">前日</a></li><li><a href="day.html">当日</a></li><li><a href="after.html">終わったあと</a></li><li><a href="trouble.html">困ったとき</a></li><li><a href="rules.html">ランキング・公認の規則</a></li><li><a href="joy2mulka.html">JOY2Mulka の使い方</a></li><li><a href="templates.html">CSV のひな形</a></li><li><a href="relay.html">リレー</a></li><li><a href="practice.html">練習会</a></li><li><a href="types.html">スプリント・複数日・2 か所</a></li></ul></details>
+</div></div>
+<div id="now" class="now" hidden></div>
+<main class="wrap">
+<header class="page">
+<h1>日程</h1>
+<p>いつ、何をするかの一覧です。計センのチーフが、自分の大会の日付に直して、計センの全員に配ります。</p>
+<p>「規則」と書いた行は、規則が期限を決めています。「目安」と書いた行は、テキストブックなどの経験による目安で、大会の大きさに合わせて変えてかまいません。</p>
+</header>
+<noscript><p class="warn"><b>注意：</b>JavaScript が動かないため、手順を絞り込めません。このページには全部の手順が出ています。項目の頭の枠付きの文字（「Eカード」「タイムスタート」など）を見て、自分の大会に当てはまるものだけを読んでください。</p></noscript>
+<div id="choice" class="choice" hidden></div>
+<ol class="toc">
+<li><a href="#before">準備を始めるまで</a></li>
+<li><a href="#weeks">3 週間前から前週まで</a></li>
+<li><a href="#eve">前日まで</a></li>
+<li><a href="#day">当日</a></li>
+<li><a href="#after">終わったあと</a></li>
+</ol>
+<section class="step" id="before">
+<h2>準備を始めるまで</h2>
+<div class="tbl"><table class="stack">
+<thead><tr><th scope="col">時期</th><th scope="col">すること</th><th scope="col">根拠</th><th scope="col"></th></tr></thead>
+<tbody>
+<tr data-rank="kon"><td data-l="時期"><span class="tag">公認大会</span> 6 か月前の月末まで</td><td data-l="すること">主催者が JOA に公認を申請します。計センは、担当者と連絡先を主催者に伝えておきます</td><td data-l="根拠">規則：<a href="https://www.orienteering.or.jp/archive/rule/rule_approved_event_20250224.pdf">公認大会開催に関する規則 4.1</a>。仮申請をすれば 3 か月前まで延ばせます</td><td data-l=""></td></tr>
+<tr data-rank="rank"><td data-l="時期"><span class="tag">ランキング対象大会</span> 4 か月前まで</td><td data-l="すること">主催者がランキング対象大会に立候補します</td><td data-l="根拠">規則：<a href="https://www.orienteering.or.jp/archive/rule/guideline_japan_ranking_20261205.pdf">ランキング対象大会の運用ガイドライン 1</a>（原則）</td><td data-l=""></td></tr>
+<tr data-rank="rank"><td data-l="時期"><span class="tag">ランキング対象大会</span> 2 か月前まで</td><td data-l="すること">JOA の委員会が指定を終えます。指定されたか、主催者に確かめます</td><td data-l="根拠">規則：<a href="https://www.orienteering.or.jp/archive/rule/guideline_japan_ranking_20261205.pdf">ランキング対象大会の運用ガイドライン 1</a></td><td data-l=""></td></tr>
+<tr><td data-l="時期">2 か月前</td><td data-l="すること"><a href="../index.html#decide">大会の形を 4 つ決めます</a>。人を集め、分担を決めます（<a href="prepare.html#s1">準備 1</a>）。機材を貸してくれる団体に申し込みます（<a href="prepare.html#s2">準備 2</a>）</td><td data-l="根拠">目安</td><td data-l=""></td></tr>
+<tr data-rank="rank kon"><td data-l="時期"><span class="tag">ランキング対象・公認</span> 要項を出す前（公認大会は 2 か月前まで）</td><td data-l="すること">使うカードの種類を要項に載せてもらいます。申込で競技者登録番号を集めるよう、申込担当に頼みます</td><td data-l="根拠">規則：<a href="https://www.orienteering.or.jp/archive/rule/rule_competition_20261205.pdf">競技規則 6.4・6.7・7.2</a>、<a href="https://www.orienteering.or.jp/archive/rule/guideline_japan_ranking_20261205.pdf">ランキング対象大会の運用ガイドライン 2</a></td><td data-l=""></td></tr>
+<tr data-rank="rank"><td data-l="時期"><span class="tag">ランキング対象大会</span> 要項を出す前</td><td data-l="すること">エリートランキング対象クラスと年齢別ランキング対象クラスが、要項に書いてあるか確かめます</td><td data-l="根拠">規則：<a href="https://www.orienteering.or.jp/archive/rule/guideline_japan_ranking_20261205.pdf">ランキング対象大会の運用ガイドライン 2（第 6 章）</a></td><td data-l=""></td></tr>
+</tbody></table></div>
+</section>
+<section class="step" id="weeks">
+<h2>3 週間前から前週まで</h2>
+<div class="tbl"><table class="stack">
+<thead><tr><th scope="col">時期</th><th scope="col">すること</th><th scope="col">根拠</th><th scope="col"></th></tr></thead>
+<tbody>
+<tr><td data-l="時期">3 週間前</td><td data-l="すること">借りる機材の数を決めて、備品担当に伝えます。読み取り機を PC につなぎ、カードを 1 枚読みます（<a href="prepare.html#s2">準備 2</a>）</td><td data-l="根拠">目安</td><td data-l=""></td></tr>
+<tr><td data-l="時期">コースが決まったら</td><td data-l="すること">Mulka2 にイベントを作り、コースとクラスを入れます（<a href="prepare.html#s4">準備 4〜6</a>）。申込の締切を待たなくてかまいません</td><td data-l="根拠">目安</td><td data-l=""></td></tr>
+<tr data-kind="kojin prac"><td data-l="時期"><span class="tag">個人戦・練習会</span> 申込の締切後（1〜2 週間前）</td><td data-l="すること">最終版のエントリーリストをもらい、スタートリストを作ります（<a href="prepare.html#s9">準備 9〜13</a>、<a href="joy2mulka.html">JOY2Mulka の使い方</a>）</td><td data-l="根拠">目安</td><td data-l=""></td></tr>
+<tr data-kind="relay"><td data-l="時期"><span class="tag">リレー</span> 申込の締切後（1〜2 週間前）</td><td data-l="すること">リレーの 4 つの CSV を作って Mulka2 に入れます（<a href="relay.html#files">リレー</a>）</td><td data-l="根拠">目安</td><td data-l=""></td></tr>
+<tr data-rank="kon"><td data-l="時期"><span class="tag">公認大会</span> 1 週間前まで</td><td data-l="すること">プログラムに載せる情報（競技時間、スタート時刻、調査依頼の締切と場所）を担当者に渡します</td><td data-l="根拠">規則：<a href="https://www.orienteering.or.jp/archive/rule/rule_competition_20261205.pdf">競技規則 6.5・6.7</a></td><td data-l=""></td></tr>
+<tr><td data-l="時期">前週</td><td data-l="すること">計センが、コントロール、スタート、フィニッシュに置く機材を、全部調整します（<a href="prepare.html#s8">準備 8</a>）。<span data-card="si siac"><span class="tag">SI・SIAC</span> ステーションの番号、役割、動作時間、電池を確かめ、違っていたら直します。</span><span data-card="emit"><span class="tag">Eカード</span> ユニットの番号、電池、動作を確かめます。</span></td><td data-l="根拠">目安</td><td data-l=""></td></tr>
+<tr><td data-l="時期">前週</td><td data-l="すること">計センの全員で集まり、「前週準備」をします。レンタルカードを割り当て（<a href="prepare.html#s14">準備 14・15</a>）、当日の操作を練習し（<a href="prepare.html#s16">準備 16</a>）、ほかの係と打ち合わせます</td><td data-l="根拠">目安</td><td data-l=""></td></tr>
+<tr><td data-l="時期">前週</td><td data-l="すること">Mulka2 の版を全 PC でそろえます。ここから先は更新しないでください</td><td data-l="根拠">目安</td><td data-l=""></td></tr>
+</tbody></table></div>
+</section>
+<section class="step" id="eve">
+<h2>前日まで</h2>
+<div class="tbl"><table class="stack">
+<thead><tr><th scope="col">時期</th><th scope="col">すること</th><th scope="col">根拠</th><th scope="col"></th></tr></thead>
+<tbody>
+<tr data-rank="rank kon"><td data-l="時期"><span class="tag">ランキング対象・公認</span> 前日まで</td><td data-l="すること">スタートリストを公表します</td><td data-l="根拠">規則：<a href="https://www.orienteering.or.jp/archive/rule/rule_competition_20261205.pdf">競技規則 9.3</a></td><td data-l=""></td></tr>
+<tr><td data-l="時期">前日まで</td><td data-l="すること">試走とポ確（コントロールが正しい場所に、正しい番号で置かれているかの確認）のカードを読みます（<a href="eve.html#s17">前日 17</a>）</td><td data-l="根拠">目安</td><td data-l=""></td></tr>
+<tr><td data-l="時期">前日</td><td data-l="すること">イベントのデータを計センの全員に配ります。紙を印刷します。機材を数えて積みます（<a href="eve.html#s18">前日 18〜21</a>）</td><td data-l="根拠">目安</td><td data-l=""></td></tr>
+</tbody></table></div>
+</section>
+<section class="step" id="day">
+<h2>当日</h2>
+<div class="tbl"><table class="stack">
+<thead><tr><th scope="col">時期</th><th scope="col">すること</th><th scope="col">根拠</th><th scope="col"></th></tr></thead>
+<tbody>
+<tr><td data-l="時期">開場の前</td><td data-l="すること">計センが、PC と読み取り機をつなぎます。PC の時計を合わせます。<span data-card="si siac"><span class="tag">SI・SIAC</span> ステーションの時計も合わせます。</span>そのあとで、機材をスタート、フィニッシュ、受付に渡します。ポ確のカードを読みます（<a href="day.html#s22">当日 22〜25</a>）</td><td data-l="根拠">目安</td><td data-l=""></td></tr>
+<tr><td data-l="時期">受付の時間</td><td data-l="すること">当日申込、カード番号の変更、クラスの変更を入れます。変わった分をスタート、フィニッシュ、救護に知らせます（<a href="day.html#s26">当日 26〜28</a>）</td><td data-l="根拠">目安</td><td data-l=""></td></tr>
+<tr><td data-l="時期">競技中</td><td data-l="すること">カードを読みます。通過漏れを説明します。成績の速報を出します（<a href="day.html#s30">当日 30〜35</a>）</td><td data-l="根拠">速報の公表は規則：<a href="https://www.orienteering.or.jp/archive/rule/rule_competition_20261205.pdf">競技規則 21.2</a></td><td data-l=""></td></tr>
+<tr><td data-l="時期">スタート閉鎖（スタートの受付終了）のあと</td><td data-l="すること">欠席した人を入れます（<a href="day.html#s36">当日 36</a>）</td><td data-l="根拠">目安</td><td data-l=""></td></tr>
+<tr><td data-l="時期">フィニッシュ閉鎖の 30 分前と、閉鎖の直後</td><td data-l="すること">未帰還者の名簿を、救護とフィニッシュに渡します（<a href="day.html#s36">当日 36</a>）</td><td data-l="根拠">目安</td><td data-l=""></td></tr>
+<tr data-rank="rank kon"><td data-l="時期"><span class="tag">ランキング対象・公認</span> その人の結果が出てから 15 分間</td><td data-l="すること">判定への質問や異議（調査依頼）を書面で受けます。締切は大会ごとに変えられるので、案内を見ます</td><td data-l="根拠">規則：<a href="https://www.orienteering.or.jp/archive/rule/rule_competition_20261205.pdf">競技規則 24.3・24.4</a></td><td data-l=""></td></tr>
+<tr data-rank="rank kon"><td data-l="時期"><span class="tag">ランキング対象・公認</span> 最後に出た人の競技時間が終わってから 4 時間以内</td><td data-l="すること">公式の成績を公表します。同じ日のうちにインターネットでも公表します</td><td data-l="根拠">規則：<a href="https://www.orienteering.or.jp/archive/rule/rule_competition_20261205.pdf">競技規則 21.3</a></td><td data-l=""></td></tr>
+<tr data-rank="rank"><td data-l="時期"><span class="tag">ランキング対象大会</span> 当日中</td><td data-l="すること">記録を Lap Center（ラップと成績を載せるサイト）に載せます（<a href="after.html#s39">あと 39</a>）</td><td data-l="根拠">規則：<a href="https://www.orienteering.or.jp/archive/rule/guideline_japan_ranking_20261205.pdf">ランキング対象大会の運用ガイドライン 4</a></td><td data-l=""></td></tr>
+</tbody></table></div>
+</section>
+<section class="step" id="after">
+<h2>終わったあと</h2>
+<div class="tbl"><table class="stack">
+<thead><tr><th scope="col">時期</th><th scope="col">すること</th><th scope="col">根拠</th><th scope="col"></th></tr></thead>
+<tbody>
+<tr><td data-l="時期">当日か翌日</td><td data-l="すること">成績とラップを公開します（<a href="after.html#s39">あと 39</a>）</td><td data-l="根拠">目安</td><td data-l=""></td></tr>
+<tr><td data-l="時期">1 週間以内</td><td data-l="すること">データを保存します。気付いたことを書き残します（<a href="after.html#s41">あと 41・43</a>）</td><td data-l="根拠">目安</td><td data-l=""></td></tr>
+<tr><td data-l="時期">返却の期日まで</td><td data-l="すること">機材を洗い、設定を元に戻して返します（<a href="after.html#s42">あと 42</a>）</td><td data-l="根拠">貸出元との約束</td><td data-l=""></td></tr>
+<tr data-rank="kon"><td data-l="時期"><span class="tag">公認大会</span> 1 か月以内</td><td data-l="すること">公式成績表を主催者に渡します。主催者が報告書と一緒に JOA へ出します（<a href="after.html#s40">あと 40</a>）</td><td data-l="根拠">規則：<a href="https://www.orienteering.or.jp/archive/rule/rule_approved_event_20250224.pdf">公認大会開催に関する規則 4.4</a>、<a href="https://www.orienteering.or.jp/archive/rule/rule_competition_20261205.pdf">競技規則 29.2</a></td><td data-l=""></td></tr>
+<tr data-rank="rank"><td data-l="時期"><span class="tag">ランキング対象大会</span> 成績を直したとき</td><td data-l="すること">対象クラスの記録が変わったことを jpranking.info@orienteering.or.jp に知らせます</td><td data-l="根拠">規則：<a href="https://www.orienteering.or.jp/archive/rule/guideline_japan_ranking_20261205.pdf">ランキング対象大会の運用ガイドライン 4</a></td><td data-l=""></td></tr>
+</tbody></table></div>
+<p data-rank="rank"><span class="tag">ランキング対象大会</span> ランキング対象大会は、競技規則を最大限尊重します。守るのが難しい条文は、緩めてよい場合があります（<a href="https://www.orienteering.or.jp/archive/rule/guideline_japan_ranking_20261205.pdf">ランキング対象大会の運用ガイドライン 2・3</a>）。競技規則の期限を守れないときは、競技責任者に相談します。</p>
+</section>
+<div class="next"><a href="../index.html">← 決める</a><a href="prepare.html">次：事前準備 →</a></div>
+</main>
+<footer><div class="wrap">
+<p>略号：OK＝全部通過した、MP＝ミスパンチ（通っていないコントロールがある）、DISQ＝失格、DNF＝途中棄権、DNS＝欠席（出走していない）です。</p>
+<p>【 】は、画面のボタンやメニューの名前です。Mulka2 は Ver.2.30a の表示に合わせました。ほかの版では名前が違うことがあります。氏名・番号・時刻の例はすべて架空です。<span class="ask">要確認</span> は、出典で確かめられなかったことです。使う前に、分かる人に聞くか、コピーしたイベントで試してください。</p>
+<p>手順の出典：<a href="https://www.orienteering.or.jp/archive/rule/rule_competition_20261205.pdf">競技規則</a>、<a href="https://www.orienteering.or.jp/archive/rule/guideline_competition-rule_20261205.pdf">運用ガイドライン</a>、<a href="https://www.orienteering.or.jp/archive/rule/rule_japan_ranking_20261205.pdf">日本ランキング規則</a>、<a href="https://www.orienteering.or.jp/archive/rule/guideline_japan_ranking_20261205.pdf">ランキング対象大会の運用ガイドライン</a>（以上 2026 年 12 月 5 日の版）、<a href="https://www.orienteering.or.jp/archive/rule/rule_approved_event_20250224.pdf">公認大会開催に関する規則</a>、<a href="https://www.orienteering.or.jp/archive/rule/time_check_operation_manual.pdf">計時の基本</a>、<a href="https://mulka2.com/mulka2/ja/index.php?title=%E5%9F%BA%E6%9C%AC%E7%9A%84%E3%81%AA%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95">Mulka2 説明書</a>、<a href="../textbook/main.pdf">計算センター運営テキストブック（PDF）</a></p>
+</div></footer>
+<script src="site.js"></script>
+</body>
+</html>

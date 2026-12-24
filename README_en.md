@@ -38,7 +38,7 @@ JOY2Mulka is a tool designed to streamline orienteering competition management. 
 ### 1. Install
 
 ```bash
-pip install pandas
+pip install pandas lxml
 ```
 
 ### 2. Run
@@ -146,6 +146,22 @@ python joy2mulka.py sample/sample_entrylist.csv sample/config.json --output-dir 
 | `start_number` | Starting bib number | `1100` |
 | `interval` | Minutes between starts | `2` |
 | `affiliation_split` | Prevent same-club consecutive | `true` |
+
+</details>
+
+<details>
+<summary><b>Per-class Overrides (<code>class_overrides</code>, optional)</b></summary>
+
+Keyed by class name; overrides the lane's `start_time`, `start_number`, `interval` and `affiliation_split`.
+
+```json
+"class_overrides": {
+    "M21AS": { "start_time": "10:30", "interval": 3 }
+}
+```
+
+A class with its own `start_time` starts then and does not advance the lane's clock (likewise `start_number` and the lane's numbering).
+For split classes, use the name after splitting (e.g. `M21A1`).
 
 </details>
 

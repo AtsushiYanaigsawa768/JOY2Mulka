@@ -27,7 +27,7 @@ const initialState: AppState = {
     sameLaneClubTimeWindow: 1,
   },
   globalSettings: {
-    competitionName: 'Orienteering Competition',
+    competitionName: '',
     outputFolder: 'Competition',
     language: 'ja',
     defaultStartTime: '11:00',
@@ -48,7 +48,23 @@ const initialState: AppState = {
   rankingFetchStatus: 'idle',
 };
 
+/** 生成結果に影響しない操作。これ以外の操作をしたら、生成済みのファイルは古いので破棄する */
+const KEEPS_OUTPUT: AppAction['type'][] = [
+  'SET_APP_MODE',
+  'SET_STEP',
+  'SET_GENERATION_RESULT',
+  'SET_START_LIST',
+  'SET_OUTPUT_FILES',
+  'SET_ERROR',
+  'SET_RANKING_FETCH_STATUS',
+];
+
 function appReducer(state: AppState, action: AppAction): AppState {
+  const next = reduce(state, action);
+  return KEEPS_OUTPUT.includes(action.type) ? next : { ...next, startList: [], outputFiles: null };
+}
+
+function reduce(state: AppState, action: AppAction): AppState {
   switch (action.type) {
     case 'SET_APP_MODE':
       return { ...state, appMode: action.payload };
@@ -72,10 +88,11 @@ function appReducer(state: AppState, action: AppAction): AppState {
 
     case 'MERGE_ENTRIES': {
       // Merge new entries with existing entries (reducer has access to latest state)
-      console.log('[MERGE_ENTRIES] existing entries:', state.entries.length);
-      console.log('[MERGE_ENTRIES] new entries:', action.payload.length);
-      const mergedEntries = [...state.entries, ...action.payload];
-      console.log('[MERGE_ENTRIES] merged entries:', mergedEntries.length);
+      // Each file numbers its entries from 0, so ids are reassigned to stay unique
+      const mergedEntries = [
+        ...state.entries,
+        ...action.payload.map((e, i) => ({ ...e, id: `entry-${state.entries.length + i}` })),
+      ];
 
       // Detect classes from merged entries
       const classInfos = detectClasses(mergedEntries);
@@ -89,11 +106,12 @@ function appReducer(state: AppState, action: AppAction): AppState {
         };
       });
 
-      return { ...state, entries: mergedEntries, classes };
+      return { ...state, entries: mergedEntries, classes, courses: [] };
     }
 
     case 'SET_CLASSES':
-      return { ...state, classes: action.payload };
+      // Courses are built from the classes: drop them so Step 1 has to rebuild them
+      return { ...state, classes: action.payload, courses: [] };
 
     case 'UPDATE_CLASS': {
       const classes = state.classes.map((c) =>

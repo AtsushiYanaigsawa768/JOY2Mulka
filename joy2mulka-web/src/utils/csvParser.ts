@@ -14,6 +14,19 @@ export function normalizeWhitespace(text: string): string {
 }
 
 /**
+ * Excel で開く CSV のセルが数式として実行されないようにする。
+ * 氏名や所属は申込者が自由に入力できるため、先頭が = + - @ の値には ' を付ける。
+ */
+export function guardFormula(value: string): string {
+  return /^([=+@\t\r]|-.)/.test(value) ? `'${value}` : value;
+}
+
+/** guardFormula で付けた ' を外す（役員用 CSV を読み直すとき） */
+export function unguardFormula(value: string): string {
+  return /^'([=+@\t\r]|-.)/.test(value) ? value.slice(1) : value;
+}
+
+/**
  * Parse affiliation string and extract individual affiliations
  * Matches Python: parse_affiliation function
  */
@@ -307,7 +320,7 @@ export async function parseCSVFile(file: File): Promise<{
 
   const data = result.data;
   if (data.length < 3) {
-    throw new Error('Entry list must have at least 3 rows (2 header rows + data)');
+    throw new Error('JOYのエントリーリストには、見出しの 2 行と、3 行目からのデータが必要です');
   }
 
   // First row is group headers, second row is column names
@@ -347,7 +360,7 @@ export async function parseXLSXFile(file: File): Promise<{
         });
 
         if (rows.length < 3) {
-          reject(new Error('Entry list must have at least 3 rows (2 header rows + data)'));
+          reject(new Error('JOYのエントリーリストには、見出しの 2 行と、3 行目からのデータが必要です'));
           return;
         }
 
@@ -361,7 +374,7 @@ export async function parseXLSXFile(file: File): Promise<{
       }
     };
 
-    reader.onerror = () => reject(new Error('Failed to read file'));
+    reader.onerror = () => reject(new Error('ファイルを読み込めませんでした'));
     reader.readAsArrayBuffer(file);
   });
 }
@@ -499,9 +512,8 @@ export function parseEntries(
     }
 
     // Parse each participant in the row
-    for (let pNum = 1; pNum <= 5; pNum++) {
+    for (const pNum of Object.keys(mapping.participants).map(Number)) {
       const pMapping = mapping.participants[pNum];
-      if (!pMapping) continue;
 
       const name1 = safeGet(row, pMapping.name1);
       if (!name1) continue; // No participant in this slot
@@ -541,6 +553,17 @@ export function parseEntries(
   }
 
   return entries;
+}
+
+/**
+ * クラスが空なのに氏名がある行の番号（見出し 2 行を含めた、ファイルの行番号）
+ */
+export function findRowsWithoutClass(data: string[][], mapping: ColumnMapping): number[] {
+  const nameColumns = Object.values(mapping.participants).map((p) => p.name1);
+  const filled = (row: string[], idx: number | null) => idx !== null && !!row[idx]?.trim();
+  return data.flatMap((row, i) =>
+    !filled(row, mapping.class) && nameColumns.some((idx) => filled(row, idx)) ? [i + 3] : []
+  );
 }
 
 /**

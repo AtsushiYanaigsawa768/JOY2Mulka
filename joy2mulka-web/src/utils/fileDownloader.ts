@@ -2,19 +2,26 @@ import { saveAs } from 'file-saver';
 import JSZip from 'jszip';
 import { OutputFiles, GlobalSettings } from '../types';
 
+/** 大会名などをファイル名に使えるようにする（/ や : は Windows で使えず、ZIP では階層になる） */
+export function safeFileName(name: string): string {
+  // eslint-disable-next-line no-control-regex
+  const safe = name.replace(/[\\/:*?"<>|\x00-\x1f]/g, '_').replace(/^[.\s]+|[.\s]+$/g, '');
+  return safe || 'Competition';
+}
+
 /**
  * Download a single text file
  */
 export function downloadFile(content: string, filename: string, mimeType: string = 'text/plain') {
   const blob = new Blob([content], { type: `${mimeType};charset=utf-8` });
-  saveAs(blob, filename);
+  saveAs(blob, safeFileName(filename));
 }
 
 /**
  * Download a binary Blob file
  */
 export function downloadBlob(blob: Blob, filename: string) {
-  saveAs(blob, filename);
+  saveAs(blob, safeFileName(filename));
 }
 
 /**
@@ -27,9 +34,9 @@ export async function downloadAllAsZip(
   const zip = new JSZip();
 
   // Create folder
-  const folder = zip.folder(settings.outputFolder);
+  const folder = zip.folder(safeFileName(settings.outputFolder));
   if (!folder) {
-    throw new Error('Failed to create folder in ZIP');
+    throw new Error('ZIP の中にフォルダを作れませんでした');
   }
 
   // Add text files
@@ -54,7 +61,7 @@ export async function downloadAllAsZip(
 
   // Generate ZIP
   const blob = await zip.generateAsync({ type: 'blob' });
-  saveAs(blob, `${settings.outputFolder}.zip`);
+  saveAs(blob, safeFileName(`${settings.outputFolder || 'Competition'}.zip`));
 }
 
 /**
@@ -89,7 +96,7 @@ export function downloadOutputFile(
   };
 
   const config = fileConfig[fileType];
-  const filename = `${settings.outputFolder}_${config.name}`;
+  const filename = `${settings.outputFolder || 'Competition'}_${config.name}`;
 
   if (config.binary) {
     downloadBlob(files[fileType] as Blob, filename);

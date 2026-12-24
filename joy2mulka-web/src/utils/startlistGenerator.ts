@@ -1,4 +1,5 @@
 import { Entry, Course, StartArea, Lane, StartListEntry, Constraints, Conflict, PersonPositionConstraint, ProximityGroupConstraint } from '../types';
+import { lookupEntryRank, normalizeName } from './rankingUtils';
 
 /**
  * Create a seeded random number generator
@@ -85,38 +86,6 @@ export function splitClassByRanking(
   }
 
   return groups;
-}
-
-/**
- * Look up rank for an entry by name
- */
-export function lookupEntryRank(
-  entry: Entry,
-  rankings: Map<string, number>
-): number | null {
-  // Try name1 first
-  if (rankings.has(entry.name1)) {
-    return rankings.get(entry.name1)!;
-  }
-
-  // Try normalized matching
-  const name1Norm = normalizeName(entry.name1);
-  for (const [name, rank] of rankings.entries()) {
-    if (normalizeName(name) === name1Norm) {
-      return rank;
-    }
-  }
-
-  return null;
-}
-
-/**
- * Normalize name for matching
- */
-function normalizeName(name: string): string {
-  if (!name) return '';
-  // Remove all whitespace and convert to lowercase
-  return name.replace(/[\s\u3000]+/g, '').toLowerCase();
 }
 
 /**
@@ -218,10 +187,11 @@ export function shuffleAvoidingConsecutiveAffiliations(
   }
 
   const rng = createRng(seed);
+  // The entry order itself is never a candidate: the start order must be drawn by lot
   let bestResult = entries;
-  let bestConflicts = countConsecutiveConflicts(entries);
+  let bestConflicts = Infinity;
 
-  for (let attempt = 0; attempt < maxAttempts; attempt++) {
+  for (let attempt = 0; attempt < Math.max(1, maxAttempts); attempt++) {
     // Shuffle entries
     const shuffled = shuffleArray(entries, rng);
 
@@ -454,8 +424,8 @@ export function applyPersonPositionConstraints(
  * Parse time string to minutes since midnight
  */
 function parseTimeToMinutes(timeStr: string): number {
-  const parts = timeStr.split(/[:;]/).map((p) => parseInt(p) || 0);
-  return parts[0] * 60 + (parts[1] || 0);
+  const m = timeStr.normalize('NFKC').trim().match(/^(\d{1,2})[:;](\d{2})(?:[:;]\d{2})?$/);
+  return m ? parseInt(m[1]) * 60 + parseInt(m[2]) : NaN;
 }
 
 /**
@@ -503,6 +473,7 @@ function laneNumberBase(lane: Lane, globalLaneNumber: number, wide: boolean): nu
  * @param personPositionConstraints - Person position constraints (early/late)
  * @param globalLaneNumber - Global lane number (1-indexed, across all start areas)
  * @param proximityGroups - Proximity ("近め") group constraints
+ * @param maxShuffleAttempts - How often to reshuffle to avoid same-club neighbours
  */
 export function generateStartListForLane(
   courses: Course[],
@@ -512,10 +483,17 @@ export function generateStartListForLane(
   seed: number,
   personPositionConstraints: PersonPositionConstraint[] = [],
   globalLaneNumber: number = 1,
-  proximityGroups: ProximityGroupConstraint[] = []
+  proximityGroups: ProximityGroupConstraint[] = [],
+  maxShuffleAttempts: number = 1000
 ): StartListEntry[] {
   const startList: StartListEntry[] = [];
   let currentTimeMinutes = parseTimeToMinutes(lane.startTime);
+  if (Number.isNaN(currentTimeMinutes)) {
+    throw new Error(`${startArea.name}・${lane.name} の開始時刻「${lane.startTime}」を読み取れません。11:00 の形で入力してください`);
+  }
+  if (!(lane.interval >= 1)) {
+    throw new Error(`${startArea.name}・${lane.name} のスタート間隔は1分以上にしてください`);
+  }
 
   // Get inter-course gap (default to 0 if not set)
   const interCourseGap = lane.interCourseGap ?? 0;
@@ -534,7 +512,7 @@ export function generateStartListForLane(
     // Order entries
     let orderedEntries: Entry[];
     if (affiliationSplit) {
-      orderedEntries = shuffleAvoidingConsecutiveAffiliations(course.entries, 1000, seed);
+      orderedEntries = shuffleAvoidingConsecutiveAffiliations(course.entries, maxShuffleAttempts, seed);
     } else {
       const rng = createRng(seed);
       orderedEntries = shuffleArray(course.entries, rng);
@@ -558,7 +536,7 @@ export function generateStartListForLane(
       const startNumber = numberBase + seqInLane;
 
       // Determine card note
-      let cardNote = entry.cardNumber ? 'my card' : 'レンタル';
+      let cardNote = entry.cardNumber ? 'マイカード' : 'レンタル';
       if (entry.isRental) {
         cardNote = 'レンタル';
       }
@@ -688,7 +666,8 @@ export function generateStartList(
         seed,
         personPositionConstraints,
         globalLaneNumber,
-        proximityGroups
+        proximityGroups,
+        constraints.maxShuffleAttempts
       );
 
       startList.push(...laneStartList);
@@ -738,7 +717,7 @@ export function generatePracticeStartList(
         affiliation: entry.affiliation || '-',
         startTime: '',
         cardNumber: entry.cardNumber,
-        cardNote: entry.isRental || !entry.cardNumber ? 'レンタル' : 'my card',
+        cardNote: entry.isRental || !entry.cardNumber ? 'レンタル' : 'マイカード',
         joaNumber: entry.joaNumber,
         isRental: entry.isRental || !entry.cardNumber,
         lane: '',
@@ -758,6 +737,22 @@ export function checkConflicts(
   constraints: Constraints
 ): Conflict[] {
   const conflicts: Conflict[] = [];
+
+  // Duplicate bib numbers: Mulka identifies a runner by this number
+  const byNumber: Map<number, StartListEntry[]> = new Map();
+  for (const entry of startList) {
+    byNumber.set(entry.startNumber, [...(byNumber.get(entry.startNumber) ?? []), entry]);
+  }
+  for (const [number, entries] of byNumber) {
+    if (entries.length > 1) {
+      conflicts.push({
+        type: 'duplicate-number',
+        entries,
+        startTime: entries[0].startTime,
+        message: `ゼッケン番号 ${number} が重複しています（${entries.map((e) => `${e.className} ${e.name1}`).join('、')}）。Step 2 でレーンの番号を変えてください`,
+      });
+    }
+  }
 
   // Group entries by start time
   const byTime: Map<string, StartListEntry[]> = new Map();
