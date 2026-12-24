@@ -13,7 +13,9 @@ import {
   normalizeTime,
   outputNameFromFile,
   parseStartListCsv,
+  withLanesFromTex,
 } from '../utils/startListImport';
+import { formatDateTime } from '../utils/drawRecord';
 import OutputSettings from './OutputSettings';
 
 /**
@@ -43,6 +45,8 @@ interface Slot extends Occupant {
   className: string;
   startNumber: number;
   startTime: string;
+  /** 分からないときは '' */
+  lane: string;
 }
 
 interface ParsedFile {
@@ -52,6 +56,8 @@ interface ParsedFile {
   hasStartNumber: boolean;
   hasStartTime: boolean;
   missingTexts: string[];
+  /** ZIP に入っていた抽選の記録 */
+  drawRecord?: string;
 }
 
 const EMPTY_OCCUPANT: Occupant = {
@@ -136,8 +142,9 @@ export default function Step0Edit() {
   // ------------------------------------------------------------------
 
   const parseCsvText = useCallback(
-    (csvContent: string, fileName: string) => {
+    (csvContent: string, fileName: string, texContent = '', drawRecord?: string) => {
       const imported = parseStartListCsv(csvContent);
+      imported.startList = withLanesFromTex(imported.startList, texContent);
       const { startList, hasStartNumber, hasStartTime } = imported;
       const parsedSlots: Slot[] = startList.map((entry, i) => ({ ...entry, rowId: `row-${i}` }));
 
@@ -151,7 +158,7 @@ export default function Step0Edit() {
 
       const classes = [...new Set(parsedSlots.map((s) => s.className))].sort();
 
-      setParsed({ slots: parsedSlots, classes, fileName, hasStartNumber, hasStartTime, missingTexts: missingItemsTexts(imported) });
+      setParsed({ slots: parsedSlots, classes, fileName, hasStartNumber, hasStartTime, missingTexts: missingItemsTexts(imported), drawRecord });
       setSlots(parsedSlots);
       setHistory([]);
       lastField.current = null;
@@ -217,9 +224,10 @@ export default function Step0Edit() {
           });
           return;
         }
-        parseCsvText(csvContent, fileName);
         const tex = Object.values(zip.files).find((f) => f.name.endsWith('Public_Startlist.tex'));
         const texContent = tex ? await tex.async('string') : '';
+        const record = Object.values(zip.files).find((f) => f.name.endsWith('Draw_Record.txt'));
+        parseCsvText(csvContent, fileName, texContent, await record?.async('string'));
         keepNames(outputNameFromFile(file.name), competitionNameFromTex(texContent));
         if (texContent) dispatch({ type: 'SET_GLOBAL_SETTINGS', payload: { language: languageFromTex(texContent) } });
       } catch (error) {
@@ -368,14 +376,19 @@ export default function Step0Edit() {
     commit((prev) => {
       const clsSlots = prev.filter((s) => s.className === selectedClass);
       const last = clsSlots[clsSlots.length - 1];
-      const prevLast = clsSlots[clsSlots.length - 2];
+      const lane = parsed?.slots.find((s) => s.className === selectedClass)?.lane ?? '';
 
-      let startTime = '';
-      if (last) {
-        const lastMin = timeToMinutes(last.startTime);
-        const prevMin = prevLast ? timeToMinutes(prevLast.startTime) : null;
-        const interval = lastMin !== null && prevMin !== null ? lastMin - prevMin : 1;
-        if (lastMin !== null) startTime = minutesToTime(lastMin + Math.max(1, interval));
+      // 直後の時刻は次のクラスが使っていることがあるので、レーンが分かれば、空いている時刻まで進める
+      const usedTimes = (lane ? prev.filter((s) => s.lane === lane) : clsSlots)
+        .map((s) => timeToMinutes(s.startTime))
+        .filter((t): t is number => t !== null)
+        .sort((a, b) => a - b);
+      const gaps = usedTimes.map((t, i) => t - usedTimes[i - 1]).filter((gap) => gap > 0);
+      const interval = gaps.length > 0 ? Math.min(...gaps) : 1;
+      let minutes = last ? timeToMinutes(last.startTime) : null;
+      if (minutes !== null) {
+        do minutes += interval;
+        while (usedTimes.includes(minutes));
       }
 
       // 直後の番号は次のクラスが使っていることがあるので、空いている番号まで進める
@@ -388,7 +401,8 @@ export default function Step0Edit() {
         rowId: `row-new-${Date.now()}`,
         className: selectedClass,
         startNumber,
-        startTime,
+        startTime: minutes === null ? '' : minutesToTime(minutes),
+        lane,
         affiliation: '-',
       };
 
@@ -397,7 +411,7 @@ export default function Step0Edit() {
       next.splice(lastIdx + 1, 0, newSlot);
       return next;
     });
-  }, [selectedClass, commit]);
+  }, [selectedClass, commit, parsed]);
 
   // ------------------------------------------------------------------
   // 検索
@@ -489,13 +503,31 @@ export default function Step0Edit() {
   // ------------------------------------------------------------------
 
   const problems = useMemo(
-    () => (parsed ? findStartListProblems(slots.map((s) => ({ ...s, lane: '', startArea: '' })), parsed) : []),
+    () => (parsed ? findStartListProblems(slots.map((s) => ({ ...s, startArea: '' })), parsed) : []),
     [parsed, slots]
   );
 
+  /** 足した行と時刻を変えた行のうち、ほかの人と同じ時刻になっているところ */
+  const timeClashes = useMemo(() => {
+    const originalTime = new Map(parsed?.slots.map((s) => [s.rowId, s.startTime]));
+    return slots.flatMap((s) => {
+      const time = normalizeTime(s.startTime);
+      if (!time || originalTime.get(s.rowId) === s.startTime) return [];
+      const others = slots
+        .filter((o) => o.rowId !== s.rowId && o.lane === s.lane && normalizeTime(o.startTime) === time)
+        .map((o) => `${o.className} ${o.name1 || '（氏名なし）'}`)
+        .join('、');
+      if (!others) return [];
+      const who = `${s.className} ${s.name1 || '（氏名なし）'}`;
+      return s.lane
+        ? [`${who} の ${time} は、同じ ${s.lane} の ${others} と同じ時刻です。時刻を変えてください。`]
+        : [`${who} の ${time} は、${others} と同じ時刻です。レーンが同じなら、時刻を変えてください。`];
+    });
+  }, [parsed, slots]);
+
   const handleProceedToDownload = async () => {
     setShowProblems(true);
-    if (!confirmProblems(problems)) return;
+    if (!confirmProblems([...problems, ...timeClashes])) return;
 
     setIsLoading(true);
     try {
@@ -513,7 +545,7 @@ export default function Step0Edit() {
           cardNote: isRental ? 'レンタル' : 'マイカード',
           joaNumber: s.joaNumber,
           isRental,
-          lane: '',
+          lane: s.lane,
           startArea: '',
         };
       });
@@ -524,7 +556,12 @@ export default function Step0Edit() {
         practiceMode: !parsed?.hasStartTime,
         generateStartNumbers: parsed?.hasStartNumber ?? true,
       });
-      dispatch({ type: 'SET_OUTPUT_FILES', payload: outputFiles });
+      const correction =
+        changedCount > 0
+          ? `\r\n修正: ${formatDateTime(new Date())} に、【エントリーリストの修正】で ${changedCount} 件を変えました。\r\n`
+          : '';
+      const drawRecord = parsed?.drawRecord && parsed.drawRecord + correction;
+      dispatch({ type: 'SET_OUTPUT_FILES', payload: { ...outputFiles, drawRecord } });
       dispatch({ type: 'SET_STEP', payload: 'done' });
     } catch (error) {
       dispatch({
@@ -567,6 +604,8 @@ export default function Step0Edit() {
               onChange={(e) => {
                 const file = e.target.files?.[0];
                 if (file) loadFile(file);
+                // 直したファイルを、同じ名前のまま選び直せるようにする
+                e.target.value = '';
               }}
               disabled={isLoading}
             />
@@ -772,6 +811,7 @@ export default function Step0Edit() {
                           type="text"
                           aria-label="ふりがな"
                           value={slot.name2}
+                          title={slot.name2}
                           onChange={(e) => editField(slot.rowId, 'name2', e.target.value)}
                           className="field field-sm num w-full !px-1 !text-[13px]"
                         />
@@ -866,7 +906,7 @@ export default function Step0Edit() {
                             onClick={() => {
                               if (
                                 confirm(
-                                  `${slot.name1 || 'この行'} を削除します。\n以降の出走者が1つずつ早い時刻に繰り上がります。`
+                                  `${slot.name1 || 'この行'} を削除します。\n以降の人の No. と時刻が 1 つずつ前にずれます。公開したあとは使わないでください。欠席の人は、消さずに残します。`
                                 )
                               ) {
                                 removeRunner(slot.rowId);
@@ -892,6 +932,10 @@ export default function Step0Edit() {
           </div>
         </div>
       )}
+
+      {timeClashes.map((text, i) => (
+        <div key={i} className="notice-warn num mt-4">{text}</div>
+      ))}
 
       {showProblems && problems.length > 0 && (
         <div className="notice-warn num mt-4">

@@ -87,6 +87,8 @@ export default function Step0Update() {
     } else if (file) {
       dispatch({ type: 'SET_ERROR', payload: '.csv または .tex ファイルをアップロードしてください' });
     }
+    // 直したファイルを、同じ名前のまま選び直せるようにする
+    e.target.value = '';
   };
 
   const handleProceedToDownload = async () => {

@@ -2,6 +2,7 @@ import { useState, useCallback, useMemo } from 'react';
 import { useApp } from '../context/AppContext';
 import { generateStartList, generatePracticeStartList, checkConflicts } from '../utils/startlistGenerator';
 import { generateOutputFiles } from '../utils/outputFormatter';
+import { buildDrawRecord } from '../utils/drawRecord';
 import { rankingWarnings } from '../utils/rankingUtils';
 import { StartListEntry } from '../types';
 
@@ -12,9 +13,8 @@ export default function Step4Generate() {
 
   // 画面を開き直しても出るように、生成済みのリストから毎回調べる
   const conflicts = useMemo(() => {
-    // 練習会モードは時刻もレーンも無いので対象外
-    if (state.globalSettings.practiceMode) return [];
-    const courseIds = state.constraints.avoidSameClubConsecutive
+    // 練習会モードは時刻もレーンも無いので、所属の連続は調べない
+    const courseIds = !state.globalSettings.practiceMode && state.constraints.avoidSameClubConsecutive
       ? state.startAreas.flatMap((a) => a.lanes.filter((l) => l.affiliationSplit).flatMap((l) => l.courseIds))
       : [];
     const names = state.courses.filter((c) => courseIds.includes(c.id)).map((c) => c.name);
@@ -70,7 +70,10 @@ export default function Step4Generate() {
       await new Promise((r) => setTimeout(r, 100));
 
       // Generate output files (includes async DOCX generation)
-      const outputFiles = await generateOutputFiles(startList, state.globalSettings);
+      const outputFiles = {
+        ...(await generateOutputFiles(startList, state.globalSettings)),
+        drawRecord: buildDrawRecord(state, startList),
+      };
       setProgress(90);
 
       // Store results
@@ -86,7 +89,7 @@ export default function Step4Generate() {
     } finally {
       setIsGenerating(false);
     }
-  }, [state.courses, state.startAreas, state.entries, state.constraints, state.globalSettings, state.rankings, dispatch]);
+  }, [state, dispatch]);
 
   const canProceed = state.startList.length > 0;
 
@@ -95,14 +98,16 @@ export default function Step4Generate() {
   const showNumber = state.globalSettings.generateStartNumbers;
 
   // Group preview by lane
-  const previewByLane = state.startList.reduce((acc, entry) => {
+  const previewByLane = new Map<string, StartListEntry[]>();
+  const classCounts = new Map<string, number>();
+  for (const entry of state.startList) {
     const key = state.globalSettings.practiceMode
       ? entry.className
       : `${entry.startArea} - ${entry.lane}`;
-    if (!acc[key]) acc[key] = [];
-    acc[key].push(entry);
-    return acc;
-  }, {} as Record<string, StartListEntry[]>);
+    if (!previewByLane.has(key)) previewByLane.set(key, []);
+    previewByLane.get(key)!.push(entry);
+    classCounts.set(entry.className, (classCounts.get(entry.className) ?? 0) + 1);
+  }
 
   return (
     <div className="panel">
@@ -221,7 +226,7 @@ export default function Step4Generate() {
 
           {/* Preview Tabs by Lane */}
           <div className="overflow-hidden rounded border border-gray-300">
-            {Object.entries(previewByLane).map(([laneKey, entries]) => (
+            {[...previewByLane].map(([laneKey, entries]) => (
               <details key={laneKey} className="border-b border-gray-300 last:border-b-0">
                 <summary className="cursor-pointer bg-gray-50 px-3 py-1.5 text-sm hover:bg-gray-100">
                   <span className="font-medium">{laneKey}</span>
@@ -277,12 +282,7 @@ export default function Step4Generate() {
         <div className="mb-4">
           <h3 className="mb-1.5">クラス別統計</h3>
           <div className="flex flex-wrap gap-1.5 text-sm">
-            {Object.entries(
-              state.startList.reduce((acc, e) => {
-                acc[e.className] = (acc[e.className] || 0) + 1;
-                return acc;
-              }, {} as Record<string, number>)
-            )
+            {[...classCounts]
               .sort(([a], [b]) => a.localeCompare(b))
               .map(([cls, count]) => (
                 <div key={cls} className="num rounded border border-gray-200 px-2 py-0.5">

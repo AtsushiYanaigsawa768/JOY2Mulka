@@ -1,4 +1,5 @@
 import { GlobalSettings, StartListEntry } from '../types';
+import { findSharedCards } from './startlistGenerator';
 import { normalizeWhitespace, parseCardNumber, parseCsvRows, unguardFormula } from './csvParser';
 
 /** 読み込んだスタートリスト。列が無いファイル（練習会・ゼッケンなし）は出力でも列を出さない */
@@ -34,8 +35,30 @@ export function languageFromTex(content: string): GlobalSettings['language'] {
   return /^\\fancyhead\[R\]\{\\small (Official )?Startlist\}/m.test(content) ? 'en' : 'ja';
 }
 
+/** 現行テンプレートは \classheading{M21A}{30 名}、旧テンプレートは \subsection*{M21A (30名)} */
+function classFromTexLine(line: string): string | null {
+  const heading =
+    line.match(/^\s*\\classheading\{(.*)\}\{[^{}]*\}\s*$/) ??
+    line.match(/^\s*\\subsection\*\{(.*?)\s*(?:\(\d+\s*(?:名|件|entries)\))?\}\s*$/);
+  return heading ? unescapeLatex(heading[1]) : null;
+}
+
+/** .tex の見出しから、クラスごとのレーンを読み取って入れる。分からないクラスがあれば、だれにも入れない */
+export function withLanesFromTex(startList: StartListEntry[], content: string): StartListEntry[] {
+  const laneOf = new Map<string, string>();
+  let lane = '';
+  for (const line of content.split(/\r?\n/)) {
+    const heading = line.match(/^\s*\\laneheading\{(.*)\}\s*$/);
+    if (heading) lane = unescapeLatex(heading[1]);
+    const className = classFromTexLine(line);
+    if (className !== null) laneOf.set(className, lane);
+  }
+  if (!startList.every((e) => laneOf.get(e.className))) return startList;
+  return startList.map((e) => ({ ...e, lane: laneOf.get(e.className)! }));
+}
+
 /** 読み込んだファイルにない項目の知らせ */
-export function missingItemsTexts({ missingItems, hasStartNumber, hasStartTime }: ImportedStartList): string[] {
+export function missingItemsTexts({ startList, missingItems, hasStartNumber, hasStartTime }: ImportedStartList): string[] {
   const texts: string[] = [];
   if (missingItems.length > 0) {
     texts.push(
@@ -46,10 +69,15 @@ export function missingItemsTexts({ missingItems, hasStartNumber, hasStartTime }
   if (columns.length > 0) {
     texts.push(`このファイルには${columns.join('と')}の列がないので、出力するファイルにもその列はありません。`);
   }
+  if (hasStartTime && !startList.some((e) => e.lane)) {
+    texts.push(
+      'このファイルからは、だれがどのレーンかが分かりません。公開用と役員用のリストにレーンの見出しは付きません。スタート用リストは、レーン別ではなく全員の時刻順（Start_ByTime）になります。レーン別にするには、作成したときの ZIP を【エントリーリストの修正】で読み込むか、その中の Public_Startlist.tex を直して【エントリーリストの更新】で読み込んでください。'
+    );
+  }
   return texts;
 }
 
-/** 出力する前に知らせる問題（番号の重複、読めない番号と時刻、氏名やクラスのない行） */
+/** 出力する前に知らせる問題（番号とカード番号の重複、読めない番号と時刻、氏名やクラスのない行） */
 export function findStartListProblems(
   startList: StartListEntry[],
   { hasStartNumber, hasStartTime }: { hasStartNumber: boolean; hasStartTime: boolean }
@@ -84,6 +112,9 @@ export function findStartListProblems(
     if (entries.length > 1) {
       problems.push(`No. ${number} が重複しています（${entries.map(label).join('、')}）。`);
     }
+  }
+  for (const { card, entries } of findSharedCards(startList)) {
+    problems.push(`カード番号 ${card} の人が ${entries.length} 人います（${entries.map(label).join('、')}）。`);
   }
   return problems;
 }
@@ -187,12 +218,9 @@ export function parseStartListTex(content: string): ImportedStartList {
   let className = '';
 
   for (const line of content.split(/\r?\n/)) {
-    // 現行テンプレートは \classheading{M21A}{30 名}、旧テンプレートは \subsection*{M21A (30名)}
-    const heading =
-      line.match(/^\s*\\classheading\{(.*)\}\{[^{}]*\}\s*$/) ??
-      line.match(/^\s*\\subsection\*\{(.*?)\s*(?:\(\d+\s*(?:名|件|entries)\))?\}\s*$/);
-    if (heading) {
-      className = unescapeLatex(heading[1]);
+    const heading = classFromTexLine(line);
+    if (heading !== null) {
+      className = heading;
       continue;
     }
 
@@ -225,7 +253,7 @@ export function parseStartListTex(content: string): ImportedStartList {
     throw new Error('TeXファイルから出走者を読み取れませんでした（ゼッケン番号と時刻のある表が必要です）。Public_Startlist.tex か Role_Startlist.tex を選んでください');
   }
   return {
-    startList,
+    startList: withLanesFromTex(startList, content),
     hasStartNumber: true,
     hasStartTime: true,
     missingItems: [

@@ -9,6 +9,7 @@ import {
   detectColumnMapping,
   fillDittoClass,
   findRowsWithoutClass,
+  guardFormula,
   parseEntries,
 } from '../utils/csvParser';
 import { Entry } from '../types';
@@ -60,6 +61,13 @@ export default function Step0Upload() {
     const notes: string[] = [];
     if (rowsWithoutClass.length > 0) notes.push(`${name}：${skippedRowsText(rowsWithoutClass)}`);
     if (dittoRows.length > 0) notes.push(`${name}：${dittoRowsText(dittoRows)}`);
+    const formulaRows = newEntries
+      .filter((e) => [e.className, e.name1, e.name2, e.affiliation].some((v) => guardFormula(v) !== v))
+      .map((e) => e.rowNumber);
+    if (formulaRows.length > 0) {
+      const shown = [...new Set(formulaRows)].slice(0, 10).join('、');
+      notes.push(`${name}：= + - @ で始まる氏名・ふりがな・所属・クラスがあります（${shown}${new Set(formulaRows).size > 10 ? '、ほか' : ''} 行目）。Startlist.csv を Excel で開くと、式として計算されて別の文字になります。元のファイルを直して、最初から読み込んでください。`);
+    }
     if (repeated > 0) {
       notes.push(`${name}：${repeated} 人は、すでに読み込んだ人と氏名とクラスが同じです。同じファイルを 2 回読み込んだときは、「メニューに戻る」を押して、最初からやり直してください。`);
     }

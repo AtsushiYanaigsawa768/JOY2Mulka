@@ -58,7 +58,7 @@ body {
     @apply rounded text-sm font-medium text-accent-600 underline-offset-2 hover:text-accent-800 hover:underline;
   }
   .btn-remove {
-    @apply rounded px-1.5 py-0.5 text-sm text-gray-500 hover:bg-red-50 hover:text-red-700;
+    @apply rounded px-1.5 py-0.5 text-sm text-gray-600 hover:bg-red-50 hover:text-red-700;
   }
 
   /* 入力 */

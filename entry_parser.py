@@ -27,6 +27,9 @@ def normalize_whitespace(text: str) -> str:
     if not text:
         return ""
 
+    # Remove invisible control characters: lualatex stops at them
+    text = re.sub(r'[\x00-\x08\x0e-\x1f\x7f]', '', text)
+
     # Convert full-width space to half-width
     text = text.replace('\u3000', ' ')
 

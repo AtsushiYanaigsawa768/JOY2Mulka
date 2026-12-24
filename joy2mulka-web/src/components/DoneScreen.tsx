@@ -8,6 +8,8 @@ interface FileInfo {
   key: FileKey;
   name: string;
   description: string;
+  /** 使うときに気を付けること */
+  notes?: string[];
 }
 
 export default function DoneScreen() {
@@ -18,6 +20,10 @@ export default function DoneScreen() {
       key: 'mulkaCsv',
       name: 'Startlist.csv',
       description: 'Mulka用スタートリスト（取り込み用）',
+      notes: [
+        'ファイル名は、「(1)」も付かない Startlist.csv のままにしてください。違う名前だと、Mulka2 は何も知らせずに読み飛ばします。',
+        '当日、Mulka2 の【スタートリスト追加/差しかえ】で読み込むときは、Excel で開き、「CSV（コンマ区切り）」で保存し直してください。読み込めるのは Shift_JIS のファイルだけです。',
+      ],
     },
     {
       key: 'roleCsv',
@@ -49,6 +55,15 @@ export default function DoneScreen() {
       name: 'Class_Summary.csv',
       description: 'クラス別の人数',
     },
+    ...(state.outputFiles?.drawRecord
+      ? [
+          {
+            key: 'drawRecord' as const,
+            name: 'Draw_Record.txt',
+            description: '抽選の記録（役員用。シード、クラスの分け方、レーン、早め・遅め・近めの指定）',
+          },
+        ]
+      : []),
   ];
 
   const handleDownload = (fileKey: FileKey) => {
@@ -104,7 +119,12 @@ export default function DoneScreen() {
               className="flex items-center gap-3 px-3 py-1.5 text-sm hover:bg-gray-50"
             >
               <span className="w-48 shrink-0 font-medium">{file.name}</span>
-              <span className="flex-1 text-gray-700">{file.description}</span>
+              <span className="flex-1 text-gray-700">
+                {file.description}
+                {file.notes?.map((note) => (
+                  <span key={note} className="hint mt-0.5 block">{note}</span>
+                ))}
+              </span>
               <button
                 onClick={() => handleDownload(file.key)}
                 aria-label={`${file.name}をダウンロード`}

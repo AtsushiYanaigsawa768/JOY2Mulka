@@ -12,6 +12,7 @@ const createInitialState = (): AppState => ({
   columnNamesRow: [],
   columnMapping: null,
   entries: [],
+  loadedCounts: [],
   classes: [],
   courses: [],
   startAreas: [],
@@ -41,6 +42,7 @@ const createInitialState = (): AppState => ({
   outputFiles: null,
   error: null,
   rankings: new Map(),
+  rankingFetchedAt: '',
   rankingFetchStatus: 'idle',
   rankingFetchId: null,
   rankingFetchError: '',
@@ -106,7 +108,8 @@ function reduce(state: AppState, action: AppAction): AppState {
         };
       });
 
-      return { ...state, entries: mergedEntries, classes, courses: [] };
+      const loadedCounts = [...state.loadedCounts, action.payload.length];
+      return { ...state, entries: mergedEntries, loadedCounts, classes, courses: [] };
     }
 
     case 'SET_CLASSES':
@@ -330,7 +333,13 @@ function reduce(state: AppState, action: AppAction): AppState {
     // 取得中に種別を変えたり、やめたり、最初からやり直したりしたときの結果とエラーは使わない
     case 'SET_RANKINGS':
       return action.payload.fetchId === state.rankingFetchId
-        ? { ...state, rankings: action.payload.rankings, rankingFetchStatus: 'success', rankingFetchId: null }
+        ? {
+            ...state,
+            rankings: action.payload.rankings,
+            rankingFetchedAt: action.payload.fetchedAt,
+            rankingFetchStatus: 'success',
+            rankingFetchId: null,
+          }
         : state;
 
     case 'FAIL_RANKING_FETCH':

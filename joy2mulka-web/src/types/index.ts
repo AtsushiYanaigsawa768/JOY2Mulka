@@ -80,7 +80,7 @@ export interface StartListEntry {
 }
 
 export interface Conflict {
-  type: 'consecutive-club' | 'duplicate-number' | 'late-time';
+  type: 'consecutive-club' | 'duplicate-number' | 'duplicate-card' | 'late-time';
   message: string;
 }
 
@@ -117,6 +117,8 @@ export interface OutputFiles {
   publicDocx: Blob;
   roleDocx: Blob;
   classSummaryCsv: string;
+  /** 抽選の記録（Draw_Record.txt）。記録のないファイルを読み込んだときはない */
+  drawRecord?: string;
   /** 役職別スタートリスト（救護・スタート・フィニッシュ × 複数の並び順） */
   roleVariants: RoleVariantFile[];
 }
@@ -204,6 +206,8 @@ export interface AppState {
   columnNamesRow: string[];
   columnMapping: ColumnMapping | null;
   entries: Entry[];
+  /** 読み込んだファイルごとの人数（読み込んだ順） */
+  loadedCounts: number[];
   classes: ClassInfo[];
   courses: Course[];
   startAreas: StartArea[];
@@ -214,6 +218,8 @@ export interface AppState {
   outputFiles: OutputFiles | null;
   error: string | null;
   rankings: Map<string, Map<string, number>>; // className -> (normalizedName -> rank)
+  /** ランキングを取得した日時 */
+  rankingFetchedAt: string;
   rankingFetchStatus: 'idle' | 'loading' | 'success' | 'error';
   /** 結果を待っている取得の番号。これと違う番号の結果は使わない */
   rankingFetchId: number | null;
@@ -249,7 +255,7 @@ export type AppAction =
   | { type: 'SET_OUTPUT_FILES'; payload: OutputFiles }
   | { type: 'SET_ERROR'; payload: string | null }
   | { type: 'START_RANKING_FETCH'; payload: number }
-  | { type: 'SET_RANKINGS'; payload: { fetchId: number; rankings: Map<string, Map<string, number>> } }
+  | { type: 'SET_RANKINGS'; payload: { fetchId: number; rankings: Map<string, Map<string, number>>; fetchedAt: string } }
   | { type: 'FAIL_RANKING_FETCH'; payload: { fetchId: number; reason: string } }
   | { type: 'CANCEL_RANKING_FETCH' }
   | { type: 'RESET' };

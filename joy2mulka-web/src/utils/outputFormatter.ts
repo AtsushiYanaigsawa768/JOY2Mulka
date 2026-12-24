@@ -72,6 +72,8 @@ function escapeLatex(text: string): string {
   // 1回の置換で済ませる（順に置換すると、挿入した {} まで変換してしまう）
   return text
     .replace(/[\r\n]+/g, ' ')
+    // eslint-disable-next-line no-control-regex
+    .replace(/[\x00-\x08\x0b-\x1f\x7f]/g, '')
     .replace(/[\\&%$#_{}~^]/g, (c) => named[c] ?? `\\${c}`)
     // 行頭の [ や * は、直前の \\ の引数として読まれてしまう
     .replace(/^[[*]/, (c) => `{${c}}`);
@@ -195,21 +197,20 @@ export function generateClassSummaryCsv(startList: StartListEntry[]): string {
   const header = 'クラス,人数';
 
   // Count entries per class
-  const classCounts: { [key: string]: number } = {};
+  const classCounts = new Map<string, number>();
   for (const entry of startList) {
-    classCounts[entry.className] = (classCounts[entry.className] || 0) + 1;
+    classCounts.set(entry.className, (classCounts.get(entry.className) ?? 0) + 1);
   }
 
   // Sort classes
-  const sortedClasses = Object.keys(classCounts).sort();
+  const sortedClasses = [...classCounts.keys()].sort();
 
   const rows = sortedClasses.map(
-    (cls) => `"${guardFormula(cls).replace(/"/g, '""')}",${classCounts[cls]}`
+    (cls) => `"${guardFormula(cls).replace(/"/g, '""')}",${classCounts.get(cls)}`
   );
 
   // Add total
-  const total = Object.values(classCounts).reduce((a, b) => a + b, 0);
-  rows.push(`合計,${total}`);
+  rows.push(`合計,${startList.length}`);
 
   // Add BOM for UTF-8
   return '\uFEFF' + header + '\n' + rows.join('\n');
@@ -903,7 +904,7 @@ ${eventTitleLine(settings)}{\\large ${escapeLatex(variant.title)}}\\\\[2pt]
 
   const sorted = sortForVariant(startList, variant);
 
-  if (variant.groupByLane && !settings.practiceMode) {
+  if (variant.groupByLane) {
     for (const [laneName, laneEntries] of groupByLane(sorted)) {
       if (laneName) tex += `\\laneheading{${escapeLatex(laneName)}}\n\n`;
       tex += table(laneEntries);
@@ -939,12 +940,28 @@ export function generateRoleVariantCsv(
   return '\uFEFF' + header + '\n' + rows.join('\n');
 }
 
+/**
+ * このスタートリストから作る役職用リスト。
+ * レーンが分からないときは、レーン別のリストを時刻順のリストに替える。
+ * 練習会はレーンも時刻もなく、ゼッケン番号順のリストと同じになるので作らない
+ */
+function variantsFor(startList: StartListEntry[], settings: GlobalSettings): RoleListVariant[] {
+  if (startList.some((e) => e.lane)) return ROLE_LIST_VARIANTS;
+  return ROLE_LIST_VARIANTS.flatMap((variant) => {
+    if (!variant.groupByLane) return [variant];
+    if (settings.practiceMode) return [];
+    return [
+      { ...variant, id: 'start-time', fileBase: 'Start_ByTime', title: 'スタート用リスト（時刻順）', groupByLane: false },
+    ];
+  });
+}
+
 /** 役職用リストを全種類作る */
 export function generateRoleVariantFiles(
   startList: StartListEntry[],
   settings: GlobalSettings
 ): RoleVariantFile[] {
-  return ROLE_LIST_VARIANTS.map((variant) => ({
+  return variantsFor(startList, settings).map((variant) => ({
     id: variant.id,
     role: variant.role,
     title: variant.title,

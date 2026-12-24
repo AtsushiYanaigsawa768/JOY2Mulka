@@ -271,6 +271,7 @@ def escape_latex(text: str) -> str:
 
     # Single pass, so the braces of an inserted command are not escaped again
     text = re.sub(r'\s*[\r\n]\s*', ' ', str(text))
+    text = re.sub(r'[\x00-\x08\x0b-\x1f\x7f]', '', text)
     text = re.sub(r'[\\&%$#_{}~^]', lambda m: _LATEX_ESCAPES[m.group()], text)
 
     # After "\\", a leading [ or * would be read as an argument of the line break

@@ -7,6 +7,9 @@ import { Entry, ColumnMapping } from '../types';
  */
 export function normalizeWhitespace(text: string): string {
   if (!text) return '';
+  // Remove invisible control characters: lualatex stops at them
+  // eslint-disable-next-line no-control-regex
+  text = text.replace(/[\x00-\x08\x0e-\x1f\x7f]/g, '');
   // Convert full-width space to half-width
   text = text.replace(/\u3000/g, ' ');
   // Remove leading/trailing whitespace and normalize internal spaces
@@ -597,15 +600,15 @@ export function findRowsWithoutClass(data: string[][], mapping: ColumnMapping): 
  * Detect unique classes and their counts
  */
 export function detectClasses(entries: Entry[]): { name: string; count: number }[] {
-  const classCounts: { [key: string]: number } = {};
+  const classCounts = new Map<string, number>();
 
   for (const entry of entries) {
     if (entry.className) {
-      classCounts[entry.className] = (classCounts[entry.className] || 0) + 1;
+      classCounts.set(entry.className, (classCounts.get(entry.className) ?? 0) + 1);
     }
   }
 
-  return Object.entries(classCounts)
+  return [...classCounts]
     .map(([name, count]) => ({ name, count }))
     .sort((a, b) => a.name.localeCompare(b.name));
 }

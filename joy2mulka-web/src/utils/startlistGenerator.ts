@@ -1,5 +1,6 @@
 import { Entry, Course, StartArea, Lane, StartListEntry, Constraints, Conflict, PersonPositionConstraint, ProximityGroupConstraint } from '../types';
 import { extractBaseClass, lookupEntryRank, normalizeName } from './rankingUtils';
+import { parseCardNumber } from './csvParser';
 
 /**
  * Create a seeded random number generator
@@ -764,6 +765,18 @@ export function generatePracticeStartList(
   return startList;
 }
 
+/** 違う人に同じカード番号が付いているところ。Mulka2 は、読み取ったカードがだれのものか決められない */
+export function findSharedCards(startList: StartListEntry[]): { card: string; entries: StartListEntry[] }[] {
+  const byCard = new Map<string, StartListEntry[]>();
+  for (const entry of startList) {
+    const card = parseCardNumber(entry.cardNumber);
+    if (card) byCard.set(card, [...(byCard.get(card) ?? []), entry]);
+  }
+  return [...byCard]
+    .filter(([, entries]) => new Set(entries.map((e) => normalizeName(e.name1))).size > 1)
+    .map(([card, entries]) => ({ card, entries }));
+}
+
 /**
  * 生成したスタートリストで、直すか確かめてほしいところを探す
  *
@@ -787,6 +800,13 @@ export function checkConflicts(
         message: `ゼッケン番号 ${number} が重複しています（${entries.map((e) => `${e.className} ${e.name1}`).join('、')}）。Step 2 でレーンの番号を変えてください。`,
       });
     }
+  }
+
+  for (const { card, entries } of findSharedCards(startList)) {
+    conflicts.push({
+      type: 'duplicate-card',
+      message: `カード番号 ${card} の人が ${entries.length} 人います（${entries.map((e) => `${e.className} ${e.name1}`).join('、')}）。本人に正しい番号を確かめて、エントリーリストを直してください。`,
+    });
   }
 
   const late = startList.filter((e) => e.startTime >= '24:00:00');

@@ -52,6 +52,7 @@ export async function downloadAllAsZip(
   folder.file('Public_Startlist.tex', files.publicTex);
   folder.file('Role_Startlist.tex', files.roleTex);
   folder.file('Class_Summary.csv', files.classSummaryCsv);
+  if (files.drawRecord) folder.file('Draw_Record.txt', files.drawRecord);
 
   // Add binary DOCX files
   folder.file('Public_Startlist.docx', files.publicDocx);
@@ -100,10 +101,12 @@ export function downloadOutputFile(
       binary: true,
     },
     classSummaryCsv: { name: 'Class_Summary.csv', mime: 'text/csv' },
+    drawRecord: { name: 'Draw_Record.txt', mime: 'text/plain' },
   };
 
   const config = fileConfig[fileType];
-  const filename = prefixedFileName(settings, config.name);
+  // Mulka2 は Startlist.csv という名前のファイルだけを読み込むので、これには何も付けない
+  const filename = fileType === 'mulkaCsv' ? config.name : prefixedFileName(settings, config.name);
 
   if (config.binary) {
     downloadBlob(files[fileType] as Blob, filename);

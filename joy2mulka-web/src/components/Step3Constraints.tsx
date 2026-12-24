@@ -10,6 +10,7 @@ import {
   rankingWarnings,
 } from '../utils/rankingUtils';
 import { TEX_TEMPLATES } from '../utils/outputFormatter';
+import { formatDateTime } from '../utils/drawRecord';
 import NumberField from './NumberField';
 import { Entry, TexTemplate, PersonPositionConstraint, ProximityGroupConstraint } from '../types';
 
@@ -268,7 +269,7 @@ export default function Step3Constraints() {
         1000,
         state.constraints.raceType
       );
-      dispatch({ type: 'SET_RANKINGS', payload: { fetchId, rankings } });
+      dispatch({ type: 'SET_RANKINGS', payload: { fetchId, rankings, fetchedAt: formatDateTime(new Date()) } });
     } catch (err) {
       console.error('Error fetching rankings:', err);
       dispatch({
