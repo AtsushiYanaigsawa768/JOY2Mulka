@@ -5,6 +5,7 @@
  * Follows specifications from ranking_fetcher.py
  */
 
+import { parseCsvRows, readFileWithEncodingDetection, readXlsxRows } from './csvParser';
 import { ClassInfo, Constraints, Entry, RaceType } from '../types';
 import '../types/electron.d.ts';
 
@@ -37,34 +38,34 @@ export function isElectronAvailable(): boolean {
 }
 
 /**
- * Fetch rankings for a specific base class from JOA
- * Returns a Map of normalized names to ranks
- * @param baseClass - Base class name (e.g., "M21", "W21")
- * @param maxRank - Maximum rank to fetch (default 1000)
- * @param raceType - Race type: "forest" or "sprint" (default "forest")
+ * 順位と氏名の表（CSV・Excel）をランキングとして読む。
+ * サイトから取得できなくなっても、ランキング順の分割を使えるようにするためのもの
  */
-export async function fetchRankingsForClass(
-  baseClass: string,
-  maxRank: number = 1000,
-  raceType: RaceType = 'forest'
-): Promise<Map<string, number>> {
+export async function readRankingFile(file: File): Promise<Map<string, number>> {
+  const rows = /\.xlsx?$/i.test(file.name)
+    ? await readXlsxRows(file)
+    : parseCsvRows(await readFileWithEncodingDetection(file));
+  const cell = (value: unknown) => String(value ?? '').normalize('NFKC').replace(/\s+/g, '');
+  const head = rows.findIndex((row) => row.some((c) => cell(c) === '順位') && row.some((c) => cell(c) === '氏名'));
+  if (head < 0) {
+    throw new Error('「順位」と「氏名」の見出しが見つかりません。1 行目に「順位」「氏名」と書き、2 行目から 1 人 1 行で並べてください');
+  }
+  const rankCol = rows[head].findIndex((c) => cell(c) === '順位');
+  const nameCol = rows[head].findIndex((c) => cell(c) === '氏名');
+
   const rankings = new Map<string, number>();
-
-  if (!isElectronAvailable()) {
-    console.warn('Ranking fetch requires Electron environment');
-    return rankings;
+  const unreadable: number[] = [];
+  rows.slice(head + 1).forEach((row, i) => {
+    const name = normalizeName(String(row[nameCol] ?? ''));
+    const rank = cell(row[rankCol]);
+    if (!name) return;
+    if (/^[1-9]\d*位?$/.test(rank)) rankings.set(name, parseInt(rank));
+    else unreadable.push(head + i + 2);
+  });
+  if (unreadable.length > 0) {
+    throw new Error(`順位を読めない行があります（${unreadable.slice(0, 10).join('、')} 行目）。数字に直してください`);
   }
-
-  const result = await window.electronAPI!.fetchRankings(baseClass, maxRank, raceType);
-  if (result.error) throw new Error(result.error);
-
-  for (const { name, rank } of result.rankings) {
-    const normalizedName = normalizeName(name);
-    if (normalizedName) {
-      rankings.set(normalizedName, rank);
-    }
-  }
-
+  if (rankings.size === 0) throw new Error('順位と氏名のある行がありません');
   return rankings;
 }
 
@@ -197,7 +198,7 @@ export function rankingWarnings(
   const warnings: string[] = [];
   if (notFetched.length > 0) {
     warnings.push(
-      `${notFetched.join('、')} は、${kind}のランキングを取得していません。このまま生成すると、無作為に分けます。ランキング順に分けるには、Step 3 の【ランキングを取得】を押してください。`
+      `${notFetched.join('、')} は、${kind}のランキングを取得していません。このまま生成すると、無作為に分けます。ランキング順に分けるには、Step 3 で【ランキングを取得】を押すか、表のファイルを読み込んでください。`
     );
   }
   if (nobodyRanked.length > 0) {

@@ -55,7 +55,7 @@ export function buildDrawRecord(state: AppState, startList: StartListEntry[]): s
           })
           .sort((a, b) => a.rank - b.rank);
         const kind = constraints.raceType === 'forest' ? 'フォレスト' : 'スプリント';
-        return `${cls.name}: ${sizes.join('、')}。JOAランキング（${kind}、${state.rankingFetchedAt} に取得）の順に分けました。順位があった人は ${people.length} 人のうち ${ranked.length} 人です。${ranked
+        return `${cls.name}: ${sizes.join('、')}。JOAランキング（${kind}、${state.rankingFetchedAt}）の順に分けました。順位があった人は ${people.length} 人のうち ${ranked.length} 人です。${ranked
           .map(({ rank, place }, i) => `${i % 8 === 0 ? '\r\n　' : '、'}${rank} 位 ${place}`)
           .join('')}`;
       })

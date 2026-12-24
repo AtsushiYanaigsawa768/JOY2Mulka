@@ -4,36 +4,14 @@ const https = require('https');
 const { pathToFileURL } = require('url');
 
 // =============================================================================
-// JOA Ranking URLs (from ranking_fetcher.py)
+// JOA Ranking: where to find it
 // =============================================================================
-// Forest race rankings (Long/Middle distance)
-const RANKING_URLS_FOREST = {
-  'M': 'https://japan-o-entry.com/ranking/ranking/ranking_index/5/39',
-  'W': 'https://japan-o-entry.com/ranking/ranking/ranking_index/5/46',
-};
-
-// Sprint race rankings
-const RANKING_URLS_SPRINT = {
-  'M': 'https://japan-o-entry.com/ranking/ranking/ranking_index/17/85',
-  'W': 'https://japan-o-entry.com/ranking/ranking/ranking_index/17/86',
-};
-
-/**
- * Get ranking URL for a class based on race type
- * @param {string} baseClass - Base class name (e.g., "M21", "W21", "ME", "WE")
- * @param {string} raceType - Race type: "forest" or "sprint"
- * @returns {string|null} - Ranking URL or null if not available
- */
-function getRankingUrl(baseClass, raceType = 'forest') {
-  // Extract gender from class name (first character: M or W)
-  const gender = baseClass.charAt(0).toUpperCase();
-  if (gender !== 'M' && gender !== 'W') {
-    return null;
-  }
-
-  const urls = raceType === 'sprint' ? RANKING_URLS_SPRINT : RANKING_URLS_FOREST;
-  return urls[gender] || null;
-}
+// ページの番号はサイトの都合で変わるので、ここには書かない。
+// 入口のページから、リンクの名前をたどって毎回探す（findRankingUrl）。
+const SITE_TOP = 'https://japan-o-entry.com/';
+const RANKING_TOP = 'https://japan-o-entry.com/ranking/ranking/ranking_index';
+const RANKING_CATEGORY = { forest: 'エリートフォレスト', sprint: 'エリートスプリント' };
+const RANKING_GROUP = { M: ['男子', '総合'], W: ['女子'] };
 
 const ALLOWED_HOST = 'japan-o-entry.com';
 const REQUEST_TIMEOUT_MS = 30000;
@@ -180,25 +158,52 @@ function parseRankingTable(html) {
   return rankings;
 }
 
-/**
- * Fetch rankings for a specific class
- * @param {string} baseClass - Base class name (e.g., "M21", "W21")
- * @param {number} maxRank - Maximum rank to fetch (default 1000)
- * @param {string} raceType - Race type: "forest" or "sprint"
- */
-async function fetchClassRankings(baseClass, maxRank = 1000, raceType = 'forest') {
-  const baseUrl = getRankingUrl(baseClass, raceType);
-  if (!baseUrl) {
-    console.log(`No ranking URL for class ${baseClass} (race type: ${raceType})`);
-    return [];
+/** リンクの名前（空白は無視）が labels のどれかと同じリンクの URL。無ければ null */
+function findLink(html, pageUrl, labels, accept = () => true) {
+  for (const label of labels) {
+    for (const [, href, inner] of html.matchAll(/<a\b[^>]*?href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/gi)) {
+      if (inner.replace(/<[^>]*>/g, '').replace(/\s+/g, '') !== label) continue;
+      const url = new URL(href.replace(/&#x2F;/gi, '/').replace(/&amp;/g, '&'), pageUrl).href;
+      if (accept(url)) return url;
+    }
   }
+  return null;
+}
 
+/** ランキングの表のページを、サイトの入口から名前で探す */
+async function findRankingUrl(gender, raceType) {
+  const category = RANKING_CATEGORY[raceType];
+  let top = RANKING_TOP;
+  let html;
+  try {
+    html = await fetchUrl(top);
+  } catch {
+    // 入口の場所も変わったときは、サイトのトップページの「ランキング」から入る
+    top = findLink(await fetchUrl(SITE_TOP), SITE_TOP, ['ランキング']);
+    if (!top) throw new Error('サイトのトップページに「ランキング」が見つかりません');
+    html = await fetchUrl(top);
+  }
+  const categoryUrl = findLink(html, top, [category]);
+  if (!categoryUrl) throw new Error(`サイトに「${category}」のランキングが見つかりません`);
+
+  const inCategory = (url) => url.startsWith(`${categoryUrl}/`);
+  const url = findLink(await fetchUrl(categoryUrl), categoryUrl, RANKING_GROUP[gender], inCategory);
+  if (!url) throw new Error(`「${category}」に「${RANKING_GROUP[gender].join('」か「')}」が見つかりません`);
+  return url;
+}
+
+/**
+ * Fetch one ranking list, page by page
+ * @param {string} baseUrl - First page of the list
+ * @param {number} maxRank - Maximum rank to fetch
+ */
+async function fetchRankingList(baseUrl, maxRank) {
   const allRankings = [];
 
   // Calculate number of pages (50 entries per page)
   const pagesNeeded = Math.ceil(maxRank / 50);
 
-  console.log(`Fetching rankings for ${baseClass} (${pagesNeeded} pages)...`);
+  console.log(`Fetching rankings from ${baseUrl} (up to ${pagesNeeded} pages)...`);
 
   for (let page = 0; page < pagesNeeded; page++) {
     const url = page === 0 ? baseUrl : `${baseUrl}/${page}`;
@@ -228,7 +233,7 @@ async function fetchClassRankings(baseClass, maxRank = 1000, raceType = 'forest'
     await new Promise(r => setTimeout(r, 500));
   }
 
-  console.log(`Retrieved ${allRankings.length} rankings for ${baseClass}`);
+  console.log(`Retrieved ${allRankings.length} rankings`);
   return allRankings;
 }
 
@@ -258,32 +263,22 @@ function assertRankingArgs(baseClasses, maxRank, raceType) {
   }
 }
 
-ipcMain.handle('fetch-rankings', async (event, baseClass, maxRank = 1000, raceType = 'forest') => {
-  try {
-    assertTrustedSender(event);
-    assertRankingArgs([baseClass], maxRank, raceType);
-    const rankings = await fetchClassRankings(baseClass, maxRank, raceType);
-    return { rankings };
-  } catch (err) {
-    return { rankings: [], error: err.message };
-  }
-});
-
 ipcMain.handle('fetch-multiple-rankings', async (event, baseClasses, maxRank = 1000, raceType = 'forest') => {
   try {
     assertTrustedSender(event);
     assertRankingArgs(baseClasses, maxRank, raceType);
 
-    // M20 and M21 share one list, so fetch each URL once.
+    // M20 and M21 share one list, so fetch each list once.
     // Sequential to be nice to the server.
-    const byUrl = new Map();
+    const byGender = new Map();
     const rankings = {};
     for (const baseClass of baseClasses) {
-      const url = getRankingUrl(baseClass, raceType);
-      if (!byUrl.has(url)) {
-        byUrl.set(url, await fetchClassRankings(baseClass, maxRank, raceType));
+      const gender = baseClass.charAt(0).toUpperCase();
+      if (!RANKING_GROUP[gender]) continue;
+      if (!byGender.has(gender)) {
+        byGender.set(gender, await fetchRankingList(await findRankingUrl(gender, raceType), maxRank));
       }
-      rankings[baseClass] = byUrl.get(url);
+      rankings[baseClass] = byGender.get(gender);
     }
     return { rankings };
   } catch (err) {

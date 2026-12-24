@@ -3,6 +3,7 @@ import { useApp } from '../context/AppContext';
 import {
   isElectronAvailable,
   fetchRankingsForClasses,
+  readRankingFile,
   extractBaseClass,
   hasRankingsAvailable,
   AVAILABLE_RANKING_GENDERS,
@@ -282,7 +283,7 @@ export default function Step3Constraints() {
         1000,
         state.constraints.raceType
       );
-      dispatch({ type: 'SET_RANKINGS', payload: { fetchId, rankings, fetchedAt: formatDateTime(new Date()) } });
+      dispatch({ type: 'SET_RANKINGS', payload: { fetchId, rankings, fetchedAt: `${formatDateTime(new Date())} に取得` } });
     } catch (err) {
       console.error('Error fetching rankings:', err);
       dispatch({
@@ -291,6 +292,30 @@ export default function Step3Constraints() {
       });
     }
   }, [baseClassesForFetch, state.constraints.raceType, dispatch]);
+
+  // 順位と氏名の表を、M（または W）で始まるクラスのランキングとして使う
+  const handleRankingFile = useCallback(async (gender: string, file: File) => {
+    dispatch({ type: 'SET_ERROR', payload: null });
+    try {
+      const list = await readRankingFile(file);
+      const rankings = new Map(state.rankings);
+      for (const base of baseClassesForFetch) {
+        if (base.toUpperCase().startsWith(gender)) rankings.set(base, list);
+      }
+      const how = `${gender} は ${formatDateTime(new Date())} にファイルから読み込み`;
+      const fetchId = ++lastFetchId;
+      dispatch({ type: 'START_RANKING_FETCH', payload: fetchId });
+      dispatch({
+        type: 'SET_RANKINGS',
+        payload: { fetchId, rankings, fetchedAt: state.rankings.size > 0 ? `${state.rankingFetchedAt}、${how}` : how },
+      });
+    } catch (err) {
+      dispatch({
+        type: 'SET_ERROR',
+        payload: `ランキングのファイルを読み込めませんでした。${err instanceof Error ? err.message : String(err)}`,
+      });
+    }
+  }, [baseClassesForFetch, state.rankings, state.rankingFetchedAt, dispatch]);
 
   const entriesMissingJoaNumber = useMemo(() => {
     return state.entries.filter((e) => !e.joaNumber || e.joaNumber.trim() === '');
@@ -354,7 +379,7 @@ export default function Step3Constraints() {
 
             {!isElectron && (
               <div className="notice-warn mb-3">
-                ランキングの取得はデスクトップアプリ版でのみ使えます。ここでは、どのクラスも無作為に分けます。
+                サイトからの取得は、デスクトップアプリ版でのみ使えます。ここでは、使うクラスにチェックを付けたあと、順位と氏名の表をファイルから読み込みます。
               </div>
             )}
 
@@ -381,7 +406,6 @@ export default function Step3Constraints() {
                     });
                   updateConstraints({ useRankingForSplit: allEnabled });
                 }}
-                disabled={!isElectron}
                 className="btn-secondary btn-sm"
               >
                 すべて有効
@@ -420,7 +444,7 @@ export default function Step3Constraints() {
                             },
                           })
                         }
-                        disabled={!hasRanking || !isElectron}
+                        disabled={!hasRanking}
                        
                       />
                       <span className="text-sm">{cls.name}</span>
@@ -491,10 +515,32 @@ export default function Step3Constraints() {
                   </button>
                 </div>
 
+                <div className="mb-3 flex flex-wrap items-center gap-2">
+                  <span className="text-sm">取得できないときは、「順位」と「氏名」の列がある表（.csv / .xlsx）を使えます。</span>
+                  {AVAILABLE_RANKING_GENDERS.filter((g) =>
+                    baseClassesForFetch.some((base) => base.toUpperCase().startsWith(g))
+                  ).map((g) => (
+                    <label key={g} className="btn-secondary btn-sm cursor-pointer focus-within:outline focus-within:outline-2">
+                      {g} のファイルを選択
+                      <input
+                        type="file"
+                        accept=".csv,.xlsx,.xls"
+                        className="sr-only"
+                        disabled={state.rankingFetchStatus === 'loading'}
+                        onChange={(e) => {
+                          const file = e.target.files?.[0];
+                          if (file) handleRankingFile(g, file);
+                          e.target.value = '';
+                        }}
+                      />
+                    </label>
+                  ))}
+                </div>
+
                 {/* Ranking Status */}
                 {state.rankingFetchStatus === 'success' && state.rankings.size > 0 && (
                   <div className="notice-ok num">
-                    <span className="font-medium">取得しました。</span>{' '}
+                    <span className="font-medium">ランキングを読み込みました。</span>{' '}
                     {rankingStats.totalMatched} / {rankingStats.totalEntries} 名がランキングと一致しました
                     {rankingStats.totalMatched < rankingStats.totalEntries && (
                       <span className="ml-2">
@@ -506,7 +552,7 @@ export default function Step3Constraints() {
 
                 {state.rankingFetchStatus === 'error' && (
                   <div className="notice-error">
-                    ランキングを取得できませんでした。インターネットの接続を確かめて、もう一度【ランキングを取得】を押してください（{state.rankingFetchError}）。
+                    ランキングを取得できませんでした。インターネットの接続を確かめて、もう一度【ランキングを取得】を押してください（{state.rankingFetchError}）。続けて失敗するときは、上のボタンで表のファイルを読み込みます。
                   </div>
                 )}
 

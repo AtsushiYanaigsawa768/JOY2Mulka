@@ -9,29 +9,12 @@ export interface RankingData {
   rank: number;
 }
 
-export interface FetchRankingsResult {
-  rankings: RankingData[];
-  error?: string;
-}
-
 export interface FetchMultipleRankingsResult {
   rankings: Record<string, RankingData[]>;
   error?: string;
 }
 
 export interface ElectronAPI {
-  /**
-   * Fetch rankings from JOA for a specific class
-   * @param baseClass - Base class name (e.g., "M21", "W21")
-   * @param maxRank - Maximum rank to fetch (default 1000)
-   * @param raceType - Race type: "forest" or "sprint" (default "forest")
-   */
-  fetchRankings: (
-    baseClass: string,
-    maxRank?: number,
-    raceType?: RaceType
-  ) => Promise<FetchRankingsResult>;
-
   /**
    * Fetch rankings for multiple classes in parallel
    * @param baseClasses - Array of base class names

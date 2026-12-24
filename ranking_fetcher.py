@@ -12,10 +12,12 @@ Used to:
 
 import re
 import time
+from html import unescape
 from io import StringIO
 from typing import List, Dict, Any, Optional
 from urllib.request import urlopen, Request
 from urllib.error import URLError, HTTPError
+from urllib.parse import urljoin
 
 # Try to import pandas for HTML table parsing
 try:
@@ -26,11 +28,13 @@ except ImportError:
     print("Warning: pandas not available. Ranking lookup disabled.")
 
 
-# JOA Ranking URLs by gender (forest; same as joy2mulka-web/electron/main.js)
-RANKING_BASE_URLS = {
-    'M': "https://japan-o-entry.com/ranking/ranking/ranking_index/5/39",
-    'W': "https://japan-o-entry.com/ranking/ranking/ranking_index/5/46",
-}
+# Where to find the ranking (same as joy2mulka-web/electron/main.js).
+# Page numbers change on the site, so none is written here: find_ranking_url
+# follows the link names from the entrance page every time.
+SITE_TOP = "https://japan-o-entry.com/"
+RANKING_TOP = "https://japan-o-entry.com/ranking/ranking/ranking_index"
+RANKING_CATEGORY = 'エリートフォレスト'
+RANKING_GROUP = {'M': ['男子', '総合'], 'W': ['女子']}
 
 # JOA Registration lookup URL
 JOA_REGISTRY_URL = "https://japan-o-entry.com/joaregist/openlist"
@@ -70,9 +74,29 @@ def fetch_url(url: str, retries: int = 3) -> Optional[str]:
     return None
 
 
-def get_ranking_url(base_class: str) -> Optional[str]:
-    """Get the ranking URL for a class from its gender (first letter M or W)."""
-    return RANKING_BASE_URLS.get(base_class[:1].upper())
+def find_link(html: str, page_url: str, labels: List[str], prefix: str = '') -> Optional[str]:
+    """URL of the first link whose text (without spaces) is one of the labels."""
+    for label in labels:
+        for href, inner in re.findall(r'<a\b[^>]*?href="([^"]*)"[^>]*>(.*?)</a>', html, re.S | re.I):
+            if re.sub(r'<[^>]*>|\s+', '', inner) != label:
+                continue
+            url = urljoin(page_url, unescape(href))
+            if url.startswith(prefix):
+                return url
+    return None
+
+
+def find_ranking_url(gender: str) -> Optional[str]:
+    """Follow the link names from the entrance page to the ranking list."""
+    top = RANKING_TOP
+    html = fetch_url(top)
+    if html is None:
+        home = fetch_url(SITE_TOP)
+        top = find_link(home, SITE_TOP, ['ランキング']) if home else None
+        html = fetch_url(top) if top else None
+    category = find_link(html, top, [RANKING_CATEGORY]) if html else None
+    page = fetch_url(category) if category else None
+    return find_link(page, category, RANKING_GROUP[gender], category + '/') if page else None
 
 
 def pick_ranking_table(html: str) -> Optional['pd.DataFrame']:
@@ -105,9 +129,14 @@ def fetch_class_rankings(base_class: str, max_rank: int = 1000) -> Dict[str, int
         print("  Pandas not available, skipping ranking fetch")
         return {}
 
-    base_url = get_ranking_url(base_class)
+    gender = base_class[:1].upper()
+    if gender not in RANKING_GROUP:
+        print(f"  No ranking for class {base_class}")
+        return {}
+    base_url = find_ranking_url(gender)
     if base_url is None:
-        print(f"  No ranking URL configured for class {base_class}")
+        print(f"  ERROR: Could not find the ranking list for {base_class} on {SITE_TOP}. "
+              f"The ranking is NOT used; the class is split at random.")
         return {}
 
     rankings = {}
