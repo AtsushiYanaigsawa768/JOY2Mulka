@@ -3,8 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>当日｜計算センターの手引き</title>
-<meta name="description" content="大会当日に、計算センターがすること。">
+<title>当日の Mulka2 の操作（カード読み取り、当日申込、未帰還者）｜計算センターの手引き</title>
+<meta name="description" content="大会当日の Mulka2 の操作方法です。通信マネージャでの PC の接続、時計合わせ、Eカードと SI カードの読み取り、当日申込、遅刻、欠席、未帰還者の確認を順番に説明します。">
+<link rel="canonical" href="https://atsushiyanaigsawa768.github.io/JOY2Mulka/site/day.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="計算センターの手引き">
+<meta property="og:title" content="当日の Mulka2 の操作（カード読み取り、当日申込、未帰還者）｜計算センターの手引き">
+<meta property="og:description" content="大会当日の Mulka2 の操作方法です。通信マネージャでの PC の接続、時計合わせ、Eカードと SI カードの読み取り、当日申込、遅刻、欠席、未帰還者の確認を順番に説明します。">
+<meta property="og:url" content="https://atsushiyanaigsawa768.github.io/JOY2Mulka/site/day.html">
+<meta property="og:image" content="https://atsushiyanaigsawa768.github.io/JOY2Mulka/site/img/mulka-main.png">
+<meta property="og:locale" content="ja_JP">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 10 10%27%3E%3Cpath fill=%27%23fff%27 d=%27M0 0h10v10z%27/%3E%3Cpath fill=%27%23ff7a1a%27 d=%27M10 0v10H0z%27/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -23,7 +31,7 @@
 <header class="page">
 <h1>当日</h1>
 <p>朝の準備から、未帰還者（まだ戻っていない人）が 0 人になるまでの手順です。<a href="#s25">ポ確のカードを読む</a>（25）までを、開場の前に終わらせます。</p>
-<p><b>時間が足りないとき：</b>先に<a href="#s24">時計を合わせ</a>、次に<a href="#s25">ポ確のカードを読みます</a>。クラウドを使うなら、<a href="#cloud">立ち上げ</a>も後に回さないでください。PC どうしをつなぐのは後でもかまいません。1 台あれば読み取りは始められます。</p>
+<p><b>時間が足りないとき：</b>先に<a href="#s24">時計を合わせ</a>、次に<a href="#s25">ポ確のカードを読みます</a>。クラウドを使うなら、<a href="#cloud">立ち上げ</a>も後に回さないでください。1 台あれば読み取りは始められるので、PC どうしをつなぐのは後でもかまいません。</p>
 </header>
 <noscript><p class="warn"><b>注意：</b>JavaScript が動かないため、手順を絞り込めません。このページには全部の手順が出ています。項目の頭の枠付きの文字（「Eカード」「タイムスタート」など）を見て、自分の大会に当てはまるものだけを読んでください。</p></noscript>
 <div id="choice" class="choice" hidden></div>
@@ -62,9 +70,9 @@
 <h3>PC を準備する</h3>
 <ol>
 <li>読み取り機を USB につなぎます。そのあとで Mulka2 を起動します。</li>
-<li><b>PC が 1 台：</b>起動メニューの【メインウインドウ】から、今日のイベントを開き、人数が前日と同じか見ます。違ったら、配った ZIP の日時を見ます。<br><b>2 台以上：</b><a href="#s23">PC どうしをつなぐ</a>ときに開きます。</li>
+<li><b>PC が 1 台：</b>起動メニューの【メインウインドウ】から、今日のイベントを開き、人数が前日と同じか見ます。違ったら、共有した ZIP の日時を見ます。<br><b>2 台以上：</b><a href="#s23">PC どうしをつなぐ</a>ときに開きます。</li>
 </ol>
-<figure><a href="img/mulka-main.png"><img src="img/mulka-main.png" width="1172" height="756" loading="lazy" alt="Mulka2 のメインウインドウ"></a><figcaption>メインウインドウ。当日の作業は、ほとんどこの画面でします<br><span><a href="https://mulka2.com/mulka2/ja/index.php/Mulka2">Mulka2</a> Ver.2.30a の画面を当サイトで撮影（データは架空）</span></figcaption></figure>
+<figure><a href="img/mulka-main.png"><img src="img/mulka-main.png" width="1172" height="756" loading="lazy" alt="Mulka2 のメインウインドウ"></a><figcaption>メインウインドウ。当日の作業は、ほとんどこの画面でします<br><span><a href="https://mulka2.com/mulka2/ja/index.php/Mulka2">Mulka2</a> の画面。名前は架空です</span></figcaption></figure>
 </section>
 <section class="step" id="s23">
 <h2><span class="no">23</span>PC どうしをつなぐ</h2>
@@ -90,13 +98,13 @@
 <li>【OK】を押します。Windows が通信を許可するか聞いてきたら、許可します。</li>
 <li>「状態」が「オンライン」、「リスナー」が「動作中」か見ます。「開始失敗」なら、<a href="trouble.html#t-net">サブ PC がつながらないとき</a>の手順で直します。</li>
 </ol>
-<figure><a href="img/mulka-comm-server-dialog.png"><img src="img/mulka-comm-server-dialog.png" width="414" height="191" loading="lazy" alt="接続の画面の「サーバモード」。イベントの一覧の下に「他のクライアントからの接続を受け付ける」のチェックがある"></a><figcaption>メイン PC の【サーバモード】。チェックは【他のクライアントからの接続を受け付ける】と【標準のポートを使用する】です<br><span><a href="https://mulka2.com/mulka2/ja/index.php?title=%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF%E6%A7%8B%E7%AF%89%E6%96%B9%E6%B3%95">Mulka2</a> Ver.2.30a の画面を当サイトで撮影（データは架空）</span></figcaption></figure>
+<figure><a href="img/mulka-comm-server-dialog.png"><img src="img/mulka-comm-server-dialog.png" width="414" height="191" loading="lazy" alt="接続の画面の「サーバモード」。イベントの一覧の下に「他のクライアントからの接続を受け付ける」のチェックがある"></a><figcaption>メイン PC の【サーバモード】。チェックは【他のクライアントからの接続を受け付ける】と【標準のポートを使用する】です<br><span><a href="https://mulka2.com/mulka2/ja/index.php?title=%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF%E6%A7%8B%E7%AF%89%E6%96%B9%E6%B3%95">Mulka2</a> の画面。名前は架空です</span></figcaption></figure>
 <h3>メイン PC の番号（IP アドレス）を調べる</h3>
 <ol>
 <li>メイン PC で Windows のスタートボタンを押し、<code>cmd</code> と打って Enter を押します。</li>
 <li>黒い画面に <code>ipconfig</code> と打って、Enter を押します。</li>
 <li>「イーサネット アダプター」の下の「IPv4 アドレス」を見ます。<code>192.168.0.101</code> のような番号です。</li>
-<li>番号を紙に書き、サブ PC を使う人に渡します。つなぎ直すと変わることがあります。そのときは調べ直します。</li>
+<li>番号を、サブ PC を使う人に伝えます。つなぎ直すと変わることがあるので、そのときは調べ直します。</li>
 </ol>
 <h3>サブ PC をつなぐ</h3>
 <ol>
@@ -106,25 +114,25 @@
 <li>【OK】を押します。Windows が通信を許可するか聞いてきたら、許可します。</li>
 <li>「状態」が「オンライン」、「リスナー」が「動作中」か見ます。</li>
 </ol>
-<figure><a href="img/mulka-comm-client-dialog.png"><img src="img/mulka-comm-client-dialog.png" width="414" height="191" loading="lazy" alt="接続の画面の「クライアントモード」。接続先の IP アドレスを入れる欄と、3 つのチェックがある"></a><figcaption>サブ PC の【クライアントモード】。接続先に、メイン PC の IP アドレスを入れます。チェックは【他のクライアントからの接続を受け付ける】【データのバックアップ】【標準のポートを使用する】です<br><span><a href="https://mulka2.com/mulka2/ja/index.php?title=%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF%E6%A7%8B%E7%AF%89%E6%96%B9%E6%B3%95">Mulka2</a> Ver.2.30a の画面を当サイトで撮影（データは架空）</span></figcaption></figure>
+<figure><a href="img/mulka-comm-client-dialog.png"><img src="img/mulka-comm-client-dialog.png" width="414" height="191" loading="lazy" alt="接続の画面の「クライアントモード」。接続先の IP アドレスを入れる欄と、3 つのチェックがある"></a><figcaption>サブ PC の【クライアントモード】。接続先に、メイン PC の IP アドレスを入れます。チェックは【他のクライアントからの接続を受け付ける】【データのバックアップ】【標準のポートを使用する】です<br><span><a href="https://mulka2.com/mulka2/ja/index.php?title=%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF%E6%A7%8B%E7%AF%89%E6%96%B9%E6%B3%95">Mulka2</a> の画面。名前は架空です</span></figcaption></figure>
 <h3>全部つながったか確かめる</h3>
 <ol>
 <li>メイン PC の通信マネージャで、右の「ネットワークツリー」に、つないだ PC が全部出ているか見ます。</li>
-<li>全部の PC で、通信マネージャの上のほうの【メインウインドウ】を押します。同じイベントが開き、人数が前日と同じか見ます。違ったら、配った ZIP の日時を見ます。</li>
+<li>全部の PC で、通信マネージャの上のほうの【メインウインドウ】を押します。同じイベントが開き、人数が前日と同じか見ます。違ったら、共有した ZIP の日時を見ます。</li>
 <li>1 台で入れた内容が、ほかの PC に出るか見ます。<b>メイン PC からと、サブ PC からの、両方の向き</b>を試します。出なければ、<a href="trouble.html#t-sync">つなぎ直します</a>。</li>
 </ol>
 <p class="warn"><b>注意：</b>大会が終わるまで、通信マネージャを閉じず、メイン PC の電源を抜かないでください。どの PC でも作業が止まります。</p>
 <details class="more-info"><summary>通信マネージャの画面の例</summary>
-<figure><a href="img/mulka-comm-server.png"><img src="img/mulka-comm-server.png" width="760" height="590" loading="lazy" alt="メイン PC の通信マネージャ。リスナーが「動作中」になっている"></a><figcaption>メイン PC。左上の「状態」が「オンライン」、「リスナー」が「動作中」なら、サブ PC をつなげます。まだつないでいないので、右のネットワークツリーにはメイン PC だけが出ています。下の「クラウドマネージャ」は、クラウドを使うときの欄です<br><span><a href="https://mulka2.com/mulka2/ja/index.php?title=%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF%E6%A7%8B%E7%AF%89%E6%96%B9%E6%B3%95">Mulka2</a> Ver.2.30a の画面を当サイトで撮影（データは架空）</span></figcaption></figure>
-<figure><a href="img/mulka-comm-client.png"><img src="img/mulka-comm-client.png" width="760" height="590" loading="lazy" alt="サブ PC の通信マネージャ。状態が「オンライン」になっている"></a><figcaption>サブ PC。「状態」が「オンライン」で、「接続先」にメイン PC の名前（計セン1）が出ています。この図は【他のクライアントからの接続を受け付ける】と【データのバックアップ】のチェックを外して撮ったので、「リスナー」と「自動バックアップ」が「停止中」です。チェックを入れると「動作中」と出ます。1 台の PC の中で撮ったので、アドレスは 127.0.0.1 です<br><span><a href="https://mulka2.com/mulka2/ja/index.php?title=%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF%E6%A7%8B%E7%AF%89%E6%96%B9%E6%B3%95">Mulka2</a> Ver.2.30a の画面を当サイトで撮影（データは架空）</span></figcaption></figure>
-<figure><a href="img/mulka-comm-connected.png"><img src="img/mulka-comm-connected.png" width="760" height="590" loading="lazy" alt="メイン PC の通信マネージャ。ネットワークツリーに、つながったサブ PC が出ている"></a><figcaption>サブ PC がつながったあとの、メイン PC。左の表に、緑の印が付いたサブ PC の行（C01、計セン2）が増えます。右のネットワークツリーでは、計セン1 の下に計セン2 が出ます<br><span><a href="https://mulka2.com/mulka2/ja/index.php?title=%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF%E6%A7%8B%E7%AF%89%E6%96%B9%E6%B3%95">Mulka2</a> Ver.2.30a の画面を当サイトで撮影（データは架空）</span></figcaption></figure>
+<figure><a href="img/mulka-comm-server.png"><img src="img/mulka-comm-server.png" width="760" height="590" loading="lazy" alt="メイン PC の通信マネージャ。リスナーが「動作中」になっている"></a><figcaption>メイン PC。左上の「状態」が「オンライン」、「リスナー」が「動作中」なら、サブ PC をつなげます。下の「クラウドマネージャ」は、クラウドを使うときの欄です<br><span><a href="https://mulka2.com/mulka2/ja/index.php?title=%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF%E6%A7%8B%E7%AF%89%E6%96%B9%E6%B3%95">Mulka2</a> の画面。名前は架空です</span></figcaption></figure>
+<figure><a href="img/mulka-comm-client.png"><img src="img/mulka-comm-client.png" width="760" height="590" loading="lazy" alt="サブ PC の通信マネージャ。状態が「オンライン」になっている"></a><figcaption>サブ PC。つながると「状態」が「オンライン」になり、「接続先」にメイン PC の名前が出ます。「リスナー」か「自動バックアップ」がこのように「停止中」なら、チェックが外れています<br><span><a href="https://mulka2.com/mulka2/ja/index.php?title=%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF%E6%A7%8B%E7%AF%89%E6%96%B9%E6%B3%95">Mulka2</a> の画面。名前は架空です</span></figcaption></figure>
+<figure><a href="img/mulka-comm-connected.png"><img src="img/mulka-comm-connected.png" width="760" height="590" loading="lazy" alt="メイン PC の通信マネージャ。ネットワークツリーに、つながったサブ PC が出ている"></a><figcaption>サブ PC がつながったあとの、メイン PC。左の表と右のネットワークツリーに、サブ PC（計セン2）が増えます<br><span><a href="https://mulka2.com/mulka2/ja/index.php?title=%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF%E6%A7%8B%E7%AF%89%E6%96%B9%E6%B3%95">Mulka2</a> の画面。名前は架空です</span></figcaption></figure>
 </details>
 <details class="more-info" id="cloud"><summary>クラウドを使うとき</summary>
 <p>インターネットと、Mulka2 のライセンスが要ります。クラウドは、インターネットの上で Mulka2 のデータを中継するサービスです。メイン PC をインターネットにつなぎ、上の手順で【サーバモード】にしてから始めます。</p>
 <ol>
 <li>メイン PC の通信マネージャの下のほうにある「クラウドマネージャ」を見ます。</li>
 <li>「クラウドサーバ」を選びます。当日は <code>jp.mulka2.com</code>、前の日までの練習は <code>test.mulka2.com</code> です。</li>
-<li>「ライセンス」で、自分のものを選びます。空なら、ライセンスが登録されていません。【接続】は押せません。</li>
+<li>「ライセンス」で、自分のものを選びます。空のときは、ライセンスが登録されていないので、【接続】を押せません。</li>
 <li>【接続】を押し、「クラウドサーバに接続しました」と出るまで待ちます。</li>
 <li>「運営者用URL」と、【表示】を押すと出るパスワードを、<b>すぐに</b>連絡用のグループで運営者に伝えます。参加者には見せません。パスワードは、同じイベントなら変わりません。練習用のイベントとは違うので、本番でつないでから伝えます。</li>
 <li>PC とスマートフォンの、両方の向きで内容が出るか確かめます。</li>
@@ -145,12 +153,9 @@
 </ul>
 <p>離れた場所の PC をつなぐ方法は、<a href="types.html#two">計センを 2 か所に置く</a>を見ます。成績を参加者に公開する設定は、<a href="after.html">終わったあと</a>を見ます。</p>
 </details>
-<details class="more-info"><summary>Wi-Fi でつなぎたいとき、通信のしくみを知りたいとき</summary>
+<details class="more-info"><summary>Wi-Fi でつなぎたいとき、通信の言葉</summary>
 <ul>
-<li><b>Wi-Fi：</b>つながりますが、人が集まる場所では切れることがあります。計センの中の PC は、ケーブルでつなぎます。</li>
-<li><b>内容の流れ：</b>どの PC で入れても、内容はまずメイン PC に送られて保存されます。そのあと、メイン PC が全部の PC に同じ内容を送ります。</li>
-<li><b>使う場面：</b>100 人を超える大会や、係を分けるときに、PC を何台もつなぎます。要るものは、<a href="prepare.html#s2">準備の一覧</a>にあります。</li>
-<li><b>通信マネージャ：</b>PC どうしの通信を受け持つ画面です。</li>
+<li><b>Wi-Fi：</b>つながりますが、人が集まる場所では切れることがあるので、計センの中の PC はケーブルでつなぎます。</li>
 <li><b>ポート：</b>通信に使う口の番号です。Mulka2 は 2035 番を使います。</li>
 <li><b>リスナー：</b>ほかの PC からの接続を待つ働きです。</li>
 </ul>
@@ -160,33 +165,39 @@
 <section class="step" id="s24">
 <h2><span class="no">24</span>時計を合わせ、機材を渡す</h2>
 <p class="when">開場の前。最優先</p>
-<p data-card="emit" data-start="time"><span class="tag">Eカード</span><span class="tag">タイムスタート</span>Mulka2 は、カードを読んだときの PC の時計から、フィニッシュの時刻を計算します。<b>PC の時計がずれると、全員の記録がずれます。</b></p>
+<p data-card="emit" data-start="time"><span class="tag">Eカード</span><span class="tag">タイムスタート</span>Mulka2 は、カードを読んだときの PC の時計から、フィニッシュの時刻を計算するので、<b>PC の時計がずれると、全員の記録がずれます。</b></p>
 <p data-card="emit" data-start="lift"><span class="tag">Eカード</span><span class="tag">リフトアップ・パンチング</span>時計は、未帰還者の確認と、遅刻の警告のために合わせます。記録はカードの中の経過時間なので、PC の時計がずれても変わりません。</p>
 <p data-card="si siac" data-start="time"><span class="tag">SI・SIAC</span><span class="tag">タイムスタート</span><b>フィニッシュの時計がスタート地区の時計とずれると、全員の記録がずれます。</b></p>
 <p data-card="si siac" data-start="lift"><span class="tag">SI・SIAC</span><span class="tag">リフトアップ・パンチング</span><b>スタートとフィニッシュのステーションの時計がそろっていないと、全員の記録がずれます。</b></p>
 <h3>PC とスタート地区の時計を合わせる</h3>
 <ol>
-<li>基準の時刻を決めます。固定電話の時報（117）が確実です。</li>
-<li>メイン PC で、画面右下の時計を右クリックして【日付と時刻を調整する】を開き、基準に合わせます。</li>
+<li>メイン PC をインターネットにつなぎます。</li>
+<li>【スタート】→【設定】→【時刻と言語】→【日付と時刻】を開き、【今すぐ同期】を押します。</li>
+<li>「前回成功した時刻の同期」が、いまの時刻に変わったか見ます。</li>
 <li><b>サブ PC があるとき：</b><a href="#s23">つないだ</a>あとで、サブ PC のメインウインドウの【ツール】→【ネットワーク時計・同期】を開きます。</li>
 <li>サブ PC で【このパソコンのみ同期】を押し、メイン PC を選びます。1 台ずつ行います。<b>メイン PC では押しません。</b></li>
 <li>表示された差が 100 以上なら、もう一度押します。</li>
 <li>全部の PC、スタート地区の時計、チャイマー（時刻を音で知らせる機械）が、同じ秒を指しているか確かめます。</li>
 </ol>
-<details class="more-info"><summary>電話の時報が使えない、電波が届かないとき</summary>
+<details class="more-info"><summary>何秒ずれているかを見たいとき</summary>
+<p>【スタート】で <code>cmd</code> と打って「コマンドプロンプト」を開き、次の 1 行を打ちます。</p>
+<pre><code>w32tm /stripchart /computer:time.windows.com /dataonly /samples:5</code></pre>
+<p>右に出る <code>+00.0056728s</code> のような数字が、ずれの秒数です。0.1 秒より小さければ十分です。大きければ、もう一度【今すぐ同期】を押します。</p>
+</details>
+<details class="more-info"><summary>会場でインターネットにつながらないとき</summary>
 <ul>
-<li>携帯電話の時報は、0.3〜0.5 秒遅れることがあります。</li>
-<li>電波時計は、電波を受けていないとずれています。</li>
-<li>電波の届かない会場なら、出発の前に全部の PC を合わせておきます。会場では、全部を同じ 1 つの時計に合わせます。全部が同じなら、本当の時刻と少し違っても、記録は正しく出ます。</li>
+<li>出発の前に、全部の PC で【今すぐ同期】を押しておきます。</li>
+<li>会場では、固定電話の時報（117）を聞いて、メイン PC の時計と比べます。携帯電話で聞く時報は、0.3〜0.5 秒遅れることがあります。</li>
+<li>ほかの PC と時計は、メイン PC に合わせます。全部が同じなら、本当の時刻と少し違っても、記録は正しく出ます。</li>
+<li>電波時計は、電波を受けていないとずれていることがあるので、基準には使いません。</li>
 </ul>
 </details>
-<details class="more-info"><summary>Windows の時刻合わせ【今すぐ同期】が失敗するとき</summary>
-<p>「コマンドプロンプト」を右クリックして【管理者として実行】で開き、1 行ずつ打って Enter を押します。インターネットにつながっている必要があります。</p>
-<pre><code>net start w32time
-w32tm /config /manualpeerlist:"ntp.nict.jp" /syncfromflags:manual /update
-w32tm /resync
-w32tm /query /status</code></pre>
-<p>最後の表示の「ソース」が <code>ntp.nict.jp</code> なら、合っています。</p>
+<details class="more-info"><summary>【今すぐ同期】が失敗するとき</summary>
+<ol>
+<li>ブラウザでどこかのページが開くか見ます。開かなければ、回線を直します。</li>
+<li>もう一度【今すぐ同期】を押します。</li>
+<li>だめなら、スマートフォンのテザリングにつないで押します。学校や会場の回線では、時刻合わせの通信が通らないことがあります。</li>
+</ol>
 </details>
 <h3 data-card="si siac"><span class="tag">SI・SIAC</span>ステーションの時計を合わせる</h3>
 <p data-card="si siac"><b>前の日までに合わせてあっても、当日の朝に、必ずもう一度合わせます。</b><span data-rank="rank"><span class="tag">ランキング対象大会</span>記録がランキングに使われるので、とくに大事です。</span></p>
@@ -198,7 +209,7 @@ w32tm /query /status</code></pre>
 <li>【時刻を確認】でずれを見て、【時刻をセット】で合わせます。</li>
 <li>Service/OFF カードで、渡すまで眠らせておきます。液晶が消えたか見ます。<span data-start="lift"><span class="tag">リフトアップ・パンチング</span>スタートのステーションは 2 回パンチします。</span></li>
 </ol>
-<figure class="crop" data-card="si siac"><a href="img/siconfig-time.png"><img src="img/siconfig-time.png" width="986" height="1008" loading="lazy" alt="SPORTident Config+ の時刻の画面。時刻を確認、時刻をセットのボタンと、大きな時計が出ている"></a><figcaption><span>上のほうだけを表示。押すと全体が開きます。</span><br><span class="tag">SI・SIAC</span>SI Config+ の【時刻】<br><span><a href="https://www.sportident.com/support/downloads">SPORTident Config+</a> v2.12.0 の画面を当サイトで撮影（機材は未接続）</span></figcaption></figure>
+<figure class="crop" data-card="si siac"><a href="img/siconfig-time.png"><img src="img/siconfig-time.png" width="986" height="1008" loading="lazy" alt="SPORTident Config+ の時刻の画面。時刻を確認、時刻をセットのボタンと、大きな時計が出ている"></a><figcaption><span>上のほうだけを表示。押すと全体が開きます。</span><br><span class="tag">SI・SIAC</span>SI Config+ の【時刻】<br><span><a href="https://www.sportident.com/support/downloads">SPORTident Config+</a> の画面</span></figcaption></figure>
 <h3>機材を各係に渡す</h3>
 <p>時計を合わせ終わってから渡します。</p>
 <ul data-card="si siac">
@@ -269,7 +280,7 @@ w32tm /query /status</code></pre>
 <li data-rank="rank"><span class="tag">ランキング対象大会</span>エリートランキング対象クラスで走る人は、【参考記録】にチェックを入れます（<a href="rules.html#ranking">規則</a>）。</li>
 <li>【OK】を押します。</li>
 </ol>
-<figure class="crop" data-kind="kojin prac"><a href="img/mulka-walkin.png"><img src="img/mulka-walkin.png" width="788" height="651" loading="lazy" alt="当日申込入力の画面。上にナンバーの欄と選択のボタンがある"></a><figcaption><span>上のほうだけを表示。押すと全体が開きます。</span><br>【当日申込入力】の画面。「ナンバー」の欄にゼッケン番号を入れて【選択】を押します<br><span><a href="https://mulka2.com/mulka2/ja/index.php?title=%E5%BD%93%E6%97%A5%E5%8F%82%E5%8A%A0%E8%80%85%E3%81%AE%E5%85%A5%E5%8A%9B">Mulka2</a> Ver.2.30a の画面を当サイトで撮影（データは架空）</span></figcaption></figure>
+<figure class="crop" data-kind="kojin prac"><a href="img/mulka-walkin.png"><img src="img/mulka-walkin.png" width="788" height="651" loading="lazy" alt="当日申込入力の画面。上にナンバーの欄と選択のボタンがある"></a><figcaption><span>上のほうだけを表示。押すと全体が開きます。</span><br>【当日申込入力】の画面。「ナンバー」の欄にゼッケン番号を入れて【選択】を押します<br><span><a href="https://mulka2.com/mulka2/ja/index.php?title=%E5%BD%93%E6%97%A5%E5%8F%82%E5%8A%A0%E8%80%85%E3%81%AE%E5%85%A5%E5%8A%9B">Mulka2</a> の画面。名前は架空です</span></figcaption></figure>
 <p data-kind="kojin prac"><b>締め切ったら：</b>申込用紙の枚数と、入れた人数が同じか確かめます。用紙は捨てずに束ねます。</p>
 <details class="more-info" data-kind="kojin prac"><summary>2 人で手分けして入れるとき</summary>
 <p>使う番号を分けます。例：A さんは 9001 から、B さんは 9051 から。</p>
@@ -291,11 +302,11 @@ w32tm /query /status</code></pre>
 <tr data-rank="rank"><td data-l="変わったこと"><span class="tag">ランキング対象大会</span>代走（エリートランキング対象クラス）</td><td data-l="操作">上に加えて、同じ【記録変更・遅刻対応】で【参考記録】にチェックを入れます</td><td data-l="確かめること">原則としてランキングの対象になりません（<a href="rules.html#ranking">規則</a>）</td><td data-l=""></td></tr>
 <tr><td data-l="変わったこと">欠席</td><td data-l="操作">スタート閉鎖のあとに、<a href="#s36">まとめて入れます</a></td><td data-l="確かめること"><a href="#s35">表彰</a>のために先に 1 人だけ入れるときは、【欠席処理】を使います</td><td data-l=""></td></tr>
 </tbody></table></div>
-<figure data-kind="kojin prac"><a href="img/mulka-runner-info.png"><img src="img/mulka-runner-info.png" width="652" height="502" loading="lazy" alt="競技者情報の画面。右に、氏名・所属変更、クラス・コース変更、スタート時刻変更、記録変更・遅刻対応、カード番号変更、欠席処理のボタンが並び、下にカード詳細・対応のボタンがある"></a><figcaption>【競技者情報】の画面。カードの記録は、下の【カード詳細・対応】で見ます<br><span><a href="https://mulka2.com/mulka2/ja/index.php/Mulka2">Mulka2</a> Ver.2.30a の画面を当サイトで撮影（データは架空）</span></figcaption></figure>
+<figure data-kind="kojin prac"><a href="img/mulka-runner-info.png"><img src="img/mulka-runner-info.png" width="652" height="502" loading="lazy" alt="競技者情報の画面。右に、氏名・所属変更、クラス・コース変更、スタート時刻変更、記録変更・遅刻対応、カード番号変更、欠席処理のボタンが並び、下にカード詳細・対応のボタンがある"></a><figcaption>【競技者情報】の画面。カードの記録は、下の【カード詳細・対応】で見ます<br><span><a href="https://mulka2.com/mulka2/ja/index.php/Mulka2">Mulka2</a> の画面。名前は架空です</span></figcaption></figure>
 <h3 id="late">遅刻した人</h3>
 <p data-card="emit" data-start="time"><span class="tag">Eカード</span><span class="tag">タイムスタート</span><b>遅れた時間を入れないでください。</b>Mulka2 が、決められたスタート時刻から計算します。遅れた時間も入れると、その分だけ遅い記録になります。</p>
 <p data-card="si siac" data-start="time"><span class="tag">SI・SIAC</span><span class="tag">タイムスタート</span><b>遅れた時間を入れないでください。クラウドの画面にも入れません。</b>Mulka2 が、決められたスタート時刻から計算します。遅れた時間も入れると、その分だけ遅い記録になります。</p>
-<p data-card="emit" data-start="lift"><span class="tag">Eカード</span><span class="tag">リフトアップ・パンチング</span><b>1 人ずつ、遅れた時間を入れます。</b>カードには、離してからの時間しか残らないためです。</p>
+<p data-card="emit" data-start="lift"><span class="tag">Eカード</span><span class="tag">リフトアップ・パンチング</span>カードには離してからの時間しか残らないので、<b>1 人ずつ、遅れた時間を入れます。</b></p>
 <ol data-card="emit" data-start="lift">
 <li>スタートの担当者から、ゼッケン番号と、実際に出た時刻を聞きます。</li>
 <li>その人の【競技者情報】→【記録変更・遅刻対応】を開きます。</li>
@@ -304,7 +315,7 @@ w32tm /query /status</code></pre>
 <p data-card="si siac" data-start="lift"><span class="tag">SI・SIAC</span><span class="tag">リフトアップ・パンチング</span><b>遅刻の入力は要りません。</b>記録はスタートでパンチした時刻から出るので、遅れた時間は入りません。</p>
 <p data-card="si siac" data-start="lift"><span class="tag">SI・SIAC</span><span class="tag">リフトアップ・パンチング</span>スタート時刻も決めてある大会では、本人の遅刻をどう扱うかを、競技責任者に決めてもらいます。</p>
 <p class="warn"><b>注意：</b>本人の遅刻で、【スタート時刻変更】を使わないでください。遅れた分が記録に入りません。</p>
-<figure data-card="emit" data-start="lift"><a href="img/mulka-record-late.png"><img src="img/mulka-record-late.png" width="608" height="375" loading="lazy" alt="記録変更・遅刻対応の画面。記録加算の欄がある"></a><figcaption><span class="tag">Eカード</span><span class="tag">リフトアップ・パンチング</span>【記録変更・遅刻対応】の画面。「記録加算(または遅刻スタート時刻)」に、遅れた時間を入れます<br><span><a href="https://mulka2.com/mulka2/ja/index.php?title=%E9%81%85%E5%88%BB%E8%80%85%E3%81%AE%E5%AF%BE%E5%BF%9C">Mulka2</a> Ver.2.30a の画面を当サイトで撮影（データは架空）</span></figcaption></figure>
+<figure data-card="emit" data-start="lift"><a href="img/mulka-record-late.png"><img src="img/mulka-record-late.png" width="608" height="375" loading="lazy" alt="記録変更・遅刻対応の画面。記録加算の欄がある"></a><figcaption><span class="tag">Eカード</span><span class="tag">リフトアップ・パンチング</span>【記録変更・遅刻対応】の画面。「記録加算(または遅刻スタート時刻)」に、遅れた時間を入れます<br><span><a href="https://mulka2.com/mulka2/ja/index.php?title=%E9%81%85%E5%88%BB%E8%80%85%E3%81%AE%E5%AF%BE%E5%BF%9C">Mulka2</a> の画面。名前は架空です</span></figcaption></figure>
 <details class="more-info" data-card="emit" data-start="lift"><summary><span class="tag">Eカード</span><span class="tag">リフトアップ・パンチング</span>スタートの担当者が、スマートフォンで入れるとき</summary>
 <p>クラウドを使っているなら、スタートの担当者が【変更/遅刻】で入れてもかまいません。同じ人の分を、計センとスタートの両方で入れないでください。</p>
 </details>
@@ -332,7 +343,7 @@ w32tm /query /status</code></pre>
 <li>メインウインドウのスタートリストで、時刻を見ます。</li>
 <li>違っていたら、同じ時間を「早める」に入れて戻します。「指定時刻(変更前)」の範囲には、いまスタートリストに出ている時刻を入れます。</li>
 </ol>
-<figure data-start="time" data-kind="kojin prac"><a href="img/mulka-start-bulk-change.png"><img src="img/mulka-start-bulk-change.png" width="611" height="266" loading="lazy" alt="スタート時刻一括変更の画面。対象クラス、対象時刻、遅らせると早めるの欄がある"></a><figcaption><span class="tag">タイムスタート</span><span class="tag">個人戦・練習会</span>【スタート時刻一括変更】の画面。開いたときは「全クラス」「全時刻」が選ばれています。「指定時刻」には、変更する前の時刻の範囲を入れます<br><span><a href="https://mulka2.com/mulka2/ja/index.php/Mulka2">Mulka2</a> Ver.2.30a の画面を当サイトで撮影（データは架空）</span></figcaption></figure>
+<figure data-start="time" data-kind="kojin prac"><a href="img/mulka-start-bulk-change.png"><img src="img/mulka-start-bulk-change.png" width="611" height="266" loading="lazy" alt="スタート時刻一括変更の画面。対象クラス、対象時刻、遅らせると早めるの欄がある"></a><figcaption><span class="tag">タイムスタート</span><span class="tag">個人戦・練習会</span>【スタート時刻一括変更】の画面。開いたときは「全クラス」「全時刻」が選ばれています。「指定時刻」には、変更する前の時刻の範囲を入れます<br><span><a href="https://mulka2.com/mulka2/ja/index.php/Mulka2">Mulka2</a> の画面。名前は架空です</span></figcaption></figure>
 </details>
 <details class="more-info" id="replace"><summary>スタートリストを当日にまとめて直すとき</summary>
 <p>何人分も直すなら、CSV で直して入れ直せます。<span data-kind="kojin prac"><span class="tag">個人戦・練習会</span>1〜2 人なら、上の「1 人ずつ直す」の表で直します。</span><span data-kind="relay"><span class="tag">リレー</span>1 人だけを直すときも、この方法を使います。</span></p>
@@ -347,10 +358,10 @@ w32tm /query /status</code></pre>
 <li>【新しいリストを読み込む】で、直した CSV を入れます。「スタートリストを更新しました」と出ます。変えた人の【競技者情報】を開き、氏名、クラス、コース、カード番号が合っているか見ます。</li>
 </ol>
 <p>このあとは、スタートリストをイベントマネージャで直さないでください。この方法で入れた内容が、イベントマネージャでの操作より優先されます。</p>
-<figure><a href="img/mulka-startlist-replace-message.png"><img src="img/mulka-startlist-replace-message.png" width="403" height="145" loading="lazy" alt="「大会準備中のスタートリスト・クラス・コースの設定変更は、イベントマネージャを使用してください。」という知らせの画面"></a><figcaption>【スタートリスト追加/差しかえ】を押すと、最初に出る知らせです<br><span><a href="https://mulka2.com/mulka2/ja/index.php/Mulka2">Mulka2</a> Ver.2.30a の画面を当サイトで撮影（データは架空）</span></figcaption></figure>
-<figure><a href="img/mulka-startlist-replace.png"><img src="img/mulka-startlist-replace.png" width="284" height="287" loading="lazy" alt="スタートリスト追加/差しかえの画面。現在のリストを出力、新しいリストを読み込むのボタンと、赤い注意書きがある"></a><figcaption>【スタートリスト追加/差しかえ】の画面<br><span><a href="https://mulka2.com/mulka2/ja/index.php/Mulka2">Mulka2</a> Ver.2.30a の画面を当サイトで撮影（データは架空）</span></figcaption></figure>
+<figure><a href="img/mulka-startlist-replace-message.png"><img src="img/mulka-startlist-replace-message.png" width="403" height="145" loading="lazy" alt="「大会準備中のスタートリスト・クラス・コースの設定変更は、イベントマネージャを使用してください。」という知らせの画面"></a><figcaption>【スタートリスト追加/差しかえ】を押すと、最初に出る知らせです<br><span><a href="https://mulka2.com/mulka2/ja/index.php/Mulka2">Mulka2</a> の画面。名前は架空です</span></figcaption></figure>
+<figure><a href="img/mulka-startlist-replace.png"><img src="img/mulka-startlist-replace.png" width="284" height="287" loading="lazy" alt="スタートリスト追加/差しかえの画面。現在のリストを出力、新しいリストを読み込むのボタンと、赤い注意書きがある"></a><figcaption>【スタートリスト追加/差しかえ】の画面<br><span><a href="https://mulka2.com/mulka2/ja/index.php/Mulka2">Mulka2</a> の画面。名前は架空です</span></figcaption></figure>
 </details>
-<details class="src"><summary>出典</summary><p><a href="https://mulka2.com/mulka2/ja/index.php?title=%E9%81%85%E5%88%BB%E8%80%85%E3%81%AE%E5%AF%BE%E5%BF%9C">Mulka2 説明書「遅刻者の対応」</a>、Mulka2 Ver.2.30a の画面の文言</p></details>
+<details class="src"><summary>出典</summary><p><a href="https://mulka2.com/mulka2/ja/index.php?title=%E9%81%85%E5%88%BB%E8%80%85%E3%81%AE%E5%AF%BE%E5%BF%9C">Mulka2 説明書「遅刻者の対応」</a></p></details>
 </section>
 <section class="step" id="s28">
 <h2><span class="no">28</span>変わったことを、ほかの係に知らせる</h2>
@@ -384,7 +395,7 @@ w32tm /query /status</code></pre>
 <li>直したら、替える前に通った人と、後に通った人の両方の判定を見ます。</li>
 </ul>
 <details class="more-info"><summary>直したあとで、データを別の PC に移すとき</summary>
-<p>イベントフォルダを丸ごとコピーします。直した内容は <code>Changes.dat</code> に入り、<code>Course.dat</code> は変わりません。</p>
+<p>イベントフォルダを丸ごとコピーします。<code>Course.dat</code> だけを移しても、直した内容は入っていません。</p>
 </details>
 </section>
 <section class="step" id="s30">
@@ -397,8 +408,8 @@ w32tm /query /status</code></pre>
 <li>COM 番号（USB や、読み取り機の名前が出ているもの）<span data-card="emit"><span class="tag">Eカード</span>と機材</span>を選び、【接続】を押します。「○ 接続しました」と出ます。</li>
 <li>【読み取り音設定】で、「カード備考がある場合」の音を変え、対象に「レンタル」と入れます。貸したカードを読むと、違う音がします。</li>
 </ol>
-<figure class="crop" data-card="emit"><a href="img/mulka-emit-read.png"><img src="img/mulka-emit-read.png" width="771" height="554" loading="lazy" alt="Ｅカード読み取りの画面"></a><figcaption><span>上のほうだけを表示。押すと全体が開きます。</span><br><span class="tag">Eカード</span>【Ｅカード読み取り】の画面。先にモードを選びます。選ぶと、COM 番号と機材の欄、【接続】が出ます<br><span><a href="https://mulka2.com/mulka2/ja/index.php?title=e-card/SI-Card%E3%81%AE%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A">Mulka2</a> Ver.2.30a の画面を当サイトで撮影（データは架空）</span></figcaption></figure>
-<figure class="crop" data-card="si siac"><a href="img/mulka-si-read.png"><img src="img/mulka-si-read.png" width="771" height="554" loading="lazy" alt="ＳＩカード読み取りの画面"></a><figcaption><span>上のほうだけを表示。押すと全体が開きます。</span><br><span class="tag">SI・SIAC</span>【ＳＩカード読み取り】の画面。先にモードを選びます。選ぶと、COM 番号の欄と【接続】が出ます<br><span><a href="https://mulka2.com/mulka2/ja/index.php?title=e-card/SI-Card%E3%81%AE%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A">Mulka2</a> Ver.2.30a の画面を当サイトで撮影（データは架空）</span></figcaption></figure>
+<figure class="crop" data-card="emit"><a href="img/mulka-emit-read.png"><img src="img/mulka-emit-read.png" width="771" height="554" loading="lazy" alt="Ｅカード読み取りの画面"></a><figcaption><span>上のほうだけを表示。押すと全体が開きます。</span><br><span class="tag">Eカード</span>【Ｅカード読み取り】の画面。先にモードを選びます。選ぶと、COM 番号と機材の欄、【接続】が出ます<br><span><a href="https://mulka2.com/mulka2/ja/index.php?title=e-card/SI-Card%E3%81%AE%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A">Mulka2</a> の画面。名前は架空です</span></figcaption></figure>
+<figure class="crop" data-card="si siac"><a href="img/mulka-si-read.png"><img src="img/mulka-si-read.png" width="771" height="554" loading="lazy" alt="ＳＩカード読み取りの画面"></a><figcaption><span>上のほうだけを表示。押すと全体が開きます。</span><br><span class="tag">SI・SIAC</span>【ＳＩカード読み取り】の画面。先にモードを選びます。選ぶと、COM 番号の欄と【接続】が出ます<br><span><a href="https://mulka2.com/mulka2/ja/index.php?title=e-card/SI-Card%E3%81%AE%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A">Mulka2</a> の画面。名前は架空です</span></figcaption></figure>
 <h3>カードを読む</h3>
 <p data-kind="relay"><span class="tag">リレー</span><b>同じチームでは、1 走から順に読みます。</b>失格が出たときの知らせ方も、<a href="relay.html#read">リレーのカードの読み方</a>で先に見ておきます。</p>
 <p data-kind="relay"><span class="tag">リレー</span>繰り上げの時刻が近づいたら、<a href="relay.html#restart">繰り上げスタートの準備</a>をします。</p>
@@ -424,7 +435,7 @@ w32tm /query /status</code></pre>
 <tr data-card="emit"><td data-l="画面に出たもの"><span class="tag">Eカード</span>NO ACTIVATE</td><td data-l="すること"><a href="#card-noact">通過の記録を見て、判定します</a></td><td data-l=""></td></tr>
 </tbody></table></div>
 <p><b>途中でやめた人のカードも読みます。</b>読まないと、未帰還者に残ります。</p>
-<p><b>カードだけが届いたとき：</b>読む前に、氏名とカード番号を紙に書き、<a href="trouble.html#t-card">本人が戻ったかを確かめます</a>。読むと、未帰還者リストから消えるためです。</p>
+<p><b>カードだけが届いたとき：</b>読むと未帰還者リストから消えるので、先に氏名とカード番号を紙に書き、<a href="trouble.html#t-card">本人が戻ったかを確かめます</a>。</p>
 <h3>競技が終わるまで続けること</h3>
 <ul>
 <li><b>人数：</b>フィニッシュした人数と、読んだ人数がだいたい同じか見ます。</li>
@@ -452,7 +463,7 @@ w32tm /query /status</code></pre>
 <li><b>納得しないとき：</b>判定と理由だけを伝え、調査依頼の出し方と締切を案内します。この場で写真や場所を調べません。</li>
 </ol>
 <details class="more-info" id="relay-after-read" data-kind="relay"><summary><span class="tag">リレー</span>カードを読んだあとに、コースやカード番号を直すとき</summary>
-<p>CSV は、カードを読む前に直す方法です。読んだあとに入れても判定が変わるかは、まだ確かめていません。<span class="ask">要確認</span></p>
+<p>CSV は、ふつうはカードを読む前に直します。この方法は、当日に使う前に、コピーしたイベントで試してください。<span class="ask">要確認</span></p>
 <ol>
 <li>イベントフォルダを丸ごとコピーします。競技責任者にも知らせます。</li>
 <li><a href="relay.html#during">リレーの当日の変更</a>の手順で、その人の CSV を直して入れ、再ペナチェックを実行します。</li>
@@ -508,7 +519,7 @@ w32tm /query /status</code></pre>
 <p><b>記録を手で入れるまで、その人は成績に出ません。</b>時間がかかるなら、表彰の担当者に「このクラスは、まだ決まっていません」と伝え、入れたらもう一度伝えます。</p>
 <p>通過の証拠もフィニッシュ時刻も無ければ、競技責任者に決めてもらいます。</p>
 <p data-card="si siac"><span class="tag">SI・SIAC</span><b>差し込みでパンチしていたなら、ステーションの記録を消さないでください。</b>そこに残った時刻で調べられます。使ってよいかは、競技責任者に聞きます。</p>
-<figure><a href="img/mulka-record-finish-time.png"><img src="img/mulka-record-finish-time.png" width="608" height="375" loading="lazy" alt="記録変更・遅刻対応の画面。手動変更に 113000、時間表記にフィニッシュ時刻が選ばれ、下に 0:28:00 と出ている"></a><figcaption>スタートが 11:02:00 の人に、フィニッシュ時刻を入れたところです<br><span><a href="https://mulka2.com/mulka2/ja/index.php/Mulka2">Mulka2</a> Ver.2.30a の画面を当サイトで撮影（データは架空）</span></figcaption></figure>
+<figure><a href="img/mulka-record-finish-time.png"><img src="img/mulka-record-finish-time.png" width="608" height="375" loading="lazy" alt="記録変更・遅刻対応の画面。手動変更に 113000、時間表記にフィニッシュ時刻が選ばれ、下に 0:28:00 と出ている"></a><figcaption>スタートが 11:02:00 の人に、フィニッシュ時刻を入れたところです<br><span><a href="https://mulka2.com/mulka2/ja/index.php/Mulka2">Mulka2</a> の画面。名前は架空です</span></figcaption></figure>
 <h3 id="card-unknown">未登録カードと出る</h3>
 <p>当日申込の入れ忘れか、カードの取り替えが多いです。</p>
 <ol>
@@ -609,7 +620,7 @@ w32tm /query /status</code></pre>
 <li>【入力/編集】→【欠席入力】を開きます。出ていないと確かめた人のゼッケン番号を入れて Enter を押します。</li>
 <li>使わなかった当日申込の空き行も、欠席にします。氏名が無くても、未帰還者に数えられます。</li>
 </ol>
-<figure><a href="img/mulka-absent.png"><img src="img/mulka-absent.png" width="516" height="359" loading="lazy" alt="欠席入力の画面"></a><figcaption>【欠席入力】の画面。ゼッケン番号と Enter をくり返します<br><span><a href="https://mulka2.com/mulka2/ja/index.php?title=%E6%9C%AA%E5%87%BA%E8%B5%B0%E8%80%85%E5%85%A5%E5%8A%9B">Mulka2</a> Ver.2.30a の画面を当サイトで撮影（データは架空）</span></figcaption></figure>
+<figure><a href="img/mulka-absent.png"><img src="img/mulka-absent.png" width="516" height="359" loading="lazy" alt="欠席入力の画面"></a><figcaption>【欠席入力】の画面。ゼッケン番号と Enter をくり返します<br><span><a href="https://mulka2.com/mulka2/ja/index.php?title=%E6%9C%AA%E5%87%BA%E8%B5%B0%E8%80%85%E5%85%A5%E5%8A%9B">Mulka2</a> の画面。名前は架空です</span></figcaption></figure>
 <details class="more-info" data-card="si siac"><summary><span class="tag">SI・SIAC</span>チェックのステーションの記録から、欠席を入れるとき</summary>
 <p>大会の前に、ステーションの記録を消してあることが条件です。</p>
 <ol>
@@ -638,14 +649,14 @@ w32tm /query /status</code></pre>
 <li>残った人全員の氏名、クラス、スタート時刻を、救護と競技責任者に知らせます。</li>
 <li><b>未帰還者が 0 人になるか、残った人全員を知らせるまで、計センを片付けないでください。</b></li>
 </ol>
-<figure><a href="img/mulka-main-results.png"><img src="img/mulka-main-results.png" width="1172" height="756" loading="lazy" alt="メインウインドウに成績と未帰還者リストが表示されている"></a><figcaption>メインウインドウに、成績と未帰還者リストを出したところです<br><span><a href="https://mulka2.com/mulka2/ja/index.php?title=%E6%9C%AA%E5%B8%B0%E9%82%84%E8%80%85%E7%A2%BA%E8%AA%8D">Mulka2</a> Ver.2.30a の画面を当サイトで撮影（データは架空）</span></figcaption></figure>
+<figure><a href="img/mulka-main-results.png"><img src="img/mulka-main-results.png" width="1172" height="756" loading="lazy" alt="メインウインドウに成績と未帰還者リストが表示されている"></a><figcaption>メインウインドウに、成績と未帰還者リストを出したところです<br><span><a href="https://mulka2.com/mulka2/ja/index.php?title=%E6%9C%AA%E5%B8%B0%E9%82%84%E8%80%85%E7%A2%BA%E8%AA%8D">Mulka2</a> の画面。名前は架空です</span></figcaption></figure>
 <details class="src"><summary>出典</summary><p><a href="https://mulka2.com/mulka2/ja/index.php?title=%E6%9C%AA%E5%87%BA%E8%B5%B0%E8%80%85%E5%85%A5%E5%8A%9B">Mulka2 説明書「未出走者入力」</a>、<a href="https://mulka2.com/mulka2/ja/index.php?title=%E6%9C%AA%E5%B8%B0%E9%82%84%E8%80%85%E7%A2%BA%E8%AA%8D">Mulka2 説明書「未帰還者確認」</a></p></details>
 </section>
 <div class="next"><a href="eve.html">← 前日</a><a href="after.html">次：終わったあと →</a></div>
 </main>
 <footer><div class="wrap">
 <p>略号：OK＝全部通過した、MP＝ミスパンチ（通っていないコントロールがある）、DISQ＝失格、DNF＝途中棄権、DNS＝欠席（出走していない）です。</p>
-<p>【 】は、画面のボタンやメニューの名前です。Mulka2 は Ver.2.30a の表示に合わせました。ほかの版では名前が違うことがあります。氏名・番号・時刻の例はすべて架空です。<span class="ask">要確認</span> は、出典で確かめられなかったことです。使う前に、分かる人に聞くか、コピーしたイベントで試してください。</p>
+<p>【 】は、画面のボタンやメニューの名前です。Mulka2 の画面は Ver.2.30a のもので、ほかの版では名前が違うことがあります。氏名・番号・時刻の例はすべて架空です。<span class="ask">要確認</span> の付いた手順は、当日に使う前に、分かる人に聞くか、コピーしたイベントで試してください。</p>
 <p>手順の出典：<a href="https://www.orienteering.or.jp/archive/rule/rule_competition_20261205.pdf">競技規則</a>、<a href="https://www.orienteering.or.jp/archive/rule/guideline_competition-rule_20261205.pdf">運用ガイドライン</a>、<a href="https://www.orienteering.or.jp/archive/rule/rule_japan_ranking_20261205.pdf">日本ランキング規則</a>、<a href="https://www.orienteering.or.jp/archive/rule/guideline_japan_ranking_20261205.pdf">ランキング対象大会の運用ガイドライン</a>（以上 2026 年 12 月 5 日の版。いまの版は <a href="https://www.orienteering.or.jp/rule/">JOA の規則のページ</a>）、<a href="https://www.orienteering.or.jp/archive/rule/time_check_operation_manual.pdf">計時の基本</a>、<a href="https://mulka2.com/mulka2/ja/index.php?title=%E5%9F%BA%E6%9C%AC%E7%9A%84%E3%81%AA%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95">Mulka2 説明書</a>、<a href="../textbook/main.pdf">計算センター運営テキストブック（PDF）</a></p>
 </div></footer>
 <script src="site.js"></script>

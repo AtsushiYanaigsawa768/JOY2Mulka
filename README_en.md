@@ -13,6 +13,8 @@
 
 ---
 
+**Guide (Japanese):** [How to use Mulka2 and run the computing centre](https://atsushiyanaigsawa768.github.io/JOY2Mulka/)
+
 ## Overview
 
 JOY2Mulka is a tool designed to streamline orienteering competition management. It reads entry lists from JapanO-Entry (JOY) and automatically generates Mulka-compatible startlists. It is for individual events and training events. It cannot make relay data.

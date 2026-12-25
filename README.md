@@ -13,6 +13,8 @@
 
 ---
 
+**大会での使い方：** [Mulka2 の使い方と計算センターの手引き](https://atsushiyanaigsawa768.github.io/JOY2Mulka/)
+
 ## 概要
 
 JOY2Mulka は、オリエンテーリング大会の計算センター（計セン）が使うツールです。

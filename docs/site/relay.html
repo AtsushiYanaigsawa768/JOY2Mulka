@@ -3,8 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>リレー｜計算センターの手引き</title>
-<meta name="description" content="リレーで、個人戦と違うところ。4つのCSVの作り方と、メンバー変更のしかた。">
+<title>Mulka2 でのリレーの設定と操作｜計算センターの手引き</title>
+<meta name="description" content="Mulka2 でリレーをするときの操作方法です。RelayClass.csv と RelayTeam.csv の作り方、メンバー変更、カードの読み取り、繰り上げスタートを説明します。">
+<link rel="canonical" href="https://atsushiyanaigsawa768.github.io/JOY2Mulka/site/relay.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="計算センターの手引き">
+<meta property="og:title" content="Mulka2 でのリレーの設定と操作｜計算センターの手引き">
+<meta property="og:description" content="Mulka2 でリレーをするときの操作方法です。RelayClass.csv と RelayTeam.csv の作り方、メンバー変更、カードの読み取り、繰り上げスタートを説明します。">
+<meta property="og:url" content="https://atsushiyanaigsawa768.github.io/JOY2Mulka/site/relay.html">
+<meta property="og:image" content="https://atsushiyanaigsawa768.github.io/JOY2Mulka/site/img/mulka-main.png">
+<meta property="og:locale" content="ja_JP">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 10 10%27%3E%3Cpath fill=%27%23fff%27 d=%27M0 0h10v10z%27/%3E%3Cpath fill=%27%23ff7a1a%27 d=%27M10 0v10H0z%27/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -47,10 +55,10 @@
 <tr><td data-l="時期">当日、操作を始めたあと</td><td data-l="Startlist.csv（氏名、カード番号、コース）"><a href="#during">メインウインドウの【スタートリスト追加/差しかえ】</a>に、変える人の行だけを入れます</td><td data-l="RelayTeam.csv、RelayClass.csv（チーム、走る人数、時刻）">CSV では入れ直せません。<a href="#noncsv">【リレー】のメニュー</a>で直します</td><td data-l=""></td></tr>
 </tbody></table></div>
 <p class="warn"><b>注意：</b>入れ直す前に、必ずイベントフォルダを丸ごとコピーします。当日は、<code>.dat</code> ファイルを消さないでください。その日の記録が入っています。</p>
-<details class="more-info"><summary>画面で直さない理由、コピーと .dat が大事な理由</summary>
+<details class="more-info"><summary>画面で直さず、先にコピーを取る理由</summary>
 <ul>
 <li><b>画面で直さない：</b>氏名だけを変えると、カード番号が合わなくなり、ほかの人の記録になることがあります。</li>
-<li><b>コピー：</b>Mulka2 が作る「Old」フォルダには、CSV で上書きする直前の内容が入っていません（<a href="prepare.html#reload">確かめたこと</a>）。</li>
+<li><b>コピー：</b>Mulka2 が作る「Old」フォルダには、CSV で上書きする直前の内容が入っていません（<a href="prepare.html#reload">入れ直す前のコピー</a>）。</li>
 <li><b>.dat：</b><code>Changes.dat</code> と <code>Personal.dat</code> に、その日の記録が入っています。</li>
 </ul>
 </details>
@@ -96,7 +104,7 @@
 <li>走る人の氏名を入れて【OK】を押します。</li>
 <li>この画面にカード番号とコースの欄はありません。1 人ずつ【競技者情報】を開いて確かめます。</li>
 </ol>
-<figure><a href="img/mulka-relay-order.png"><img src="img/mulka-relay-order.png" width="823" height="582" loading="lazy" alt="リレーオーダー入力の画面。左にチームの走順と氏名、右に選んだ走者の氏名の欄がある"></a><figcaption>【リレーオーダー入力】の画面。チームの番号で選び、走る順に氏名を直します<br><span><a href="https://mulka2.com/mulka2/ja/index.php?title=%E3%83%AA%E3%83%AC%E3%83%BC">Mulka2</a> Ver.2.30a の画面を当サイトで撮影（データは架空）</span></figcaption></figure>
+<figure><a href="img/mulka-relay-order.png"><img src="img/mulka-relay-order.png" width="823" height="582" loading="lazy" alt="リレーオーダー入力の画面。左にチームの走順と氏名、右に選んだ走者の氏名の欄がある"></a><figcaption>【リレーオーダー入力】の画面。チームの番号で選び、走る順に氏名を直します<br><span><a href="https://mulka2.com/mulka2/ja/index.php?title=%E3%83%AA%E3%83%AC%E3%83%BC">Mulka2</a> の画面。名前は架空です</span></figcaption></figure>
 </details>
 <details class="src"><summary>出典</summary><p><a href="https://mulka2.com/mulka2/ja/index.php?title=%E3%83%AA%E3%83%AC%E3%83%BC">Mulka2 説明書「リレー」</a></p></details>
 </section>
@@ -120,7 +128,7 @@
 <li>【OK】を押します。</li>
 </ol>
 <p class="warn"><b>注意：</b>名前がこのとおりのファイルだけが読まれます。「Startlist (1).csv」などは、何も出ずに無視されます。</p>
-<figure><a href="img/mulka-relay-edit.png"><img src="img/mulka-relay-edit.png" width="932" height="546" loading="lazy" alt="イベント編集の画面。Relay1走、Relay2走、Relay3走 のクラスと、a、b、c のコースが並ぶ"></a><figcaption>ファイルを入れたあとの「イベント編集」。クラスの「コース」の欄は空でかまいません（1 人ずつ <code>Startlist.csv</code> で決めます）<br><span><a href="https://mulka2.com/mulka2/ja/index.php?title=%E3%83%AA%E3%83%AC%E3%83%BC">Mulka2</a> Ver.2.30a の画面を当サイトで撮影（データは架空）</span></figcaption></figure>
+<figure><a href="img/mulka-relay-edit.png"><img src="img/mulka-relay-edit.png" width="932" height="546" loading="lazy" alt="イベント編集の画面。Relay1走、Relay2走、Relay3走 のクラスと、a、b、c のコースが並ぶ"></a><figcaption>ファイルを入れたあとの「イベント編集」。クラスの「コース」の欄は空でかまいません（1 人ずつ <code>Startlist.csv</code> で決めます）<br><span><a href="https://mulka2.com/mulka2/ja/index.php?title=%E3%83%AA%E3%83%AC%E3%83%BC">Mulka2</a> の画面。名前は架空です</span></figcaption></figure>
 <h3>確かめる</h3>
 <ol>
 <li>メインウインドウを開きます。</li>
@@ -130,7 +138,7 @@
 <li>当日の変更に備えて、コピーしたイベントで<a href="#during">差しかえ</a>を 1 回練習します。</li>
 </ol>
 <p>次は、<a href="prepare.html#s14">レンタルカードの割り当て</a>です。</p>
-<figure><a href="img/mulka-relay-main.png"><img src="img/mulka-relay-main.png" width="1172" height="756" loading="lazy" alt="リレーのチームと走者が表示されたメインウインドウ"></a><figcaption>リレーのイベントを開いたメインウインドウ<br><span><a href="https://mulka2.com/mulka2/ja/index.php?title=%E3%83%AA%E3%83%AC%E3%83%BC">Mulka2</a> Ver.2.30a の画面を当サイトで撮影（データは架空）</span></figcaption></figure>
+<figure><a href="img/mulka-relay-main.png"><img src="img/mulka-relay-main.png" width="1172" height="756" loading="lazy" alt="リレーのチームと走者が表示されたメインウインドウ"></a><figcaption>リレーのイベントを開いたメインウインドウ<br><span><a href="https://mulka2.com/mulka2/ja/index.php?title=%E3%83%AA%E3%83%AC%E3%83%BC">Mulka2</a> の画面。名前は架空です</span></figcaption></figure>
 <details class="more-info"><summary>エラーが出たとき</summary>
 <div class="tbl"><table class="stack">
 <thead><tr><th scope="col">エラー</th><th scope="col">すること</th><th scope="col"></th></tr></thead>
@@ -139,10 +147,10 @@
 <tr><td data-l="エラー">データエラー：メンバーが指定されていません</td><td data-l="すること">どのチームにも、走る人がいません。<code>RelayTeam.csv</code> の 1 行目を、<code>スタートナンバー:1</code>、<code>スタートナンバー:2</code> と書きます。<code>:1</code> だけでは読まれません。直して入れ直します</td><td data-l=""></td></tr>
 <tr><td data-l="エラー">リレー競技で使用するコースがリフトアップ/パンチスタートに設定されています</td><td data-l="すること"><a href="prepare.html#s6">コースの設定</a>で、「リフトアップ/パンチスタート」を【いいえ】に直します</td><td data-l=""></td></tr>
 </tbody></table></div>
-<figure><a href="img/mulka-relay-error.png"><img src="img/mulka-relay-error.png" width="508" height="274" loading="lazy" alt="「メンバーが指定されていません」というデータエラーの画面"></a><figcaption><code>RelayTeam.csv</code> の項目名が違うときのエラー<br><span><a href="https://mulka2.com/mulka2/ja/index.php?title=%E3%83%AA%E3%83%AC%E3%83%BC">Mulka2</a> Ver.2.30a の画面を当サイトで撮影（データは架空）</span></figcaption></figure>
+<figure><a href="img/mulka-relay-error.png"><img src="img/mulka-relay-error.png" width="508" height="274" loading="lazy" alt="「メンバーが指定されていません」というデータエラーの画面"></a><figcaption><code>RelayTeam.csv</code> の項目名が違うときのエラー<br><span><a href="https://mulka2.com/mulka2/ja/index.php?title=%E3%83%AA%E3%83%AC%E3%83%BC">Mulka2</a> の画面。名前は架空です</span></figcaption></figure>
 </details>
 <details class="more-info"><summary>直しても、エラーが消えないとき</summary>
-<p>前のデータと食い違っています。<code>.dat</code> は消さず、新しいイベントを作ります。当日にメインウインドウで操作を始める前に限ります。古いイベントで入れた当日申込などが移らないためです。</p>
+<p>前のデータと食い違っています。<code>.dat</code> は消さず、新しいイベントを作ります。古いイベントで入れた当日申込などは移らないので、当日にメインウインドウで操作を始める前に限ります。</p>
 <ol>
 <li>イベントマネージャの【新規作成】で、新しいイベントを作ります。</li>
 <li>3 つのファイルを入れます。</li>
@@ -178,19 +186,18 @@
 </ol>
 <p class="warn"><b>注意：</b>元の <code>Startlist.csv</code> を、そのまま全部読み込まないでください。読み込んだ人の行は、丸ごと入れ替わります。カード番号が空だと、Mulka2 のカード番号も消えます。</p>
 <p>このあとの変更も、同じ方法で直します。この方法で入れた内容は、イベントマネージャでの操作より優先されます。</p>
-<figure><a href="img/mulka-startlist-replace.png"><img src="img/mulka-startlist-replace.png" width="284" height="287" loading="lazy" alt="スタートリスト追加/差しかえの画面。現在のリストを出力、新しいリストを読み込むのボタンと、赤い注意書きがある"></a><figcaption>【スタートリスト追加/差しかえ】の画面。先に【現在のリストを出力】、直してから【新しいリストを読み込む】を押します<br><span><a href="https://mulka2.com/mulka2/ja/index.php/Mulka2">Mulka2</a> Ver.2.30a の画面を当サイトで撮影（データは架空）</span></figcaption></figure>
-<details class="more-info"><summary>列を消したとき、CSV に無い人はどうなるか</summary>
+<figure><a href="img/mulka-startlist-replace.png"><img src="img/mulka-startlist-replace.png" width="284" height="287" loading="lazy" alt="スタートリスト追加/差しかえの画面。現在のリストを出力、新しいリストを読み込むのボタンと、赤い注意書きがある"></a><figcaption>【スタートリスト追加/差しかえ】の画面。先に【現在のリストを出力】、直してから【新しいリストを読み込む】を押します<br><span><a href="https://mulka2.com/mulka2/ja/index.php/Mulka2">Mulka2</a> の画面。名前は架空です</span></figcaption></figure>
+<details class="more-info"><summary>行や列を消すときの注意</summary>
 <ul>
 <li>カード番号、カード備考、競技者登録番号の列が無いと、3 つとも消えます。</li>
-<li>CSV に無い人は、変わりません。</li>
-<li>この手順は、Mulka2 Ver.2.30a のリレーのイベントで、走る人を 1 人替えて確かめました。</li>
+<li>行を消した人は、変わりません。</li>
 </ul>
-<figure><a href="img/mulka-startlist-replace-done.png"><img src="img/mulka-startlist-replace-done.png" width="208" height="145" loading="lazy" alt="「スタートリストを更新しました」という知らせの画面"></a><figcaption>入れ直せたときの知らせ<br><span><a href="https://mulka2.com/mulka2/ja/index.php/Mulka2">Mulka2</a> Ver.2.30a の画面を当サイトで撮影（データは架空）</span></figcaption></figure>
+<figure><a href="img/mulka-startlist-replace-done.png"><img src="img/mulka-startlist-replace-done.png" width="208" height="145" loading="lazy" alt="「スタートリストを更新しました」という知らせの画面"></a><figcaption>入れ直せたときの知らせ<br><span><a href="https://mulka2.com/mulka2/ja/index.php/Mulka2">Mulka2</a> の画面。名前は架空です</span></figcaption></figure>
 </details>
 <h3 id="noncsv">スタート時刻と、繰り上げの時刻を直す</h3>
 <p>【リレー】→【スタート時刻・リスタート設定変更】で直します。CSV では直せません。</p>
 <p>オーダー（走る人と順番）を当日に集める大会では、【リレー】→【オーダー入力】で入れます（<a href="#order">手順</a>）。</p>
-<details class="src"><summary>出典</summary><p><a href="https://mulka2.com/mulka2/ja/index.php?title=%E3%83%AA%E3%83%AC%E3%83%BC">Mulka2 説明書「リレー」</a>、Mulka2 Ver.2.30a の画面の文言</p></details>
+<details class="src"><summary>出典</summary><p><a href="https://mulka2.com/mulka2/ja/index.php?title=%E3%83%AA%E3%83%AC%E3%83%BC">Mulka2 説明書「リレー」</a></p></details>
 </section>
 <section class="step" id="read">
 <h2><span class="no">5</span>カードを読む</h2>
@@ -212,7 +219,7 @@
 <li><b>フィニッシュ：</b>順番を見る係と、予備の計時を必ず置きます。順位は、フィニッシュラインを通った順で決まります。</li>
 <li data-card="emit"><span class="tag">Eカード</span><b>記録が消えたら：</b>読めないカードと同じように、<a href="day.html#s32">バックアップラベルと予備の計時で直します</a>。</li>
 </ul>
-<details class="more-info"><summary>失格したチームの、残りの走者はどうなるか</summary>
+<details class="more-info"><summary>失格したチームの、残りの走者</summary>
 <p>チームが失格を認めたら、残りの走者は出られません（<a href="https://www.orienteering.or.jp/archive/rule/rule_competition_20261205.pdf">競技規則 19.13</a>）。</p>
 </details>
 <details class="src"><summary>出典</summary><p><a href="https://www.orienteering.or.jp/archive/rule/guideline_competition-rule_20261205.pdf">競技規則の運用ガイドライン 20.2</a>、<a href="https://www.orienteering.or.jp/archive/rule/rule_competition_20261205.pdf">競技規則 20.9</a></p></details>
@@ -246,7 +253,7 @@
 </main>
 <footer><div class="wrap">
 <p>略号：OK＝全部通過した、MP＝ミスパンチ（通っていないコントロールがある）、DISQ＝失格、DNF＝途中棄権、DNS＝欠席（出走していない）です。</p>
-<p>【 】は、画面のボタンやメニューの名前です。Mulka2 は Ver.2.30a の表示に合わせました。ほかの版では名前が違うことがあります。氏名・番号・時刻の例はすべて架空です。<span class="ask">要確認</span> は、出典で確かめられなかったことです。使う前に、分かる人に聞くか、コピーしたイベントで試してください。</p>
+<p>【 】は、画面のボタンやメニューの名前です。Mulka2 の画面は Ver.2.30a のもので、ほかの版では名前が違うことがあります。氏名・番号・時刻の例はすべて架空です。<span class="ask">要確認</span> の付いた手順は、当日に使う前に、分かる人に聞くか、コピーしたイベントで試してください。</p>
 <p>手順の出典：<a href="https://www.orienteering.or.jp/archive/rule/rule_competition_20261205.pdf">競技規則</a>、<a href="https://www.orienteering.or.jp/archive/rule/guideline_competition-rule_20261205.pdf">運用ガイドライン</a>、<a href="https://www.orienteering.or.jp/archive/rule/rule_japan_ranking_20261205.pdf">日本ランキング規則</a>、<a href="https://www.orienteering.or.jp/archive/rule/guideline_japan_ranking_20261205.pdf">ランキング対象大会の運用ガイドライン</a>（以上 2026 年 12 月 5 日の版。いまの版は <a href="https://www.orienteering.or.jp/rule/">JOA の規則のページ</a>）、<a href="https://www.orienteering.or.jp/archive/rule/time_check_operation_manual.pdf">計時の基本</a>、<a href="https://mulka2.com/mulka2/ja/index.php?title=%E5%9F%BA%E6%9C%AC%E7%9A%84%E3%81%AA%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95">Mulka2 説明書</a>、<a href="../textbook/main.pdf">計算センター運営テキストブック（PDF）</a></p>
 </div></footer>
 <script src="site.js"></script>

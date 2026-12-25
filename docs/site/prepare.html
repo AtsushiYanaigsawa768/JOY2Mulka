@@ -3,8 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>事前準備｜計算センターの手引き</title>
-<meta name="description" content="大会の2か月前から前の週までに、計算センターがする準備。">
+<title>Mulka2 のイベント作成と事前準備｜計算センターの手引き</title>
+<meta name="description" content="Mulka2 でイベントを新しく作り、コース、クラス、スタートリストの CSV を入れるまでの操作方法です。SI ステーションの設定と、レンタルカードの割り当ても説明します。">
+<link rel="canonical" href="https://atsushiyanaigsawa768.github.io/JOY2Mulka/site/prepare.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="計算センターの手引き">
+<meta property="og:title" content="Mulka2 のイベント作成と事前準備｜計算センターの手引き">
+<meta property="og:description" content="Mulka2 でイベントを新しく作り、コース、クラス、スタートリストの CSV を入れるまでの操作方法です。SI ステーションの設定と、レンタルカードの割り当ても説明します。">
+<meta property="og:url" content="https://atsushiyanaigsawa768.github.io/JOY2Mulka/site/prepare.html">
+<meta property="og:image" content="https://atsushiyanaigsawa768.github.io/JOY2Mulka/site/img/mulka-main.png">
+<meta property="og:locale" content="ja_JP">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 10 10%27%3E%3Cpath fill=%27%23fff%27 d=%27M0 0h10v10z%27/%3E%3Cpath fill=%27%23ff7a1a%27 d=%27M10 0v10H0z%27/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -73,7 +81,7 @@
 <tr><td data-l="係"><b>ペナチェック係</b>（1 人）</td><td data-l="当日すること">通過漏れ（MP）などが出た人に、通っていないコントロールを説明し、判定を決めます</td><td data-l=""></td></tr>
 <tr><td data-l="係"><b>印刷・連絡係</b></td><td data-l="当日すること">印刷、レンタルカードの回収、当日申込の入力、ほかの係との連絡。人がいなければ、上の 2 係で分けます</td><td data-l=""></td></tr>
 </tbody></table></div>
-<details class="more-info"><summary>ほかの係と、何を受け渡すか</summary>
+<details class="more-info"><summary>ほかの係と受け渡すもの</summary>
 <div class="tbl"><table class="stack">
 <thead><tr><th scope="col">相手</th><th scope="col">もらうもの</th><th scope="col">渡すもの</th><th scope="col"></th></tr></thead>
 <tbody>
@@ -95,7 +103,7 @@
 <li>関数 <code>notifyDiscord</code> を【実行】し、使用を許可します。メールがチャンネルに出るか見ます。</li>
 <li>【トリガー】で、時間主導型を選び、10 分おきから 1 時間おきで動くようにします。</li>
 </ol>
-<p>届くのは、本文のはじめの 2000 字です。添付ファイルは届かないので、元のメールで見ます。大会が終わったら、プロジェクトとウェブフックを消します。メールには個人の情報が入っているためです。</p>
+<p>届くのは、本文のはじめの 2000 字です。添付ファイルは届かないので、元のメールで見ます。個人の情報が入っているので、大会が終わったら、プロジェクトとウェブフックを消します。</p>
 </details>
 <details class="more-info"><summary>チーフの仕事を減らすには</summary>
 <ul>
@@ -183,7 +191,7 @@
 </section>
 <section class="step" id="s3">
 <h2><span class="no">3</span>Mulka2 のデータの置き場所を知る</h2>
-<p class="when">CSV を入れ直す前と、データを配る前に読みます</p>
+<p class="when">CSV を入れ直す前と、データを共有する前に読みます</p>
 <p>Mulka2 では、1 つの大会を「イベント」と呼びます。イベント 1 つが、1 つのフォルダ（イベントフォルダ）です。</p>
 <ul>
 <li><b>フォルダの場所：</b>起動メニューの【環境設定】で分かります。</li>
@@ -191,11 +199,10 @@
 <p class="warn"><b>注意：</b><b>当日は、</b><code>.dat</code> ファイルを消さないでください。読んだカードの記録が入っています。前日までに消してよいのは、<a href="#erase">練習や試走の記録</a>だけです。</p>
 <h3 id="reload">CSV を入れ直す前に、コピーします</h3>
 <p>同じ種類の CSV をもう一度入れると、前の内容は上書きされます。入れる前に、イベントフォルダを丸ごと別の場所にコピーします。</p>
-<details class="more-info"><summary>Mulka2 が自動で作る控えでは足りないのか</summary>
-<p>足りません。Mulka2 は「Old」というフォルダに控えを作りますが、CSV で上書きする直前の内容は入っていません。</p>
-<p>実際に試すと、画面で割り当てたカード番号が、<code>Startlist.csv</code> を入れ直したときに消えました。「Old」にも残っていませんでした（Mulka2 Ver.2.30a）。</p>
+<details class="more-info"><summary>Mulka2 が自動で作る控えは、当てにできません</summary>
+<p>Mulka2 は「Old」というフォルダに控えを作りますが、CSV で上書きする直前の内容は入っていません。画面で割り当てたカード番号は、<code>Startlist.csv</code> を入れ直すと消え、「Old」からも戻せません。</p>
 </details>
-<details class="more-info"><summary>どのファイルに、何が入っているか</summary>
+<details class="more-info"><summary>イベントフォルダの中のファイル</summary>
 <div class="tbl"><table class="stack">
 <thead><tr><th scope="col">ファイル</th><th scope="col">入っているもの</th><th scope="col"></th></tr></thead>
 <tbody>
@@ -221,16 +228,16 @@
 <ol>
 <li>Mulka2 を起動し、起動メニューの【イベントマネージャ】を押します。</li>
 </ol>
-<figure class="tall"><a href="img/mulka-menu.png"><img src="img/mulka-menu.png" width="347" height="483" loading="lazy" alt="Mulka2 の起動メニュー。通信マネージャ、メインウインドウ、その他、イベントマネージャ、環境設定、オプションのインストールの 6 つのボタンが並ぶ"></a><figcaption>起動メニュー。当日は【通信マネージャ】か【メインウインドウ】から始めます<br><span>上のほうだけを表示。押すと全体が開きます。</span><br><span><a href="https://mulka2.com/mulka2/ja/index.php/Mulka2">Mulka2</a> Ver.2.30a の画面を当サイトで撮影（データは架空）</span></figcaption></figure>
+<figure class="tall"><a href="img/mulka-menu.png"><img src="img/mulka-menu.png" width="347" height="483" loading="lazy" alt="Mulka2 の起動メニュー。通信マネージャ、メインウインドウ、その他、イベントマネージャ、環境設定、オプションのインストールの 6 つのボタンが並ぶ"></a><figcaption>起動メニュー。当日は【通信マネージャ】か【メインウインドウ】から始めます<br><span>上のほうだけを表示。押すと全体が開きます。</span><br><span><a href="https://mulka2.com/mulka2/ja/index.php/Mulka2">Mulka2</a> の画面。名前は架空です</span></figcaption></figure>
 <ol start="2"><li>【新規作成】を押します。</li></ol>
-<figure><a href="img/mulka-event-select.png"><img src="img/mulka-event-select.png" width="415" height="215" loading="lazy" alt="イベントマネージャの画面。データフォルダの選択欄と、新規作成、直接編集、閉じるのボタンがある"></a><figcaption>イベントマネージャ。続きをするときは、名前を選んで【OK】を押します<br><span><a href="https://mulka2.com/mulka2/ja/index.php/Mulka2">Mulka2</a> Ver.2.30a の画面を当サイトで撮影（データは架空）</span></figcaption></figure>
+<figure><a href="img/mulka-event-select.png"><img src="img/mulka-event-select.png" width="415" height="215" loading="lazy" alt="イベントマネージャの画面。データフォルダの選択欄と、新規作成、直接編集、閉じるのボタンがある"></a><figcaption>イベントマネージャ。続きをするときは、名前を選んで【OK】を押します<br><span><a href="https://mulka2.com/mulka2/ja/index.php/Mulka2">Mulka2</a> の画面。名前は架空です</span></figcaption></figure>
 <ol start="3">
 <li>【イベント名】に、大会の正式な名前を入れます。成績を公開すると、そのまま表示されます。</li>
 <li>【開催日】を入れます。</li>
 <li>【ファイル出力時のファイル名】に、半角の英字と数字で短い名前を入れます（例：mihon）。空だと先に進めません。</li>
 <li>【OK】を押します。「イベント編集」の画面が開き、「日付 - イベント名」のフォルダができます。</li>
 </ol>
-<figure><a href="img/mulka-event-new.png"><img src="img/mulka-event-new.png" width="739" height="414" loading="lazy" alt="イベント新規作成の画面。イベント名、開催日、テレインなどの入力欄がある"></a><figcaption>イベント新規作成の記入例。フォルダの場所は【標準データフォルダ】のままでかまいません<br><span><a href="https://mulka2.com/mulka2/ja/index.php?title=%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88%E3%83%87%E3%83%BC%E3%82%BF%E3%81%AE%E4%BD%9C%E6%88%90">Mulka2</a> Ver.2.30a の画面を当サイトで撮影（データは架空）</span></figcaption></figure>
+<figure><a href="img/mulka-event-new.png"><img src="img/mulka-event-new.png" width="739" height="414" loading="lazy" alt="イベント新規作成の画面。イベント名、開催日、テレインなどの入力欄がある"></a><figcaption>イベント新規作成の記入例。フォルダの場所は【標準データフォルダ】のままでかまいません<br><span><a href="https://mulka2.com/mulka2/ja/index.php?title=%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88%E3%83%87%E3%83%BC%E3%82%BF%E3%81%AE%E4%BD%9C%E6%88%90">Mulka2</a> の画面。名前は架空です</span></figcaption></figure>
 <details class="src"><summary>出典</summary><p><a href="https://mulka2.com/mulka2/ja/index.php?title=%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88%E3%83%87%E3%83%BC%E3%82%BF%E3%81%AE%E4%BD%9C%E6%88%90">Mulka2 説明書「イベントデータの作成」</a></p></details>
 </section>
 <section class="step" id="s5">
@@ -259,9 +266,9 @@
 <li>上書きするか聞かれたら、<a href="#reload">イベントフォルダのコピー</a>があるときだけ【はい】を押します。まだなら【いいえ】を押し、先にコピーします。</li>
 <li>【適用】を押します。</li>
 </ol>
-<figure><a href="img/mulka-edit-class-course.png"><img src="img/mulka-edit-class-course.png" width="932" height="546" loading="lazy" alt="イベント編集画面。クラスデータの表とコースデータの表が上下に並び、最下部にファイルをドロップする欄がある"></a><figcaption>「イベント編集」の【クラス/コース】。いちばん下の青い欄にファイルを入れます。欄の右端のフォルダの絵を押して、選ぶこともできます<br><span><a href="https://mulka2.com/mulka2/ja/index.php?title=%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88%E3%83%87%E3%83%BC%E3%82%BF%E3%81%AE%E4%BD%9C%E6%88%90">Mulka2</a> Ver.2.30a の画面を当サイトで撮影（データは架空）</span></figcaption></figure>
+<figure><a href="img/mulka-edit-class-course.png"><img src="img/mulka-edit-class-course.png" width="932" height="546" loading="lazy" alt="イベント編集画面。クラスデータの表とコースデータの表が上下に並び、最下部にファイルをドロップする欄がある"></a><figcaption>「イベント編集」の【クラス/コース】。いちばん下の青い欄にファイルを入れます。欄の右端のフォルダの絵を押して、選ぶこともできます<br><span><a href="https://mulka2.com/mulka2/ja/index.php?title=%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88%E3%83%87%E3%83%BC%E3%82%BF%E3%81%AE%E4%BD%9C%E6%88%90">Mulka2</a> の画面。名前は架空です</span></figcaption></figure>
 <details class="more-info"><summary>「既に Course.dat が存在します。上書きしますか？」と出たとき</summary>
-<figure><a href="img/mulka-overwrite.png"><img src="img/mulka-overwrite.png" width="306" height="145" loading="lazy" alt="「既に Course.dat が存在します。上書きしますか？」という確認画面"></a><figcaption>同じ種類のデータが、もう入っているときに出ます<br><span><a href="https://mulka2.com/mulka2/ja/index.php?title=%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88%E3%83%87%E3%83%BC%E3%82%BF%E3%81%AE%E4%BD%9C%E6%88%90">Mulka2</a> Ver.2.30a の画面を当サイトで撮影（データは架空）</span></figcaption></figure>
+<figure><a href="img/mulka-overwrite.png"><img src="img/mulka-overwrite.png" width="306" height="145" loading="lazy" alt="「既に Course.dat が存在します。上書きしますか？」という確認画面"></a><figcaption>同じ種類のデータが、もう入っているときに出ます<br><span><a href="https://mulka2.com/mulka2/ja/index.php?title=%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88%E3%83%87%E3%83%BC%E3%82%BF%E3%81%AE%E4%BD%9C%E6%88%90">Mulka2</a> の画面。名前は架空です</span></figcaption></figure>
 </details>
 <h3>入ったコースを確かめる</h3>
 <ol>
@@ -301,9 +308,9 @@
 <li>ほかのコースも同じにします。表の下の【スタート一括設定】【フィニッシュ一括設定】で、まとめて設定できます。</li>
 <li>全部のコースが、決めた方式になっているか見て、【OK】を押します。</li>
 </ol>
-<figure data-start="time" data-card="emit"><a href="img/mulka-control-time.png"><img src="img/mulka-control-time.png" width="974" height="560" loading="lazy" alt="コントロール設定の画面。右上のリフトアップ/パンチスタートで「いいえ」が選ばれている"></a><figcaption><span class="tag">タイムスタート</span>【いいえ】にした画面です。欄の名前は「リフトアップ/パンチスター」と途中まで出ます。一覧の並びは「-31-32…」のように「-」から始まります<br><span><a href="https://mulka2.com/mulka2/ja/index.php?title=%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88%E3%83%87%E3%83%BC%E3%82%BF%E3%81%AE%E4%BD%9C%E6%88%90">Mulka2</a> Ver.2.30a の画面を当サイトで撮影（データは架空）</span></figcaption></figure>
-<figure data-start="lift"><a href="img/mulka-control-liftup.png"><img src="img/mulka-control-liftup.png" width="974" height="560" loading="lazy" alt="コントロール設定の画面。右上のリフトアップ/パンチスタートで「はい」が選ばれている"></a><figcaption><span class="tag">リフトアップ・パンチング</span>【はい】にした画面です。欄の名前は「リフトアップ/パンチスター」と途中まで出ます。【OK】のあと、一覧の並びは「0-31-32…」のように「0」から始まります<span data-card="si siac">。この絵のフィニッシュは Eカードの例です</span><br><span><a href="https://mulka2.com/mulka2/ja/index.php?title=%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88%E3%83%87%E3%83%BC%E3%82%BF%E3%81%AE%E4%BD%9C%E6%88%90">Mulka2</a> Ver.2.30a の画面を当サイトで撮影（データは架空）</span></figcaption></figure>
-<figure data-card="si siac"><a href="img/mulka-control-si-finish.png"><img src="img/mulka-control-si-finish.png" width="974" height="560" loading="lazy" alt="コントロール設定の画面。右下のパンチングフィニッシュの欄に F と入力されている"></a><figcaption><span class="tag">SI・SIAC</span>パンチングフィニッシュに F を入れた画面です。選んでいるコース B は、スタートが【いいえ】なので、並びが「-」から始まります。<span data-start="lift"><span class="tag">リフトアップ・パンチング</span>スタートは【はい】にします。</span><br><span><a href="https://mulka2.com/mulka2/ja/index.php?title=%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88%E3%83%87%E3%83%BC%E3%82%BF%E3%81%AE%E4%BD%9C%E6%88%90">Mulka2</a> Ver.2.30a の画面を当サイトで撮影（データは架空）</span></figcaption></figure>
+<figure data-start="time" data-card="emit"><a href="img/mulka-control-time.png"><img src="img/mulka-control-time.png" width="974" height="560" loading="lazy" alt="コントロール設定の画面。右上のリフトアップ/パンチスタートで「いいえ」が選ばれている"></a><figcaption><span class="tag">タイムスタート</span>【いいえ】にすると、一覧の並びが「-31-32…」のように「-」から始まります<br><span><a href="https://mulka2.com/mulka2/ja/index.php?title=%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88%E3%83%87%E3%83%BC%E3%82%BF%E3%81%AE%E4%BD%9C%E6%88%90">Mulka2</a> の画面。名前は架空です</span></figcaption></figure>
+<figure data-start="lift"><a href="img/mulka-control-liftup.png"><img src="img/mulka-control-liftup.png" width="974" height="560" loading="lazy" alt="コントロール設定の画面。右上のリフトアップ/パンチスタートで「はい」が選ばれている"></a><figcaption><span class="tag">リフトアップ・パンチング</span>【はい】にして【OK】を押すと、一覧の並びが「0-31-32…」のように「0」から始まります<span data-card="si siac">。SI・SIAC では、フィニッシュに F と入れます</span><br><span><a href="https://mulka2.com/mulka2/ja/index.php?title=%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88%E3%83%87%E3%83%BC%E3%82%BF%E3%81%AE%E4%BD%9C%E6%88%90">Mulka2</a> の画面。名前は架空です</span></figcaption></figure>
+<figure data-card="si siac"><a href="img/mulka-control-si-finish.png"><img src="img/mulka-control-si-finish.png" width="974" height="560" loading="lazy" alt="コントロール設定の画面。右下のパンチングフィニッシュの欄に F と入力されている"></a><figcaption><span class="tag">SI・SIAC</span>パンチングフィニッシュに F を入れた画面です。<span data-start="lift"><span class="tag">リフトアップ・パンチング</span>スタートは【はい】にします。</span><br><span><a href="https://mulka2.com/mulka2/ja/index.php?title=%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88%E3%83%87%E3%83%BC%E3%82%BF%E3%81%AE%E4%BD%9C%E6%88%90">Mulka2</a> の画面。名前は架空です</span></figcaption></figure>
 <h3>クラス</h3>
 <ol>
 <li data-kind="relay"><span class="tag">リレー</span>クラスは、ここでは入れません。<code>Class.csv</code> は使わず、コースは <code>Startlist.csv</code> に 1 人ずつ書きます。</li>
@@ -351,18 +358,18 @@
 <p>計センが、置く機材と予備を全部点検します。番号<span data-card="si siac">、役割</span>、電池を、一覧表に書きながら進めます。</p>
 <h3 data-card="si siac"><span class="tag">SI・SIAC</span>SI Config+ の準備をする</h3>
 <ol data-card="si siac">
-<li>PC の時計を、時報（117）に合わせます。</li>
+<li>PC の時計を<a href="day.html#s24">合わせます</a>。</li>
 <li>読み取り機を PC の USB につなぎ、SI Config+ を起動します。</li>
 <li>左上の「デバイス」に出た読み取り機を選びます。</li>
 <li>読み取り機の Auto send を OFF、Extended protocol を ON にします。Mulka2 が求める設定です。</li>
 <li>左の【ダイレクト】と書いたボタンを押して、【リモート】に切り替えます。これで、重ねたステーションの設定が出ます。</li>
 </ol>
-<figure data-card="si siac"><a href="img/siconfig-home.png"><img src="img/siconfig-home.png" width="986" height="1008" loading="lazy" alt="SPORTident Config+ の最初の画面。上にホーム、設定、バックアップ、時刻などのボタン、左にデバイスとダイレクトのボタンがある"></a><figcaption><span class="tag">SI・SIAC</span>SI Config+ の最初の画面。ステーションはつないでいません<br><span><a href="https://www.sportident.com/support/downloads">SPORTident Config+</a> v2.12.0 の画面を当サイトで撮影（機材は未接続）</span></figcaption></figure>
+<figure data-card="si siac"><a href="img/siconfig-home.png"><img src="img/siconfig-home.png" width="986" height="1008" loading="lazy" alt="SPORTident Config+ の最初の画面。上にホーム、設定、バックアップ、時刻などのボタン、左にデバイスとダイレクトのボタンがある"></a><figcaption><span class="tag">SI・SIAC</span>SI Config+ の最初の画面<br><span><a href="https://www.sportident.com/support/downloads">SPORTident Config+</a> の画面</span></figcaption></figure>
 <h3 data-card="si siac"><span class="tag">SI・SIAC</span>1 台ずつ設定する</h3>
 <ol data-card="si siac">
 <li>ステーションに Service/OFF カードを差し込んで動かし、連結棒で読み取り機に重ねます。</li>
 <li>上の【時刻】を開き、【時刻を確認】でずれを見て、【時刻をセット】で合わせます。</li>
-<li>【バックアップ消去】で、前の大会の記録を消します。</li>
+<li>【バックアップ消去】で、ステーションに残った前の大会の履歴を消します。<span data-rank="rank"><span class="tag">ランキング対象大会</span><b>必ず、全部のステーションで消します。</b>前の履歴が混ざっていると、通過を履歴で確かめるときに見分けられません。</span></li>
 <li>上の【設定】を開きます。2 台目からは【読み取り】を押し、載せているステーションの内容に変わったか見ます。</li>
 <li>借りた機材は、変える前に【デフォルト値を登録】を押します。ボタンが無ければ、いまの設定を紙に書きます。</li>
 <li>下の表と見比べ、違う項目を直します。</li>
@@ -376,19 +383,19 @@
 <tr data-card="si"><td data-l="項目"><span class="tag">SI（SIAC以外）</span><b>動作モード</b></td><td data-l="合わせる内容">置く場所の役割（クリア、チェック、スタート、コントロール、フィニッシュ）。差し込みで使うので、コントロールは、ふつうの「コントロール」のままにします</td><td data-l=""></td></tr>
 <tr data-card="si"><td data-l="項目"><span class="tag">SI（SIAC以外）</span><b>動作時間</b></td><td data-l="合わせる内容">「朝の確認から、最初の競技者が着くまで」と「最初のスタートから、競技が終わるまで」の長いほうに、2 時間足します</td><td data-l=""></td></tr>
 <tr data-card="siac"><td data-l="項目"><span class="tag">SIAC</span><b>動作モード</b></td><td data-l="合わせる内容"><b>コントロールは、忘れずに「ビーコンコントロール」にします。</b>ふつうの「コントロール」のままだと、タッチフリーで反応しません。フィニッシュも、「ビーコン」の付くものにします。クリアとチェックは、その役割のまま（差し込みで使います）</td><td data-l=""></td></tr>
-<tr data-card="siac"><td data-l="項目"><span class="tag">SIAC</span><b>動作時間</b></td><td data-l="合わせる内容">タッチフリーにするものは 12 時間。パンチしても延びないためです。クリアとチェックは<a href="#awake">計算</a>して決めます</td><td data-l=""></td></tr>
+<tr data-card="siac"><td data-l="項目"><span class="tag">SIAC</span><b>動作時間</b></td><td data-l="合わせる内容">タッチフリーにするものは、パンチしても延びないので 12 時間。クリアとチェックは<a href="#awake">計算</a>して決めます</td><td data-l=""></td></tr>
 <tr data-card="siac"><td data-l="項目"><span class="tag">SIAC</span><b>クリアのコード番号</b></td><td data-l="合わせる内容">1。クリアで SIAC が反応せず、チェックで確実に電源が入ります。ほかの番号は変えません</td><td data-l=""></td></tr>
 <tr><td data-l="項目"><b>電池</b></td><td data-l="合わせる内容"><b>残り 50 % 以上</b>のものを使います（目安）。電圧は 3.28 V 以上です</td><td data-l=""></td></tr>
 </tbody></table></div>
 </div>
-<details class="more-info" id="awake" data-card="si siac"><summary>動作時間とは何か、計算のしかた</summary>
+<details class="more-info" id="awake" data-card="si siac"><summary>動作時間の決め方</summary>
 <p>動作時間は、最後のパンチからステーションが眠るまでの時間です。眠ると、電池をほとんど使わない待機の状態（スタンバイ）になります。</p>
 <p data-card="siac"><span class="tag">SIAC</span>クリアとチェックは、「朝の確認から、最初の競技者が着くまで」と「最初のスタートから、競技が終わるまで」の長いほうに、2 時間足します。</p>
 <p data-card="si"><span class="tag">SI（SIAC以外）</span>例：朝 7 時に確認し、最後のコントロールに 12 時に人が着くなら、5 時間に 2 時間足して 7 時間にします。</p>
 </details>
-<details class="more-info" data-card="si siac"><summary>時計を、いつ合わせるか</summary>
+<details class="more-info" data-card="si siac"><summary>時計を合わせる時期</summary>
 <ul>
-<li><b>コントロール：</b>設置する人に渡す前に合わせます。当日の朝には、もう置いてあるためです。ずれると、区間のタイム（ラップ）が間違います。</li>
+<li><b>コントロール：</b>当日の朝にはもう置いてあるので、設置する人に渡す前に合わせます。ずれると、区間のタイム（ラップ）が間違います。</li>
 <li><b>スタートとフィニッシュ：</b>記録に使う時刻なので、<a href="day.html#s24">当日の朝</a>にもう一度合わせます。</li>
 <li><b>ラップを正確に出したい大会：</b>コントロールも、渡す直前にもう一度合わせます。時計は月に 30 秒ほど（目安）ずれます。</li>
 </ul>
@@ -478,12 +485,23 @@
 <p data-start="lift"><span class="tag">リフトアップ・パンチング</span>好きな時刻に出る方式なら、時刻は決めず、抽選もしません。<a href="joy2mulka.html">JOY2Mulka</a> の「練習会モード」でファイル一式を作ってダウンロードし、<a href="#s13">行を足す手順</a>に進みます。時刻も決めておく大会は、次の手順で決めます。</p>
 <ol>
 <li>どのクラスを、どのレーンに、何時から、何分間隔で並べるかを決めます。</li>
-<li>同じコースの人は、クラスが違っても、同じ時刻に出しません。前の人について行けるためです。</li>
+<li>前の人について行けないように、同じコースの人は、クラスが違っても同じ時刻に出しません。</li>
 <li>同じコースのクラスは、優勝設定時間の短い順に出します（<a href="https://www.orienteering.or.jp/archive/rule/guideline_competition-rule_20261205.pdf">競技規則の運用ガイドライン 9.2</a>）。</li>
 <li>当日申込の人の時刻は、事前に申し込んだ人のあとに置きます。</li>
 <li data-rank="rank"><span class="tag">ランキング対象大会</span>間隔が<a href="rules.html#common">規則</a>に合っているか確かめます。</li>
 <li>レーン割の表を、競技責任者とスタートのチーフに見てもらいます。</li>
 </ol>
+<h3 id="split" data-rank="rank"><span class="tag">ランキング対象大会</span>人数の多いクラスを分けるとき</h3>
+<p data-rank="rank"><a href="joy2mulka.html#ranksplit">JOY2Mulka の「ランキング順分割」</a>で分けることを勧めます。ランキングの 1 位を 1 組、2 位を 2 組、3 位を 1 組…と順に入れるので、どの組も同じくらいの強さになります。</p>
+<details class="more-info" data-rank="rank"><summary><span class="tag">ランキング対象大会</span>海外の選手が出るとき</summary>
+<p>海外の選手は、日本のランキングに載っていません。そのまま分けると無作為に入り、強い人が 1 つの組に固まることがあります。</p>
+<ol>
+<li><a href="https://ranking.orienteering.org/">IOF 世界ランキング</a>で、その選手の順位を調べます。スプリントは別のランキングです。</li>
+<li>日本のランキングの何位くらいに当たるかを、競技責任者と決めます。両方に載っている日本の選手の順位を見ると、比べやすくなります。</li>
+<li><a href="joy2mulka.html#rankfile">ランキングの表</a>に、その選手の行を足します。氏名はエントリーリストと同じ書き方にします。同じ順位の人が 2 人いてもかまいません。</li>
+<li>表を JOY2Mulka に読み込んで、分けます。</li>
+</ol>
+</details>
 </section>
 <section class="step" id="s12" data-kind="kojin prac">
 <h2><span class="no">12</span><span class="tag">個人戦・練習会</span>JOY2Mulka でスタート順を抽選する</h2>
@@ -522,15 +540,12 @@
 <li>コースが空のクラスがあれば、<a href="#s6">コースと競技時間、入賞人数</a>を入れます。</li>
 <li>【OK】を押します。メインウインドウでも開き、エラーが出ないか見ます。</li>
 </ol>
-<figure><a href="img/mulka-edit-entry.png"><img src="img/mulka-edit-entry.png" width="932" height="546" loading="lazy" alt="イベント編集のエントリーリスト。ナンバー、クラス、スタート、氏名、所属、コース、カード番号、カード備考の列がある"></a><figcaption>「イベント編集」の【エントリーリスト】。クラスを選ぶと、そのクラスの人が出ます<br><span><a href="https://mulka2.com/mulka2/ja/index.php/Mulka2">Mulka2</a> Ver.2.30a の画面を当サイトで撮影（データは架空）</span></figcaption></figure>
+<figure><a href="img/mulka-edit-entry.png"><img src="img/mulka-edit-entry.png" width="932" height="546" loading="lazy" alt="イベント編集のエントリーリスト。ナンバー、クラス、スタート、氏名、所属、コース、カード番号、カード備考の列がある"></a><figcaption>「イベント編集」の【エントリーリスト】。クラスを選ぶと、そのクラスの人が出ます<br><span><a href="https://mulka2.com/mulka2/ja/index.php/Mulka2">Mulka2</a> の画面。名前は架空です</span></figcaption></figure>
 <details class="more-info"><summary>コースが空になっているとき、クラスを分けたとき</summary>
 <ul>
-<li><b>コースが空：</b><code>Startlist.csv</code> にコースは書いてありません。画面でコースを選びます。</li>
+<li><b>コースが空：</b><code>Startlist.csv</code> を入れてもコースは決まらないので、画面で選びます。</li>
 <li><b>大人数のクラスを分けた（M21A を M21A1 と M21A2 など）：</b>分けたあとのクラスにも、コース、競技時間、入賞人数を入れます。</li>
 </ul>
-</details>
-<details class="more-info"><summary>JOY2Mulka のファイルは、直さなくても Mulka2 に入るか</summary>
-<p>入ります。367 人の <code>Startlist.csv</code> で確かめました（Mulka2 Ver.2.30a）。練習会モードのファイルにはスタート時刻の列がありませんが、Mulka2 が空の列を足します。</p>
 </details>
 <h3 id="changes">締切のあとに変更が来たら</h3>
 <p><b>連絡が来るたびに、その都度直します。</b>ためると、直し忘れが出ます。</p>
@@ -560,7 +575,7 @@
 </ol>
 <p class="warn" data-kind="relay"><b>注意：</b><span class="tag">リレー</span>割り当てた番号は、元の <code>Startlist.csv</code> にも書き写します。写さないと、あとで CSV を入れ直したときに消えます。</p>
 <p class="warn" data-kind="kojin prac"><b>注意：</b><span class="tag">個人戦・練習会</span>このあとで <code>Startlist.csv</code> を入れ直すと、割り当てた番号が全部消えます。入れ直すなら、先に<a href="#reload">フォルダを丸ごとコピー</a>し、番号を CSV に書き写します。</p>
-<figure><a href="img/mulka-edit-card.png"><img src="img/mulka-edit-card.png" width="932" height="546" loading="lazy" alt="イベント編集のカード割り当て。左に参加者の一覧、右下に読み取り機の選択、接続ボタン、カード備考の設定がある"></a><figcaption>「イベント編集」の【カード割り当て】。COM 番号は、読み取り機の名前や USB と出ているものです。設定する前の絵なので、手順のとおりに直します<br><span><a href="https://mulka2.com/mulka2/ja/index.php/Mulka2">Mulka2</a> Ver.2.30a の画面を当サイトで撮影（データは架空）</span></figcaption></figure>
+<figure><a href="img/mulka-edit-card.png"><img src="img/mulka-edit-card.png" width="932" height="546" loading="lazy" alt="イベント編集のカード割り当て。左に参加者の一覧、右下に読み取り機の選択、接続ボタン、カード備考の設定がある"></a><figcaption>「イベント編集」の【カード割り当て】。COM 番号は、読み取り機の名前や USB と出ているものを選びます<br><span><a href="https://mulka2.com/mulka2/ja/index.php/Mulka2">Mulka2</a> の画面。名前は架空です</span></figcaption></figure>
 <h3 id="cards">カードとリストを用意する</h3>
 <ol>
 <li>【エントリーリスト】の【ファイル出力】で一覧を出し、貸す人とカード番号のリスト（レンタルカードリスト）を作ります。</li>
@@ -569,8 +584,8 @@
 <li>受付、スタート地区、試走に分けるカードも、番号を紙に書いて一緒に渡します。</li>
 <li data-kind="kojin prac"><span class="tag">個人戦・練習会</span>リストを、救護とフィニッシュにも渡します。スタートリストから作った紙には、割り当てた番号が入っていません。</li>
 </ol>
-<details class="more-info"><summary>読み取り機の種類は、どれを選ぶか</summary>
-<p>画面には「EMIT リーディングユニット」「EMIT MTR2/3/4」「SPORTident BSM7/8」が並びます。つないだ読み取り機と同じものを選びます。</p>
+<details class="more-info"><summary>読み取り機の種類の選び方</summary>
+<p>「EMIT リーディングユニット」「EMIT MTR2/3/4」「SPORTident BSM7/8」から、つないだ読み取り機と同じものを選びます。</p>
 </details>
 <details class="more-info" data-card="emit"><summary><span class="tag">Eカード</span>古い型のカードや、「EK」で始まる番号のカードがあるとき</summary>
 <ul>
@@ -619,7 +634,7 @@
 <li>Mulka2 を動かしたまま、イベントフォルダを USB メモリにコピーできるか試します。</li>
 <li data-kind="relay"><span class="tag">リレー</span>【ファイル出力】→【Lap Center等へアップロード】を開き、リレー用の項目の名前を見ておきます。<b>アップロードはしないでください。</b></li>
 </ul>
-<details class="more-info" data-start="time"><summary><span class="tag">タイムスタート</span>遅刻の練習で、何を見るか</summary>
+<details class="more-info" data-start="time"><summary><span class="tag">タイムスタート</span>遅刻の練習で見ること</summary>
 <ul>
 <li><b>本人の遅刻：</b><a href="day.html#late">遅刻した人</a>の表のとおりか見ます。</li>
 <li><b>運営の都合の遅れ：</b>スタート時刻を直し、記録が変わるか見ます。</li>
@@ -648,7 +663,7 @@
 </main>
 <footer><div class="wrap">
 <p>略号：OK＝全部通過した、MP＝ミスパンチ（通っていないコントロールがある）、DISQ＝失格、DNF＝途中棄権、DNS＝欠席（出走していない）です。</p>
-<p>【 】は、画面のボタンやメニューの名前です。Mulka2 は Ver.2.30a の表示に合わせました。ほかの版では名前が違うことがあります。氏名・番号・時刻の例はすべて架空です。<span class="ask">要確認</span> は、出典で確かめられなかったことです。使う前に、分かる人に聞くか、コピーしたイベントで試してください。</p>
+<p>【 】は、画面のボタンやメニューの名前です。Mulka2 の画面は Ver.2.30a のもので、ほかの版では名前が違うことがあります。氏名・番号・時刻の例はすべて架空です。<span class="ask">要確認</span> の付いた手順は、当日に使う前に、分かる人に聞くか、コピーしたイベントで試してください。</p>
 <p>手順の出典：<a href="https://www.orienteering.or.jp/archive/rule/rule_competition_20261205.pdf">競技規則</a>、<a href="https://www.orienteering.or.jp/archive/rule/guideline_competition-rule_20261205.pdf">運用ガイドライン</a>、<a href="https://www.orienteering.or.jp/archive/rule/rule_japan_ranking_20261205.pdf">日本ランキング規則</a>、<a href="https://www.orienteering.or.jp/archive/rule/guideline_japan_ranking_20261205.pdf">ランキング対象大会の運用ガイドライン</a>（以上 2026 年 12 月 5 日の版。いまの版は <a href="https://www.orienteering.or.jp/rule/">JOA の規則のページ</a>）、<a href="https://www.orienteering.or.jp/archive/rule/time_check_operation_manual.pdf">計時の基本</a>、<a href="https://mulka2.com/mulka2/ja/index.php?title=%E5%9F%BA%E6%9C%AC%E7%9A%84%E3%81%AA%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95">Mulka2 説明書</a>、<a href="../textbook/main.pdf">計算センター運営テキストブック（PDF）</a></p>
 </div></footer>
 <script src="site.js"></script>
