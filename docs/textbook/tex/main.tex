@@ -8,6 +8,7 @@
 \geometry{top=22mm,bottom=22mm,left=20mm,right=18mm,headsep=5mm,footskip=12mm}
 
 \usepackage{luatexja-ruby}
+\usepackage[haranoaji,deluxe]{luatexja-preset} % 和文の太字を使えるようにする
 \usepackage{graphicx}
 \graphicspath{{../image/}}
 \usepackage{amsmath,amssymb}
@@ -82,43 +83,34 @@
 % ------------------------------------------------------------ Step
 \newcounter{step}
 \newcommand{\Step}[2]{%
-  \Needspace*{6\baselineskip}%
+  \Needspace*{11\baselineskip}%
   \refstepcounter{step}%
-  \par\vspace{9pt}%
-  \noindent\begin{tikzpicture}
+  \par\vspace{20pt}%
+  \noindent\begin{tikzpicture}[baseline=(s.base)]
     \node[fill=boxln,text=white,inner xsep=6pt,inner ysep=3pt,rounded corners=2pt]
       (s) {\sffamily\bfseries Step \thestep};
   \end{tikzpicture}\hspace{6pt}{\large\sffamily\bfseries #1}\hfill #2\par
   \vspace{2pt}\noindent\textcolor{rulec}{\rule{\textwidth}{0.8pt}}\par\vspace{4pt}%
   \addcontentsline{toc}{section}{Step \thestep\quad #1}%
+  \label{step:\thestep}\markright{Step \thestep\quad #1}%
 }
+% ページ番号つきの参照：\sref{24} → Step 24（47 ページ），\pref{ラベル} →（46 ページ）
+\newcommand{\sref}[1]{Step #1（\pageref{step:#1}\,ページ）}
+\newcommand{\pref}[1]{（\pageref{#1}\,ページ）}
 
 % ------------------------------------------------------------ ボックス
-\newtcolorbox{Goal}{enhanced,breakable,colback=goalbg,colframe=goalfr,
-  boxrule=0.5pt,left=5pt,right=5pt,top=3pt,bottom=3pt,arc=2pt,
-  title={\sffamily\bfseries\footnotesize この Step の目標},
-  fonttitle=\normalfont,coltitle=white,attach boxed title to top left={xshift=6pt,yshift=-2pt},
-  boxed title style={colback=goalfr,arc=1pt,boxrule=0pt},top=8pt}
+% 何のための作業かを 1〜2 文で書く。箱にしない
+\newenvironment{Goal}{\par\noindent\ignorespaces}{\par\vspace{4pt}}
 \newtcolorbox{Key}[1]{enhanced,breakable,colback=goalbg,colframe=goalfr,
   boxrule=0.5pt,left=5pt,right=5pt,top=8pt,bottom=3pt,arc=2pt,
   title={\sffamily\bfseries\footnotesize #1},
   fonttitle=\normalfont,coltitle=white,attach boxed title to top left={xshift=6pt,yshift=-2pt},
   boxed title style={colback=goalfr,arc=1pt,boxrule=0pt}}
-\newtcolorbox{GoalC}{enhanced,breakable,colback=goalbg,colframe=goalfr,
-  boxrule=0.5pt,left=5pt,right=5pt,top=3pt,bottom=3pt,arc=2pt,
-  title={\sffamily\bfseries\footnotesize このパターンのねらい},
-  fonttitle=\normalfont,coltitle=white,attach boxed title to top left={xshift=6pt,yshift=-2pt},
-  boxed title style={colback=goalfr,arc=1pt,boxrule=0pt},top=8pt}
-\newtcolorbox{Done}{enhanced,breakable,colback=donebg,colframe=donefr,
-  boxrule=0.5pt,left=5pt,right=5pt,top=8pt,bottom=3pt,arc=2pt,
-  title={\sffamily\bfseries\footnotesize 「できた」の判断基準},
-  fonttitle=\normalfont,coltitle=white,attach boxed title to top left={xshift=6pt,yshift=-2pt},
-  boxed title style={colback=donefr,arc=1pt,boxrule=0pt}}
-\newtcolorbox{Fail}{enhanced,breakable,colback=failbg,colframe=failfr,
-  boxrule=0.5pt,left=5pt,right=5pt,top=8pt,bottom=3pt,arc=2pt,
-  title={\sffamily\bfseries\footnotesize つまずきやすいところ},
-  fonttitle=\normalfont,coltitle=white,attach boxed title to top left={xshift=6pt,yshift=-2pt},
-  boxed title style={colback=failfr,arc=1pt,boxrule=0pt}}
+\newenvironment{GoalC}{\par\noindent\ignorespaces}{\par\vspace{4pt}}
+% 守らないと記録や安全に関わることだけに使う。1 つの Step に 1 つまで
+\newtcolorbox{Fail}[1][注意]{enhanced,breakable,colback=failbg,colframe=failbg,
+  boxrule=0pt,left=9pt,right=6pt,top=4pt,bottom=4pt,arc=0pt,
+  borderline west={2.5pt}{0pt}{failfr},before upper={\textbf{#1：}}}
 % JOY2Mulka でこの Step をどう進めるか
 \definecolor{j2mbg}{HTML}{EDF0FB}
 \definecolor{j2mfr}{HTML}{3A49A8}
@@ -128,11 +120,11 @@
   title={\sffamily\bfseries\footnotesize #1},
   fonttitle=\normalfont,coltitle=white,attach boxed title to top left={xshift=6pt,yshift=-2pt},
   boxed title style={colback=j2mfr,arc=1pt,boxrule=0pt}}
-\newtcolorbox{Note}[1][メモ]{enhanced,breakable,colback=notebg,colframe=notefr,
-  boxrule=0.5pt,left=5pt,right=5pt,top=8pt,bottom=3pt,arc=2pt,
-  title={\sffamily\bfseries\footnotesize #1},
-  fonttitle=\normalfont,coltitle=white,attach boxed title to top left={xshift=6pt,yshift=-2pt},
-  boxed title style={colback=notefr,arc=1pt,boxrule=0pt}}
+% 理由・まれな場合・くわしい説明。小さい字で、Step の手順が終わったあとに置く
+\newtcolorbox{Note}[1][くわしく]{enhanced,breakable,colback=white,colframe=white,
+  boxrule=0pt,left=9pt,right=0pt,top=1pt,bottom=1pt,arc=0pt,
+  borderline west={1pt}{0pt}{notefr},fontupper=\small,
+  before upper={{\normalsize\bfseries #1}\par\vspace{2pt}}}
 
 % ------------------------------------------------------------ 図
 \newcounter{figno}
@@ -142,13 +134,13 @@
 
 % 画面キャプチャ（枠つき）：\shot[幅]{ファイル}{説明}
 \newcommand{\shot}[3][0.94]{%
-  \begin{Fig}%
+  \begin{Fig}\begin{minipage}{\textwidth}\centering%
   \fcolorbox{rulec}{white}{\includegraphics[width=#1\textwidth]{#2}}%
   \par\nobreak\vspace{2pt}\centering{\sffamily\footnotesize
     \refstepcounter{figno}図 \thefigno\quad #3}%
   \par\nobreak\vspace{1pt}{\sffamily\scriptsize\color{rulec}\href{https://github.com/AtsushiYanaigsawa768/JOY2Mulka}{JOY2Mulka} の画面を本書で撮影（データは架空）}%
   \par\vspace{6pt}%
-  \end{Fig}}
+  \end{minipage}\end{Fig}}
 
 % 自分たちで撮影した Mulka2 の画面：\mshot[幅]{ファイル}{説明}
 % 画像は ../image/own/ に置く。
@@ -160,23 +152,23 @@
   \ownshot{#1}{#2}{#3}{\href{https://www.sportident.com/support/downloads}{SPORTident Config+} v2.12.0 の画面を本書で撮影（機材は未接続）}}
 
 \newcommand{\ownshot}[4]{%
-  \begin{Fig}%
+  \begin{Fig}\begin{minipage}{\textwidth}\centering%
   \fcolorbox{rulec}{white}{\includegraphics[width=#1\textwidth]{own/#2}}%
   \par\nobreak\vspace{2pt}\centering{\sffamily\footnotesize
     \refstepcounter{figno}図 \thefigno\quad #3}%
   \par\nobreak\vspace{1pt}{\sffamily\scriptsize\color{rulec}#4}%
   \par\vspace{6pt}%
-  \end{Fig}}
+  \end{minipage}\end{Fig}}
 
 % 画面写真を載せていない画面について，見られる場所を示す：\manref{URL}{表示名}
 \newcommand{\manref}[2]{\href{#1}{#2}}
 
 % ------------------------------------------------------------ リスト
-\setlist[enumerate]{itemsep=1pt,topsep=2pt,parsep=0pt,leftmargin=*}
-\setlist[itemize]{itemsep=1pt,topsep=2pt,parsep=0pt,leftmargin=*,label=\textbullet}
+\setlist[enumerate]{itemsep=4pt,topsep=4pt,parsep=0pt,leftmargin=*,before={\interlinepenalty=10000\relax}}
+\setlist[itemize]{itemsep=4pt,topsep=4pt,parsep=0pt,leftmargin=*,label=\textbullet,before={\interlinepenalty=10000\relax}}
 
 % ------------------------------------------------------------ 表
-\renewcommand{\arraystretch}{1.15}
+\renewcommand{\arraystretch}{1.4}
 \setlength{\tabcolsep}{4pt}
 \newcommand{\hd}[1]{\textbf{#1}}
 % 和文の狭いセルで行が間延びしないよう，段落列は左揃えにする
@@ -213,6 +205,13 @@
   fld/.style   ={draw=rulec,line width=0.4pt,fill=white,font=\sffamily\tiny,
                  inner xsep=3pt,inner ysep=1.5pt,align=left},
 }
+
+% 本文はゴシック体にする（机の上で拾い読みするため）
+\renewcommand{\kanjifamilydefault}{\gtdefault}
+\renewcommand{\familydefault}{\sfdefault}
+\renewcommand{\headfont}{\gtfamily\sffamily\bfseries}
+\renewcommand{\jsParagraphMark}{}
+\setlength{\parindent}{0pt}
 
 \begin{document}
 
@@ -253,64 +252,55 @@
 \addcontentsline{toc}{chapter}{本書の使い方}
 \markboth{本書の使い方}{}
 
-本書は，オリエンテーリング大会の\textbf{計算センター（以下「計セン」）}を初めて担当する人のための手順書です。
-準備は約 2 か月前から始まるので，担当が決まったら第 0 部と第 1 部を読んでください。
-当日は第 3 部を机の上に開き，順に作業します。
+計算センター（計セン）を，初めて担当する人のための手順書です。
+担当が決まったら，第 0 部，第 5 部の自分の大会の節，第 1 部の順に読みます。前日までに，第 2 部を終えます。
+当日は，第 3 部を机の上に開いて進めます。
 
-\vspace{4pt}
-\noindent\textbf{構成}
+\subsection*{どこに何があるか}
 
-\begin{itemize}
-\item 第 0 部は，計センの仕事と，電子パンチの種類の説明です。
-\item 第 1 部から第 4 部までが \textbf{Step 1〜Step 43} です。
-      準備から事後処理まで，作業する順に並んでいます。
-\item 第 5 部は，ランキング大会・練習会・リレーなど，
-      大会の種類ごとに第 1〜4 部と異なる点をまとめています。
-\item 第 6 部は困ったことから該当 Step を探す索引，第 7 部は用語集です。
-\end{itemize}
+\begin{center}
+\begin{tabular}{@{}P{38mm}P{110mm}@{}}
+\toprule
+\hd{部} & \hd{内容} \\
+\midrule
+第 0 部 & 計センの仕事，最初に決めること，カードの種類 \\
+第 1〜4 部（Step 1〜43） & 準備から片付けまで，作業する順に並んでいます \\
+第 5 部 & ランキング対象大会，公認大会，練習会，リレーなどで変わるところ \\
+第 6 部 & やりたいこと，起きたことから Step を探す索引 \\
+第 7 部 & 用語集，ソフトウェアと資料の入手先 \\
+\bottomrule
+\end{tabular}
+\end{center}
 
-\vspace{4pt}
-\noindent\textbf{JOY2Mulka を使う場合}\quad
-エントリー変換ツール JOY2Mulka の操作は，該当する Step の中の\
-\colorbox{j2mfr}{\color{white}\sffamily\bfseries\scriptsize\strut JOY2Mulka を使う場合}\
-のボックスに書いてあります。
-手作業や他のツールで進める場合は，このボックスを読み飛ばしてください。
-JOY2Mulka の画面にも Step 0〜Step 4 という番号が出ます。
-本書の Step と区別するため，アプリ側は「画面 Step 0」のように書きます。
+\subsection*{Step の読み方}
 
-\vspace{4pt}
-\noindent\textbf{各 Step の読み方}\quad Step は次の 4 つで構成されています（赤いボックスが無い Step もあります）。
+次の順に並んでいます。急ぐときは，手順と注意だけを読めば進められます。
 
 \begin{enumerate}
-\item \textbf{この Step の目標}（青いボックス）……この Step が終わったときの状態です。
-\item \textbf{手順}……番号順に進めます。
-\item \textbf{「できた」の判断基準}（緑のボックス）……ここに書かれた状態になったら，次の Step に進みます。
-\item \textbf{つまずきやすいところ}（赤いボックス）……起こりやすい失敗と対処です。作業の前に読んでください。
+\item \textbf{手順：}番号の順に進めます。
+\item \textbf{注意}（赤い線の付いた箱）\textbf{：}守らないと，記録が間違ったり，データが消えたりすることです。必ず読みます。
+\item \textbf{細い線の付いた，小さい字：}理由，まれな場合，別の方法です。題を見て，当てはまるときに読みます。
 \end{enumerate}
 
-\vspace{6pt}
-\noindent\textbf{タグの意味}\quad 見出しの右や本文中に付いている記号は，その内容が
-どの計時システム・どの大会形態に当てはまるかを示します。
+\textbf{青い箱}には，エントリーリストからスタートリストを作るソフト JOY2Mulka の操作を書きました。使わない人は読み飛ばします。
+JOY2Mulka の画面に出る Step 0〜4 は，「画面 Step 0」のように書きます。
 
-\vspace{3pt}
+記号が付いているところは，当てはまるときだけ読みます。
+見出しに \tALL とほかの記号が並ぶ Step は，全員が読み，記号の付いた項目だけを選びます。
 \begin{center}
 \begin{tabular}{@{}ll@{\hspace{10mm}}ll@{}}
 \toprule
-\tSI    & SPORTident（SI カード・SIAC）を使うとき & \tRANK  & ランキング対象大会・公認大会のとき \\
-\tEMIT  & EMIT の Eカードを使うとき & \tPRAC  & 練習会・フリースタートのとき \\
+\tSI    & SI カードか SIAC を使うとき & \tRANK  & ランキング対象大会か公認大会のとき \\
+\tEMIT  & EMIT の Eカードを使うとき & \tPRAC  & 練習会，フリースタートのとき \\
 \tSIAC  & タッチフリー（SIAC）を使うとき & \tRELAY & リレーのとき \\
 \tALL   & いつも読みます          &         & \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-\vspace{8pt}
-\begin{Note}[画面の表記について]
-Mulka2 も SI Config+ も，バージョンによってメニュー名やボタンの位置が変わります。
-本書のメニュー名（\textbf{【　】}で示します）が見つからないときは，意味の近い項目を探してください。
-新しいバージョンでは，\textbf{【入力/編集】}が\textbf{【編集】}に，
-\textbf{【EMIT/SI】}が\textbf{【カード】}になっていることがあります。
-\end{Note}
+【　】は，画面のボタンやメニューの名前です。Mulka2 は Ver.2.30a，SI Config+ は v2.12.0 の表示に合わせました。
+ほかの版では，意味の近い項目を探してください。新しい版では，【入力/編集】が【編集】に，【EMIT/SI】が【カード】になっていることがあります。
+「要確認」は，出典で確かめられなかったことです。使う前に，分かる人に聞くか，コピーしたイベントで試してください。
 
 \tableofcontents
 

@@ -1,142 +1,104 @@
 \chapter{逆引き：やりたいこと・起きたことから探す}
 
-やりたいことや起きたことを左の列から探し，書いてある Step を開いてください。
-
-\section*{準備でやりたいこと}
-\addcontentsline{toc}{section}{準備でやりたいこと}
-
-\begin{center}
-\small
-\begin{longtable}{@{}P{86mm}P{22mm}P{34mm}@{}}
-\toprule
-\hd{やりたいこと} & \hd{Step} & \hd{補足} \\
-\midrule
-\endhead
-コースデータを OCAD から取り込みたい & Step 5 & \\
-OCAD の番号と実際のユニット番号が違います & Step 5 & 変換用ファイルを使います \\
-コース数が多く，画面での入力に時間がかかります & Step 7 & \texttt{.dat} を直接編集します \\
-道路横断の区間を記録から外したい & Step 6 & 番号の前に \texttt{*} を付けます \\
-クラスとコースを一括で対応づけたい & Step 6 & 【クラス名でコースを作成する】か \texttt{Class.csv} \\
-競技時間・入賞人数を入れたい & Step 6 & 入賞者リストの印刷に使います \\
-競技者登録番号の空欄を埋めたい & Step 9 & \tRANK \\
-ランキングで組分けしたい & Step 9・12 & \tRANK\ 取得できなければ，表のファイルを読み込みます \\
-ゼッケン番号に意味を持たせたい & Step 10 & \\
-同じ所属が連続しないようにしたい & Step 12 & \\
-救護・スタート・フィニッシュに配る紙を作りたい & Step 13 & \\
-レンタルカードをまとめて割り当てたい & Step 14 & カードを順に読むと番号が入ります \\
-本番前に操作を練習したい & Step 16 & 再現テストツール \\
-\tRELAY\ リレーのメンバーや走順を変えたい & 第 5 部 & 当日の操作を始める前は，CSV を直して取り込み直します \\
-\bottomrule
-\end{longtable}
-\end{center}
-
-\section*{当日やりたいこと}
-\addcontentsline{toc}{section}{当日やりたいこと}
-
-\begin{center}
-\small
-\begin{longtable}{@{}P{86mm}P{22mm}P{34mm}@{}}
-\toprule
-\hd{やりたいこと} & \hd{Step} & \hd{補足} \\
-\midrule
-\endhead
-複数の PC で作業したい & Step 23 & 【通信マネージャ】でつなぎます \\
-スタート地区と情報を共有したい & Step 23 & クラウド \\
-PC どうしの時計を合わせたい & Step 24 & ネットワーク時計 \\
-レンタルカードを読んだときだけ別の音を鳴らしたい & Step 30 & 読み取り音設定 \\
-ペナルティがあるときだけレポートを印刷したい & Step 33 & ペナレポート自動印刷 \\
-速報の書式を変えたい & Step 33 & スタイルシート \\
-ユニット番号を競技中に変えたい & Step 29 & コース設定変更。\texttt{31/45} のように，前の番号と新しい番号を両方入れます \\
-パンチングフィニッシュの設定を忘れました & Step 29 & コース設定変更のあと，再ペナチェックを実行します \\
-出走したか欠席かを確定したい & Step 36 & \tSI\ チェックステーションから候補を出し，紙の出走チェックと比べます \\
-欠席を速く入力したい & Step 36 & 【入力/編集】→【欠席入力】で番号＋Enter \\
-遅刻した人の記録を直したい & Step 27 & 入力してはいけない方式があります \\
-スタートリストを CSV でまとめて直したい & Step 27 & 【スタートリスト追加/差しかえ】。変える人の行だけを，Shift\_JIS で保存します \\
-\tRELAY\ 当日の操作を始めたあとで走者や走順を変えたい & 第 5 部 & 【スタートリスト追加/差しかえ】 \\
-表彰対象を報告したい & Step 35 & ふりがなを添えます \\
-\bottomrule
-\end{longtable}
-\end{center}
+やりたいこと，起きたことを左の列で探し，書いてあるページを開きます。
 
 \section*{起きたことから探す}
 \addcontentsline{toc}{section}{起きたことから探す}
 
-\begin{center}
-\small
-\begin{longtable}{@{}P{86mm}P{22mm}P{34mm}@{}}
+{\small
+\begin{longtable}{@{}P{63mm}P{20mm}P{11mm}P{58mm}@{}}
 \toprule
-\hd{起きたこと} & \hd{Step} & \hd{補足} \\
+\hd{起きたこと} & \hd{Step} & \hd{ページ} & \hd{はじめに} \\
 \midrule
 \endhead
-CSV を入れても，クラスも競技者も出ません & Step 5・13 & \textbf{ファイル名}（\texttt{Startlist.csv} など，決まった名前だけが読まれます。
-  「大会名\_Startlist.csv」「Startlist (1).csv」は無視されます）と
-  \textbf{文字コード}（UTF-8 BOM 付き） \\
-「スタートナンバーが指定されていません」 & Step 27 & 【スタートリスト追加/差しかえ】の CSV が UTF-8 です。Shift\_JIS で保存し直します \\
-クラス名・コース名が文字化けします & Step 5 & 文字コード（UTF-8 BOM 付き） \\
-フィニッシュの番号が空になります & Step 5 & \texttt{Course.csv} で，フィニッシュが F の列に入っているか見ます \\
-カードが 1 枚だけ読めません & Step 32・37 & バックアップで通過を確認し，時刻を手で入れます \\
-カードが 1 枚も読めません & Step 37 & 接続と COM 番号を見て，予備の読み取り機に替えます \\
-読んだら他人の名前が出ます & Step 32・37 & スタートリストの行ずれ \\
-「記録を計算できません」 & Step 29・37 & パンチングフィニッシュ未設定 \\
-MP（ミスパンチ）が何人も続きます & Step 29・37 & クラスとコースの対応，番号の間違い，機材の故障や紛失 \\
-判定は OK だがラップが不自然です & Step 31 & フィニッシュ後のパンチ／クリア忘れ \\
-別のコースとして判定されています & Step 31 & 自動判定では，ペナルティが最も少ないコースが選ばれます \\
-未登録カードと出ます & Step 32 & 当日申込の入力漏れ \\
-「既存データあり」と出ます & Step 32 & 選択を間違えると前の記録が消えます \\
-使用者を選ぶ画面が出ます & Step 32 & カードの使い回し \\
-ナンバーを間違えて登録しました & Step 32 & 【特別対応】→【読み込み解除】 \\
-\tEMIT\ NO ACTIVATE と出ます & Step 32 & 通過記録を見て OK/DISQ を決めます \\
-\tEMIT\ S--1 のラップと総タイムがおかしいです & Step 37 & スタートユニットの故障 \\
-遅刻・早発の警告が出ます & Step 32 & 複数の人が同じ幅でずれていれば，カードの取り違えを疑います \\
-タイムが全体的に数分ずれます & Step 37 & \tEMIT\ PC の時計ずれ／スタートユニット，\tSI\ 時計ずれ \\
-スタートの時計がずれていました & Step 37・27 & 競技責任者に決めてもらい，スタート時刻をまとめて直します。20 秒なら \texttt{0:00:20} と入れます \\
-\tSI\ コントロールのデータが消えています & Step 37 & クリア設定になっていた可能性 \\
-\tSIAC\ タッチフリーで反応しません & Step 37 & 差し込みパンチで競技を続けられます。走り出したあとは，クリアさせません \\
-メイン PC が落ちました & Step 23 & まず同じ PC を再起動します。だめなら，いちばん新しいコピーを使います \\
-クラウドが「オフライン」になりました & Step 23 & 紙の運用に切り替えます \\
-サブ PC がつながりません & Step 23 & ケーブル／IP アドレス／リスナー／ファイアウォール \\
-「リスナー」が「開始失敗」です & Step 23 & ポートの番号を変えます \\
-棄権した人のカードだけ届きました & Step 32 & 読む前に，本人が戻ったかを聞きます。読むと未帰還者リストから消えます \\
-カード番号が消えました & Step 5・27 & 当日の操作の前なら，入れ直す前にコピーしたイベントフォルダから戻します。操作を始めたあとは，番号を CSV に書いて読み込みます \\
-未帰還者が減りません & Step 36 & 出ていないと確かめた人と，救護所で棄権した人を先に処理します \\
-Lap Center にアップロードできません & Step 39 & 小文字の l と大文字の I を入れ替えて試します \\
 \bottomrule
-\end{longtable}
-\end{center}
+\endfoot
+\multicolumn{4}{@{}l@{}}{\rule{0pt}{14pt}\textbf{データを入れるとき}}\\*
+CSV を入れても，クラスも競技者も出ない & Step 5・13 & \pageref{csv-garbled} & ファイルの名前を見ます。決まった名前だけが読まれます \\
+文字化けする，列がずれる & Step 5 & \pageref{csv-garbled} & 【CSV UTF-8】で保存し直します \\
+「スタートナンバーが指定されていません」 & Step 27 & \pageref{cardno-gone} & 【CSV（コンマ区切り）】で保存し直します \\
+フィニッシュの番号が空になる & Step 5 & \pageref{course-f} & \texttt{Course.csv} の F の列に入れます \\
+カード番号が消えた & Step 27 & \pageref{cardno-gone} & 操作を始めたあとは，コピーに戻しません \\
+\tRELAY\ 「メンバーが指定されていません」 & 第 5 部 5.3 & \pageref{relay-error} & 項目名を \texttt{スタートナンバー:1} と書きます \\
+\multicolumn{4}{@{}l@{}}{\rule{0pt}{14pt}\textbf{カードを読むとき}}\\*
+どのカードを読んでも，反応しない & Step 37 & \pageref{no-read} & 「○ 接続しました」と出ているか見ます \\
+1 枚だけ，反応しない & Step 32 & \pageref{card-dead} & もう一度，ゆっくり読みます \\
+未登録カードと出る & Step 32 & \pageref{unregistered} & 当日申込の入れ忘れか，カードの取り替えが多いです \\
+「このカードは既に〇〇さんによって使用されています」 & Step 32 & \pageref{used-card} & すぐに【OK】を押さないでください \\
+違う人の氏名が出る & Step 32 & \pageref{wrong-name} & カードの取り替えか，スタートリストの列のずれです \\
+使用者を選ぶ画面が出る & Step 32 & \pageref{other-cases} & 同じカード番号の人が 2 人以上います \\
+\tEMIT\ NO ACTIVATE と出る & Step 32 & \pageref{noact} & 【バックアップラベル表示】で，通過を見ます \\
+間違えて上書きした & Step 32 & \pageref{overwritten} & 【操作履歴】で，もとのカードの番号を見ます \\
+カードを無くした，と言われた & Step 32 & \pageref{other-cases} & 本人が戻ったことを，名簿に書きます \\
+読む前に「違うカードを使った」と言われた & Step 32 & \pageref{other-cases} & カードを読まずに待ってもらいます \\
+途中でやめた人のカードだけが届いた & Step 32 & \pageref{card-only} & 読む前に，本人が戻ったかを聞きます \\
+\multicolumn{4}{@{}l@{}}{\rule{0pt}{14pt}\textbf{判定と，1 人の記録}}\\*
+「記録を計算できません」 & Step 37 & \pageref{judge} & 1 人だけか，全員かを見ます \\
+MP が何人も続く & Step 37 & \pageref{mp-many} & 通っていないと出る番号を，何人か見比べます \\
+最後まで走ったのに，DNF になる & Step 37 & \pageref{judge-other} & 本人に，フィニッシュでパンチしたか聞きます \\
+「確かに押した」と言われた & Step 31 & \pageref{insist} & \tEMIT\ ラベルの穴，\tSI\ ピンパンチの穴を見ます \\
+欠席にした人が，フィニッシュした & Step 36 & \pageref{absent-undo} & カードを読みます。欠席は自動で取り消されます \\
+\tRELAY\ 2 走からの記録が出ない & 第 5 部 5.3 & \pageref{relay-read} & 前の走者のカードを先に読みます \\
+OK なのに，区間のタイムがおかしい & Step 31 & \pageref{ok-odd} & 競技責任者に見せます \\
+走ったコースと違うコースで判定された & Step 31 & \pageref{course-differs} & 地図の取り違えか，データの間違いかを聞きます \\
+「遅刻の可能性があります」と出る & Step 32 & \pageref{late-warn} & タイムスタートとリレーでは，ふつう出ません。コースの設定を見ます \\
+\tSI\ クリアかチェックを忘れて走った & Step 37 & \pageref{judge-rest} & 読む前にクリアさせないでください \\
+\multicolumn{4}{@{}l@{}}{\rule{0pt}{14pt}\textbf{全員の記録，時計，機材}}\\*
+全員の記録が，同じくらいずれている & Step 37 & \pageref{shift-all} & 決まる前に時計を直しません \\
+スタートの時計が，ずれていた & Step 37 & \pageref{start-clock} & 基準の時計に合わせ，ずれを紙に書きます \\
+\tSI\ コントロールより前の記録が，全部消えている & Step 37 & \pageref{equipment} & クリアの設定になっています \\
+\tSI\ ステーションを予備に替える & Step 37 & \pageref{spare} & 番号，役割，時計を見てから渡します \\
+\tSIAC\ タッチフリーで反応しない & Step 37 & \pageref{equipment} & 差し込みで続けられます \\
+\multicolumn{4}{@{}l@{}}{\rule{0pt}{14pt}\textbf{PC と通信}}\\*
+メイン PC が止まった & Step 37 & \pageref{pc-main} & \textbf{先に，読み取りを止めます} \\
+1 台で使っている PC が固まった & Step 37 & \pageref{pc-frozen} & 2〜3 分待ちます。その間，カードを読み取り機にのせません \\
+サブ PC がつながらない & Step 37 & \pageref{pc-sub} & 直るまで，読み取りはメイン PC だけで続けます \\
+「リスナー」が「開始失敗」と出る & Step 37 & \pageref{listener} & ポートの番号を変えます \\
+クラウドが切れた & Step 37 & \pageref{cloud-off} & 紙で続けます \\
+\multicolumn{4}{@{}l@{}}{\rule{0pt}{14pt}\textbf{閉鎖の前後，終わったあと}}\\*
+戻ってこない人がいる（未帰還者が減らない） & Step 36 & \pageref{missing} & 閉鎖の時刻を待たずに，救護と競技責任者に知らせます \\
+貸したカードの数が足りない & Step 34 & \pageref{step:34} & 印の無い番号を探します \\
+Lap Center に載せられない，出ない & Step 39 & \pageref{lc-upload} & 10 分くらい待ちます \\
+\end{longtable}}
 
 \clearpage
-\section*{システム別に確認したいこと}
-\addcontentsline{toc}{section}{システム別に確認したいこと}
+\section*{やりたいことから探す}
+\addcontentsline{toc}{section}{やりたいことから探す}
 
-\begin{center}
-\small
-\begin{longtable}{@{}P{26mm}P{74mm}P{40mm}@{}}
+{\small
+\begin{longtable}{@{}P{63mm}P{20mm}P{11mm}P{58mm}@{}}
 \toprule
-\hd{システム} & \hd{そのシステムを使う日に必要なこと} & \hd{Step} \\
+\hd{やりたいこと} & \hd{Step} & \hd{ページ} & \hd{補足} \\
 \midrule
 \endhead
-\tEMIT & スタートユニットの動作を確かめて渡します & Step 8・22・25 \\
-\tEMIT & タイムスタートとリレーでは，読み取る PC の時計を正確に合わせます & Step 24 \\
-\tEMIT & リーディングユニットの予備（MTR でも可）を用意します & Step 2 \\
-\tEMIT & バックアップラベルがカードに入っているか確認します & Step 18 \\
-\tEMIT & リフトアップスタートなら遅刻を記録加算で入れます & Step 27 \\
-\tEMIT & NO ACTIVATE と出た人に対応します & Step 32 \\
-\midrule
-\tSI & コントロールのステーションの時計を，設置の前に合わせます & Step 8 \\
-\tSI & スタートとフィニッシュのステーションの時計を，当日朝に合わせます & Step 24 \\
-\tSI & ステーションにカードを差し込んで起動します & Step 24・25 \\
-\tSI & 撤収後すぐ，ステーションをスタンバイに戻します & Step 38 \\
-\tSI & 動作時間を計算して設定します & Step 8 \\
-\tSI & バックアップメモリを消去します & Step 8 \\
-\tSI & ピンパンチ対応表を作ります & Step 18 \\
-\tSI & チェックステーションから欠席の候補を出します & Step 36 \\
-\midrule
-\tSIAC & 動作時間を 12 時間にします & Step 8 \\
-\tSIAC & クリアのコード番号を 1 にします & Step 8 \\
-\tSIAC & 当日朝にバッテリーテストをします & Step 25 \\
-\tSIAC & SIAC TEST を会場とスタートに置きます & Step 2・22 \\
-\tSIAC & 撤収後すぐスタンバイに戻します（電力消費が大きいため） & Step 38 \\
-\tSIAC & コースがフィニッシュのそばを通らないようにします & 第 0 部・第 5 部 \\
 \bottomrule
-\end{longtable}
-\end{center}
+\endfoot
+\multicolumn{4}{@{}l@{}}{\rule{0pt}{14pt}\textbf{準備}}\\*
+OCAD からコースを入れたい & Step 5 & \pageref{step:5} &  \\
+OCAD の番号と，実際の機材の番号が違う & Step 5 & \pageref{ocad-code} & 番号を直すファイルを使います \\
+コースが多く，画面での入力に時間がかかる & Step 7 & \pageref{step:7} & データのファイルを直接直します \\
+道路横断の区間を，記録から外したい & Step 6 & \pageref{exclude-leg} & 番号の前に \texttt{*} を付けます \\
+クラスとコースをまとめて組み合わせたい & Step 6 & \pageref{class-set} & \texttt{Class.csv} \\
+競技時間，入賞人数を入れたい & Step 6 & \pageref{class-set} &  \\
+\tRANK\ 競技者登録番号の空欄を埋めたい & Step 9 & \pageref{step:9} &  \\
+\tRANK\ ランキングで組を分けたい & Step 12 & \pageref{ranking-split} &  \\
+ゼッケン番号の付け方を決めたい & Step 10 & \pageref{step:10} &  \\
+同じクラブの人が続かないようにしたい & Step 12 & \pageref{same-club} &  \\
+ほかの係に配る紙を作りたい & Step 20 & \pageref{step:20} &  \\
+貸すカードをまとめて割り当てたい & Step 14 & \pageref{step:14} & カードを順に読むと番号が入ります \\
+CSV を入れ直したい & Step 5 & \pageref{csv-again} & 先にイベントフォルダをコピーします \\
+大会の前に操作を練習したい & Step 16 & \pageref{replay} & 再現テストツール \\
+\tRELAY\ メンバーや走る順番を変えたい & 第 5 部 5.3 & \pageref{relay-change} & 時期で方法が変わります \\
+\multicolumn{4}{@{}l@{}}{\rule{0pt}{14pt}\textbf{当日と，終わったあと}}\\*
+PC をつなぎたい，クラウドを使いたい & Step 23 & \pageref{step:23} &  \\
+PC，ステーションの時計を合わせたい & Step 24 & \pageref{step:24} &  \\
+何人もの変更を CSV でまとめて直したい & Step 27 & \pageref{csv-bulk} & 【スタートリスト追加/差しかえ】 \\
+遅刻した人の記録を直したい & Step 27 & \pageref{late} & 何も入れてはいけない方式があります \\
+スタート時刻を，まとめて遅らせたい & Step 27 & \pageref{delay-bulk} & 20 秒は \texttt{0:00:20}。\texttt{20} は 20 時間になります \\
+競技中に，機材の番号を変えたい & Step 29 & \pageref{step:29} & \texttt{31/45} のように両方入れます \\
+貸したカードのとき，違う音を鳴らしたい & Step 30 & \pageref{step:30} &  \\
+通過漏れの人だけ，自動で印刷したい & Step 33 & \pageref{step:33} &  \\
+欠席をまとめて入れたい & Step 36 & \pageref{absent} & 【欠席入力】 \\
+成績を Lap Center に載せたい & Step 39 & \pageref{step:39} &  \\
+競技中に成績を公開したい & Step 39 & \pageref{live-result} & ライブ速報 \\
+\end{longtable}}

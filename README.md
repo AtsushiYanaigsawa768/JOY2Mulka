@@ -48,7 +48,7 @@ JapanO-Entry（JOY）のエントリーリストを読み込み、Mulka2 に取�
 |------|------|
 | Web の手引き | [`docs/index.html`](docs/index.html)（ブラウザで開きます） |
 | アプリの使い方 | [`docs/manual/JOY2Mulka_Manual.pdf`](docs/manual/JOY2Mulka_Manual.pdf) |
-| 計セン運営のテキストブック | [`docs/textbook/`](docs/textbook/)（本編134ページ／練習会版24ページ／最小手順シート1枚） |
+| 計セン運営のテキストブック | [`docs/textbook/`](docs/textbook/)（本編101ページ／練習会版21ページ／最小手順シート1枚） |
 | 入出力ファイルのサンプル | [`sample/`](sample/README.md) |
 
 ### アプリを入手する（Windows）

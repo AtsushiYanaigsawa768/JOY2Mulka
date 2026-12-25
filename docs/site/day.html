@@ -408,7 +408,7 @@ w32tm /query /status</code></pre>
 <tr><td data-l="画面に出たもの">OK</td><td data-l="すること">そのまま通します</td><td data-l=""></td></tr>
 <tr><td data-l="画面に出たもの">MP、DISQ</td><td data-l="すること"><a href="#s31">ペナチェックの係</a>に案内します</td><td data-l=""></td></tr>
 <tr><td data-l="画面に出たもの">DNF（途中棄権）</td><td data-l="すること">途中でやめた人なら、そのまま通します。最後まで走った人なら、<a href="trouble.html#t-dnf">フィニッシュの設定の間違い</a>を疑います</td><td data-l=""></td></tr>
-<tr><td data-l="画面に出たもの">遅刻の可能性</td><td data-l="すること"><span data-start="time"><span class="tag">タイムスタート</span><a href="#late">何も入れず</a>、そのまま通します。運営の都合の遅れなら、<a href="#delay">スタート時刻を直します</a></span><span data-start="lift"><span class="tag">リフトアップ・パンチング</span><a href="#late">「遅刻した人」</a>を見ます。カードで違います</span></td><td data-l=""></td></tr>
+<tr><td data-l="画面に出たもの">遅刻の可能性</td><td data-l="すること"><span data-start="time"><span class="tag">タイムスタート</span>ふつうは出ません。<a href="#s29">コースの設定</a>で、「リフトアップ/パンチスタート」が【いいえ】か見ます。<a href="#late">遅れた時間は入れません</a>。運営の都合の遅れなら、<a href="#delay">スタート時刻を直します</a></span><span data-start="lift"><span class="tag">リフトアップ・パンチング</span><a href="#late">「遅刻した人」</a>を見ます。カードで違います</span></td><td data-l=""></td></tr>
 <tr><td data-l="画面に出たもの">未登録カード</td><td data-l="すること"><a href="#card-unknown">ゼッケン番号を聞いて登録します</a></td><td data-l=""></td></tr>
 <tr><td data-l="画面に出たもの">反応しない</td><td data-l="すること"><a href="#card-dead">予備のカードを読んで、原因を分けます</a></td><td data-l=""></td></tr>
 <tr><td data-l="画面に出たもの">このカードは既に〇〇さんによって使用されています</td><td data-l="すること"><a href="#card-used">実物を見て、上書きするか決めます</a></td><td data-l=""></td></tr>
@@ -434,9 +434,18 @@ w32tm /query /status</code></pre>
 <li>読み取りの列から離れた場所に案内します。説明は、読み取り係とは別の人がします。</li>
 <li>その人の【競技者情報】→【カード詳細・対応】を開き、通っていないコントロールの番号を見ます。<span data-kind="relay"><span class="tag">リレー</span>【競技者情報】は、メインウインドウの左下の検索の欄に、氏名を入れて開きます。</span></li>
 <li>地図を見せてもらい、走ったコースが画面のコースと同じか確かめます。</li>
-<li>コースが違っていたら、<span data-kind="kojin prac"><span class="tag">個人戦・練習会</span>【クラス・コース変更】で</span><span data-kind="relay"><span class="tag">リレー</span><a href="relay.html#during">リレーの当日の変更</a>の手順で CSV を</span>直し、再ペナチェックを実行します。</li>
+<li>コースが違っていたら、理由を聞きます。<b>本人が地図を取り違えたのなら、直す前に、競技責任者に聞きます。</b>データの間違いなら、<span data-kind="kojin prac"><span class="tag">個人戦・練習会</span>【クラス・コース変更】で</span><span data-kind="relay"><span class="tag">リレー</span><a href="#relay-after-read">読んだあとに直す手順</a>で</span>直し、再ペナチェックを実行します。</li>
 <li>全コントロール図を指して「3 番の 45 を通らず、近くの 46 を押している」のように説明します。</li>
 </ol>
+<details class="more-info" id="relay-after-read" data-kind="relay"><summary><span class="tag">リレー</span>カードを読んだあとに、コースやカード番号を直すとき</summary>
+<p>CSV は、カードを読む前に直す方法です。読んだあとに入れても判定が変わるかは、まだ確かめていません。<span class="ask">要確認</span></p>
+<ol>
+<li>イベントフォルダを丸ごとコピーします。競技責任者にも知らせます。</li>
+<li><a href="relay.html#during">リレーの当日の変更</a>の手順で、その人の CSV を直して入れ、再ペナチェックを実行します。</li>
+<li>その人の判定と、次の走者の記録が合っているか見ます。</li>
+<li>変わらなければ、正しい判定と記録を紙に書き、競技責任者に決めてもらいます。</li>
+</ol>
+</details>
 <h3>本人が「確かに押した」と言うとき</h3>
 <ol>
 <li data-card="emit"><span class="tag">Eカード</span>バックアップラベルの穴を、正しい穴と比べます。正しい穴は、【正解バックアップラベル表示】か、印刷したペナレポート（通過漏れの内容を書いた紙）で見ます。</li>
@@ -494,7 +503,7 @@ w32tm /query /status</code></pre>
 <tr data-card="emit" data-start="time"><td data-l="分かったこと"><span class="tag">Eカード</span><span class="tag">タイムスタート</span>同じ人のカードを、もう一度読んだ</td><td data-l="すること">【キャンセル】を押します。1 回目でカードの時計が止まっているので、2 回目は正しい記録になりません</td><td data-l=""></td></tr>
 <tr data-card="emit" data-start="lift"><td data-l="分かったこと"><span class="tag">Eカード</span><span class="tag">リフトアップ・パンチング</span>同じ人のカードを、もう一度読んだ</td><td data-l="すること">上書きしてかまいません</td><td data-l=""></td></tr>
 <tr data-card="si siac"><td data-l="分かったこと"><span class="tag">SI・SIAC</span>同じ人のカードを、もう一度読んだ</td><td data-l="すること">上書きしてかまいません</td><td data-l=""></td></tr>
-<tr><td data-l="分かったこと">1 枚のカードで 2 人が走った、または 1 人が 2 回走った</td><td data-l="すること">【キャンセル】を押し、2 回目の分を【当日申込入力】で作ります。<span data-card="emit" data-start="time"><span class="tag">Eカード</span><span class="tag">タイムスタート</span>カードは読み直さず、その人の【競技者情報】→【カード詳細・対応】→【特別対応】→【カード登録】で、いま読んだカードを選びます。一覧に出なければ、予備の計時に残った時刻を手で入れます。</span><span data-card="emit" data-start="lift"><span class="tag">Eカード</span><span class="tag">リフトアップ・パンチング</span>そのあと、カードを読み直します。</span><span data-card="si siac"><span class="tag">SI・SIAC</span>そのあと、カードを読み直します。</span></td><td data-l=""></td></tr>
+<tr><td data-l="分かったこと">1 枚のカードで 2 人が走った、または 1 人が 2 回走った</td><td data-l="すること">【キャンセル】を押します。<span data-kind="relay"><span class="tag">リレー</span>競技責任者に知らせます。</span><span data-kind="kojin prac"><span class="tag">個人戦・練習会</span>2 回目の分を【当日申込入力】で作ります。<span data-card="emit" data-start="time"><span class="tag">Eカード</span><span class="tag">タイムスタート</span>カードは読み直さず、その人の【競技者情報】→【カード詳細・対応】→【特別対応】→【カード登録】で、いま読んだカードを選びます。一覧に出なければ、予備の計時に残った時刻を手で入れます。</span><span data-card="emit" data-start="lift"><span class="tag">Eカード</span><span class="tag">リフトアップ・パンチング</span>そのあと、カードを読み直します。</span><span data-card="si siac"><span class="tag">SI・SIAC</span>そのあと、カードを読み直します。</span></span></td><td data-l=""></td></tr>
 <tr><td data-l="分かったこと">分からない</td><td data-l="すること">【キャンセル】を押し、カード番号と氏名を紙に書いて、あとで調べます</td><td data-l=""></td></tr>
 </tbody></table></div>
 </details>
@@ -583,8 +592,8 @@ w32tm /query /status</code></pre>
 <li>【EMIT/SI】→【出走管理・欠席処理】の【チェックステーションから読み取り】で【読み出し】を押します。要らないデータを消し、台数分くり返します。</li>
 <li>【欠席チェック】に、欠席らしい人の一覧が出ます。チェックを忘れて出た人や、カードを替えて出た人も、ここに入ります。</li>
 <li>1 人ずつ、紙の出走チェックのリストと、遅刻した人の一覧を見ます。スタートの担当者に、出ていないことを確かめます。</li>
-<li>全員が出ていないと確かめられたら、実行します。</li>
-<li>出た人や、分からない人が 1 人でもいたら、<b>実行しないでください</b>。出ていないと確かめた人だけを、上の【欠席入力】で入れます。</li>
+<li><b>出た人や、分からない人が 1 人でもいたら、この画面では実行しないでください。</b>出ていないと確かめた人だけを、上の【欠席入力】で入れます。</li>
+<li>全員が出ていないと確かめられたときだけ、実行します。</li>
 </ol>
 </details>
 <h3>フィニッシュ閉鎖の 30 分前に、未帰還者を見る</h3>

@@ -167,7 +167,7 @@
 <li><b>フォルダの場所：</b>起動メニューの【環境設定】で分かります。</li>
 <li><b>別の PC で開くとき：</b>フォルダを丸ごと渡します。</li>
 </ul>
-<p class="warn"><b>注意：</b>カードを 1 枚でも読んだあとは、<code>.dat</code> ファイルを消さないでください。当日の記録が入っています。</p>
+<p class="warn"><b>注意：</b><b>当日は、</b><code>.dat</code> ファイルを消さないでください。読んだカードの記録が入っています。前日までに消してよいのは、<a href="#erase">練習や試走の記録</a>だけです。</p>
 <h3 id="reload">CSV を入れ直す前に、コピーします</h3>
 <p>同じ種類の CSV をもう一度入れると、前の内容は上書きされます。入れる前に、イベントフォルダを丸ごと別の場所にコピーします。</p>
 <details class="more-info"><summary>Mulka2 が自動で作る控えでは足りないのか</summary>
@@ -237,7 +237,7 @@
 <h3>B. Course.csv を作って入れる</h3>
 <ol>
 <li><a href="templates.html">ひな形のページ</a>から、自分の大会のスタート方式とカードに合う <code>Course.csv</code> をダウンロードします。</li>
-<li>自分の大会のコースに書き換えて、同じ名前で保存します。書き方も、ひな形のページにあります。</li>
+<li>自分の大会のコースに書き換え、【CSV UTF-8（コンマ区切り）】で、同じ名前で保存します。書き方も、ひな形のページにあります。</li>
 <li>「イベント編集」の画面の下の青い欄に、ファイルをドラッグして入れます。</li>
 <li>上書きするか聞かれたら、<a href="#reload">イベントフォルダのコピー</a>があるときだけ【はい】を押します。まだなら【いいえ】を押し、先にコピーします。</li>
 <li>【適用】を押します。</li>
@@ -277,11 +277,11 @@
 <h3>クラス</h3>
 <ol>
 <li data-kind="relay"><span class="tag">リレー</span>クラスは、ここでは入れません。<code>Class.csv</code> は使わず、コースは <code>Startlist.csv</code> に 1 人ずつ書きます。</li>
-<li data-kind="kojin prac"><span class="tag">個人戦・練習会</span><a href="templates.html">ひな形</a>の <code>Class.csv</code> を書き換えて入れ、クラスとコースを組み合わせます。Mulka2 の画面で、上の表のクラスをダブルクリックして入れることもできます。</li>
 <li>競技時間を、競技責任者に聞きます。プログラムに書く時間と同じにします。</li>
+<li data-kind="kojin prac"><span class="tag">個人戦・練習会</span><a href="templates.html">ひな形</a>の <code>Class.csv</code> を書き換えて入れ、クラスとコースを組み合わせます。Mulka2 の画面で、上の表のクラスをダブルクリックして入れることもできます。</li>
 <li data-kind="relay"><span class="tag">リレー</span>競技時間は、<a href="#s-relay">4 つの CSV</a> を入れて、クラスが出たあとで入れます。</li>
-<li data-kind="kojin prac"><span class="tag">個人戦・練習会</span>右の【制限時間】で、競技時間を全部のクラスに入れます。空だと、どれだけ時間がかかっても順位が付きます。</li>
-<li data-kind="kojin prac"><span class="tag">個人戦・練習会</span>右の【入賞人数】で、表彰する人数を入れます。入賞者リストの印刷に使われます。</li>
+<li data-kind="kojin prac"><span class="tag">個人戦・練習会</span>全部のクラスに競技時間が入っているか見ます。空だと、どれだけ時間がかかっても順位が付きます。足りなければ、右の【制限時間】で入れます。</li>
+<li data-kind="kojin prac"><span class="tag">個人戦・練習会</span>表彰する人数も見ます。足りなければ、右の【入賞人数】で入れます。入賞者リストの印刷に使われます。</li>
 </ol>
 <details class="more-info"><summary>道路の横断などの時間を、記録から外すとき</summary>
 <p>外す区間の、終わりのコントロールの番号の頭に <code>*</code> を付けます。7 番目から 8 番目の区間なら、8 番目に付けます。</p>
@@ -451,7 +451,7 @@
 <p class="when">1〜2 週間前</p>
 <ol>
 <li>早い時刻や遅い時刻の希望を受けるかを、競技責任者に決めてもらいます。受けるのは、有利不利が出ない範囲だけです。</li>
-<li><a href="joy2mulka.html">JOY2Mulka</a> で、Step 4 の【スタートリストを生成】まで進みます。スタート順が抽選されます。</li>
+<li><a href="joy2mulka.html">JOY2Mulka</a> で、Step 4 の【スタートリストを生成】まで進みます。スタート順が抽選されます。途中で画面を閉じると、読み込んだデータと設定は消えます。</li>
 <li><a href="joy2mulka.html#j6">ファイル一式をダウンロード</a>します。</li>
 </ol>
 <p>JOY2Mulka を使わないなら、抽選の結果を<a href="templates.html">ひな形</a>の <code>Startlist.csv</code> に書き、記録も残します。</p>
@@ -511,13 +511,13 @@
 <li>当日申込用の空き行まで進んだら止めます。</li>
 <li>【適用】を押します。</li>
 </ol>
-<figure><a href="img/mulka-edit-card.png"><img src="img/mulka-edit-card.png" width="932" height="546" loading="lazy" alt="イベント編集のカード割り当て。左に参加者の一覧、右下に読み取り機の選択、接続ボタン、カード備考の設定がある"></a><figcaption>「イベント編集」の【カード割り当て】。右下で読み取り機を選びます。COM 番号は、読み取り機の名前や USB と出ているものです。この絵は設定する前なので、COM 番号、チェック、備考の欄は、手順のとおりに直します<br><span><a href="https://mulka2.com/mulka2/ja/index.php/Mulka2">Mulka2</a> Ver.2.30a の画面を当サイトで撮影（データは架空）</span></figcaption></figure>
 <p class="warn" data-kind="relay"><b>注意：</b><span class="tag">リレー</span>割り当てた番号は、元の <code>Startlist.csv</code> にも書き写します。写さないと、あとで CSV を入れ直したときに消えます。</p>
 <p class="warn" data-kind="kojin prac"><b>注意：</b><span class="tag">個人戦・練習会</span>このあとで <code>Startlist.csv</code> を入れ直すと、割り当てた番号が全部消えます。入れ直すなら、先に<a href="#reload">フォルダを丸ごとコピー</a>し、番号を CSV に書き写します。</p>
+<figure><a href="img/mulka-edit-card.png"><img src="img/mulka-edit-card.png" width="932" height="546" loading="lazy" alt="イベント編集のカード割り当て。左に参加者の一覧、右下に読み取り機の選択、接続ボタン、カード備考の設定がある"></a><figcaption>「イベント編集」の【カード割り当て】。右下で読み取り機を選びます。COM 番号は、読み取り機の名前や USB と出ているものです。この絵は設定する前なので、COM 番号、チェック、備考の欄は、手順のとおりに直します<br><span><a href="https://mulka2.com/mulka2/ja/index.php/Mulka2">Mulka2</a> Ver.2.30a の画面を当サイトで撮影（データは架空）</span></figcaption></figure>
 <h3 id="cards">カードとリストを用意する</h3>
 <ol>
-<li>カードに、ゼッケン番号と氏名のラベルを貼ります。番号順に並べて箱に入れます。</li>
 <li>【エントリーリスト】の【ファイル出力】で一覧を出し、貸す人とカード番号のリスト（レンタルカードリスト）を作ります。</li>
+<li>リストを見て、カードにゼッケン番号と氏名のラベルを貼ります。番号順に並べて箱に入れます。</li>
 <li>当日申込用と予備のカードも、番号を書いておきます。</li>
 <li data-kind="kojin prac"><span class="tag">個人戦・練習会</span>リストを、救護とフィニッシュにも渡します。スタートリストから作った紙には、割り当てた番号が入っていません。</li>
 </ol>

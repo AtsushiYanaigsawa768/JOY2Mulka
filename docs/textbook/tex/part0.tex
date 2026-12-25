@@ -4,327 +4,181 @@
 
 \section{計センの仕事}
 
-\begin{Key}{計センの仕事}
-競技者ごとに「誰が，どのコースを，何分何秒で回ったか」を確定します。
-確定した記録は，表彰と成績公開に間に合うように各パートへ渡します。
-\end{Key}
+計センは，「誰が，どのコースを，何分何秒で回ったか」を確定する係です。
+記録の計算は Mulka2 がします。計センは，データと機材の設定が，実際のコースと合っているかを確かめます。
 
-そのために，計センは次の作業をします。
-
-\begin{enumerate}
-\item 大会の前に，参加者・クラス・コースの情報を Mulka2 に入れます（Step 2〜13）。
-\item 大会の前に，コントロール・スタート・フィニッシュに置く機材を調整します（Step 8）。\\
-      \tSI\ \tSIAC\ ステーションの番号・役割・動作時間を設定し，時計を合わせ，電池を確かめます。\\
-      \tEMIT\ ユニットの番号・電池・動作を確かめます。
-\item 当日の朝に，PC とスタート地区の時計を合わせます（Step 24）。\tSI\ \tSIAC\ ではスタートとフィニッシュのステーションの時計も合わせます。
-      合わせ終わってから，ステーションを起動し，機材を各パートに渡します。
-\item 競技中に，競技者のカードを読み取って判定します。
-\item 終わったあとに，成績を確定して公開し，機材を返します。\tSI\ \tSIAC\ 戻ったステーションは，すぐスタンバイに戻します。
-\end{enumerate}
-
-計センのデータに 1 つでも誤りがあると，その競技者の記録を出せません。
-競技はやり直せないので，誤りは競技が始まる前に見つけます。
-
-記録が出るために必要な情報は 3 種類です。
-
-\vspace{3pt}
 \begin{center}
-\begin{tabular}{@{}P{30mm}P{60mm}P{62mm}@{}}
+\begin{tabular}{@{}P{26mm}P{98mm}P{28mm}@{}}
 \toprule
-\hd{情報の種類} & \hd{中身} & \hd{どこから来るか} \\
+\hd{いつ} & \hd{すること} & \hd{Step} \\
 \midrule
-エントリー情報 & 氏名・ふりがな・所属・クラス・スタート時刻・カード番号・（公認大会なら）競技者登録番号
-  & エントリーサイト（JOY）＋当日受付 \\
-競技情報 & クラスとコースの対応，コースごとのコントロール（ユニット／ステーション）番号の並び
-  & コース設計者（OCAD 等） \\
-結果情報 & カード番号・スタート時刻・通過記録・フィニッシュ時刻
-  & 競技者が持ち帰る Eカード／SI カード \\
+大会の前 & 参加者，クラス，コースのデータを Mulka2 に入れます & Step 3〜7，9〜14 \\
+大会の前 & コントロール，スタート，フィニッシュに置く機材を設定して点検します & Step 2・8 \\
+当日，開場の前 & PC をつなぎ，時計を合わせ，機材を各係に渡します。ポ確のカードを読みます & Step 22〜25 \\
+受付の時間 & 当日申込と変更を入れます & Step 26〜28 \\
+競技中 & カードを読み，通過漏れを説明します。成績を印刷します & Step 29〜35 \\
+閉鎖の前後 & 欠席を入れ，まだ戻っていない人を確かめます & Step 36 \\
+終わったあと & 成績を確定して公開し，機材を返します & Step 38〜43 \\
 \bottomrule
 \end{tabular}
 \end{center}
-\vspace{3pt}
 
-この 3 つが正しければ，成績は Mulka2 が計算します。
-当日のトラブルの大半は，この 3 つのどれかが実際と食い違っていることが原因です。
-本書では，食い違いを事前に見つけるための確認を Step ごとに入れています。
+ポ確（ポスト確認）は，競技の前にコントロールを回り，場所と番号が正しいかを確かめる作業です。
 
-\begin{Note}[なぜ実物との照合を繰り返すのか]
-電子パンチのデータは，画面で開かないと見えません。
-入力ミスがあっても，誰も気づかないまま競技が終わることがあります。
-そのため本書では，データと実物の照合を 2 回行います（Step 15・Step 25）。
+\begin{Fail}
+PC の接続，時計合わせ，ポ確の 3 つは，開場の前に終わらせます。
+開場すると，参加者の対応と当日申込が同時に来ます。
+間に合わないときは，時計合わせを先にします。時計がずれたまま始めると，記録を直しきれないことがあります。
+\end{Fail}
+
+\subsection*{記録を出すために必要なデータ}
+
+次の 3 つが正しければ，成績は正しく出ます。当日のトラブルの多くは，どれかが実際と違うことが原因です。
+
+\begin{itemize}
+\item \textbf{参加者：}氏名，ふりがな，所属，クラス，スタート時刻，カード番号，公認大会なら競技者登録番号。
+      エントリーサイト（JOY）と，当日の受付から来ます。
+\item \textbf{コース：}クラスとコースの組み合わせ，コースごとのコントロール番号の並び。コース設計者から来ます。
+\item \textbf{カードの記録：}カード番号，通過の記録，スタートとフィニッシュの時刻。競技者が持ち帰るカードから読みます。
+\end{itemize}
+
+\begin{Note}[なぜ，データと実物を何度も比べるのか]
+電子パンチのデータは，画面を開かないと見えません。入力を間違えても，誰も気づかないまま競技が終わることがあります。
+競技はやり直せないので，本書では競技の前に 2 回比べます（Step 15・25）。
 \end{Note}
 
-\section{計センが他パートに渡すもの・もらうもの}
+\section{最初に決めること}
 
-計センは，他のパートから情報を受け取り，結果を渡します。下の図が当日の受け渡しです。
-どれか 1 つでも届かないと記録を出せないことがあるので，矢印ごとに
-「誰が」「何で（口頭／紙／クラウド）」連絡するかを事前に決めておきます。
-
-\begin{Fig}
-\begin{tikzpicture}[x=1mm,y=1mm,every node/.style={font=\sffamily\scriptsize}]
-  \node[blkd,minimum width=30mm,minimum height=16mm] (kei) at (0,0) {計セン\\\scriptsize（Mulka2 サーバ）};
-
-  \node[blkg,minimum width=26mm,minimum height=8mm] (uke) at (-52, 26) {受付・会場};
-  \node[blkg,minimum width=26mm,minimum height=8mm] (sta) at (-52,  4) {スタート};
-  \node[blkg,minimum width=26mm,minimum height=8mm] (fin) at (-52,-22) {フィニッシュ};
-  \node[blkg,minimum width=26mm,minimum height=8mm] (kyu) at ( 52, 26) {救護};
-  \node[blkg,minimum width=26mm,minimum height=8mm] (hyo) at ( 52,  4) {表彰};
-  \node[blkg,minimum width=26mm,minimum height=8mm] (kou) at ( 52,-22) {公開・広報};
-
-  % 受け取る（左 → 計セン）
-  \draw[ar] (uke.east) -- node[lbl,above,pos=0.52]{当日申込用紙・カード変更届} (kei.north west);
-  \draw[ar] (sta.east) -- node[lbl,above,pos=0.52]{出走・欠席・遅刻の実出走時刻} (kei.west);
-  \draw[ar] (fin.east) -- node[lbl,below,pos=0.52]{読めないカードのフィニッシュ時刻} (kei.south west);
-
-  % 渡す（計セン → 右）
-  \draw[ar] (kei.north east) -- node[lbl,above,pos=0.48]{未帰還者リスト} (kyu.west);
-  \draw[ar] (kei.east) -- node[lbl,above,pos=0.48]{クラス別の確定順位} (hyo.west);
-  \draw[ar] (kei.south east) -- node[lbl,below,pos=0.48]{速報・リザルト・ラップ} (kou.west);
-
-  % 渡す（計セン → 左）：本線と重ならないよう外周を回す
-  \draw[ard] (kei.north) -- (0,40) -- node[lbl,above,pos=0.55]{当日版スタートリスト} (-52,40) -- (sta.north);
-  \draw[ard] (kei.south) -- (0,-38) -- node[lbl,below,pos=0.55]{フィニッシュ用リスト} (-52,-38) -- (fin.south);
-\end{tikzpicture}
-\figcap{計センと各パートの受け渡し（左の実線＝計センが受け取る，右の実線と破線＝計センが渡す）}
-\end{Fig}
-
-\subsection*{もらうもの}
+次の 4 つで，読む場所と手順が変わります。競技責任者と相談して，準備の始めに決めます。
 
 \begin{center}
-\begin{tabular}{@{}P{20mm}P{68mm}P{62mm}@{}}
+\begin{tabular}{@{}P{42mm}P{74mm}P{36mm}@{}}
 \toprule
-\hd{相手} & \hd{もらう情報} & \hd{もらえないとどうなるか} \\
+\hd{決めること} & \hd{選び方} & \hd{くわしく} \\
 \midrule
-受付 & 当日申込（クラス・スタート時刻・カード番号・氏名・ふりがな），
-       カード番号の変更届，クラス変更 & その人のカードが「未登録カード」と表示され，読み取りが止まります \\
-スタート & 欠席（DNS）の人の確定，遅刻者の実出走時刻，
-           スタート地区でのカード交換 & 欠席者が未帰還者として残り，山にいない人を捜索することになります \\
-フィニッシュ & カードが読めなかった競技者のフィニッシュ時刻（予備計時）
-              & その競技者の記録を出せません \\
-救護・パトロール & 途中棄権してそのまま帰った人の情報 & 未帰還者として残り，捜索することになります \\
-コース設計 & コースデータ（コントロール番号の並び），当日のユニット交換の連絡
-            & そのコースの全員がミスパンチ（MP）と判定されます \\
+スタートの方式 & 迷ったら，タイムスタートを選びます。好きな時刻に出る練習会では，リフトアップスタートかパンチングスタートを使います & Step 6，第 5 部 5.1 \\
+カードの種類 & 借りる機材と，参加者が持っているカードで決まります & この部の 0.4 \\
+ランキング対象大会か，公認大会か & 大会要項を見るか，競技責任者に聞きます。2 つは別の制度です & 第 5 部 5.1 \\
+個人戦，リレー，練習会 & 個人戦が，本書の標準の手順です & 第 5 部 5.2・5.3 \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-\subsection*{渡すもの}
+\section{ほかの係と受け渡すもの}
+
+誰が，何を使って（口頭，紙，クラウド）連絡するかを，前もって決めておきます。
+
+\subsection*{計センがもらうもの}
 
 \begin{center}
-\begin{tabular}{@{}P{20mm}P{58mm}P{72mm}@{}}
+\begin{tabular}{@{}P{26mm}P{66mm}P{60mm}@{}}
 \toprule
-\hd{相手} & \hd{渡す情報} & \hd{いつ渡すか（推奨）} \\
+\hd{相手} & \hd{もらうもの} & \hd{届かないと} \\
 \midrule
-救護 & 救護用スタートリスト（全員分。クラス・コース・カード番号・スタート時刻入り），
-       格子入りの全コントロール図（全コントロールを 1 枚に描いた地図）
-     & 前日までに紙で渡します。当日申込の人は手書きで書き足します \\
-スタート & レーン別・時刻順のスタートリスト
-     & 前日までに渡します。当日申込を入れた版は，受付終了後に渡します（クラウドを使う場合は不要。Step 28） \\
-フィニッシュ & フィニッシュ用リスト（ゼッケン番号順またはカード番号順） & 前日まで \\
-表彰 & クラスごとの確定順位（氏名・ふりがな・所属） & 順位が確定したクラスから順次 \\
-救護・フィニッシュ & 未帰還者リスト & フィニッシュ閉鎖の 30 分前と，閉鎖直後の 2 回 \\
-広報・会場 & 掲示用リザルトリスト，個人成績速報 & 競技中随時 \\
+受付 & 当日申込，カード番号とクラスの変更 & 「未登録カード」と出て，読み取りが止まります \\
+スタート & 欠席の人，遅刻した人が実際に出た時刻，スタートで替えたカードの番号 & 欠席の人が未帰還者に残ります \\
+フィニッシュ & カードが読めなかった人のフィニッシュ時刻（予備の計時） & その人の記録を出せません \\
+救護 & 途中でやめて帰った人 & 山にいない人を捜すことになります \\
+コース設計者 & コントロール番号の並び，距離と登距離，当日に替えた機材の番号 & そのコースの全員がミスパンチ（MP）になります \\
+表彰 & 表彰の順番と時刻 & 順位を知らせる順番が決まりません \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-\begin{Note}[未帰還者リストを 2 回出す理由]
-1 回目（閉鎖 30 分前）は，欠席や救護所での棄権など，
-データに入力されていない人を片付けるために出します。
-ここで片付けておけば，2 回目（閉鎖直後）に残った人が，実際にまだ山にいる人です。
-閉鎖直後に初めて出すと，入力もれと本当の未帰還者を区別できず，不要な捜索をすることになります。
+\subsection*{計センが渡すもの}
+
+\begin{center}
+\begin{tabular}{@{}P{26mm}P{66mm}P{60mm}@{}}
+\toprule
+\hd{相手} & \hd{渡すもの} & \hd{いつ} \\
+\midrule
+救護 & 救護用スタートリスト，格子の入った全コントロール図 & 前日まで。当日申込の人は手で書き足します \\
+スタート & レーンごと，時刻順のスタートリスト & 前日まで。当日申込を入れた版は，受付のあと（Step 28） \\
+フィニッシュ & フィニッシュ用リスト & 前日まで \\
+受付 & 予備のカード，当日申込に使える番号の一覧 & 当日の朝（Step 24） \\
+表彰 & クラスごとの確定した順位（氏名，ふりがな，所属） & 確定したクラスから順に \\
+救護，フィニッシュ & 未帰還者リスト & \textbf{フィニッシュ閉鎖の 30 分前と，閉鎖の直後} \\
+会場，広報 & リザルトリスト，個人の速報 & 競技中 \\
+コース設計者 & 読み取りで分かったコントロールの不具合 & 分かったらすぐ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{Note}[未帰還者リストを，なぜ 2 回出すのか]
+1 回目で，欠席や救護所での棄権など，まだ入力していない人を片付けます。
+そうすれば，2 回目に残った人が，まだ山にいる人です。
+閉鎖の直後に初めて出すと，入力漏れと本当の未帰還者を区別できません。
 \end{Note}
 
-\begin{Note}[救護に渡す地図に格子を入れておく]
-救護に渡す全コントロール図には，300 m 程度の間隔で格子を引き，縦横に記号と番号を振ります。
-警察や消防など地形図での説明に慣れていない人にも，
-「B4 の区画の道沿いにけが人 1 名」のように場所を伝えられます。
-作成は計センの担当ではないこともありますが，救護用スタートリスト（Step 13）と一緒に渡すので，
-用意されているかを計センが確認します。
+\begin{Note}[全コントロール図に，なぜ格子を入れるのか]
+全コントロール図は，全部のコントロールを 1 枚に描いた地図です。300 m くらいの間隔で格子を引き，縦と横に記号と番号を付けます。
+地図に慣れていない警察や消防にも，「B4 の区画の道沿いにけが人 1 名」と場所を伝えられます。
+作るのがほかの係でも，救護に渡す紙がそろっているかは計センが確かめます。
 \end{Note}
 
 \section{EMIT・SI・SIAC の違い}
-\tALL\ \tSI\ \tEMIT\ \tSIAC
 
-日本の大会で使われる電子パンチは EMIT・SI カード・SIAC の 3 種類です。
-SI カードと SIAC はどちらも SPORTident 社の製品で，同じステーションを使います。
-EMIT は別会社の製品で，機材に互換性はありません。
+カードは，EMIT の Eカード，SI カード，SIAC の 3 種類です。
+SI カードと SIAC は SPORTident の製品で，同じステーションを使います。
+EMIT は別の会社の製品なので，SI と混ぜて使えません。
 
-\begin{Fig}
-\begin{tikzpicture}[x=1mm,y=1mm,every node/.style={font=\sffamily\scriptsize}]
-  % EMIT 側
-  \draw[boxln,line width=0.7pt,rounded corners=3pt] (-76,4) rectangle (-14,-40);
-  \node[anchor=north,font=\sffamily\bfseries\small] at (-45,2) {EMIT};
-  \node[anchor=north,font=\sffamily\tiny] at (-45,-4) {ノルウェーのメーカー};
-  \node[blkg,minimum width=48mm,minimum height=9mm,anchor=north] at (-45,-10)
-    {\textbf{Eカード}\\\tiny 電池と時計を内蔵};
-  \node[blkg,minimum width=48mm,minimum height=9mm,anchor=north] at (-45,-22)
-    {\textbf{ユニット}\\\tiny スタート／コントロール};
-  \node[anchor=north,font=\sffamily\tiny,align=center] at (-45,-33)
-    {Eカードとユニットを組で使います};
-
-  % SPORTident 側
-  \draw[boxln,line width=0.7pt,rounded corners=3pt] (-6,4) rectangle (76,-40);
-  \node[anchor=north,font=\sffamily\bfseries\small] at (35,2) {SPORTident（SI）};
-  \node[anchor=north,font=\sffamily\tiny] at (35,-4) {ドイツのメーカー};
-  \node[blkg,minimum width=32mm,minimum height=9mm,anchor=north] at (16,-10)
-    {\textbf{SI カード}\\\tiny 差し込みのみ};
-  \node[blkg,minimum width=32mm,minimum height=9mm,anchor=north] at (54,-10)
-    {\textbf{SIAC}\\\tiny 差し込み＋タッチフリー};
-  \node[blkd,minimum width=60mm,minimum height=9mm,anchor=north] at (35,-22)
-    {\textbf{ステーション（共通）}\\\tiny 設定を変えるだけで両方に使えます};
-  \draw[ar] (16,-19) -- (16,-22);
-  \draw[ar] (54,-19) -- (54,-22);
-  \node[anchor=north,font=\sffamily\tiny,align=center] at (35,-33)
-    {\textbf{同じ大会で 2 種類のカードを使えます}};
-
-  % 中央の壁
-  \node[anchor=center,font=\sffamily\bfseries\scriptsize,rotate=90] at (-10,-18) {互換性なし};
-\end{tikzpicture}
-\figcap{3 つの関係。SIAC は SPORTident の中の 1 つで，SI カードとステーションを共有します}
-\end{Fig}
-
-
-\subsection*{呼び方の注意}
+本書では，次のように呼び分けます。SPORTident の全部に当てはまる内容には \tSI，タッチフリーだけの内容には \tSIAC を付けます。
 
 \begin{itemize}
-\item 「SI」は，SPORTident のシステム全体を指すことも，差し込み専用のカードを指すこともあります。
-      本書では，SPORTident 全般の内容に \tSI，タッチフリーだけの内容に \tSIAC を付けます。
-\item 「Eカード」は EMIT のカードのことです。SI カードとは別物です。
-\item 「ユニット」は EMIT，「ステーション」は SPORTident の呼び方です。本書もこの呼び分けに従います。
-\item カードを読む機材は，SI では「メインステーション」，EMIT では「リーディングユニット」です。
-      両方を指すときは「読み取り機」と書きます。
+\item \textbf{コントロールなどに置く機材：}EMIT は「ユニット」，SI と SIAC は「ステーション」
+\item \textbf{計センの読み取り機：}EMIT は「リーディングユニット」か「MTR」，SI と SIAC は「メインステーション（Mini Reader）」
 \end{itemize}
 
-\subsection*{計センから見た違い}
+\Needspace{75mm}
+\subsection*{カードの種類で変わること}
 
-計センの作業が変わるのは，時計がカードにあるか（EMIT），ステーションにあるか（SI・SIAC）が違うためです。
-
-\begin{Fig}
-\begin{tikzpicture}[node distance=5mm]
-  % EMIT
-  \node[font=\sffamily\bfseries\small] (te) at (0,0) {\tEMIT{}　時計はカードの中};
-  \node[blk,minimum width=24mm,below=5mm of te.west,anchor=west] (e1) {スタートユニット\\\scriptsize カードを起動＝0 秒から計測開始};
-  \node[blk,minimum width=24mm,right=6mm of e1] (e2) {コントロール\\ユニット\\\scriptsize 「番号＋経過時間」を記録};
-  \node[blk,minimum width=24mm,right=6mm of e2] (e3) {フィニッシュ\\\scriptsize 通常のコントロールユニット};
-  \node[blk,minimum width=24mm,right=6mm of e3] (e4) {リーディング\\ユニット / MTR\\\scriptsize 読み取り＝時計停止};
-  \draw[ar] (e1)--(e2); \draw[ar] (e2)--(e3); \draw[ar] (e3)--(e4);
-  \node[font=\sffamily\tiny,below=1.5mm of e2.south,anchor=north,align=center]
-    {カードに記録されるのは\textbf{経過時間だけ}です。絶対時刻は入っていません};
-
-  % SI
-  \node[font=\sffamily\bfseries\small,below=20mm of te.west,anchor=west] (ts) {\tSI\ \tSIAC{}　時計はステーションの中};
-  \node[blk,minimum width=24mm,below=5mm of ts.west,anchor=west] (s1) {クリア→チェック\\\scriptsize 前の大会のデータを消去};
-  \node[blk,minimum width=24mm,right=6mm of s1] (s2) {（スタート）\\\scriptsize 通常はパンチしません};
-  \node[blk,minimum width=24mm,right=6mm of s2] (s3) {コントロール\\ステーション\\\scriptsize 「番号＋通過時刻」を記録};
-  \node[blk,minimum width=24mm,right=6mm of s3] (s4) {フィニッシュ\\\scriptsize フィニッシュ時刻を記録};
-  \draw[ar] (s1)--(s2); \draw[ar] (s2)--(s3); \draw[ar] (s3)--(s4);
-  \node[font=\sffamily\tiny,below=1.5mm of s3.south,anchor=north,align=center]
-    {カードに記録されるのは\textbf{絶対時刻}です。所要時間は「フィニッシュ時刻 $-$ スタート時刻」で計算します};
-\end{tikzpicture}
-\figcap{EMIT と SI／SIAC で「時刻を持っている場所」が違います}
-\end{Fig}
+時計がカードにあるか，ステーションにあるかで，計センの作業が変わります。
 
 \begin{center}
 \small
-\begin{tabular}{@{}P{26mm}P{40mm}P{36mm}P{36mm}@{}}
+\begin{tabular}{@{}P{32mm}P{40mm}P{36mm}P{38mm}@{}}
 \toprule
- & \hd{\tEMIT\ Eカード} & \hd{\tSI\ SI カード} & \hd{\tSIAC\ SIAC} \\
+\hd{比べること} & \hd{\tEMIT\ Eカード} & \hd{\tSI\ SI カード} & \hd{\tSIAC\ SIAC} \\
 \midrule
-メーカー & EMIT & \multicolumn{2}{c}{SPORTident} \\
-時計の場所 & カードの中 & \multicolumn{2}{c}{ステーションの中} \\
-カードの電池 & あり & \textbf{なし} & あり（内蔵） \\
-記録される内容 & 番号＋\textbf{経過時間} & \multicolumn{2}{c}{番号＋\textbf{通過時刻}} \\
-パンチの方法 & ユニットにのせます & 差し込み & \textbf{差し込み＋タッチフリー} \\
-スタート運用 & \textbf{ランキング大会ではタイムスタートを勧めます}。練習会などはリフトアップスタート（Step 6） & \multicolumn{2}{c}{タイムスタートではスタートでパンチしません} \\
-事前の消去 & スタートユニットが自動で行います & \multicolumn{2}{c}{競技者が\textbf{クリア→チェック}をします} \\
-電源の ON/OFF & なし & なし & \textbf{あり}（チェックで ON，フィニッシュで OFF） \\
-通過の控え & \textbf{バックアップラベル} & \multicolumn{2}{c}{地図の予備欄（リザーブ欄）への\textbf{ピンパンチ}} \\
+時計がある場所 & カードの中 & \multicolumn{2}{P{74mm}}{ステーションの中} \\
+パンチのしかた & ユニットにのせます & 差し込みます & 近づけます。差し込みもできます \\
+カードに残るもの & 番号と，起動してからの\textbf{経過時間} & \multicolumn{2}{P{74mm}}{番号と，その\textbf{時刻}} \\
+当日に合わせる時計 & PC & \multicolumn{2}{P{74mm}}{PC と，スタートとフィニッシュのステーション} \\
+前の記録の消し方 & スタートユニットで消えます & \multicolumn{2}{P{74mm}}{競技者がクリアとチェックをします} \\
+カードの電池 & あり & なし & あり。チェックで電源が入り，フィニッシュで切れます \\
+読めないとき，通過を確かめるもの & バックアップラベル & \multicolumn{2}{P{74mm}}{地図に押したピンパンチの穴} \\
 記録できる数 & 最大 50（実質 47 前後） & 種類により 30〜128 & 128 \\
-計セン側の機材 & リーディングユニット／MTR & \multicolumn{2}{c}{メインステーション（Mini Reader）} \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-\subsection*{\tSI\ と \tSIAC\ は何が変わるのか}
+\subsection*{\tSIAC\ タッチフリーで変わること}
 
-ステーションは同じものを使えます。違うのは，カードと，ステーションの設定です。
+ステーションは，差し込みのときと同じものを使います。設定と準備が変わります。
 
 \begin{center}
 \small
-\begin{tabular}{@{}P{30mm}P{52mm}P{58mm}@{}}
+\begin{tabular}{@{}P{32mm}P{46mm}P{70mm}@{}}
 \toprule
- & \hd{差し込みだけで行う} & \hd{タッチフリーを使う} \\
+\hd{変わること} & \hd{差し込みだけ} & \hd{タッチフリー} \\
 \midrule
-競技者のカード & SI カード & \textbf{SIAC}（差し込みも可） \\
-ステーションの設定 & 通常のコントロール設定 & \textbf{タッチフリー用に設定を変えます} \\
-動作時間 & 実測から計算（Step 8） & \textbf{12 時間}が標準。
-  タッチフリーのパンチでは，スタンバイに戻るまでの時間が延びないためです（Step 8） \\
-電池の減り & 通常 & \textbf{約 10 倍}（目安）。撤収後はすぐスタンバイに戻します \\
-当日朝の追加作業 & なし & \textbf{SIAC のバッテリーテスト}。
-  会場とスタートに \textbf{SIAC TEST} を置きます \\
-競技者への周知 & パンチしたら音と光を確かめること & 電源の ON/OFF，
-  反応しないときは差し込んでパンチしてよいこと \\
-コース設計 & 制約なし & \textbf{フィニッシュのそばを通らないようにします}
-  （通るとその場で電源が切れます） \\
+動作モード & 通常のコントロール & コントロールとフィニッシュをタッチフリー用にします。クリアとチェックは変えません（Step 8） \\
+動作時間 & 実測から計算します & \textbf{12 時間}。タッチフリーのパンチでは，動作時間が延びません \\
+電池の減り & 通常 & 約 10 倍（目安）。片付けのとき，すぐ眠らせます \\
+当日の準備 & なし & SIAC のバッテリーテストをします。会場とスタートに SIAC TEST を置きます \\
+コース & 制約なし & \textbf{フィニッシュのそばを通らないようにします}。反応すると，SIAC の電源が切れます \\
+競技者への案内 & 音と光を確かめること & 左に加えて，反応しないときは差し込んでよいこと \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-\begin{Note}[混ぜて使える]
-同じ大会で，選手権クラスは SIAC，一般クラスは SI カード，という運用ができます。
-SIAC を使う大会では，コントロールと，タッチフリーで通るフィニッシュのステーションを，タッチフリー設定にします。
-クリアとチェックは，差し込みのまま使います。
-SI カードの人も，同じステーションに差し込んでパンチできます。
-SI カードのパンチがタッチフリーの妨げになることもありません。
+\begin{Note}[SI カードの人と SIAC の人が，同じ大会にいるとき]
+SI カードの人も，タッチフリー用にしたステーションに差し込んでパンチできます。タッチフリーの妨げにもなりません。
+選手権クラスは SIAC，一般クラスは SI カード，という分け方もできます。
 \end{Note}
 
-\begin{Note}[方式ごとの注意]
-\begin{itemize}
-\item \tEMIT\ ユニットの時計合わせは不要です。スタートユニットが故障すると全員のタイムが狂うので，
-      事前に動作を確認します（Step 8）。
-\item \tSI\ コントロールのステーションの時計は，設置する人に渡す前に合わせます（Step 8）。
-      スタートとフィニッシュの時計は，当日の朝にもう一度合わせます（Step 24）。
-\item \tSIAC\ フィニッシュをパンチすると SIAC の電源が切れます。
-      コースがフィニッシュのそばを通っていないか，コース設計者に確認します。
-\end{itemize}
+\begin{Note}[どのくらい正確に計ればよいか]
+1 秒単位の成績なら，誤差を 0.5 秒以内にします。
+スタート地区の時計，チャイマー（スタート時刻を音で知らせる装置），\tSI\ フィニッシュのステーションの 3 つを合わせます（Step 24）。
+0.1 秒単位の成績なら，誤差を 0.05 秒以内にします。SIAC のタッチフリーか光電管が要ります。
 \end{Note}
-
-\begin{Note}[どのくらいの精度で計れていればよいか]
-1 秒単位で成績を出すには，誤差を 0.5 秒以内に収めます。
-スプリントなどで 0.1 秒単位の成績を出すには，誤差を 0.05 秒以内に収めます。
-0.1 秒単位には，\tSIAC\ タッチフリーか光電管が必要です。
-1 秒単位なら，\textbf{スタート地区の時計・チャイマー（スタート時刻を音で知らせる装置）・%
-\tSI\ フィニッシュのステーション}の 3 つの時刻を合わせます。
-どれかがずれていると，競技者が気づくほどの差が出ます（Step 24）。
-\end{Note}
-
-\section{当日のタイムライン（全体像）}
-\tALL
-
-第 3 部の Step は，この順に並んでいます。
-
-\begin{Fig}
-\begin{tikzpicture}[x=1mm,y=1mm]
-  \draw[line width=1pt,rulec] (0,0)--(160,0);
-  \foreach \x/\t/\d in {
-     4/開場前/{ネットワーク接続\\時計合わせ\\ポ確カード読み取り},
-     40/開場〜受付/{当日申込入力\\カード変更\\当日版リスト配達},
-     78/競技中/{カード読み取り\\ペナチェック\\印刷・速報},
-    116/スタート閉鎖後/{欠席（DNS）入力\\表彰対象の報告},
-    146/閉鎖・撤収/{未帰還者確認\\レンタル回収}}{
-    \fill[boxln] (\x,0) circle (1.1);
-    \node[font=\sffamily\bfseries\scriptsize,above=1.5mm of {(\x,0)},anchor=south] {\t};
-    \node[font=\sffamily\tiny,below=2mm of {(\x,0)},anchor=north,align=center] {\d};
-  }
-\end{tikzpicture}
-\figcap{大会当日に計センがやることの流れ}
-\end{Fig}
-
-\begin{Fail}
-\textbf{起きること：}開場前に終えるはずの作業が，開場後に残ります。\\
-\textbf{対処：}ネットワーク・時計合わせ・ポ確（設置したコントロールが正しい場所・正しい番号で動くかを，
-競技開始前に回って確かめる作業。Step 25）の 3 つは，開場前に終わるように朝の時間を組みます。
-開場すると，参加者対応・当日申込・受付からの届出が同時に来るためです。
-間に合わないときは時計合わせを先にします。ずれたまま始めると，記録を直す作業が要り，直しきれないこともあるためです。
-\end{Fail}

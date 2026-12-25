@@ -88,7 +88,7 @@
 <li>目の前の人の氏名とゼッケン番号を聞きます。</li>
 <li>間違った人の【カード詳細・対応】→【特別対応】→【読み込み解除】を押します。</li>
 <li data-kind="kojin prac"><span class="tag">個人戦・練習会</span>正しい人の【カード番号変更】で、番号を直します。</li>
-<li data-kind="relay"><span class="tag">リレー</span>正しい人のカード番号を、CSV で直します（<a href="relay.html#during">リレーの当日の変更</a>）。</li>
+<li data-kind="relay"><span class="tag">リレー</span>正しい人のカード番号を、<a href="day.html#relay-after-read">読んだあとに直す手順</a>で直します <span class="ask">要確認</span>。</li>
 <li>正しい人の【カード詳細・対応】→【特別対応】→【カード登録】で、いま読んだカードを選びます。カードは読み直しません。</li>
 <li>カードを取り替えた相手のカード番号も、同じ方法で直します。</li>
 </ol>
@@ -177,7 +177,7 @@
 <p><b>まず：</b>本人の地図を見て、走ったコースを確かめます。</p>
 <ul>
 <li data-kind="kojin prac"><span class="tag">個人戦・練習会</span><b>データの間違い：</b>【クラス・コース変更】で正しいコースに直し、再ペナチェックを実行します。</li>
-<li data-kind="relay"><span class="tag">リレー</span><b>データの間違い：</b>その人のコースを CSV で直し（<a href="relay.html#during">リレーの当日の変更</a>）、再ペナチェックを実行します。</li>
+<li data-kind="relay"><span class="tag">リレー</span><b>データの間違い：</b><a href="day.html#relay-after-read">読んだあとに直す手順</a>で直します <span class="ask">要確認</span>。</li>
 <li><b>本人が地図を取り違えて、違うクラスのコースを走った：</b>直す前に、競技責任者に聞きます。</li>
 </ul>
 </div>
@@ -211,7 +211,7 @@
 </div>
 <div class="fault"><h3>「遅刻の可能性があります」と出る</h3>
 <p data-card="emit" data-start="lift"><span class="tag">Eカード</span><span class="tag">リフトアップ・パンチング</span><b>まず：</b>本人かスタートの担当者に、遅れて出たか聞きます。</p>
-<p data-start="time"><span class="tag">タイムスタート</span><b>まず：</b>【コース設定変更】で「リフトアップ/パンチスタート」が【いいえ】か見ます。この知らせは、ふつうタイムスタートでは出ません。<b>遅れた時間は入れないでください。</b>入れてしまったら消します（<a href="day.html#late">遅刻した人</a>）。</p>
+<p data-start="time"><span class="tag">タイムスタート</span><b>まず：</b>【コース設定変更】で「リフトアップ/パンチスタート」が【いいえ】か見ます。この知らせは、タイムスタートとリレーでは、ふつう出ません。<b>遅れた時間は入れないでください。</b>入れてしまったら消します（<a href="day.html#late">遅刻した人</a>）。</p>
 <p data-card="si siac" data-start="lift"><span class="tag">SI・SIAC</span><span class="tag">リフトアップ・パンチング</span><b>まず：</b>スタートのステーションの時計がずれていないか、見てもらいます。</p>
 <ol>
 <li data-card="emit" data-start="lift"><span class="tag">Eカード</span><span class="tag">リフトアップ・パンチング</span><b>本人の遅刻：</b>遅れた時間を入れます（<a href="day.html#late">遅刻した人</a>）。<b>運営の都合：</b>入れないでください。</li>
@@ -364,7 +364,7 @@
 <li>別の PC の時計を、基準に合わせます（<a href="day.html#s24">時計を合わせる</a>）。カードを読む前に、必ず合わせます。</li>
 <li>通信マネージャの【サーバモード】で、イベントを開きます。</li>
 <li>ほかの PC を、新しい IP アドレスでつなぎ直します（<a href="day.html#s23">PC どうしをつなぐ</a>）。</li>
-<li>コピーか ZIP で始めたら、そのあとの当日申込、変更、欠席を、紙から入れ直します。そのあとに読んだカードも、読み直します。<span data-card="emit" data-start="time"><span class="tag">Eカード</span><span class="tag">タイムスタート</span>読み直してもフィニッシュ時刻は計算できないので、予備の計時の時刻を使います。</span></li>
+<li>コピーか ZIP で始めたら、そのあとの当日申込、変更、欠席を、紙から入れ直します。そのあとに読んだカードも、読み直します。<span data-card="emit" data-start="time"><span class="tag">Eカード</span><span class="tag">タイムスタート</span>タイムスタートとリレーでは、読み直しても正しい記録になりません。予備の計時の時刻を、手で入れます。</span></li>
 <li>人数と、読み取り済みの人数を、紙の記録と比べます。</li>
 </ol>
 <details class="more-info"><summary>サブ PC のコピーは、どこにあるか</summary>
@@ -380,7 +380,7 @@
 <li>最後に読んだ数人の記録があるか見ます。</li>
 <li data-card="si siac"><span class="tag">SI・SIAC</span>記録が無い人のカードを、読み直します。</li>
 <li data-card="emit" data-start="lift"><span class="tag">Eカード</span><span class="tag">リフトアップ・パンチング</span>記録が無い人のカードを、読み直します。</li>
-<li data-card="emit" data-start="time"><span class="tag">Eカード</span><span class="tag">タイムスタート</span>記録が無い人のカードは、読み直さないでください。予備の計時のフィニッシュ時刻を、手で入れます（<a href="day.html#card-dead">カードが反応しない</a>）。</li>
+<li data-card="emit" data-start="time"><span class="tag">Eカード</span><span class="tag">タイムスタート</span>記録が無い人のカードは、リレーでも、読み直さないでください。予備の計時のフィニッシュ時刻を、手で入れます（<a href="day.html#card-dead">カードが反応しない</a>）。</li>
 </ol>
 </div>
 <div class="fault" id="t-net" data-q="ネットワーク 通信 接続できない 接続が切れた 切れた 切断 落ちた オフライン"><h3>サブ PC がメイン PC につながらない</h3>
