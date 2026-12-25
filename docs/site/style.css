@@ -21,11 +21,11 @@ pre code{padding:0;background:none;overflow-wrap:normal}
 .top a:focus-visible{outline-color:#141414}
 
 h1{font-size:clamp(28px,5vw,42px);line-height:1.25;margin:0 0 12px}
-h2{font-size:23px;line-height:1.4;margin:0 0 10px}
-h3{font-size:18px;line-height:1.5;margin:24px 0 6px}
+h2{font-size:26px;line-height:1.4;margin:0 0 10px}
+h3{font-size:19px;line-height:1.5;margin:32px 0 8px}
 p{margin:0 0 12px;max-width:44em}
 ul,ol{margin:0 0 14px;padding-left:1.5em;max-width:44em}
-li{margin-bottom:6px}
+li{margin-bottom:10px}
 li>ol{margin:6px 0 8px}
 header.page{padding:32px 0 8px}
 header.page p{color:var(--sub)}
@@ -38,6 +38,9 @@ header.page p{color:var(--sub)}
 .toc b{display:inline-block;min-width:2.6em;font-variant-numeric:tabular-nums}
 
 .toc.list{columns:1;max-width:46em;margin-bottom:32px}
+.toc .grp{font-weight:700;font-size:14px;color:var(--sub);padding-top:14px}
+.choice.bare{border:0;padding:0}
+#go ol a{font-weight:700;font-size:19px}
 .toc summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:700;color:var(--course)}
 .toc summary::before{content:"＋";width:1.6em}
 .toc [open]>summary::before{content:"－"}
@@ -45,12 +48,11 @@ header.page p{color:var(--sub)}
 .toc ul li:last-child{border:0}
 
 /* 手順 */
-.step{border-top:2px solid var(--ink);margin-top:40px;padding-top:16px}
+.step{border-top:2px solid var(--ink);margin-top:64px;padding-top:20px}
 .step h2 .no{color:var(--course);margin-right:.5em;font-variant-numeric:tabular-nums}
 .when{color:var(--sub);font-size:15px;margin:-6px 0 12px}
-.done{background:var(--soft);padding:10px 14px;margin:14px 0;max-width:46em}
 .fail{background:var(--warn);padding:10px 14px;margin:14px 0;max-width:46em}
-.tag{display:inline-block;font-size:13px;font-weight:700;line-height:1.5;border:1.5px solid currentColor;padding:0 6px;margin-right:6px;color:var(--course)}
+.tag{display:inline-block;font-size:13px;font-weight:700;line-height:1.5;border:1.5px solid currentColor;padding:0 6px;margin-right:8px;color:var(--course)}
 .tbl{overflow-x:auto;margin:0 0 16px}
 table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.6}
 th,td{text-align:left;vertical-align:top;padding:8px 14px 8px 0;border-bottom:1px solid var(--line)}
@@ -61,8 +63,12 @@ th{border-bottom:2px solid var(--ink);white-space:nowrap}
 /* 困ったとき */
 .find{display:block;margin:20px 0 6px;font-weight:700}
 #q{width:100%;max-width:560px;font:inherit;padding:11px 14px;min-height:50px;background:var(--bg);color:var(--ink);border:2px solid var(--ink);border-radius:0}
-.fault{border-top:1px solid var(--line);padding:14px 0 4px}
+.fault{border-top:1px solid var(--line);padding:4px 0}
 .fault h3{margin:0 0 6px}
+.fault summary{cursor:pointer;min-height:48px;display:flex;align-items:center}
+.fault>details>summary::before{content:"＋";flex:0 0 1.6em;color:var(--course);font-weight:700}
+.fault>details[open]>summary::before{content:"－"}
+.fault summary h3{margin:0;font-size:17px}
 .group{margin-top:36px}
 .group>h2{border-bottom:2px solid var(--ink);padding-bottom:6px;margin:0}
 
@@ -84,7 +90,11 @@ footer p{margin:0 0 6px;max-width:none}
 .now .wrap{display:flex;align-items:center;gap:4px 14px;min-height:44px}
 .now .cur{overflow:hidden;flex:1 1 auto;font-weight:700;line-height:1.35;padding:4px 0}
 .now a,.now button{flex:0 0 auto;color:inherit;font:inherit;background:none;border:0;padding:0 4px;min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;white-space:nowrap;cursor:pointer}
-.choice{border:2px solid var(--ink);padding:12px 16px 4px;margin:16px 0 0}
+.choice{border:2px solid var(--ink);padding:4px 16px;margin:16px 0 0}
+.choice{padding-bottom:0}
+.choice summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}
+.choice summary::before{content:"＋";flex:0 0 1.6em}
+.choice [open]>summary::before{content:"－"}
 .choice .row{display:flex;gap:12px;align-items:center;margin-bottom:8px}
 .choice .dim{flex:0 0 4.6em;font-size:15px;font-weight:700}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
@@ -102,14 +112,18 @@ footer p{margin:0 0 6px;max-width:none}
 .summary{font-weight:700;background:var(--soft);padding:10px 14px;max-width:none}
 .fail p{margin:0 0 4px}
 .tell{border-left:5px solid var(--course);padding:2px 0 2px 12px}
-.src{font-size:14.5px;color:var(--sub);overflow-wrap:anywhere}
+.src{font-size:14.5px;color:var(--sub);overflow-wrap:anywhere;margin:14px 0}
+.src summary{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;text-decoration:underline}
 .ask{font-size:.85em;font-weight:700;border:1.5px dashed currentColor;padding:0 5px;white-space:nowrap}
-.more-info{margin:14px 0;max-width:46em}
-.more-info summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--course);text-decoration:underline}
-figure{margin:18px 0;max-width:760px}
-figure img{max-width:100%;height:auto;display:block;border:1px solid var(--line);background:#fff}
+.more-info{margin:2px 0;max-width:46em}
+.more-info>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--course);font-weight:700}
+.more-info>summary::before{content:"＋";flex:0 0 1.6em}
+.more-info[open]>summary::before{content:"－"}
+.more-info[open]{border-left:3px solid var(--line);padding-left:14px}
+figure{margin:24px 0;max-width:680px}
+figure img{max-width:100%;width:auto;height:auto;max-height:420px;display:block;border:1px solid var(--line);background:#fff}
 figcaption{font-size:14.5px;line-height:1.6;margin-top:6px}
-figcaption span:not(.tag){color:var(--sub)}
+figcaption>span:not(.tag):not([data-card]):not([data-start]):not([data-kind]){color:var(--sub);font-size:13px}
 .entry{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:12px 0 20px}
 .entry a{display:block;border:2px solid var(--course);padding:14px 16px;text-decoration:none}
 .entry b{display:block;font-size:19px;line-height:1.4}
@@ -130,6 +144,17 @@ figcaption span:not(.tag){color:var(--sub)}
 .top .more a{display:flex}
 .top .more [aria-current]{box-shadow:none}
 
+/* 広い画面では、目次を左に置いたままにする */
+@media(min-width:1100px){
+ body:has(main.side) .wrap{max-width:1180px}
+ main.side{display:grid;grid-template-columns:250px minmax(0,1fr);column-gap:48px;align-items:start}
+ main.side>*{grid-column:2}
+ main.side>header.page{grid-column:1/-1}
+ main.side>.toc{grid-column:1;grid-row:2/span 60;columns:1;position:sticky;top:56px;max-height:calc(100vh - 72px);overflow-y:auto;font-size:15px;line-height:1.5;margin-top:16px}
+ main.side>.toc a{padding:7px 4px;display:flex}
+ main.side>.toc b{flex:0 0 auto;min-width:2.2em;margin-right:.6em;white-space:nowrap}
+ main.side>.toc a.here{background:var(--soft);font-weight:700}
+}
 @media(max-width:720px){
  .entry,.four{grid-template-columns:1fr;gap:8px}
  .top .wrap{gap:0 10px}
@@ -161,9 +186,16 @@ figcaption span:not(.tag){color:var(--sub)}
  figure{max-width:60%}
  .tag,.warn,.why,.lead-warn{border:1px solid #999;color:#000}
  .step{margin-top:14pt;padding-top:6pt}
- .done,.fail{border:1px solid #999;padding:4pt 8pt;break-inside:avoid}
+ .fail{border:1px solid #999;padding:4pt 8pt;break-inside:avoid}
  h2,h3{break-after:avoid;font-size:12pt}
  tr,.fault,li{break-inside:avoid}
  .tbl{overflow:visible}
 }
 figure.tall img{aspect-ratio:1/1;object-fit:cover;object-position:top}
+/* 縦に長い画面、上だけに意味のある画面は、上のほうだけを出す */
+figure.long img{width:100%;max-height:none;aspect-ratio:10/9;object-fit:cover;object-position:top}
+figure.crop img{width:100%;max-height:none;aspect-ratio:3/1;object-fit:cover;object-position:top}
+.more-info>summary,.fault summary{padding:7px 0;line-height:1.5}
+.tag{white-space:nowrap}
+summary .tag{flex:0 0 auto}
+.more-info+p{margin-top:14px}

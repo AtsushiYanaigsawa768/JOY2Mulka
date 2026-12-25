@@ -19,10 +19,10 @@
 <details class="more"><summary>全ページ</summary><ul><li><a href="../index.html">決める</a></li><li><a href="schedule.html">日程</a></li><li><a href="prepare.html">事前準備</a></li><li><a href="eve.html">前日</a></li><li><a href="day.html">当日</a></li><li><a href="after.html">終わったあと</a></li><li><a href="trouble.html">困ったとき</a></li><li><a href="rules.html">ランキング・公認の規則</a></li><li><a href="joy2mulka.html">JOY2Mulka の使い方</a></li><li><a href="templates.html">CSV のひな形</a></li><li><a href="relay.html">リレー</a></li><li><a href="practice.html">練習会</a></li><li><a href="types.html" aria-current="page">スプリント・複数日・2 か所</a></li></ul></details>
 </div></div>
 <div id="now" class="now" hidden></div>
-<main class="wrap">
+<main class="wrap side">
 <header class="page">
 <h1>スプリント、複数日、計センを 2 か所に置く大会</h1>
-<p>標準の手順と変わるところだけを書きました。書いていないことは、<a href="prepare.html">事前準備</a>から順に進めます。ランキング対象大会と公認大会は<a href="rules.html">規則のページ</a>、リレーは<a href="relay.html">リレー</a>、練習会は<a href="practice.html">練習会</a>にあります。</p>
+<p>標準の手順と変わるところだけを書きました。ほかは、<a href="prepare.html">事前準備</a>から順に進めます。</p>
 </header>
 <noscript><p class="warn"><b>注意：</b>JavaScript が動かないため、手順を絞り込めません。このページには全部の手順が出ています。項目の頭の枠付きの文字（「Eカード」「タイムスタート」など）を見て、自分の大会に当てはまるものだけを読んでください。</p></noscript>
 <div id="choice" class="choice" hidden></div>
@@ -34,27 +34,43 @@
 <section class="step" id="sprint">
 <h2>スプリント</h2>
 <ul>
-<li>間隔が短く、一度に多くの人がフィニッシュします。読み取り機を 2 台使えるように、PC と人を増やすことを考えます。</li>
-<li>1 秒単位の成績なら、ふつうの電子パンチで計れます。0.1 秒単位の成績を出すなら、SIAC か光電管が要ります（<a href="https://www.orienteering.or.jp/archive/rule/time_check_operation_manual.pdf">JOA「スタート・フィニッシュの運営と計時の基本」 6 章</a>）。</li>
-<li data-card="siac"><span class="tag">SIAC</span> 最後のコントロールには、遠くまで届く型のステーションを使うのが望ましいです。使うなら案内に書きます（<a href="https://www.orienteering.or.jp/archive/rule/guideline_competition-rule_20261205.pdf">競技規則の運用ガイドライン 17</a>）。</li>
-<li data-card="siac"><span class="tag">SIAC</span> 走り抜けのフィニッシュにするなら、アンテナ付きの機材を使います。フィニッシュの幅をどれだけにできるかは、機材を貸してくれる団体に聞きます <span class="ask">要確認</span>。前日までに、フィニッシュの右端と左端を走り、どちらも記録されるか試します。</li>
-<li data-card="siac"><span class="tag">SIAC</span> 全員が SIAC なら、差し込み用のフィニッシュは置きません。並べて置くと、間違えて差し込む人が出ます。走り抜けでよいことを、案内と看板で知らせます。</li>
-<li data-card="siac"><span class="tag">SIAC</span> コースが、フィニッシュのそばを通らないようにします。フィニッシュに反応すると、SIAC の電源が切れます。</li>
-<li data-card="siac"><span class="tag">SIAC</span> 差し込みの SI カードの人もいるときは、その人のフィニッシュの方法を決めて、案内に書きます。</li>
-<li data-rank="rank kon"><span class="tag">ランキング対象・公認</span> スタート間隔の決まりは<a href="rules.html">規則のページ</a>を見ます。</li>
+<li><b>読み取り：</b>一度に多くの人がフィニッシュします。読み取り機を 2 台使えるように、PC と人を増やすことを考えます。</li>
+<li><b>タイムの単位：</b>1 秒単位なら、ふつうの電子パンチで計れます。0.1 秒単位なら、SIAC か光電管が要ります（<a href="https://www.orienteering.or.jp/archive/rule/time_check_operation_manual.pdf">JOA「スタート・フィニッシュの運営と計時の基本」 6 章</a>）。</li>
+<li data-rank="rank"><span class="tag">ランキング対象大会</span><b>スタート間隔：</b>1 分以上が望ましく、90 名を超えるときは 30 秒以上でかまいません（<a href="rules.html#ranking">ランキング対象大会の規則</a>）。</li>
+<li data-rank="kon"><span class="tag">公認大会</span><b>スタート間隔：</b>E クラスは 1 分以上です。90 名を超えるときは短くできます（<a href="rules.html#common">競技規則が求めること</a>）。</li>
 </ul>
+<h3 data-card="siac"><span class="tag">SIAC</span>最後のコントロールとフィニッシュ</h3>
+<ul>
+<li data-card="siac"><span class="tag">SIAC</span><b>コース：</b>フィニッシュのそばを通らないようにします。反応すると、SIAC の電源が切れます。</li>
+<li data-card="siac"><span class="tag">SIAC</span><b>最後のコントロール：</b>遠くまで届く型のステーションが望ましいです。使うなら案内に書きます（<a href="https://www.orienteering.or.jp/archive/rule/guideline_competition-rule_20261205.pdf">競技規則の運用ガイドライン 17</a>）。</li>
+<li data-card="siac"><span class="tag">SIAC</span><b>差し込みの SI の人もいる：</b>その人のフィニッシュの方法を決めて、案内に書きます。</li>
+<li data-card="siac"><span class="tag">SIAC</span><b>全員が SIAC：</b>差し込み用のフィニッシュは置きません。並べて置くと、間違えて差し込む人が出ます。</li>
+</ul>
+<details class="more-info" data-card="siac"><summary><span><span class="tag">SIAC</span>走り抜けのフィニッシュにするとき</span></summary>
+<ul>
+<li>アンテナ付きの機材を使います。</li>
+<li>フィニッシュの幅をどれだけにできるかは、機材を貸してくれる団体に聞きます <span class="ask">要確認</span>。</li>
+<li>前日までに、フィニッシュの右端と左端を走り、どちらも記録されるか試します。</li>
+<li>走り抜けでよいことを、案内と看板で知らせます。</li>
+</ul>
+</details>
 </section>
 <section class="step" id="multiday">
 <h2>2 日以上の大会</h2>
+<h3>大会の前</h3>
 <ol>
 <li>イベントを、日ごとに別に作ります。</li>
 <li>ゼッケン番号を、毎日同じにするか、日ごとに変えるかを決め、全部の係に知らせます。</li>
-<li data-card="si siac"><span class="tag">SI・SIAC</span> 計センが、スタートとフィニッシュのステーションの時計を、毎朝合わせます。コントロールの時計は、その日のコースに置く前に合わせます。電池も見ます。</li>
-<li>PC の時計を、毎朝合わせます。</li>
-<li>その日の判定は、その日の夜に全部決めます。残すと、合計の成績が出せません。</li>
+<li>前の週に、合計の成績の出し方を、架空の成績で試します。イベントマネージャの【複数日イベント管理】を使います。操作の詳しい手順は <span class="ask">要確認</span> です。</li>
+</ol>
+<h3>毎日すること</h3>
+<ol>
+<li>朝、PC の時計を合わせます。</li>
+<li data-card="si siac"><span class="tag">SI・SIAC</span>朝、スタートとフィニッシュのステーションの時計を、計センが合わせます。</li>
+<li data-card="si siac"><span class="tag">SI・SIAC</span>コントロールの時計は、その日のコースに置く前に合わせます。電池も見ます。</li>
+<li>夜、その日の判定を全部決めます。残すと、合計の成績が出せません。</li>
 <li>イベントフォルダを、日ごとにコピーして残します。</li>
 </ol>
-<p>合計の成績は、イベントマネージャの【複数日イベント管理】で作ります。操作の詳しい手順は <span class="ask">要確認</span> です。前の週に、架空の成績で試してください。</p>
 </section>
 <section class="step" id="two">
 <h2>計センを、フィニッシュと会場の 2 か所に置く</h2>
@@ -62,15 +78,17 @@
 <div class="tbl"><table class="stack">
 <thead><tr><th scope="col">比べること</th><th scope="col">フィニッシュの計セン</th><th scope="col">会場の計セン</th><th scope="col"></th></tr></thead>
 <tbody>
-<tr><td data-l="比べること">すること</td><td data-l="フィニッシュの計セン">カードを読みます。通過漏れを説明します</td><td data-l="会場の計セン">当日申込と変更を入れます。成績を掲示します。途中でやめて会場に来た人のカードを読みます</td><td data-l=""></td></tr>
+<tr><td data-l="比べること">カードを読む人</td><td data-l="フィニッシュの計セン">フィニッシュした人</td><td data-l="会場の計セン">途中でやめて、会場に来た人</td><td data-l=""></td></tr>
+<tr><td data-l="比べること">ほかの仕事</td><td data-l="フィニッシュの計セン">通過漏れの説明</td><td data-l="会場の計セン">当日申込と変更の入力、成績の掲示</td><td data-l=""></td></tr>
 <tr><td data-l="比べること">Mulka2</td><td data-l="フィニッシュの計セン">メイン PC を【サーバモード】で開き、クラウドにつなぎます</td><td data-l="会場の計セン">1 台を【クライアントモード】で <code>jp.mulka2.com</code> につなぎます。残りの PC は、その PC につなぎます</td><td data-l=""></td></tr>
 <tr><td data-l="比べること">機材</td><td data-l="フィニッシュの計セン">読み取り機と予備、電源</td><td data-l="会場の計セン">読み取り機、プリンタ</td><td data-l=""></td></tr>
 </tbody></table></div>
+<h3>前もって決めておくこと</h3>
 <ul>
-<li>両方の PC に、同じ Mulka2 のライセンスが要ります（<a href="https://mulka2.com/mulka2/ja/index.php?title=%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9">Mulka2 説明書「クラウドサービス」</a>）。</li>
-<li>両方の計センで、同じ操作を二重に入れないでください。どちらが何を入れるかを決めておきます。</li>
-<li>機材の設定と、当日の朝の時計合わせも、計センの仕事です。どちらの計センがするかを決めておきます。</li>
-<li>通信が切れたときのために、紙と電話でのやり方も決めておきます。</li>
+<li><b>ライセンス：</b>両方の PC に、同じ Mulka2 のライセンスを用意します（<a href="https://mulka2.com/mulka2/ja/index.php?title=%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9">Mulka2 説明書「クラウドサービス」</a>）。</li>
+<li><b>どちらが何を入れるか：</b>同じ操作を、両方で二重に入れないでください。</li>
+<li><b>機材の設定と、朝の時計合わせ：</b>どちらの計センがするかを決めます。</li>
+<li><b>通信が切れたとき：</b>紙と電話でのやり方を決めます。</li>
 </ul>
 </section>
 <div class="next"><a href="../index.html">← 決める（最初のページ）</a><a href="trouble.html">困ったとき →</a></div>

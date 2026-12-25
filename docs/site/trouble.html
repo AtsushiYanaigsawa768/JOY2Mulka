@@ -22,472 +22,521 @@
 <main class="wrap">
 <header class="page">
 <h1>困ったとき</h1>
-<p>見えている症状から探します。どれも「今すること」を上から順に試し、直ったら止めます。</p>
+<p>見えている症状から探します。上から順に試し、直ったら止めます。</p>
 </header>
-<div id="finder" hidden><label class="find" for="q">見えていることを言葉で探す</label><input id="q" type="search" autocomplete="off" placeholder="例：未登録、読めない、クリア"><p id="none" hidden>当てはまる項目がありません。言葉を短くするか、選択を「全部を表示」に戻します。変更、代走、欠席の入れ方は、<a href="day.html#s27">当日 27</a> にあります。</p></div><ol class="toc list">
+<div id="finder" hidden><label class="find" for="q">見えていることを言葉で探す</label><input id="q" type="search" autocomplete="off" placeholder="例：未登録、読めない、つながらない"><p id="none" hidden>当てはまる項目がありません。言葉を短くするか、選択を「全部を表示」に戻します。変更、代走、欠席の入れ方は、当日の「<a href="day.html#s27">変更、代走、欠席、遅刻を入れる</a>」にあります。</p></div><ol class="toc list">
 <li><a href="#read">カードを読むとき</a></li>
-<li><a href="#judge">判定と記録</a></li>
-<li><a href="#clock">時計と機材</a></li>
+<li><a href="#judge">判定と、1 人の記録</a></li>
+<li><a href="#clock">全員の記録のずれ、時計、機材</a></li>
 <li><a href="#pc">PC と通信</a></li>
+<li><a href="#end">戻らない人、片付け、公開</a></li>
 <li><a href="#data">データを入れるとき</a></li>
-<li><a href="#end">閉鎖の前後と、公開</a></li>
 </ol>
 <h2>どの症状でも守ること</h2>
 <ul>
-<li>競技中は、カードを読める状態に戻すことを先にします。原因を調べるのは後でかまいません。</li>
-<li>時間がかかるときは、カードを預かり、氏名と連絡先を紙に書いて、本人には先に帰ってもらいます。</li>
-<li>起きたことと時刻を、紙に書いておきます。</li>
+<li><b>読み取りが先：</b>カードを読める状態に戻します。原因はあとで調べます。</li>
+<li><b>時間がかかるとき：</b>カードを預かり、氏名と連絡先を紙に書いて、本人には先に帰ってもらいます。</li>
+<li><b>メモ：</b>起きたことと時刻を、紙に書きます。</li>
 </ul>
-<p class="warn" data-card="emit" data-start="time"><b>注意：</b><span class="tag">Eカード</span><span class="tag">タイムスタート</span> 預かったカードも、最後のパンチから 2 時間（新しいカードは 5 時間）以内に読みます。過ぎるとカードの時計が止まり、記録を計算できません。間に合わなかったときは、フィニッシュの予備の計時の時刻を使います。</p>
+<p class="warn" data-card="emit" data-start="time"><span class="tag">Eカード</span><span class="tag">タイムスタート</span>預かったカードは、最後のパンチから 2 時間（新しいカードは 5 時間）以内に読みます。過ぎるとカードの時計が止まり、記録を計算できません。間に合わなければ、フィニッシュの予備の計時の時刻を使います。</p>
 <noscript><p class="warn"><b>注意：</b>JavaScript が動かないため、手順を絞り込めません。このページには全部の手順が出ています。項目の頭の枠付きの文字（「Eカード」「タイムスタート」など）を見て、自分の大会に当てはまるものだけを読んでください。</p></noscript>
 <div id="choice" class="choice" hidden></div>
 <section class="step" id="read">
 <h2>カードを読むとき</h2>
-<div class="fault" id="read-1" data-q="読めない 読めません 認識しない"><h3>どのカードを読んでも、反応しない</h3>
-<p class="warn" data-card="emit" data-start="time"><b>注意：</b><span class="tag">Eカード</span><span class="tag">タイムスタート</span> 接続していない読み取り機に、カードをのせたままにしないでください。カードの時計が止まり、記録を計算できなくなります。試すときは、競技者のカードを使わず、予備のカードで試します。</p>
+<div class="fault" id="read-1" data-q="読めない 読めません 認識しない カードが読めない"><h3>どのカードを読んでも、反応しない</h3>
+<p><b>まず：</b>読み取りの画面に「○ 接続しました」と出ているか見ます。出ていなければ【接続】を押します。</p>
+<p class="warn" data-card="emit" data-start="time"><span class="tag">Eカード</span><span class="tag">タイムスタート</span>競技者のカードで試さないでください。接続していない読み取り機にのせたままにすると、カードの時計が止まり、記録を計算できません。予備のカードで試します。</p>
 <ol>
-<li>読み取りの画面に「○ 接続しました」と出ているか見ます。出ていなければ【接続】を押します。</li>
-<li>別の COM 番号を選びます。USB や、読み取り機の名前が出ているものを選びます。Bluetooth のプリンタなどを選んでいることがあります。</li>
+<li data-card="emit"><span class="tag">Eカード</span>MTR なら、電源ボタンを長押しして電源を入れます。</li>
+<li>別の COM 番号を選びます。USB か、読み取り機の名前が出ているものです。Bluetooth のプリンタなどを選んでいることがあります。</li>
 <li>予備の読み取り機に替えます。</li>
-<li>USB ケーブルを替えます。別の USB ポートに差します。</li>
-<li data-card="emit"><span class="tag">Eカード</span> MTR なら、電源ボタンを長押しして電源を入れます。</li>
-<li data-card="si siac"><span class="tag">SI・SIAC</span> 予備も無いときは、SI Config+ で、読み取り機の設定を見ます。Auto send が OFF、Extended protocol が ON になっているか確かめます。</li>
+<li>USB ケーブルを替え、別の USB ポートに差します。</li>
+<li data-card="si siac"><span class="tag">SI・SIAC</span>予備も無ければ、SI Config+ で読み取り機の設定を見ます。Auto send は OFF、Extended protocol は ON にします。</li>
 <li>ドライバを入れ直します。</li>
 </ol>
-<p class="tell"><b>知らせる相手：</b>計センのチーフ。5 分で直らなければ、フィニッシュの係に「カードを集め、時刻を紙に書く」ように頼みます。</p>
+<p><b>5 分で直らないとき：</b>計センのチーフに知らせます。フィニッシュの係に「カードを集め、時刻を紙に書く」ように頼みます。</p>
 </div>
-<div class="fault" data-q="読めない 読めません"><h3>1 枚だけ、反応しない</h3>
+<div class="fault" data-q="読めない 読めません 認識しない カードが読めない 故障"><h3>1 枚だけ、反応しない</h3>
+<p><b>まず：</b><span data-card="emit"><span class="tag">Eカード</span>もう一度、ゆっくりのせます。</span><span data-card="si siac"><span class="tag">SI・SIAC</span>もう一度、ゆっくり差し込みます。</span></p>
 <ol>
-<li>もう一度、ゆっくりのせます（SI と SIAC は差し込みます）。</li>
-<li data-card="emit"><span class="tag">Eカード</span> MTR で読んでみます。</li>
-<li>カードの故障とみて、<a href="day.html#s32">当日 32</a> の「カードが反応しない」の手順で、通過とフィニッシュ時刻を確かめて手で入れます。</li>
+<li data-card="emit"><span class="tag">Eカード</span>MTR で読んでみます。</li>
+<li>カードの故障とみて、フィニッシュの係に、その人のフィニッシュ時刻を聞きます。</li>
+<li>通過を確かめ、時刻を手で入れます（<a href="day.html#card-dead">カードが反応しない</a>）。証拠が足りなければ、競技責任者に知らせます。</li>
 </ol>
-<p class="tell"><b>知らせる相手：</b>フィニッシュの係に、その人のフィニッシュ時刻を聞きます。証拠が足りなければ、競技責任者に知らせます。</p>
 </div>
 <div class="fault"><h3>「未登録カード」と出る</h3>
-<ol>
-<li>ゼッケン番号と氏名を聞き、画面にゼッケン番号を入れます。当日申込をまだ入れていない人なら、その画面で新しく入れます（<a href="day.html#s32">当日 32</a>）。</li>
-<li>貸したカードなら、レンタルカードリストの番号も、実物の番号に直します。</li>
-<li>続けて何人も出るなら、当日申込の紙が、入力されずに残っていないか見ます。</li>
-</ol>
-<p class="tell"><b>知らせる相手：</b>当日申込を入れる係。</p>
+<p><b>まず：</b>ゼッケン番号と氏名を聞きます。画面にゼッケン番号を入れて【OK】を押し、出た氏名とクラスが目の前の人と同じか見ます。</p>
+<ul>
+<li><b>当日申込をまだ入れていない人：</b>その画面で新しく入れます（<a href="day.html#card-unknown">未登録のカードの手順</a>）。</li>
+<li><b>貸したカード：</b>レンタルカードリストの番号も、実物の番号に直します。</li>
+<li><b>何人も続くとき：</b>当日申込の紙が、入力されずに残っていないか見ます。</li>
+</ul>
 </div>
-<div class="fault"><h3>すでに読まれたカードがある、と出る</h3>
+<div class="fault" data-q="すでに読まれた 既に読まれた 二重 2回目"><h3>「このカードは既に〇〇さんによって使用されています」と出る</h3>
+<p><b>まず：</b><b>すぐに【OK】を押さないでください。</b>先に読んだ人の判定が消えることがあります。</p>
+<p>ゼッケン番号とカードのラベルを見て、当日の<a href="day.html#card-used">同じ知らせの表</a>から選びます。</p>
+<details class="more-info"><summary>間違えて上書きしたとき</summary>
 <ol>
-<li>すぐに【OK】を押さないでください。先に読んだ人の判定が消えることがあります。</li>
-<li>ゼッケン番号とカードのラベルを見て、<a href="day.html#s32">当日 32</a> の手順で決めます。</li>
-<li>間違えて上書きしたら、【表示】→【読み取り済みカードリスト】で、上書きされたカードを探します。正しい人の【カード詳細・対応】→【特別対応】→【カード登録】で結び付けます。</li>
+<li>【表示】→【読み取り済みカードリスト】で、上書きされたカードを探します。</li>
+<li>正しい人の【カード詳細・対応】→【特別対応】→【カード登録】で、そのカードを結び付けます。</li>
 </ol>
+</details>
 </div>
-<div class="fault"><h3>違う人の氏名が出る</h3>
+<div class="fault" data-q="カード番号"><h3>違う人の氏名が出る</h3>
+<p><b>まず：</b>カードに書いてある番号と、画面のカード番号を比べます。</p>
 <ol>
-<li>カードに書いてある番号と、画面のカード番号を比べます。</li>
 <li>目の前の人の氏名とゼッケン番号を聞きます。</li>
 <li>間違った人の【カード詳細・対応】→【特別対応】→【読み込み解除】を押します。</li>
-<li data-kind="kojin prac"><span class="tag">個人戦・練習会</span> 正しい人の【カード番号変更】で番号を直します。続けて【カード詳細・対応】→【特別対応】→【カード登録】で、いま読んだカードを選びます。カードは読み直しません。</li>
-<li data-kind="relay"><span class="tag">リレー</span> 正しい人のカード番号を、CSV で直します（<a href="relay.html#during">リレー 4</a>）。続けて【カード詳細・対応】→【特別対応】→【カード登録】で、いま読んだカードを選びます。カードは読み直しません。</li>
-<li>カードを取り替えた相手がいるはずなので、その人のカード番号も、同じ方法で直します。</li>
-<li>続けて何人も起きるなら、スタートリストの列がずれています。元のエントリーリストと、カード番号を見比べます。</li>
+<li data-kind="kojin prac"><span class="tag">個人戦・練習会</span>正しい人の【カード番号変更】で、番号を直します。</li>
+<li data-kind="relay"><span class="tag">リレー</span>正しい人のカード番号を、CSV で直します（<a href="relay.html#during">リレーの当日の変更</a>）。</li>
+<li>正しい人の【カード詳細・対応】→【特別対応】→【カード登録】で、いま読んだカードを選びます。カードは読み直しません。</li>
+<li>カードを取り替えた相手のカード番号も、同じ方法で直します。</li>
 </ol>
-<p class="tell"><b>知らせる相手：</b>計センのチーフ。何人も起きているなら、競技責任者にも知らせます。</p>
+<p><b>何人も続くとき：</b>スタートリストの列がずれています。元のエントリーリストと、カード番号を見比べます。競技責任者にも知らせます。</p>
 </div>
-<div class="fault"><h3>使用者を選ぶ画面が出る</h3>
+<div class="fault" data-q="カード番号"><h3>使用者を選ぶ画面が出る</h3>
+<p><b>まず：</b>目の前の人の氏名とコースを聞いて、選びます。</p>
+<p>同じカード番号の人が、2 人以上います。</p>
+</div>
+<div class="fault" data-q="カード番号"><h3>読む前に「違うカードを使った」と言われた</h3>
+<p><b>まず：</b>カードを読まずに待ってもらいます。</p>
 <ol>
-<li>同じカード番号の人が 2 人以上います。目の前の人の氏名とコースを聞いて選びます。</li>
+<li data-kind="kojin prac"><span class="tag">個人戦・練習会</span>その人の【カード番号変更】で、実際に使ったカードの番号に直します。</li>
+<li data-kind="relay"><span class="tag">リレー</span>その人のカード番号を CSV で直します（<a href="relay.html#during">リレーの当日の変更</a>）。</li>
+<li>カードを読みます。</li>
 </ol>
 </div>
-<div class="fault"><h3>読む前に「違うカードを使った」と言われた</h3>
+<div class="fault" id="t-card" data-q="未帰還者 棄権 カードだけ"><h3>途中でやめた人のカードだけが届いた</h3>
+<p><b>まず：</b>カードを読む前に、本人が戻っているかを、届けた人に聞きます。</p>
 <ol>
-<li data-kind="kojin prac"><span class="tag">個人戦・練習会</span> 読まずに、その人の【カード番号変更】で、実際に使ったカードの番号に直します。</li>
-<li data-kind="relay"><span class="tag">リレー</span> 読まずに、その人のカード番号を CSV で直します（<a href="relay.html#during">リレー 4</a>）。</li>
-<li>それから読みます。</li>
-</ol>
-</div>
-<div class="fault" id="t-card"><h3>途中でやめた人のカードだけが届いた</h3>
-<ol>
-<li>先に、本人が戻っているかを、届けた人に聞きます。</li>
-<li>戻っていない、または分からないときは、カードを読む前に、氏名とカード番号を紙に書き、すぐ救護と競技責任者に知らせます。</li>
+<li><b>戻っていない、または分からないとき：</b>氏名とカード番号を紙に書き、すぐ救護と競技責任者に知らせます。</li>
 <li>カードを読みます。DNF などと出れば、そのままでかまいません。</li>
+<li>本人を見つけたら、救護と競技責任者に知らせます。</li>
 </ol>
-<p class="warn"><b>注意：</b>カードを読むと、その人は Mulka2 の未帰還者リストから消えます。運営の誰かが本人を見るまでは、まだ戻っていない人として扱います。それまで、紙に書いた氏名を消さないでください。</p>
-<p class="tell"><b>知らせる相手：</b>救護と競技責任者。本人を見つけたときも知らせます。</p>
+<p class="warn"><b>注意：</b>カードを読むと、その人は Mulka2 の未帰還者リストから消えます。運営の誰かが本人を見るまでは、戻っていない人として扱い、紙に書いた氏名を消さないでください。</p>
 </div>
 <div class="fault" data-q="紛失 なくした"><h3>カードを無くした、と言われた</h3>
+<p><b>まず：</b>本人が戻ったことを、名簿に書きます。</p>
 <ol>
-<li>本人が戻ったことを名簿に書きます。</li>
 <li>その人の【記録変更・遅刻対応】を開き、「手動変更」の欄に DISQ と入れます（<a href="https://www.orienteering.or.jp/archive/rule/rule_competition_20261205.pdf">競技規則 17.6</a>）。</li>
 <li>貸したカードなら、番号をレンタルカードリストに書きます。</li>
 </ol>
 </div>
-<div class="fault" data-card="emit"><h3><span class="tag">Eカード</span> 「NO ACTIVATE」と出る</h3>
-<ol>
-<li data-card="emit"><span class="tag">Eカード</span> カードの起動忘れか、途中で時計が止まりました。<a href="day.html#s32">当日 32</a> の手順で、バックアップラベルの表示から通過を確かめます。</li>
-<li data-card="emit"><span class="tag">Eカード</span> 何人も続くなら、スタートユニットの故障を疑い、予備に替えてもらいます。</li>
-</ol>
-<p class="tell"><b>知らせる相手：</b>スタートの担当者。</p>
+<div class="fault" data-card="emit" data-q="故障"><h3><span class="tag">Eカード</span>「NO ACTIVATE」と出る</h3>
+<p><b>まず：</b>【バックアップラベル表示】を押し、通過の記録を確かめます。続きは当日の「<a href="day.html#card-noact">NO ACTIVATE と出る</a>」にあります。</p>
+<p><b>何人も続くとき：</b>スタートユニットの故障を疑い、スタートの担当者に、予備に替えてもらいます。</p>
+<p>カードの起動忘れか、途中で時計が止まったカードで出ます。</p>
 </div>
 </section>
 <section class="step" id="judge">
-<h2>判定と記録</h2>
+<h2>判定と、1 人の記録</h2>
 <div class="fault"><h3>「記録を計算できません。」と出る</h3>
+<p><b>まず：</b>1 人だけか、全員かを見ます。</p>
+<p><b>全員のとき：</b>コースの設定の間違いです。</p>
 <ol>
-<li>1 人だけか、全員かを見ます。全員なら、コースの設定の間違いです。</li>
 <li>【入力/編集】→【コース設定変更】で、パンチングフィニッシュが【はい】か、番号が合っているか見ます。</li>
-<li data-start="lift"><span class="tag">リフトアップ・パンチング</span> スタート時刻が空の人なら、「リフトアップ/パンチスタート」が【はい】か見ます。</li>
-<li data-start="time" data-kind="kojin prac"><span class="tag">タイムスタート</span> スタート時刻が空の人なら、受付かスタートの担当者に、決められた時刻を聞きます。その人の【スタート時刻変更】で入れます。コースの設定は変えないでください。</li>
-<li data-kind="relay"><span class="tag">リレー</span> 2 走からの人なら、前の走者のカードを先に読みます。</li>
-<li>コースの設定を直したら、続けて出る再ペナチェックを実行します。先に読んだ人の記録も計算し直されます。</li>
+<li data-start="lift"><span class="tag">リフトアップ・パンチング</span>「リフトアップ/パンチスタート」が【はい】か見ます。</li>
+<li>直したら、続けて出る再ペナチェックを実行します。先に読んだ人の記録も計算し直されます。</li>
 </ol>
-<p class="warn" data-card="emit" data-start="time"><b>注意：</b><span class="tag">Eカード</span><span class="tag">タイムスタート</span> 1 人だけのときは、Mulka2 が動いていないときにカードを読んだ可能性があります。その場合は記録を計算し直せません。フィニッシュの予備の計時の時刻を、手で入れます。</p>
-<p class="tell"><b>知らせる相手：</b>計センのチーフ。</p>
+<p><b>1 人だけのとき：</b></p>
+<ul>
+<li data-start="lift"><span class="tag">リフトアップ・パンチング</span>スタート時刻が空なら、その人のコースも、上の設定を見ます。</li>
+<li data-start="time" data-kind="kojin prac"><span class="tag">タイムスタート</span><span class="tag">個人戦・練習会</span>スタート時刻が空なら、受付かスタートの担当者に、決められた時刻を聞きます。【スタート時刻変更】で入れます。コースの設定は変えないでください。</li>
+<li data-kind="relay"><span class="tag">リレー</span>2 走からの人なら、前の走者のカードを先に読みます。</li>
+</ul>
+<p class="warn" data-card="emit" data-start="time"><span class="tag">Eカード</span><span class="tag">タイムスタート</span>スタート時刻が入っているなら、Mulka2 が動いていないときにカードを読んだ可能性があります。その記録は計算し直せません。フィニッシュの予備の計時の時刻を、手で入れます。</p>
 </div>
 <div class="fault" id="t-mp" data-q="コントロールが壊れた 故障 反応しない 盗まれた 無くなった 見つからない 置いていない"><h3>MP（ミスパンチ）が何人も続く、同じコースの全員が MP になる</h3>
+<p><b>まず：</b>通っていないと出る番号を、何人か見比べます。</p>
+<ul>
+<li><b>1 人にいくつもの番号が出る：</b>クラスとコースの組み合わせが違わないか見ます。</li>
+<li><b>全員が同じ 1 つの番号：</b>コース設計者に、置いた機材の番号を聞きます。違えば【コース設定変更】で直し、再ペナチェックを実行します（<a href="day.html#s29">コースの設定を直す</a>）。</li>
+</ul>
+<h4>番号が合っているとき（機材が壊れたか、無くなった）</h4>
 <ol>
-<li>通っていないと出る番号を、何人か見比べます。1 人にいくつもの番号が出るなら、クラスとコースの組み合わせが違わないか見ます。</li>
-<li>全員が同じ 1 つの番号なら、そのコントロールの番号がデータと違うか、機材が壊れているか、無くなっています。コース設計者に、置いた機材の番号を聞きます。</li>
-<li>番号がデータと違えば、【コース設定変更】で直し、再ペナチェックを実行します（<a href="day.html#s29">当日 29</a>）。</li>
-<li>番号が合っていれば、機材が壊れているか、無くなっています。予備に替えてもらいます。替えるまで、係員を 1 人置くか、ピンパンチを地図に押してもらいます。</li>
-<li data-card="si siac"><span class="tag">SI・SIAC</span> 渡す前に、計センが予備を同じ番号に設定し、役割を見て、時計を合わせ、SI カードを差し込んで起こします（<a href="day.html#s24">当日 24</a>）。</li>
-<li data-card="emit"><span class="tag">Eカード</span> 予備は番号が違います。【コース設定変更】で、前の番号と新しい番号を両方入れ、再ペナチェックを実行します（<a href="day.html#s29">当日 29</a>）。</li>
-<li>壊れていた間や、無かった間に通った人は、本人の過失ではないので、すぐに DISQ にしないでください。<span data-card="emit"><span class="tag">Eカード</span> バックアップラベルの穴か、係員の記録で通過を見ます。</span><span data-card="si siac"><span class="tag">SI・SIAC</span> ピンパンチの穴か、係員の記録で通過を見ます。</span></li>
-<li>どこまで認めるかを、競技責任者に決めてもらいます（<a href="https://www.orienteering.or.jp/archive/rule/rule_competition_20261205.pdf">競技規則 17.5</a>）。認めた人を 1 人ずつ直します（<a href="day.html#s31">当日 31</a>）。証拠を残せなかった人が多ければ、そのコースの成績を成立させるかも、決めてもらいます（競技規則 23.13）。</li>
+<li>予備に替えてもらいます。<span data-card="si siac"><span class="tag">SI・SIAC</span>計センが、<a href="#t-spare">渡す前の準備</a>をします。</span></li>
+<li>替えるまで、係員を 1 人置くか、ピンパンチを地図に押してもらいます。</li>
+<li data-card="emit"><span class="tag">Eカード</span>予備は番号が違います。【コース設定変更】で、<code>31/45</code> のように前の番号と新しい番号を両方入れ、再ペナチェックを実行します（<a href="day.html#s29">コースの設定を直す</a>）。</li>
+<li>替える前に通った人を、すぐ DISQ にしないでください。本人の過失ではありません。<span data-card="emit"><span class="tag">Eカード</span>バックアップラベルの穴か、係員の記録で通過を見ます。</span><span data-card="si siac"><span class="tag">SI・SIAC</span>ピンパンチの穴か、係員の記録で通過を見ます。</span></li>
+<li>どこまで認めるかを、競技責任者に決めてもらいます（<a href="https://www.orienteering.or.jp/archive/rule/rule_competition_20261205.pdf">競技規則 17.5</a>）。証拠の無い人が多ければ、そのコースの成績を成立させるかも決めてもらいます（<a href="https://www.orienteering.or.jp/archive/rule/rule_competition_20261205.pdf">競技規則 23.13</a>）。</li>
+<li>認めた人を、1 人ずつ直します（<a href="day.html#s31">通過漏れを説明する</a>）。</li>
 </ol>
-<p class="tell"><b>知らせる相手：</b>コース設計者と競技責任者。</p>
 </div>
-<div class="fault" id="t-dnf"><h3>最後まで走ったのに、DNF になる、フィニッシュが無い</h3>
+<div class="fault" id="t-dnf" data-q="故障"><h3>最後まで走ったのに、DNF になる、フィニッシュが無い</h3>
+<p><b>まず：</b>本人に、フィニッシュでパンチしたか聞きます。</p>
+<p><b>1 人だけのとき：</b>フィニッシュの係に予備の計時の時刻を聞き、手で入れます。</p>
+<p><b>何人も続くとき：</b>競技責任者に知らせます。フィニッシュの係には、予備の計時を続けるように頼みます。</p>
 <ol>
-<li>本人がフィニッシュでパンチしたか聞きます。</li>
-<li>1 人だけなら、予備の計時の時刻を、フィニッシュの係に聞いて手で入れます。</li>
-<li>何人も続くなら、【コース設定変更】で、フィニッシュの番号が実物と同じか見ます。</li>
-<li data-card="si siac"><span class="tag">SI・SIAC</span> SI と SIAC は、番号ではなく <code>F</code> が入っているか見ます。</li>
-<li>番号が合っていれば、フィニッシュの機材の故障です。予備に替えてもらいます。</li>
-<li data-card="si siac"><span class="tag">SI・SIAC</span> 渡す前に、計センが予備の役割を見て、時計を合わせ、SI カードを差し込んで起こします（<a href="day.html#s24">当日 24</a>）。</li>
-<li data-card="emit"><span class="tag">Eカード</span> 予備の番号が違うなら、【コース設定変更】でフィニッシュの番号も直します（<a href="day.html#s29">当日 29</a>）。前の番号で読んだ人の判定が変わらないか、必ず見ます <span class="ask">要確認</span>。</li>
+<li data-card="emit"><span class="tag">Eカード</span>【コース設定変更】で、フィニッシュの番号が実物と同じか見ます。</li>
+<li data-card="si siac"><span class="tag">SI・SIAC</span>【コース設定変更】で、フィニッシュに <code>F</code> が入っているか見ます。番号ではありません。</li>
+<li>合っていれば、機材の故障です。予備に替えてもらいます。<span data-card="si siac"><span class="tag">SI・SIAC</span>計センが、<a href="#t-spare">渡す前の準備</a>をします。</span></li>
+<li data-card="emit"><span class="tag">Eカード</span>予備の番号が違うなら、【コース設定変更】でフィニッシュの番号も直します（<a href="day.html#s29">コースの設定を直す</a>）。前の番号で読んだ人の判定が変わらないか、必ず見ます <span class="ask">要確認</span>。</li>
 </ol>
-<p class="tell"><b>知らせる相手：</b>フィニッシュの係と競技責任者。フィニッシュの係には、予備の計時を続けるように頼みます。</p>
 </div>
 <div class="fault"><h3>走ったコースと違うコースで判定された</h3>
-<ol>
-<li>本人の地図を見て、走ったコースを確かめます。</li>
-<li data-kind="kojin prac"><span class="tag">個人戦・練習会</span> データの間違いなら、【クラス・コース変更】で正しいコースに直し、再ペナチェックを実行します。</li>
-<li data-kind="relay"><span class="tag">リレー</span> データの間違いなら、その人のコースを CSV で直し（<a href="relay.html#during">リレー 4</a>）、再ペナチェックを実行します。</li>
-<li>本人が地図を取り違えて、違うクラスのコースを走っていたら、直す前に競技責任者に聞きます。</li>
-</ol>
+<p><b>まず：</b>本人の地図を見て、走ったコースを確かめます。</p>
+<ul>
+<li data-kind="kojin prac"><span class="tag">個人戦・練習会</span><b>データの間違い：</b>【クラス・コース変更】で正しいコースに直し、再ペナチェックを実行します。</li>
+<li data-kind="relay"><span class="tag">リレー</span><b>データの間違い：</b>その人のコースを CSV で直し（<a href="relay.html#during">リレーの当日の変更</a>）、再ペナチェックを実行します。</li>
+<li><b>本人が地図を取り違えて、違うクラスのコースを走った：</b>直す前に、競技責任者に聞きます。</li>
+</ul>
 </div>
 <div class="fault"><h3>「確かに押した」と言われた</h3>
+<p><b>まず：</b>通っていないと出た場所を、全コントロール図で見せます。</p>
 <ol>
-<li>通っていないと出た場所を、全コントロール図で見せます。</li>
-<li data-card="emit"><span class="tag">Eカード</span> バックアップラベルの穴を見ます。</li>
-<li data-card="si siac"><span class="tag">SI・SIAC</span> 地図のピンパンチの穴を見ます。</li>
-<li>証拠があれば通過を認めるかを、競技責任者に決めてもらいます（<a href="day.html#s31">当日 31</a>）。</li>
+<li data-card="emit"><span class="tag">Eカード</span>バックアップラベルの穴を見ます。</li>
+<li data-card="si siac"><span class="tag">SI・SIAC</span>地図のピンパンチの穴を見ます。</li>
+<li>証拠があれば、通過を認めるかを競技責任者に決めてもらいます（<a href="day.html#s31">通過漏れを説明する</a>）。</li>
 </ol>
-<p class="tell"><b>知らせる相手：</b>競技責任者。納得しない人には、調査依頼の出し方と締切を伝えます。</p>
+<p><b>本人が納得しないとき：</b>調査依頼の出し方と締切を伝えます。</p>
 </div>
 <div class="fault"><h3>OK なのに、区間のタイムがおかしい</h3>
-<ol>
-<li>フィニッシュのあとに押した、最後のコントロールを後から押した、クリアを忘れた、の 3 つを疑います。</li>
-<li>区間のタイムを紙に書き、競技責任者に見せます。</li>
-</ol>
-<p class="tell"><b>知らせる相手：</b>競技責任者。</p>
+<p><b>まず：</b>区間のタイムを紙に書き、競技責任者に見せます。</p>
+<p>次のことを疑います。</p>
+<ul>
+<li>フィニッシュのあとにパンチした</li>
+<li>最後のコントロールに、あとからパンチした</li>
+<li data-card="si siac"><span class="tag">SI・SIAC</span>クリアを忘れた</li>
+</ul>
 </div>
-<div class="fault" data-card="si siac" data-q="クリア忘れ チェック忘れ"><h3><span class="tag">SI・SIAC</span> クリアかチェックを忘れて走った</h3>
+<div class="fault" data-card="si siac" data-q="クリア忘れ チェック忘れ"><h3><span class="tag">SI・SIAC</span>クリアかチェックを忘れて走った</h3>
+<p><b>まず：</b>そのままカードを読みます。<b>読む前に、クリアさせないでください。</b>記録が消えます。</p>
 <ol>
-<li data-card="si siac"><span class="tag">SI・SIAC</span> そのままカードを読みます。読む前に、クリアさせないでください。記録が消えます。</li>
-<li data-card="si siac"><span class="tag">SI・SIAC</span> 記録が足りなければ、地図のピンパンチの穴で通過を見ます。</li>
-<li data-card="si siac"><span class="tag">SI・SIAC</span> フィニッシュの記録が無ければ、予備の計時の時刻を聞きます（<a href="day.html#s32">当日 32</a>）。</li>
-<li data-card="si siac"><span class="tag">SI・SIAC</span> 前の大会の記録が残っていると、区間のタイムがおかしくなります。区間のタイムを競技責任者に見せます。</li>
-<li data-card="siac"><span class="tag">SIAC</span> チェックを忘れた SIAC は、電源が入っていません。タッチフリーでは記録が残りません。差し込みでパンチした記録だけが残ります。</li>
+<li>記録が足りなければ、地図のピンパンチの穴で通過を見ます。証拠が無ければ、競技責任者に決めてもらいます。</li>
+<li>フィニッシュの記録が無ければ、予備の計時の時刻を聞き、手で入れます（<a href="day.html#card-dead">カードが反応しない</a>）。</li>
+<li>区間のタイムを競技責任者に見せます。前の大会の記録が残っていると、おかしくなります。</li>
 </ol>
-<p class="tell"><b>知らせる相手：</b>スタートの担当者。クリアとチェックを全員にしてもらうように、もう一度頼みます。証拠が無ければ、競技責任者に決めてもらいます。</p>
+<p data-card="siac"><span class="tag">SIAC</span>チェックを忘れた SIAC は、電源が入っていません。差し込みでパンチした記録だけが残ります。</p>
+<p>スタートの担当者に、クリアとチェックを全員にしてもらうように、もう一度頼みます。</p>
 </div>
 <div class="fault"><h3>「遅刻の可能性があります」と出る</h3>
+<p data-card="emit" data-start="lift"><span class="tag">Eカード</span><span class="tag">リフトアップ・パンチング</span><b>まず：</b>本人かスタートの担当者に、遅れて出たか聞きます。</p>
+<p data-start="time"><span class="tag">タイムスタート</span><b>まず：</b>【コース設定変更】で「リフトアップ/パンチスタート」が【いいえ】か見ます。この知らせは、ふつうタイムスタートでは出ません。<b>遅れた時間は入れないでください。</b>入れてしまったら消します（<a href="day.html#late">遅刻した人</a>）。</p>
+<p data-card="si siac" data-start="lift"><span class="tag">SI・SIAC</span><span class="tag">リフトアップ・パンチング</span><b>まず：</b>スタートのステーションの時計がずれていないか、見てもらいます。</p>
 <ol>
-<li data-card="emit" data-start="lift"><span class="tag">Eカード</span><span class="tag">リフトアップ・パンチング</span> 本人かスタートの担当者に、遅れて出たか聞きます。</li>
-<li data-card="emit" data-start="lift"><span class="tag">Eカード</span><span class="tag">リフトアップ・パンチング</span> 本人の遅刻なら、遅れた時間を入れます（<a href="day.html#late">当日 27</a>）。運営の都合なら、入れないでください。</li>
-<li data-start="time"><span class="tag">タイムスタート</span> 決められた時刻から計算しているので、遅れた時間は入れないでください。入れてしまっていたら消します（<a href="day.html#late">当日 27</a>）。</li>
-<li data-start="time"><span class="tag">タイムスタート</span> この知らせは、ふつうタイムスタートでは出ません。【コース設定変更】で「リフトアップ/パンチスタート」が【いいえ】か見ます。</li>
-<li data-card="si siac" data-start="lift"><span class="tag">SI・SIAC</span><span class="tag">リフトアップ・パンチング</span> スタートのステーションの時計がずれていないか、見てもらいます。</li>
+<li data-card="emit" data-start="lift"><span class="tag">Eカード</span><span class="tag">リフトアップ・パンチング</span><b>本人の遅刻：</b>遅れた時間を入れます（<a href="day.html#late">遅刻した人</a>）。<b>運営の都合：</b>入れないでください。</li>
 <li>何人もが同じ分だけずれているときは、カードの取り違えか、機材の時計のずれを疑います。</li>
 </ol>
-<p class="tell"><b>知らせる相手：</b>スタートの担当者。</p>
 </div>
 <div class="fault"><h3>スタートが混み合い、時刻どおりに出られない人が続く</h3>
+<p><b>まず：</b>運営の都合の遅れとして扱うか、競技責任者に決めてもらいます。</p>
 <ol>
-<li>運営の都合の遅れとして扱うか、競技責任者に決めてもらいます。</li>
-<li>スタートの担当者に、出た人のゼッケン番号と実際の時刻を、全員分、紙に残してもらいます。</li>
-<li><a href="day.html#delay">当日 27 の「運営の都合でスタートを遅らせたとき」</a>の手順で直します。</li>
+<li>スタートの担当者に、出た人全員のゼッケン番号と実際の時刻を、紙に残してもらいます。</li>
+<li>当日の「<a href="day.html#delay">運営の都合でスタートを遅らせたとき</a>」の手順で直します。</li>
 </ol>
-<p class="tell"><b>知らせる相手：</b>競技責任者とスタートの担当者。</p>
 </div>
 <div class="fault"><h3>欠席にした人が、フィニッシュした</h3>
+<p><b>まず：</b>カードを読みます。「記録が入力されたので欠席を取り消しました。」と出て、記録が入ります。</p>
 <ol>
-<li>カードを読みます。「記録が入力されたので欠席を取り消しました。」と出て、記録が入ります。</li>
-<li>遅れて出た人かもしれません。スタートの担当者に、出た時刻を聞きます。</li>
-<li>ほかにも、間違って欠席にした人がいないか、出走チェックのリストを見直します。</li>
+<li>スタートの担当者に、出た時刻を聞きます。遅れて出た人かもしれません。</li>
+<li>出走チェックのリストを見直し、ほかにも間違って欠席にした人がいないか見ます。</li>
+<li>救護にも知らせます。山にいる人を、欠席にしているかもしれません。</li>
 </ol>
-<p class="tell"><b>知らせる相手：</b>スタートの担当者。山にいる人を欠席にしているかもしれないので、救護にも知らせます。</p>
 </div>
 </section>
 <section class="step" id="clock">
-<h2>時計と機材</h2>
-<div class="fault"><h3>全員の記録が、同じくらいずれている</h3>
+<h2>全員の記録のずれ、時計、機材</h2>
+<div class="fault" data-q="記録がずれている 時間がずれている 時間がおかしい タイムがおかしい 同じだけ 同じ分 同じ時間 時計 PC の時計 フィニッシュの時計"><h3>全員の記録が、同じくらいずれている</h3>
+<p data-card="emit" data-start="time"><span class="tag">Eカード</span><span class="tag">タイムスタート</span><b>まず：</b>読み取りの PC の時計を、朝に基準にした時計（時報など）と比べます。</p>
+<p data-card="emit" data-start="lift"><span class="tag">Eカード</span><span class="tag">リフトアップ・パンチング</span><b>まず：</b>スタートユニットを予備に替えます。液晶付きのカードをのせ、0:00:00 で止まるか見ます。</p>
+<p data-card="si siac"><span class="tag">SI・SIAC</span><b>まず：</b>フィニッシュのステーションの時計を SI Config+ で見て、朝に基準にした時計（時報など）と比べます。</p>
 <ol>
-<li data-card="emit" data-start="time"><span class="tag">Eカード</span><span class="tag">タイムスタート</span> 読み取りの PC の時計を、朝に基準にした時計（時報など。<a href="day.html#s24">当日 24</a>）と比べます。何秒ずれているか、紙に書きます。</li>
-<li data-card="emit" data-start="lift"><span class="tag">Eカード</span><span class="tag">リフトアップ・パンチング</span> スタートユニットを予備に替えます。液晶付きのカードをのせ、0:00:00 で止まるか見ます。</li>
-<li data-card="si siac"><span class="tag">SI・SIAC</span> フィニッシュのステーションの時計を、SI Config+ で見ます。何秒ずれているか、紙に書きます。</li>
-<li>どれもずれていなければ、<a href="#t-startclock">スタートの時計</a>を見ます。</li>
-<li>ずれた時間と、いつからずれていたかを、競技責任者に見せて、記録をどう直すか決めてもらいます。</li>
-<li data-card="emit" data-start="time"><span class="tag">Eカード</span><span class="tag">タイムスタート</span> 直すと決まったら、ずれていた間に読んだ人の、正しいフィニッシュ時刻を計算します。時計が進んでいたなら、ずれた時間を引き、遅れていたなら足します。</li>
-<li data-card="emit" data-start="time"><span class="tag">Eカード</span><span class="tag">タイムスタート</span> 1 人ずつ【記録変更・遅刻対応】を開き、「手動変更」の欄に、計算した時刻を入れます。11 時 30 分 0 秒なら <code>113000</code> です。右の「時間表記」は【フィニッシュ時刻】にします。欄の下に出る所要時間を見て、【OK】を押します。すでにカードを読んだ人では、直したあとに、成績の記録が正しくなったかも見ます。</li>
-<li data-card="si siac"><span class="tag">SI・SIAC</span> 直すと決まったら、ずれていた間にフィニッシュした人の、正しいフィニッシュ時刻を計算します。時計が進んでいたなら、ずれた時間を引き、遅れていたなら足します。</li>
-<li data-card="si siac"><span class="tag">SI・SIAC</span> 1 人ずつ【記録変更・遅刻対応】を開き、「手動変更」の欄に、計算した時刻を入れます。11 時 30 分 0 秒なら <code>113000</code> です。右の「時間表記」は【フィニッシュ時刻】にします。欄の下に出る所要時間を見て、【OK】を押します。すでにカードを読んだ人では、直したあとに、成績の記録が正しくなったかも見ます。</li>
+<li data-start="time"><span class="tag">タイムスタート</span>ずれていなければ、<a href="#t-startclock">スタートの時計</a>を見ます。</li>
+<li data-card="si siac" data-start="lift"><span class="tag">SI・SIAC</span><span class="tag">リフトアップ・パンチング</span>ずれていなければ、<a href="#t-startclock">スタートの時計</a>を見ます。</li>
+<li>ずれていたら、何秒ずれているか、いつからずれていたかを、紙に書きます。</li>
+<li>競技責任者に見せて、記録をどう直すか決めてもらいます。決まるまで、成績を「途中の成績」として掲示します。</li>
 </ol>
-<figure data-start="time"><a href="img/mulka-record-finish-time.png"><img src="img/mulka-record-finish-time.png" width="608" height="375" loading="lazy" alt="記録変更・遅刻対応の画面。手動変更に 113000、時間表記にフィニッシュ時刻が選ばれ、下に 0:28:00 と出ている"></a><figcaption><span class="tag">タイムスタート</span> 【記録変更・遅刻対応】。スタートが 11:02:00 の人に、フィニッシュ時刻 11:30:00 を <code>113000</code> と入れたところです。欄の下に、所要時間の 0:28:00 が出ます<br><span><a href="https://mulka2.com/mulka2/ja/index.php/Mulka2">Mulka2</a> Ver.2.30a の画面を当サイトで撮影（データは架空）</span></figcaption></figure>
-<p class="warn"><b>注意：</b>決まる前に時計だけを直すと、前に読んだ人と後の人で、ずれ方が変わります。時計を直した時刻を必ず書きます。</p>
-<p class="tell"><b>知らせる相手：</b>競技責任者。決まるまで、成績を「途中の成績」として掲示します。</p>
+<p class="warn" data-card="emit" data-start="time"><span class="tag">Eカード</span><span class="tag">タイムスタート</span>競技責任者が決めるまで、読み取りの PC の時計を直さないでください。前に読んだ人と後の人で、ずれ方が変わります。直したら、その時刻を必ず書きます。</p>
+<p class="warn" data-card="si siac"><span class="tag">SI・SIAC</span>競技責任者が決めるまで、フィニッシュの時計を直さないでください。前にフィニッシュした人と後の人で、ずれ方が変わります。直したら、その時刻を必ず書きます。</p>
+<details class="more-info" data-start="time"><summary><span><span class="tag">タイムスタート</span>直すと決まったら、フィニッシュ時刻を 1 人ずつ直す</span></summary>
+<ol>
+<li data-card="emit"><span class="tag">Eカード</span>ずれていた間にカードを読んだ人を選びます。</li>
+<li data-card="si siac"><span class="tag">SI・SIAC</span>ずれていた間にフィニッシュした人を選びます。</li>
+<li>正しいフィニッシュ時刻を計算します。時計が進んでいたなら、ずれた時間を引きます。遅れていたなら足します。</li>
+<li>その人の【記録変更・遅刻対応】を開き、右の「時間表記」を【フィニッシュ時刻】にします。</li>
+<li>「手動変更」の欄に、計算した時刻を入れます。11 時 30 分 0 秒なら <code>113000</code> です。</li>
+<li>欄の下に出る所要時間を見て、【OK】を押します。</li>
+<li>成績の記録が正しくなったか見ます。</li>
+</ol>
+<figure data-start="time"><a href="img/mulka-record-finish-time.png"><img src="img/mulka-record-finish-time.png" width="608" height="375" loading="lazy" alt="記録変更・遅刻対応の画面。手動変更に 113000、時間表記にフィニッシュ時刻が選ばれ、下に 0:28:00 と出ている"></a><figcaption>スタートが 11:02:00 の人に、フィニッシュ時刻 11:30:00 を入れた例です。欄の下に、所要時間の 0:28:00 が出ます<br><span><a href="https://mulka2.com/mulka2/ja/index.php/Mulka2">Mulka2</a> Ver.2.30a の画面を当サイトで撮影（データは架空）</span></figcaption></figure>
+</details>
+<details class="more-info" data-card="si siac" data-start="lift"><summary><span><span class="tag">SI・SIAC</span><span class="tag">リフトアップ・パンチング</span>直すと決まったら、フィニッシュ時刻を 1 人ずつ直す</span></summary>
+<ol>
+<li>ずれていた間にフィニッシュした人の、正しいフィニッシュ時刻を計算します。時計が進んでいたなら、ずれた時間を引きます。遅れていたなら足します。</li>
+<li>その人の【記録変更・遅刻対応】を開き、右の「時間表記」を【フィニッシュ時刻】にします。</li>
+<li>「手動変更」の欄に、計算した時刻を入れます。11 時 30 分 0 秒なら <code>113000</code> です。</li>
+<li>欄の下に出る所要時間を見て、【OK】を押します。</li>
+<li>成績の記録が正しくなったか見ます。</li>
+</ol>
+</details>
 </div>
 <div class="fault" id="t-startclock" data-q="スタートの時計が間違っていた チャイマー 秒 ずれ"><h3>スタートの時計が、ずれていた</h3>
+<p><b>まず：</b>スタートの担当者に、スタート地区の時計とチャイマーを、朝に基準にした時計と比べてもらいます。時報で合わせたなら時報、会場の時計で合わせたならその時計です。</p>
 <ol>
-<li>スタートの担当者に、スタート地区の時計とチャイマーを、朝に基準にした時計（<a href="day.html#s24">当日 24</a>）と比べてもらいます。時報で合わせたなら時報、会場の 1 つの時計で合わせたなら、その時計です。</li>
-<li data-card="si siac" data-start="lift"><span class="tag">SI・SIAC</span><span class="tag">リフトアップ・パンチング</span> スタートのステーションの時計を、SI Config+ の【リモート】で見ます。</li>
-<li>その時計に、その場で合わせてもらいます。直した時刻、ずれの秒数、進みか遅れか、いつからかを、紙に書いてもらいます。</li>
-<li>どの人の記録を、どう直すかを、競技責任者に決めてもらいます。運営の都合で遅れた人は、実際に出た時刻から計ります（<a href="https://www.orienteering.or.jp/archive/rule/rule_competition_20261205.pdf">競技規則 19.9</a>）。</li>
-<li data-start="time" data-kind="kojin prac"><span class="tag">タイムスタート</span><span class="tag">個人戦・練習会</span> 直すと決まったら、【スタート時刻一括変更】を開きます（<a href="day.html#delay">当日 27</a>）。「指定時刻(変更前)」に、ずれた時計で出た人の、元のスタート時刻の範囲を入れます。</li>
-<li data-start="time" data-kind="kojin prac"><span class="tag">タイムスタート</span><span class="tag">個人戦・練習会</span> 時計が遅れていたなら「遅らせる」、進んでいたなら「早める」に、ずれた時間を入れます。20 秒なら <code>0:00:20</code>、15 分なら <code>0:15</code> です。<code>20</code> とだけ入れると、20 時間ずれます。</li>
-<li data-start="time" data-kind="kojin prac"><span class="tag">タイムスタート</span><span class="tag">個人戦・練習会</span> 終わったら、メインウインドウのスタートリストで時刻を見ます。違っていたら、同じ時間を反対の欄に入れて戻します。戻すときの「指定時刻(変更前)」には、いまスタートリストに出ている時刻の範囲を入れます。</li>
-<li data-kind="relay"><span class="tag">リレー</span> 直すと決まったら、【リレー】→【スタート時刻・リスタート設定変更】で、1 走のスタート時刻を直します。</li>
-<li data-card="emit" data-start="lift"><span class="tag">Eカード</span><span class="tag">リフトアップ・パンチング</span> 記録は、カードを離してからの時間で出ます。スタートの時計がずれていても、記録は直しません。</li>
+<li data-card="si siac" data-start="lift"><span class="tag">SI・SIAC</span><span class="tag">リフトアップ・パンチング</span>スタートのステーションの時計も、SI Config+ の【リモート】で見ます。</li>
+<li>その場で、基準の時計に合わせてもらいます。</li>
+<li>直した時刻、ずれの秒数、進みか遅れか、いつからかを、紙に書いてもらいます。</li>
+<li data-start="time"><span class="tag">タイムスタート</span>どの人の記録を、どう直すかを、競技責任者に決めてもらいます。運営の都合で遅れた人は、実際に出た時刻から計ります（<a href="https://www.orienteering.or.jp/archive/rule/rule_competition_20261205.pdf">競技規則 19.9</a>）。</li>
+<li data-card="si siac" data-start="lift"><span class="tag">SI・SIAC</span><span class="tag">リフトアップ・パンチング</span>どの人の記録を、どう直すかを、競技責任者に決めてもらいます。</li>
+<li data-card="emit" data-start="lift"><span class="tag">Eカード</span><span class="tag">リフトアップ・パンチング</span>記録は直しません。カードを離してからの時間で出るので、時計のずれの影響を受けません。</li>
+<li data-kind="relay"><span class="tag">リレー</span>直すと決まったら、【リレー】→【スタート時刻・リスタート設定変更】で、1 走のスタート時刻を直します。</li>
+<li data-start="time" data-kind="kojin prac"><span class="tag">タイムスタート</span><span class="tag">個人戦・練習会</span>直すと決まったら、【スタート時刻一括変更】で直します。</li>
 </ol>
-<p class="tell"><b>知らせる相手：</b>競技責任者とスタートの担当者。</p>
+<details class="more-info" data-start="time" data-kind="kojin prac"><summary><span><span class="tag">タイムスタート</span><span class="tag">個人戦・練習会</span>【スタート時刻一括変更】の入れ方</span></summary>
+<ol>
+<li>【スタート時刻一括変更】を開きます（<a href="day.html#delay-bulk">画面の写真</a>）。</li>
+<li>「指定時刻(変更前)」に、ずれた時計で出た人の、元のスタート時刻の範囲を入れます。</li>
+<li>時計が遅れていたなら「遅らせる」、進んでいたなら「早める」に、ずれた時間を入れます。20 秒なら <code>0:00:20</code>、15 分なら <code>0:15</code> です。<b><code>20</code> とだけ入れると、20 時間ずれます。</b></li>
+<li>メインウインドウのスタートリストで、時刻を見ます。</li>
+<li>違っていたら、同じ時間を反対の欄に入れて戻します。このときの「指定時刻(変更前)」には、いまスタートリストに出ている時刻の範囲を入れます。</li>
+</ol>
+</details>
 </div>
-<div class="fault" data-card="si siac"><h3><span class="tag">SI・SIAC</span> どのフィニッシュで押したかで、記録が違う</h3>
+<div class="fault" data-card="si siac" data-q="時計 ずれ"><h3><span class="tag">SI・SIAC</span>どのフィニッシュで押したかで、記録が違う</h3>
+<p><b>まず：</b>並べたステーションの時計を 1 台ずつ見て、ずれを紙に書きます。</p>
 <ol>
-<li data-card="si siac"><span class="tag">SI・SIAC</span> 並べたステーションの時計を、1 台ずつ見て、ずれを紙に書きます。</li>
-<li data-card="si siac"><span class="tag">SI・SIAC</span> ずれているものを外し、合っているものだけにします。</li>
-<li data-card="si siac"><span class="tag">SI・SIAC</span> すでに出た記録をどうするかは、競技責任者に決めてもらいます。</li>
+<li>フィニッシュの係に、ずれているものを外してもらいます。合っているものだけを使います。</li>
+<li>すでに出た記録をどうするかは、競技責任者に決めてもらいます。</li>
 </ol>
-<p class="tell"><b>知らせる相手：</b>フィニッシュの係と競技責任者。</p>
 </div>
-<div class="fault" data-card="si siac"><h3><span class="tag">SI・SIAC</span> あるコントロールより前の記録が、全部消えている</h3>
+<div class="fault" data-card="si siac" data-q="クリア 記録が消えた"><h3><span class="tag">SI・SIAC</span>あるコントロールより前の記録が、全部消えている</h3>
+<p><b>まず：</b>すぐコース設計者に知らせ、そのコントロールのステーションを予備に替えてもらいます。クリアの設定になっています。</p>
 <ol>
-<li data-card="si siac"><span class="tag">SI・SIAC</span> そのコントロールのステーションが、クリアの設定になっています。すぐ、同じ番号に設定した予備に替えてもらいます。渡す前に、計センが予備の役割を見て、時計を合わせ、SI カードを差し込んで起こします（<a href="day.html#s24">当日 24</a>）。</li>
-<li data-card="si siac"><span class="tag">SI・SIAC</span> 外したステーションは、記録を消さずに計センに持ってきてもらいます。</li>
-<li data-card="si siac"><span class="tag">SI・SIAC</span> それまでに通った人の扱いを、競技責任者に決めてもらいます。</li>
+<li>計センが、予備の<a href="#t-spare">渡す前の準備</a>をします。<b>元と同じ役割にしないでください。</b></li>
+<li>外したステーションは、記録を消さずに、計センに持ってきてもらいます。</li>
+<li>競技責任者にもすぐ知らせ、それまでに通った人の扱いを決めてもらいます。</li>
 </ol>
-<p class="tell"><b>知らせる相手：</b>コース設計者と競技責任者。すぐ知らせます。</p>
 </div>
-<div class="fault" data-card="si siac"><h3><span class="tag">SI・SIAC</span> ステーションの反応が遅い、反応しない</h3>
+<div class="fault" data-card="si siac" data-q="故障"><h3><span class="tag">SI・SIAC</span>ステーションの反応が遅い、反応しない</h3>
+<p><b>まず：</b>差し込みでパンチして起こします。眠っている（スタンバイ）か、電池が切れています。</p>
 <ol>
-<li data-card="si siac"><span class="tag">SI・SIAC</span> 眠っている（スタンバイ）か、電池が切れています。差し込みでパンチして起こします。</li>
-<li data-card="si siac"><span class="tag">SI・SIAC</span> 起きなければ、同じ番号に設定した予備に替えてもらいます。渡す前に、計センが予備の役割を見て、時計を合わせ、SI カードを差し込んで起こします（<a href="day.html#s24">当日 24</a>）。</li>
-<li data-card="si siac"><span class="tag">SI・SIAC</span> 替えるまで、ピンパンチを地図に押してもらいます。</li>
-<li data-card="si siac"><span class="tag">SI・SIAC</span> 故障している間に通った人は、<a href="#t-mp">MP が何人も続くとき</a>の手順で通過を見ます。</li>
+<li>起きなければ、コース設計者に知らせ、予備に替えてもらいます。計センが、<a href="#t-spare">渡す前の準備</a>をします。</li>
+<li>替えるまで、ピンパンチを地図に押してもらいます。</li>
+<li>故障している間に通った人は、「<a href="#t-mp">MP が何人も続く</a>」の手順で通過を見ます。</li>
 </ol>
-<p class="tell"><b>知らせる相手：</b>コース設計者。</p>
 </div>
-<div class="fault" data-card="siac"><h3><span class="tag">SIAC</span> SIAC がタッチフリーで反応しない</h3>
+<div class="fault" id="t-spare" data-card="si siac" data-q="故障 交換 取り替え"><h3><span class="tag">SI・SIAC</span>ステーションを、予備に替える</h3>
+<p><b>まず：</b>コントロールなら、予備を同じ番号に設定します（<a href="prepare.html#s8">ステーションの設定</a>）。</p>
 <ol>
-<li data-card="siac"><span class="tag">SIAC</span> スタートの前なら、クリアしてチェックし、SIAC TEST に近づけます。だめならカードを替えます。</li>
-<li data-card="siac"><span class="tag">SIAC</span> 競技中なら、差し込みでパンチして続けるように伝えます。</li>
-<li data-card="siac"><span class="tag">SIAC</span> フィニッシュで反応しないときも、差し込んでもらいます。差し込むまでに時間がかかったら、予備の計時の時刻を聞きます。</li>
-<li data-card="siac"><span class="tag">SIAC</span> 何人も続くなら、そのステーションが眠っています。SI カードを差し込んで起こします。起きなければ、同じ番号に設定した予備に替えます（<a href="day.html#s24">当日 24</a>）。</li>
-<li data-card="siac"><span class="tag">SIAC</span> カードを替えたら、カード番号を直します（<a href="day.html#s27">当日 27</a>）。</li>
+<li>役割が、置く場所と合っているか見ます。コントロールに置くなら「コントロール」、フィニッシュに置くなら「フィニッシュ」です。<span data-card="siac"><span class="tag">SIAC</span>タッチフリーなら、「ビーコン」の付くものです。</span></li>
+<li>時計を合わせます（<a href="day.html#s24">時計を合わせる</a>）。</li>
+<li>SI カードを差し込んで起こし、係に渡します。</li>
 </ol>
-<p class="warn" data-card="siac"><b>注意：</b><span class="tag">SIAC</span> 競技中にクリアさせないでください。それまでの記録が消えます。</p>
+</div>
+<div class="fault" data-card="siac"><h3><span class="tag">SIAC</span>SIAC がタッチフリーで反応しない</h3>
+<p><b>まず：</b>競技中の人には、差し込みでパンチして続けるように伝えます。</p>
+<ul>
+<li><b>スタートの前：</b>クリアしてチェックし、SIAC TEST に近づけます。だめならカードを替え、カード番号を直します（<a href="day.html#s27">変更を入れる</a>）。</li>
+<li><b>フィニッシュ：</b>差し込んでもらいます。時間がかかったら、予備の計時の時刻を聞きます。</li>
+<li><b>何人も続く：</b>そのステーションが眠っています。SI カードを差し込んで起こします。起きなければ、<a href="#t-spare">予備に替えます</a>。</li>
+</ul>
+<p class="warn"><b>注意：</b>競技中にクリアさせないでください。それまでの記録が消えます。</p>
 </div>
 <div class="fault"><h3>コントロールの番号が、地図と違う</h3>
+<p><b>まず：</b>設置した人に、置き間違いか、機材の交換かを聞きます。</p>
+<p><b>置き間違いのとき：</b>置き直してもらいます。</p>
+<p><b>機材を交換したとき：</b></p>
 <ol>
-<li>設置した人に、置き間違いか、機材の交換かを聞きます。</li>
-<li>置き間違いなら、置き直してもらいます。</li>
-<li>交換なら、地図と同じ番号のシールを貼ってもらい、競技の途中で替えたかを聞きます。</li>
-<li>【コース設定変更】で番号を直し、再ペナチェックを実行します（<a href="day.html#s29">当日 29</a>）。競技の途中で替えたなら、前の番号と新しい番号を、<code>31/45</code> のようにスラッシュで区切って両方入れます。新しい番号だけにすると、替える前に通った人が MP になります。</li>
-<li>まだ出ていない人に知らせます。</li>
+<li>地図と同じ番号のシールを貼ってもらいます。</li>
+<li>【コース設定変更】で番号を直し、再ペナチェックを実行します（<a href="day.html#s29">コースの設定を直す</a>）。</li>
+<li><b>競技の途中で替えたなら、前の番号と新しい番号を両方入れます。</b><code>31/45</code> のように、スラッシュで区切ります。新しい番号だけにすると、替える前に通った人が MP になります。</li>
 </ol>
-<p class="tell"><b>知らせる相手：</b>コース設計者、スタートの担当者、競技責任者。</p>
+<p>どちらのときも、コース設計者と競技責任者に知らせます。まだ出ていない人には、スタートの担当者から伝えてもらいます。</p>
 </div>
 </section>
 <section class="step" id="pc">
 <h2>PC と通信</h2>
-<div class="fault" id="t-main"><h3>メイン PC が止まった</h3>
+<div class="fault" id="t-main" data-q="固まった 落ちた フリーズ 動かない"><h3>メイン PC が止まった</h3>
+<p><b>まず：</b>読み取りを止めます。列の人に、カードを読み取り機にのせないように伝えます。</p>
 <ol>
-<li>読み取りを止めます。カードを読み取り機にのせないように、列の人に伝えます。</li>
-<li>同じ PC を再起動し、通信マネージャの【サーバモード】で同じイベントを開きます。それまでの記録は <code>Changes.dat</code> に残っています。</li>
-<li>起動しなければ、その PC からイベントフォルダを取り出し、別の PC で開きます。</li>
-<li>取り出せなければ、いちばん新しいコピーを、別の PC で開きます。30 分ごとに USB メモリに取ったもの（<a href="day.html#s30">当日 30</a>）と、サブ PC にできたもの（接続のとき【データのバックアップ】にチェックを入れたもの）を比べます。サブ PC のコピーは、ふつうは「ドキュメント」の中の <code>Mulka2\AutoBackup</code> にあります。時刻ごとにフォルダが分かれています。前の週の練習で、そこにできているか見ておきます。</li>
-<li>コピーが 1 つも無いときだけ、前日に配った ZIP で始めます。</li>
-<li>別の PC に替えたら、カードを読む前に、その PC の時計を基準に合わせます（<a href="day.html#s24">当日 24</a>）。</li>
-<li>通信マネージャの【サーバモード】で開きます。ほかの PC は、新しい IP アドレスでつなぎ直します（<a href="day.html#s23">当日 23</a>）。</li>
-<li>コピーか ZIP で始めたら、それを作ったあとの当日申込、変更、欠席を、紙から入れ直します。そのあとに読んだカードも読み直します（Eカードのタイムスタートでは、下の注意を見てください）。</li>
-<li>開いたら、人数と、読み取り済みの人数を、紙の記録と比べます。</li>
+<li>同じ PC を再起動し、通信マネージャの【サーバモード】で、同じイベントを開きます。それまでの記録は <code>Changes.dat</code> に残っています。</li>
+<li>人数と、読み取り済みの人数を、紙の記録と比べます。</li>
 </ol>
-<p class="tell"><b>知らせる相手：</b>競技責任者と、表彰の担当者。</p>
-<p class="warn" data-card="emit" data-start="time"><b>注意：</b><span class="tag">Eカード</span><span class="tag">タイムスタート</span> カードを読み直しても、最初に読んだときに時計が止まっているので、フィニッシュ時刻は計算し直せません。フィニッシュの予備の計時の時刻を使います。</p>
-</div>
-<div class="fault"><h3>1 台で使っている PC が固まった</h3>
+<h4 id="t-main-other">再起動できないとき、別の PC で続ける</h4>
+<p>使えるイベントを、次の順に探します。</p>
 <ol>
-<li>2〜3 分待ちます。その間、カードを読み取り機にのせないでください。</li>
+<li><b>止まった PC のイベントフォルダ：</b>止まった PC から取り出します。</li>
+<li><b>いちばん新しいコピー：</b><a href="day.html#s30">30 分ごとに USB メモリに取ったコピー</a>と、サブ PC にできたコピーを比べます。</li>
+<li><b>前日に配った ZIP：</b>コピーが 1 つも無いときだけ使います。</li>
+</ol>
+<p>見つかったら、次の順に始めます。</p>
+<ol>
+<li>別の PC の時計を、基準に合わせます（<a href="day.html#s24">時計を合わせる</a>）。カードを読む前に、必ず合わせます。</li>
+<li>通信マネージャの【サーバモード】で、イベントを開きます。</li>
+<li>ほかの PC を、新しい IP アドレスでつなぎ直します（<a href="day.html#s23">PC どうしをつなぐ</a>）。</li>
+<li>コピーか ZIP で始めたら、そのあとの当日申込、変更、欠席を、紙から入れ直します。そのあとに読んだカードも、読み直します。<span data-card="emit" data-start="time"><span class="tag">Eカード</span><span class="tag">タイムスタート</span>読み直してもフィニッシュ時刻は計算できないので、予備の計時の時刻を使います。</span></li>
+<li>人数と、読み取り済みの人数を、紙の記録と比べます。</li>
+</ol>
+<details class="more-info"><summary>サブ PC のコピーは、どこにあるか</summary>
+<p>ふつうは「ドキュメント」の中の <code>Mulka2\AutoBackup</code> にあり、時刻ごとにフォルダが分かれています。接続のとき【データのバックアップ】にチェックを入れたサブ PC にだけできます。前の週の練習で、できているか見ておきます。</p>
+</details>
+<p>競技責任者と、表彰の担当者にも知らせます。</p>
+</div>
+<div class="fault" data-q="落ちた フリーズ 動かない"><h3>1 台で使っている PC が固まった</h3>
+<p><b>まず：</b>2〜3 分待ちます。その間、カードを読み取り機にのせないでください。</p>
+<ol>
 <li>動かなければ再起動し、同じイベントを開きます。読んだ記録は残っています。</li>
-<li>起動しなければ、<a href="#t-main">メイン PC が止まった</a>の「起動しなければ」から進めます。</li>
+<li>起動しなければ、<a href="#t-main-other">別の PC で続けます</a>。</li>
 <li>最後に読んだ数人の記録があるか見ます。</li>
-<li data-card="si siac"><span class="tag">SI・SIAC</span> 記録が無い人のカードを、読み直します。</li>
-<li data-card="emit" data-start="lift"><span class="tag">Eカード</span><span class="tag">リフトアップ・パンチング</span> 記録が無い人のカードを、読み直します。</li>
-<li data-card="emit" data-start="time"><span class="tag">Eカード</span><span class="tag">タイムスタート</span> 記録が無い人は、カードを読み直さず、予備の計時に残ったフィニッシュ時刻を手で入れてください（<a href="day.html#s32">当日 32</a>）。</li>
+<li data-card="si siac"><span class="tag">SI・SIAC</span>記録が無い人のカードを、読み直します。</li>
+<li data-card="emit" data-start="lift"><span class="tag">Eカード</span><span class="tag">リフトアップ・パンチング</span>記録が無い人のカードを、読み直します。</li>
+<li data-card="emit" data-start="time"><span class="tag">Eカード</span><span class="tag">タイムスタート</span>記録が無い人のカードは、読み直さないでください。予備の計時のフィニッシュ時刻を、手で入れます（<a href="day.html#card-dead">カードが反応しない</a>）。</li>
 </ol>
 </div>
-<div class="fault" id="t-net"><h3>サブ PC がメイン PC につながらない</h3>
+<div class="fault" id="t-net" data-q="ネットワーク 通信 接続できない 接続が切れた 切れた 切断 落ちた オフライン"><h3>サブ PC がメイン PC につながらない</h3>
+<p><b>まず：</b>直るまで、カードの読み取りはメイン PC だけで続けます。</p>
 <ol>
-<li>サブ PC に入れた IP アドレスが、メイン PC の番号と同じか見ます。</li>
-<li>LAN ケーブルが、ルータの「WAN」ではなく「LAN」の口に入っているか見ます。口のランプが消えていれば、別の口か、予備のケーブルに替えます。</li>
-<li>両方の PC で <code>ipconfig</code> を打ち、IP アドレスを見ます（<a href="day.html#s23">当日 23</a>）。どちらも <code>192.168.</code> で始まっていれば、ルータにつながっています。<code>169.254.</code> で始まるか、番号が出なければ、ルータにつながっていません。</li>
-<li>メイン PC の通信マネージャで、「リスナー」が「動作中」か見ます。「停止中」なら、つなぐときに【他のクライアントからの接続を受け付ける】のチェックが無かったので、つなぎ直します。「開始失敗」なら、ほかのソフトが同じポート（2035 番）を使っています。次のように番号を変えます。
+<li><b>LAN ケーブル：</b>ルータの「WAN」ではなく「LAN」の口に差します。ランプが消えていれば、別の口か、予備のケーブルに替えます。</li>
+<li><b>IP アドレス：</b>サブ PC に入れた番号が、メイン PC の番号と同じか見ます。違えば、正しい番号で<a href="day.html#s23">つなぎ直します</a>。</li>
+<li><b>ルータ：</b>両方の PC で <code>ipconfig</code> を打ちます（<a href="day.html#s23">PC どうしをつなぐ</a>）。<code>192.168.</code> で始まれば、つながっています。<code>169.254.</code> で始まるか、番号が出なければ、つながっていません。</li>
+<li><b>リスナー：</b>メイン PC の通信マネージャで「動作中」か見ます。「停止中」なら、【他のクライアントからの接続を受け付ける】にチェックを入れて、つなぎ直します。</li>
+<li><b>ファイアウォール：</b>両方の PC で、Mulka2 を許可します。ウイルス対策ソフトがあれば、その設定でも許可します。</li>
+</ol>
+<details class="more-info"><summary>メイン PC のリスナーが「開始失敗」のとき（ポートの番号を変える）</summary>
+<p>ほかのソフトが、同じポート（2035 番）を使っています。</p>
 <ol>
-<li>通信マネージャのメニューの【ネットワーク】→【切断】を押します。</li>
+<li>通信マネージャの【ネットワーク】→【切断】を押します。</li>
 <li>【ネットワーク】→【接続】を押します。</li>
-<li>【標準のポートを使用する】のチェックを外し、番号を <code>3035</code> にします（1025〜65535 の数字なら使えます）。</li>
+<li>【標準のポートを使用する】のチェックを外し、番号を <code>3035</code> にします。1025〜65535 の数字なら使えます。</li>
 <li>【OK】を押し、「動作中」になったか見ます。また「開始失敗」なら、別の番号にします。</li>
 <li>サブ PC では、<code>192.168.0.101:3035</code> のように、IP アドレスの後ろにコロンと番号を付けて入れます。</li>
-</ol></li>
-<li>Windows のファイアウォール（通信を止める機能）で、Mulka2 を許可します。メイン PC とサブ PC の両方で見ます。
+</ol>
+</details>
+<details class="more-info"><summary>ファイアウォールで Mulka2 を許可する方法</summary>
 <ol>
 <li>Windows の検索で「ファイアウォールによるアプリケーションの許可」を開きます。</li>
 <li>一覧に Mulka2 があれば、チェックを入れます。</li>
 <li>無ければ、Mulka2 のフォルダの <code>MulkaMenu2.exe</code> を足します。</li>
-</ol></li>
-<li>ウイルス対策ソフトが入っていれば、その設定でも Mulka2 を許可します。</li>
-<li>サブ PC の「リスナー」だけが「開始失敗」で、【メインウインドウ】を押すと「接続が受け付けられませんでした」と出るときは、そのサブ PC の通信マネージャを閉じます。メインウインドウの【ネットワーク】→【接続】で、メイン PC の IP アドレスを入れます。</li>
-<li>直らなければ、読み取りはメイン PC だけで続けます。</li>
 </ol>
-<p class="src">出典：<a href="https://mulka2.com/mulka2/ja/index.php?title=%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF%E6%A7%8B%E7%AF%89%E6%96%B9%E6%B3%95">Mulka2 説明書「ネットワーク構築方法」</a></p>
+</details>
+<details class="more-info"><summary>サブ PC に「接続が受け付けられませんでした」と出るとき</summary>
+<p>サブ PC のリスナーだけが「開始失敗」で、【メインウインドウ】を押すと出るときの直し方です。</p>
+<ol>
+<li>そのサブ PC の通信マネージャを閉じます。</li>
+<li>メインウインドウの【ネットワーク】→【接続】で、メイン PC の IP アドレスを入れます。</li>
+</ol>
+</details>
+<details class="src"><summary>出典</summary><p><a href="https://mulka2.com/mulka2/ja/index.php?title=%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF%E6%A7%8B%E7%AF%89%E6%96%B9%E6%B3%95">Mulka2 説明書「ネットワーク構築方法」</a></p></details>
 </div>
 <div class="fault"><h3>クラウドがつながらない、切れた</h3>
+<p><b>まず：</b>スタート、フィニッシュ、受付に「紙で続ける」と電話で伝えます。カードの読み取りは、会場の PC だけで続けられます。</p>
 <ol>
-<li>スタートと会場に「紙で続ける」と電話で伝えます。</li>
-<li>カードの読み取りは、会場の PC だけで続けられます。</li>
 <li>PC がインターネットにつながっているか見ます。つながったら、通信マネージャのクラウドマネージャで【接続】を押します。「クラウドサーバに接続しました」と出れば、直っています。</li>
 <li>切れている間の変更と欠席を、紙から計センが入れます。スマートフォンで入れた分が入っているかも見ます。</li>
 </ol>
-<p class="tell"><b>知らせる相手：</b>スタート、フィニッシュ、受付の担当者。</p>
 </div>
 <div class="fault"><h3>Windows の時計が合わせられない、数時間ずれている</h3>
-<ol>
-<li>時刻の設定が「UTC+9 大阪、札幌、東京」か見ます。Windows の更新のあとに変わることがあります。</li>
-<li>【今すぐ同期】が失敗するなら、<a href="day.html#s24">当日 24</a> の方法を使うか、時報を聞いて手で合わせます。</li>
-</ol>
+<p><b>まず：</b>時刻の設定が「UTC+9 大阪、札幌、東京」か見ます。Windows の更新のあとに変わることがあります。</p>
+<p>【今すぐ同期】が失敗するなら、当日の「<a href="day.html#s24">時計を合わせる</a>」の方法を使うか、時報を聞いて手で合わせます。</p>
+<p class="warn" data-card="emit" data-start="time"><span class="tag">Eカード</span><span class="tag">タイムスタート</span>もうカードを読み始めていたら、直す前に、ずれの大きさを紙に書き、競技責任者に知らせます。直した時刻も書きます。</p>
 </div>
 <div class="fault"><h3>プリンタが動かない</h3>
+<p><b>まず：</b>紙、インク、ケーブルを見ます。だめなら、別の PC から印刷します。</p>
+<p><b>印刷できないとき：</b>成績は、画面かスマートフォンで見せます。未帰還者の名簿は、手で書き写します。</p>
+</div>
+</section>
+<section class="step" id="end">
+<h2>戻らない人、片付け、公開</h2>
+<div class="fault" data-q="帰ってこない 戻らない 戻ってこない もどらない 行方不明 見つからない 競技者がいない 捜索 まだ山にいる"><h3>戻ってこない人がいる（未帰還者が減らない）</h3>
+<p><b>まず：</b>残っている人を、救護と競技責任者に知らせます。閉鎖の時刻を待たないでください。</p>
 <ol>
-<li>紙、インク、ケーブルを見ます。別の PC から印刷します。</li>
-<li>だめなら印刷をあきらめ、成績は画面かスマートフォンで見せます。未帰還者の名簿は、手で書き写します。</li>
+<li>スタートの担当者に、出走チェックのリストを持ってきてもらいます。</li>
+<li>リストに書き足した人が、全員 Mulka2 に入っているか見ます。入っていない人は入れます（<a href="day.html#s36">未帰還者を確かめる</a>）。</li>
+<li><b>出ていないとスタートの担当者に確かめた人だけを、欠席にします。</b>確かめられない人は、欠席にしないでください。使わなかった当日申込の空き行も、欠席にします。</li>
+<li>救護に、途中で帰った人を聞きます。</li>
+<li>同じクラブの人に、戻っていないか聞きます。戻っていれば、本人にカードを持ってきてもらいます。</li>
+<li>カードだけが届いた人は、読むとリストから消えています。紙に書いた氏名を見て、まだ誰も本人を見ていない人を加えます。</li>
+<li>まだ残る人は、山にいるとみます。氏名、クラス、スタート時刻を、救護と競技責任者に渡します。</li>
+</ol>
+</div>
+<div class="fault"><h3>フィニッシュの係の人数と、計センの人数が合わない</h3>
+<p><b>まず：</b>フィニッシュ用リストの印と、【読み取り済みカードリスト】を比べます。</p>
+<p>カードを読まずに帰った人がいないか、会場で呼びかけます。</p>
+</div>
+<div class="fault"><h3>貸したカードの数が足りない</h3>
+<p><b>まず：</b>レンタルカードリストで、印の無い番号を探します。</p>
+<ol>
+<li>当日申込の人、試走とポ確の人に聞きます。</li>
+<li>帰った人には、申込のときの連絡先に連絡します。</li>
+</ol>
+</div>
+<div class="fault"><h3>Lap Center に出ない</h3>
+<p><b>まず：</b>10 分くらい待ちます。</p>
+<ol>
+<li>もう一度、同じ操作で載せます。</li>
+<li>ユーザー名とパスワード、大会の日付を見ます。</li>
 </ol>
 </div>
 </section>
 <section class="step" id="data">
 <h2>データを入れるとき</h2>
 <div class="fault" data-q="Startlist (1).csv 無視 空"><h3>イベントマネージャに CSV を入れても、クラスも競技者も出ない</h3>
-<ol>
-<li>ファイルの名前を見ます。<code>Course.csv</code>、<code>Class.csv</code>、<code>Startlist.csv</code>、<code>RelayClass.csv</code>、<code>RelayTeam.csv</code> でないと、何も出ずに無視されます。「大会名_Startlist.csv」や「Startlist (1).csv」も無視されます。</li>
-<li>名前を直して、もう一度入れます。</li>
-</ol>
+<p><b>まず：</b>ファイルの名前を、次のどれかに直して、もう一度入れます。</p>
+<p><code>Course.csv</code>、<code>Class.csv</code>、<code>Startlist.csv</code>、<code>RelayClass.csv</code>、<code>RelayTeam.csv</code></p>
+<p>名前が少しでも違うと、何も出ずに無視されます。「大会名_Startlist.csv」や「Startlist (1).csv」も無視されます。</p>
 </div>
 <div class="fault"><h3>イベントマネージャに入れたら、文字化けする、列がずれる</h3>
-<ol>
-<li>Excel で開き、【CSV UTF-8（コンマ区切り）】で保存し直して入れます。</li>
-<li>直らなければ、<a href="templates.html">ひな形</a>を新しくダウンロードし、中身だけを貼り付けます。</li>
-</ol>
+<p><b>まず：</b>Excel で開き、【CSV UTF-8（コンマ区切り）】で保存し直して入れます。</p>
+<p>直らなければ、<a href="templates.html">ひな形</a>を新しくダウンロードし、中身だけを貼り付けます。</p>
 </div>
 <div class="fault" data-q="カード番号 消えた"><h3>カード番号が消えた</h3>
-<p>カード番号の入っていない CSV を入れると、Mulka2 で割り当てた番号が消えます。</p>
-<ol>
-<li>当日、メインウインドウで操作を始める前なら、入れ直す前にコピーしたイベントフォルダを使います。どちらのイベントを使うかを、全員に伝えます。</li>
-<li>操作を始める前で、コピーが無ければ、レンタルカードリストを見て、番号を CSV に書き、イベントマネージャに入れ直します。Mulka2 が作る「Old」フォルダには、消えた番号は残っていません（<a href="prepare.html#reload">準備 3</a>）。</li>
-<li>操作を始めたあとなら、コピーには戻さないでください。【スタートリスト追加/差しかえ】で、いまのリストを出します。消えた人の行だけを残し、レンタルカードリストを見て番号を書き、読み込みます（<a href="day.html#replace">当日 27</a>）。1〜2 人なら、<span data-kind="kojin prac"><span class="tag">個人戦・練習会</span> 【カード番号変更】で直します。</span><span data-kind="relay"><span class="tag">リレー</span> 同じ方法で直します。</span></li>
-</ol>
+<p><b>まず：</b><b>当日、メインウインドウで操作を始めたあとなら、コピーに戻さないでください。</b>下の表から、当てはまる方法を選びます。</p>
+<div class="tbl"><table class="stack">
+<thead><tr><th scope="col">いまの状態</th><th scope="col">直し方</th><th scope="col"></th></tr></thead>
+<tbody>
+<tr><td data-l="いまの状態">操作の前で、入れ直す前のコピーがある</td><td data-l="直し方">コピーしたイベントフォルダを使います。どちらのイベントを使うかを、全員に伝えます</td><td data-l=""></td></tr>
+<tr><td data-l="いまの状態">操作の前で、コピーが無い</td><td data-l="直し方">レンタルカードリストを見て、番号を CSV に書き、イベントマネージャに入れ直します</td><td data-l=""></td></tr>
+<tr><td data-l="いまの状態">操作を始めたあと</td><td data-l="直し方">【スタートリスト追加/差しかえ】で、いまのリストを出します。消えた人の行だけを残して番号を書き、読み込みます（<a href="day.html#replace">くわしい手順</a>）。<span data-kind="kojin prac"><span class="tag">個人戦・練習会</span>1〜2 人なら、【カード番号変更】で直します。</span><span data-kind="relay"><span class="tag">リレー</span>1〜2 人でも、同じ方法で直します。</span></td><td data-l=""></td></tr>
+</tbody></table></div>
+<details class="more-info"><summary>なぜ消えたか、どこかに残っていないか</summary>
+<p>カード番号の入っていない CSV を入れると、Mulka2 で割り当てた番号が消えます。Mulka2 が作る「Old」フォルダにも、消えた番号は残っていません（<a href="prepare.html#reload">データを入れ直すとき</a>）。</p>
+</details>
 </div>
 <div class="fault"><h3>「データエラー：スタートナンバーが指定されていません」と出る</h3>
-<p>当日の【スタートリスト追加/差しかえ】で、CSV の保存の種類が違うと出ます。この画面だけは、イベントマネージャと種類が違います。</p>
+<p><b>まず：</b>直した CSV を Excel で開き、保存の種類を変えて保存し直します。</p>
 <ol>
-<li>直した CSV を Excel で開きます。</li>
 <li>【名前を付けて保存】で【CSV（コンマ区切り）(*.csv)】を選びます。【CSV UTF-8】は選ばないでください。</li>
-<li>もう一度【新しいリストを読み込む】で入れます。「スタートリストを更新しました」と出れば、入っています。</li>
+<li>【新しいリストを読み込む】で入れます。「スタートリストを更新しました」と出れば、入っています。</li>
 <li>まだ出るなら、1 行目の項目名が残っているか、ゼッケン番号が空の行が無いか見ます。</li>
 </ol>
+<p>当日の【スタートリスト追加/差しかえ】で出る知らせです。この画面だけは、イベントマネージャと保存の種類が違います。</p>
 </div>
 <div class="fault"><h3>フィニッシュが空になる、コントロールが 1 つ多い</h3>
-<ol>
-<li><code>Course.csv</code> のフィニッシュが、「F」の列に入っていません。間のマスを空けて、「F」の列に書き直します（<a href="templates.html#course">書き方</a>）。</li>
-<li>入れ直して、「上書きしますか？」に【はい】を押します。</li>
-</ol>
+<p><b>まず：</b><code>Course.csv</code> のフィニッシュを、「F」の列に書き直します。コントロールとの間のマスは、空けておきます（<a href="templates.html#course">書き方</a>）。</p>
+<p>入れ直して、「上書きしますか？」に【はい】を押します。</p>
 </div>
 <div class="fault"><h3>「定義されていないクラス名（コース名）が使用されています」と出る</h3>
-<ol>
-<li>クラス名、コース名の、全角と半角、大文字と小文字、空白を見比べます。<code>Startlist.csv</code> と <code>Class.csv</code>、<code>Class.csv</code> と <code>Course.csv</code> の 2 組を見ます。</li>
-<li>直して入れ直します。</li>
-</ol>
+<p><b>まず：</b>2 つのファイルで、クラス名とコース名の書き方が同じか見比べます。</p>
+<ul>
+<li><b>クラス名：</b><code>Startlist.csv</code> と <code>Class.csv</code></li>
+<li><b>コース名：</b><code>Class.csv</code> と <code>Course.csv</code></li>
+</ul>
+<p>全角と半角、大文字と小文字、空白の違いを直して、入れ直します。</p>
 </div>
 <div class="fault"><h3>OCAD のコースのファイルが読めない</h3>
-<ol>
-<li>ファイルの名前の最後が <code>CoursesV8.txt</code> か <code>Courses.txt</code> か見ます。違えば、OCAD からもう一度書き出してもらいます。</li>
-</ol>
+<p><b>まず：</b>ファイルの名前の最後が、<code>CoursesV8.txt</code> か <code>Courses.txt</code> か見ます。</p>
+<p>違えば、OCAD からもう一度書き出してもらいます。</p>
 </div>
 <div class="fault"><h3>直した内容が、元に戻った</h3>
-<ol>
-<li>Mulka2 を開いたまま <code>.dat</code> を直すと、閉じるときに上書きされます。<a href="prepare.html#s7">準備 7</a> の順番でやり直します。</li>
-<li>当日、【スタートリスト追加/差しかえ】を使ったあとなら、イベントマネージャで直しても出てきません。同じ画面で直します（<a href="day.html#replace">当日 27</a>）。</li>
-</ol>
+<p><b>まず：</b>どこで直したかを見て、次のとおりにやり直します。</p>
+<ul>
+<li><b>Mulka2 を開いたまま <code>.dat</code> を直した：</b>閉じるときに上書きされます。<a href="prepare.html#s7">事前準備の 7</a> の順番でやり直します。</li>
+<li><b>当日、イベントマネージャで直した：</b>【スタートリスト追加/差しかえ】を使ったあとは、イベントマネージャで直しても出てきません。同じ画面で直します（<a href="day.html#replace">くわしい手順</a>）。</li>
+</ul>
 </div>
-<div class="fault" data-kind="relay"><h3><span class="tag">リレー</span> 「リレー競技で使用するコースがリフトアップ/パンチスタートに設定されています」と出る</h3>
-<ol>
-<li data-kind="relay"><span class="tag">リレー</span> 【コントロール】を開き、リレーのコースの「リフトアップ/パンチスタート」を【いいえ】にします。<code>Course.csv</code> なら、S の列を空にします。</li>
-</ol>
+<div class="fault" data-kind="relay"><h3><span class="tag">リレー</span>「リレー競技で使用するコースがリフトアップ/パンチスタートに設定されています」と出る</h3>
+<p><b>まず：</b>【コントロール】を開き、リレーのコースの「リフトアップ/パンチスタート」を【いいえ】にします。</p>
+<p><code>Course.csv</code> で直すなら、S の列を空にします。</p>
 </div>
-<div class="fault" data-kind="relay"><h3><span class="tag">リレー</span> 「メンバーが指定されていません」と出る</h3>
-<ol>
-<li data-kind="relay"><span class="tag">リレー</span> <code>RelayTeam.csv</code> の 1 行目を見ます。走る人の列は <code>スタートナンバー:1</code>、<code>スタートナンバー:2</code>、<code>スタートナンバー:3</code> と書きます。<code>:1</code> だけでは読まれません。</li>
-<li data-kind="relay"><span class="tag">リレー</span> 直して、イベントマネージャに入れ直します（<a href="relay.html#before">リレー</a>）。</li>
-</ol>
+<div class="fault" data-kind="relay"><h3><span class="tag">リレー</span>「メンバーが指定されていません」と出る</h3>
+<p><b>まず：</b><code>RelayTeam.csv</code> の 1 行目を見ます。走る人の列は <code>スタートナンバー:1</code>、<code>スタートナンバー:2</code>、<code>スタートナンバー:3</code> と書きます。</p>
+<p><code>:1</code> だけでは読まれません。直して、イベントマネージャに入れ直します（<a href="relay.html#before">リレーの準備</a>）。</p>
 </div>
-<div class="fault" data-kind="relay"><h3><span class="tag">リレー</span> リレーの、2 走からの記録が出ない</h3>
+<div class="fault" data-kind="relay"><h3><span class="tag">リレー</span>リレーの、2 走からの記録が出ない</h3>
+<p><b>まず：</b>前の走者のカードを読んだか見ます。読んでいなければ、先に読みます。</p>
 <ol>
-<li data-kind="relay"><span class="tag">リレー</span> 前の走者のカードを読んだか見ます。読んでいなければ、先に読みます。</li>
-<li data-kind="relay"><span class="tag">リレー</span> 前の走者が「未登録」や「読めないカード」で止まっていないか見ます。</li>
-<li data-kind="relay"><span class="tag">リレー</span> 走る順番を間違えていないか、本人に聞きます。間違えていたら、競技責任者に決めてもらいます。</li>
-</ol>
-</div>
-</section>
-<section class="step" id="end">
-<h2>閉鎖の前後と、公開</h2>
-<div class="fault"><h3>未帰還者が減らない</h3>
-<ol>
-<li>スタートの担当者に、出走チェックのリストを持ってきてもらいます。</li>
-<li>リストに書き足した人が、全員 Mulka2 に入っているか見ます。入っていない人は入れます（<a href="day.html#s36">当日 36</a>）。</li>
-<li>出ていないとスタートの担当者に確かめた人だけを、欠席にします。確かめられない人は、欠席にしないでください（<a href="day.html#s36">当日 36</a>）。</li>
-<li>使わなかった当日申込の空き行も、欠席にします。</li>
-<li>救護に、途中で帰った人を聞きます。</li>
-<li>同じクラブの人に、戻っていないか聞きます。戻っていれば、本人にカードを持ってきてもらいます。</li>
-<li>カードだけが届いた人は、読むとリストから消えています。紙に書いた氏名を見て、まだ誰も本人を見ていない人を加えます。</li>
-<li>まだ残る人は、まだ山にいるとみて、氏名、クラス、スタート時刻を渡します。</li>
-</ol>
-<p class="tell"><b>知らせる相手：</b>救護と競技責任者。閉鎖の時刻を待たずに伝えます。</p>
-</div>
-<div class="fault"><h3>フィニッシュの係の人数と、計センの人数が合わない</h3>
-<ol>
-<li>フィニッシュ用リストの印と、【読み取り済みカードリスト】を比べます。</li>
-<li>カードを読まずに帰った人がいないか、会場で呼びかけます。</li>
-</ol>
-<p class="tell"><b>知らせる相手：</b>フィニッシュの係。</p>
-</div>
-<div class="fault"><h3>貸したカードの数が足りない</h3>
-<ol>
-<li>レンタルカードリストで、印の無い番号を探します。</li>
-<li>当日申込の人、試走とポ確の人に聞きます。</li>
-<li>帰った人には、申込のときの連絡先に連絡します。</li>
-</ol>
-</div>
-<div class="fault"><h3>Lap Center に出ない</h3>
-<ol>
-<li>10 分くらい待ちます。</li>
-<li>もう一度、同じ操作で載せます。</li>
-<li>ユーザー名とパスワード、大会の日付を見ます。</li>
+<li>前の走者が「未登録」や「読めないカード」で止まっていないか見ます。</li>
+<li>走る順番を間違えていないか、本人に聞きます。間違えていたら、競技責任者に決めてもらいます。</li>
 </ol>
 </div>
 </section>

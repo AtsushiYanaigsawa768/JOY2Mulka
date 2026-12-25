@@ -19,10 +19,10 @@
 <details class="more"><summary>全ページ</summary><ul><li><a href="../index.html">決める</a></li><li><a href="schedule.html">日程</a></li><li><a href="prepare.html">事前準備</a></li><li><a href="eve.html" aria-current="page">前日</a></li><li><a href="day.html">当日</a></li><li><a href="after.html">終わったあと</a></li><li><a href="trouble.html">困ったとき</a></li><li><a href="rules.html">ランキング・公認の規則</a></li><li><a href="joy2mulka.html">JOY2Mulka の使い方</a></li><li><a href="templates.html">CSV のひな形</a></li><li><a href="relay.html">リレー</a></li><li><a href="practice.html">練習会</a></li><li><a href="types.html">スプリント・複数日・2 か所</a></li></ul></details>
 </div></div>
 <div id="now" class="now" hidden></div>
-<main class="wrap">
+<main class="wrap side">
 <header class="page">
 <h1>前日</h1>
-<p>前日までに終える作業です。終わったときに、コントロールとデータが合っていて、全員の PC で同じイベントが開き、紙と機材が車に積まれている状態にします。</p>
+<p>前日までに終える作業です。</p>
 </header>
 <noscript><p class="warn"><b>注意：</b>JavaScript が動かないため、手順を絞り込めません。このページには全部の手順が出ています。項目の頭の枠付きの文字（「Eカード」「タイムスタート」など）を見て、自分の大会に当てはまるものだけを読んでください。</p></noscript>
 <div id="choice" class="choice" hidden></div>
@@ -36,53 +36,79 @@
 <section class="step" id="s17">
 <h2><span class="no">17</span>試走とポ確のカードを読む</h2>
 <p class="when">前日まで</p>
-<p>「試走」は、本番の前にコースを走って確かめることです。「ポ確」は、コントロールが正しい場所に、正しい番号で置かれているかを回って確かめることです。どちらもカードを持って回り、計センがそのカードを読みます。</p>
+<p>コントロールとコースのデータが合っているかを、実際に回ったカードで確かめます。</p>
+<ul>
+<li><b>試走：</b>本番の前に、コースを走って確かめること</li>
+<li><b>ポ確：</b>コントロールが正しい場所に、正しい番号で置かれているかを、回って確かめること</li>
+</ul>
+<h3>回る人に、カードを渡す</h3>
 <ol>
 <li>レンタルカードとは別の、専用のカードを渡します。</li>
-<li data-card="emit"><span class="tag">Eカード</span> 出発の前に、スタートユニットでカードを起動してもらいます。</li>
-<li data-card="si siac"><span class="tag">SI・SIAC</span> 出発の前に、クリアとチェックをしてもらいます。ピンパンチも、全部のコントロールで紙に押してもらいます（18 で使います）。</li>
-<li data-card="siac"><span class="tag">SIAC</span> 全部のコントロールで、差し込みとタッチフリーの両方をパンチしてもらいます。ステーションは差し込みで起きます。</li>
-<li>戻ったら、メインウインドウの【EMIT/SI】から、読み取りの画面を開きます。<span data-card="emit"><span class="tag">Eカード</span> 【Ｅカード読み取り】を選びます。</span><span data-card="si siac"><span class="tag">SI・SIAC</span> 【ＳＩカード読み取り】を選びます。</span></li>
-<li>モードで【試走カード読み取り】を選びます。COM 番号と機材を選び、【接続】を押します。</li>
-<li>カードを読みます。</li>
-<li>回ってきた人に、回った順番を言ってもらい、画面の番号と順番を比べます。</li>
-<li>フィニッシュまでパンチしていれば、フィニッシュの時刻が画面に出ているか見ます。</li>
-<li>読み終わったら、読み取りのモードを【競技カード読み取り】に戻します。</li>
-<li>全部合ったら、競技責任者に知らせます。</li>
-<li data-rank="kon"><span class="tag">公認大会</span> イベントアドバイザーに、試走のカードを読んだ結果、使う機材、スタートとフィニッシュの計り方、予備の計時（<a href="#s18">18</a>）を見てもらいます（<a href="rules.html#approved">規則</a>）。</li>
+<li data-card="emit"><span class="tag">Eカード</span>出発の前に、スタートユニットでカードを起動してもらいます。</li>
+<li data-card="si siac"><span class="tag">SI・SIAC</span>出発の前に、クリアとチェックをしてもらいます。</li>
+<li data-card="si siac"><span class="tag">SI・SIAC</span>ピンパンチも、全部のコントロールで紙に押してもらいます。<a href="#s18">一覧表</a>に使います。</li>
+<li data-card="siac"><span class="tag">SIAC</span>全部のコントロールで、差し込みとタッチフリーの両方をパンチしてもらいます。ステーションは差し込みで起きます。</li>
 </ol>
-<p class="done"><b>できた状態：</b>全部のコースで、カードの記録と Mulka2 のコースが同じになりました。フィニッシュの時刻も出ました。</p>
-<div class="fail"><p><b>失敗：</b>ミスパンチ（MP）と出たので、すぐに Mulka2 の番号を直しました。本当は機材の置き間違いで、正しいほうを壊しました。</p><p><b>どうする：</b>先に、設置した人に聞いて、どれが違うのかを決めます。機材を置く場所の間違いなら、置き直します。コースのデータの間違いなら、Mulka2 を直します。</p></div>
-<p>「フィニッシュ不通過」と出るのは、フィニッシュの機材をまだ置いていないか、パンチしなかったときです。置いたあとで、もう一度確かめます。</p>
-<h3>故障した機材を取り替えるとき</h3>
+<h3>戻ったカードを読む</h3>
 <ol>
-<li data-card="si siac"><span class="tag">SI・SIAC</span> 予備のステーションに、故障したものと同じ番号を設定して置きます。地図も Mulka2 も変えなくて済みます。当日に替えるときは、渡す前に、計センが予備の役割を見て、時計を合わせ、SI カードを差し込んで起こします（<a href="day.html#s24">当日 24</a>）。</li>
-<li data-card="emit"><span class="tag">Eカード</span> ユニットの番号は変えられないので、違う番号の予備を置くことになります。すぐ下の手順で、Mulka2 の番号を直します。</li>
-<li>違う番号のものを置いたら、Mulka2 のコースの番号を直します（前日までは<a href="prepare.html#s5">準備 5</a>、当日は<a href="day.html#s29">当日 29</a>）。競技の途中で替えたときは、前の番号と新しい番号を両方入れます。機材には、地図と同じ番号のシールを貼ります。</li>
+<li>メインウインドウで、【EMIT/SI】の<span data-card="emit"><span class="tag">Eカード</span>【Ｅカード読み取り】</span><span data-card="si siac"><span class="tag">SI・SIAC</span>【ＳＩカード読み取り】</span>を開きます。</li>
+<li>モードで【試走カード読み取り】を選びます。COM 番号<span data-card="emit"><span class="tag">Eカード</span>と機材</span>を選び、【接続】を押します。</li>
+<li>カードを読みます。回った順番を本人に言ってもらい、画面の番号と順番を比べます。</li>
+<li>フィニッシュまでパンチしていれば、フィニッシュの時刻が画面に出ているか見ます。</li>
+<li>読み終わったら、モードを【競技カード読み取り】に戻します。</li>
+<li>全部のコースで合ったら、競技責任者に知らせます。</li>
+<li data-rank="kon"><span class="tag">公認大会</span>イベントアドバイザーに、読んだ結果、使う機材、スタートとフィニッシュの計り方、<a href="#s18">予備の計時</a>を見てもらいます（<a href="rules.html#approved">規則</a>）。</li>
+</ol>
+<p class="warn"><b>注意：</b>ミスパンチ（MP）と出ても、すぐに Mulka2 の番号を直さないでください。先に、設置した人に聞いて、どちらの間違いかを決めます。</p>
+<div class="tbl"><table class="stack">
+<thead><tr><th scope="col">間違い</th><th scope="col">すること</th><th scope="col"></th></tr></thead>
+<tbody>
+<tr><td data-l="間違い"><b>機材の置き場所が違う</b></td><td data-l="すること">機材を置き直します</td><td data-l=""></td></tr>
+<tr><td data-l="間違い"><b>コースのデータが違う</b></td><td data-l="すること">Mulka2 の<a href="prepare.html#s5">コース</a>を直します</td><td data-l=""></td></tr>
+</tbody></table></div>
+<details class="more-info"><summary>「フィニッシュ不通過」と出たとき</summary>
+<p>フィニッシュの機材をまだ置いていないか、パンチしなかったときに出ます。置いたあとで、もう一度確かめます。</p>
+</details>
+<details class="more-info"><summary>故障した機材を取り替えるとき</summary>
+<ol>
+<li data-card="si siac"><span class="tag">SI・SIAC</span>予備のステーションに、故障したものと同じ番号を設定して置きます。地図も Mulka2 も変えずに済みます。</li>
+<li data-card="si siac"><span class="tag">SI・SIAC</span>当日に替えるときは、渡す前に、計センが予備の役割を見て、<a href="day.html#s24">時計を合わせ</a>、SI カードを差し込んで起こします。</li>
+<li data-card="emit"><span class="tag">Eカード</span>ユニットの番号は変えられないので、違う番号の予備を置くことになります。次の手順に進みます。</li>
+</ol>
+<p><b>違う番号のものを置いたとき</b></p>
+<ol>
+<li>Mulka2 のコースの番号を直します。前日までは<a href="prepare.html#s5">コースを入れる</a>、当日は<a href="day.html#s29">コースの設定を直す</a>の手順です。</li>
+<li>競技の途中で替えたときは、前の番号と新しい番号を両方入れます。</li>
+<li>機材に、地図と同じ番号のシールを貼ります。</li>
 <li>番号が変わったことを、公式の掲示で参加者に知らせます。</li>
 </ol>
-<p class="src">出典：<a href="https://mulka2.com/mulka2/ja/index.php?title=%E8%A9%A6%E8%B5%B0%E3%83%BB%E3%83%9D%E7%A2%BA">Mulka2 説明書「試走・ポ確」</a></p>
+</details>
+<details class="src"><summary>出典</summary><p><a href="https://mulka2.com/mulka2/ja/index.php?title=%E8%A9%A6%E8%B5%B0%E3%83%BB%E3%83%9D%E7%A2%BA">Mulka2 説明書「試走・ポ確」</a></p></details>
 </section>
 <section class="step" id="s18">
 <h2><span class="no">18</span>カードが読めないときの備えをする</h2>
 <p class="when">前日まで</p>
-<p>カードが読めない人は、100 人に 1 人くらい出ます（<a href="https://www.orienteering.or.jp/archive/rule/time_check_operation_manual.pdf">JOA「スタート・フィニッシュの運営と計時の基本」 9 章</a>）。その人のために「コントロールを通ったこと」と「フィニッシュした時刻」を、カードのほかにも残します。</p>
-<h3>コントロールを通ったこと</h3>
-<ul>
-<li data-card="emit"><span class="tag">Eカード</span> 全部のカードに、バックアップラベルが付いているか見ます。パンチすると、ユニットが穴を開けます。</li>
-<li data-card="si siac"><span class="tag">SI・SIAC</span> 「ピンパンチの一覧表」を作ります。設置した人に、全部のコントロールのピンパンチを 1 枚の紙に押してもらい、横に番号を書きます。コピーして計センに置きます。当日の朝に作ってもかまいません。</li>
-</ul>
-<h3>フィニッシュした時刻（予備の計時）</h3>
-<p>どれか 1 つ以上を、フィニッシュの係と決めます。</p>
+<p>カードが読めない人は、100 人に 1 人くらい出ます（<a href="https://www.orienteering.or.jp/archive/rule/time_check_operation_manual.pdf">JOA「スタート・フィニッシュの運営と計時の基本」 9 章</a>）。通過とフィニッシュの時刻を、カードのほかにも残します。</p>
+<h3>通過を残す</h3>
+<p data-card="emit"><span class="tag">Eカード</span>全部のカードに、バックアップラベルが付いているか見ます。パンチすると、ユニットが穴を開けます。</p>
+<p data-card="si siac"><span class="tag">SI・SIAC</span>「ピンパンチの一覧表」を作ります。当日の朝に作ってもかまいません。</p>
+<ol data-card="si siac">
+<li>設置した人に、全部のコントロールのピンパンチを 1 枚の紙に押してもらいます。</li>
+<li>横に番号を書きます。</li>
+<li>コピーして、計センに置きます。</li>
+</ol>
+<p>どんな証拠があれば通過と認めるかを、競技責任者と決めて、紙に書きます。</p>
+<h3>フィニッシュ時刻を残す（予備の計時）</h3>
+<p>次のどれか 1 つ以上を、フィニッシュの係と決めます。</p>
 <div class="tbl"><table class="stack">
 <thead><tr><th scope="col">方法</th><th scope="col">人数</th><th scope="col">注意</th><th scope="col"></th></tr></thead>
 <tbody>
-<tr><td data-l="方法">紙に、フィニッシュした時刻とカード番号を書きます</td><td data-l="人数">1〜2</td><td data-l="注意">小さな大会なら、これで足ります</td><td data-l=""></td></tr>
-<tr><td data-l="方法">プリンタ付きストップウォッチと、順番のシール</td><td data-l="人数">2</td><td data-l="注意">紙切れと紙詰まりに注意。雨の日はとくに</td><td data-l=""></td></tr>
-<tr><td data-l="方法">動画を撮ります。ゼッケン番号と時計が写るようにします</td><td data-l="人数">0〜1</td><td data-l="注意">その場ですぐに見られません。ほかの方法の補助にします</td><td data-l=""></td></tr>
-<tr><td data-l="方法">スマートフォンの、時刻を残すアプリ</td><td data-l="人数">1</td><td data-l="注意">前もって時計を合わせます</td><td data-l=""></td></tr>
+<tr><td data-l="方法"><b>紙</b>に、時刻とカード番号を書く</td><td data-l="人数">1〜2</td><td data-l="注意">小さな大会なら、これで足ります</td><td data-l=""></td></tr>
+<tr><td data-l="方法"><b>プリンタ付きストップウォッチ</b>と、順番のシール</td><td data-l="人数">2</td><td data-l="注意">紙切れと紙詰まりに気を付けます。雨の日はとくに注意します</td><td data-l=""></td></tr>
+<tr><td data-l="方法"><b>動画</b>で、ゼッケン番号と時計を写す</td><td data-l="人数">0〜1</td><td data-l="注意">その場ですぐに見られません。ほかの方法の補助にします</td><td data-l=""></td></tr>
+<tr><td data-l="方法"><b>スマートフォン</b>の、時刻を残すアプリ</td><td data-l="人数">1</td><td data-l="注意">前もって時計を合わせます</td><td data-l=""></td></tr>
 </tbody></table></div>
-<p class="done"><b>できた状態：</b>予備の計時をする人、方法、計センからの聞き方（電話か、取りに行くか）が決まりました。</p>
+<p>その時刻を、計センがどう受け取るか（電話で聞く、紙を取りに行く）も決めます。</p>
 </section>
 <section class="step" id="s19">
 <h2><span class="no">19</span>イベントのデータを配る</h2>
@@ -91,58 +117,58 @@
 <li>Mulka2 を終了し、イベントフォルダを右クリックして ZIP にします。</li>
 <li>ファイル名に日時を入れます（例：<code>20270403_1930.zip</code>）。</li>
 <li>計センの全員に渡し、自分の PC の Mulka2 のデータフォルダに展開してもらいます。</li>
-<li>全員の PC で、メインウインドウを開き、人数を読み上げてもらいます。</li>
+<li>全員の PC でメインウインドウを開き、人数を読み上げてもらいます。</li>
 </ol>
-<p class="done"><b>できた状態：</b>全員の PC で、同じイベントが開き、人数が同じでした。</p>
-<div class="fail"><p><b>失敗：</b>古いデータを使って大会を始めました。</p><p><b>どうする：</b>当日の朝も、全部の PC で人数を比べます。違ったら、前日に配った ZIP の日時を見ます。</p></div>
 </section>
 <section class="step" id="s20">
 <h2><span class="no">20</span>紙を印刷する</h2>
 <p class="when">前日</p>
-<p data-kind="relay"><span class="tag">リレー</span> リレーでは、<code>Startlist.csv</code> を表計算ソフトで開き、ゼッケン番号順などに並べ替えて印刷します。救護に渡す紙には、チーム名と走順も入れてください。</p>
-<div class="tbl"><table class="stack">
+<p data-kind="kojin prac"><span class="tag">個人戦・練習会</span>スタートリストの紙は、JOY2Mulka が作ったファイルを印刷します。表の英語の名前が、ファイルの名前です。</p>
+<p data-kind="relay"><span class="tag">リレー</span><code>Startlist.csv</code> を表計算ソフトで開き、ゼッケン番号順などに並べ替えて印刷します。救護に渡す紙には、チーム名と走順も入れます。</p>
+<div class="tbl" id="papers"><table class="stack">
 <thead><tr><th scope="col">紙</th><th scope="col">渡す相手</th><th scope="col">注意</th><th scope="col"></th></tr></thead>
 <tbody>
-<tr><td data-l="紙">救護用リスト</td><td data-l="渡す相手">救護、見回る人</td><td data-l="注意">全員が載ったもの</td><td data-l=""></td></tr>
-<tr><td data-l="紙">格子入りの全コントロール図</td><td data-l="渡す相手">救護、見回る人</td><td data-l="注意">作るのが別の係なら、できているか確かめます。300 m くらいの間隔の線に、記号と番号を付けたものです。けが人の場所を伝えるのに使います</td><td data-l=""></td></tr>
-<tr><td data-l="紙">スタート用リスト</td><td data-l="渡す相手">スタート</td><td data-l="注意">レーンの数の 2 倍</td><td data-l=""></td></tr>
-<tr><td data-l="紙">フィニッシュ用リスト</td><td data-l="渡す相手">フィニッシュ、計セン</td><td data-l="注意">帰還の欄が付いたもの</td><td data-l=""></td></tr>
-<tr><td data-l="紙">公開用リスト</td><td data-l="渡す相手">会場とスタート地区に貼ります</td><td data-l="注意">見やすい大きさで</td><td data-l=""></td></tr>
-<tr><td data-l="紙">レンタルカードリスト</td><td data-l="渡す相手">計セン、受付、救護、フィニッシュ</td><td data-l="注意">カード番号順。回収したら印を付けます</td><td data-l=""></td></tr>
-<tr><td data-l="紙">当日申込の空き行の一覧</td><td data-l="渡す相手">受付、計セン</td><td data-l="注意">ゼッケン番号、クラス、スタート時刻が入ったもの（好きな時刻に出る催しでは、時刻は空です）</td><td data-l=""></td></tr>
-<tr><td data-l="紙">カード番号の変更届</td><td data-l="渡す相手">受付、スタート</td><td data-l="注意">ゼッケン番号、氏名、新しいカード番号を書く欄</td><td data-l=""></td></tr>
-<tr><td data-l="紙">全コントロール図、各コース図</td><td data-l="渡す相手">計セン</td><td data-l="注意">通過漏れの説明に使います。3 部くらい</td><td data-l=""></td></tr>
-<tr data-card="si siac"><td data-l="紙"><span class="tag">SI・SIAC</span> ピンパンチの一覧表</td><td data-l="渡す相手">計セン</td><td data-l="注意">18 で作ったもの</td><td data-l=""></td></tr>
-<tr><td data-l="紙"><a href="trouble.html">困ったとき</a>のページ</td><td data-l="渡す相手">計セン</td><td data-l="注意">電波が無い会場のためです。ブラウザの印刷で出せます</td><td data-l=""></td></tr>
+<tr><td data-l="紙"><b>救護用リスト</b><br><span data-kind="kojin prac"><code>Rescue_ByBib</code>（ゼッケン番号順）、<code>Rescue_ByKana</code>（ふりがな順）、<code>Rescue_ByCard</code>（カード番号順）</span></td><td data-l="渡す相手">救護、見回る人</td><td data-l="注意">全員が載ったもの。本部に 1、見回る人に 1 ずつ</td><td data-l=""></td></tr>
+<tr><td data-l="紙"><b>格子入りの全コントロール図</b></td><td data-l="渡す相手">救護、見回る人</td><td data-l="注意">別の係が作るなら、できているか確かめます</td><td data-l=""></td></tr>
+<tr><td data-l="紙"><b>スタート用リスト</b><br><span data-kind="kojin prac"><code>Start_ByLaneTime</code>（レーン別・時刻順。練習会モードでは出ません）、<code>Start_ByBib</code>（ゼッケン番号順）</span></td><td data-l="渡す相手">スタート</td><td data-l="注意">レーンの数の 2 倍</td><td data-l=""></td></tr>
+<tr><td data-l="紙"><b>フィニッシュ用リスト</b><br><span data-kind="kojin prac"><code>Finish_ByBib</code>（ゼッケン番号順、帰還の欄付き）、<code>Finish_ByStartTime</code>（スタート時刻順）</span></td><td data-l="渡す相手">フィニッシュ、計セン</td><td data-l="注意">帰還の欄が付いたもの。フィニッシュに 2、計センに 1</td><td data-l=""></td></tr>
+<tr><td data-l="紙"><b>公開用リスト</b><br><span data-kind="kojin prac"><code>Public_Startlist</code></span></td><td data-l="渡す相手">会場とスタート地区に貼ります</td><td data-l="注意">見やすい大きさ。掲示する枚数</td><td data-l=""></td></tr>
+<tr><td data-l="紙"><b>レンタルカードリスト</b></td><td data-l="渡す相手">計セン、受付、救護、フィニッシュ</td><td data-l="注意">カード番号順。回収したら印を付けます</td><td data-l=""></td></tr>
+<tr><td data-l="紙"><b>当日申込の空き行の一覧</b></td><td data-l="渡す相手">受付、計セン</td><td data-l="注意">ゼッケン番号、クラス、スタート時刻（好きな時刻に出る催しでは空）</td><td data-l=""></td></tr>
+<tr><td data-l="紙"><b>カード番号の変更届</b></td><td data-l="渡す相手">受付、スタート</td><td data-l="注意">ゼッケン番号、氏名、新しいカード番号を書く欄</td><td data-l=""></td></tr>
+<tr><td data-l="紙"><b>全コントロール図、各コース図</b></td><td data-l="渡す相手">計セン</td><td data-l="注意">通過漏れの説明に使います。3 部くらい</td><td data-l=""></td></tr>
+<tr data-card="si siac"><td data-l="紙"><span class="tag">SI・SIAC</span><b><a href="#s18">ピンパンチの一覧表</a></b></td><td data-l="渡す相手">計セン</td><td data-l="注意">設置した人に押してもらった紙のコピー</td><td data-l=""></td></tr>
+<tr><td data-l="紙"><b><a href="trouble.html">困ったとき</a>のページ</b></td><td data-l="渡す相手">計セン</td><td data-l="注意">電波が無い会場のため。ブラウザの印刷で出せます</td><td data-l=""></td></tr>
 </tbody></table></div>
-<p class="done"><b>できた状態：</b>渡す相手ごとに束ねました。全部の紙に、作った日時が入っています。</p>
+<p>作った日時が全部の紙に入っているか見て、渡す相手ごとに束ねます。</p>
+<details class="more-info"><summary>格子入りの全コントロール図とは</summary>
+<p>全コントロール図に、300 m くらいの間隔の線を引き、記号と番号を付けたものです。けが人の場所を伝えるのに使います。</p>
+</details>
 </section>
 <section class="step" id="s21">
 <h2><span class="no">21</span>積み込みと最後の確認</h2>
 <p class="when">前日</p>
 <ol>
-<li>機材の一覧を見て、実物を数えながら積みます。</li>
-<li>全部の PC を充電します。電源の無い会場なら、モバイルバッテリーも充電します。</li>
+<li>全部の PC の Windows の更新を済ませ、再起動します。時刻の設定（日本、UTC+9）も見ます。</li>
 <li>モバイル Wi-Fi を使うなら、PC をつないでみます。クラウドを使うなら「test.mulka2.com」につないで試します。</li>
-<li>PC の Windows の更新を済ませ、再起動します。当日の朝に更新が始まらないようにします。時刻の設定（日本、UTC+9）も見ます。</li>
 <li>プリンタを使うなら、1 枚印刷します。</li>
-<li>各係のチーフの電話番号を、紙に書いて持ちます。山ではデータ通信が不安定でも、電話なら通じることがあります。</li>
-<li>各 PC のログインのパスワードを紙に書き、計センのチーフが持ちます。</li>
+<li>全部の PC を充電します。電源の無い会場なら、モバイルバッテリーも充電します。</li>
+<li>各 PC のログインのパスワードを紙に書き、計センのチーフが持ちます。持ち主がいなくても使えるようにします。</li>
+<li>各係のチーフの電話番号を、紙に書いて持ちます。山では、データ通信が不安定でも電話なら通じることがあります。</li>
+<li>下の一覧を見て、実物を数えながら積みます。</li>
 </ol>
 <h3>当日に計センが持って行くもの</h3>
 <ul>
-<li>PC と電源、読み取り機と予備、USB ケーブルの予備</li>
-<li data-card="emit"><span class="tag">Eカード</span> 変換アダプタ、スタートユニットと予備、フィニッシュ用のユニットと予備、液晶付きのカード、バックアップラベルの予備</li>
-<li data-card="si siac"><span class="tag">SI・SIAC</span> クリア、チェック、フィニッシュのステーションと予備、Service/OFF カード、連結棒、確認用の SI カード</li>
-<li data-card="si siac" data-start="lift"><span class="tag">SI・SIAC</span><span class="tag">リフトアップ・パンチング</span> スタートのステーション</li>
-<li data-card="siac"><span class="tag">SIAC</span> SIAC TEST、SIAC Battery test、SIAC OFF</li>
-<li>ルータと LAN ケーブル、延長コード、養生テープ、USB メモリ。使うならプリンタと用紙</li>
-<li>予備のカード、レンタルカード</li>
-<li>20 で印刷した紙、筆記用具、ビニール袋、カードを入れるかご</li>
+<li><b>PC まわり：</b>PC と電源、読み取り機と予備、USB ケーブルの予備、ルータと LAN ケーブル、延長コード、USB メモリ</li>
+<li data-card="emit"><span class="tag">Eカード</span><b>機材：</b>変換アダプタ、スタートユニットと予備、フィニッシュ用のユニットと予備、液晶付きのカード、バックアップラベルの予備</li>
+<li data-card="si siac"><span class="tag">SI・SIAC</span><b>機材：</b>クリア、チェック、フィニッシュのステーションと予備、Service/OFF カード、連結棒、確認用の SI カード</li>
+<li data-card="si siac" data-start="lift"><span class="tag">SI・SIAC</span><span class="tag">リフトアップ・パンチング</span>スタートのステーション</li>
+<li data-card="siac"><span class="tag">SIAC</span>SIAC TEST、SIAC Battery test、SIAC OFF</li>
+<li><b>カード：</b>予備のカード、レンタルカード、カードを入れるかご</li>
+<li><b>紙と文房具：</b><a href="#s20">印刷した紙</a>、筆記用具、養生テープ、ビニール袋</li>
+<li><b>使うときだけ：</b>プリンタと用紙</li>
+<li><b>コントロール用の機材：</b>設置する人が持って行くか、計センが運ぶかを決めます。<span data-card="si siac">ピンパンチも同じです。</span><span data-card="si siac"><span class="tag">SI・SIAC</span>ステーションは、<a href="prepare.html#s8">時計を合わせて眠らせて</a>から渡します。</span></li>
 </ul>
-<p>コントロール用の機材<span data-card="si siac">とピンパンチ</span>は、設置する人が持って行くのか、計センが運ぶのかを決めておきます。<span data-card="si siac"><span class="tag">SI・SIAC</span> ステーションは、時計を合わせて眠らせてから渡します（<a href="prepare.html#s8">準備 8</a>）。</span></p>
-<p class="done"><b>できた状態：</b>一覧の全部を積みました。チーフの電話番号が手元にあります。</p>
-<div class="fail"><p><b>失敗：</b>PC の持ち主がコントロールの設置に行き、パスワードが分からないので、その PC を使えませんでした。</p><p><b>どうする：</b>前日にパスワードを紙でもらいます。</p></div>
 </section>
 <div class="next"><a href="prepare.html">← 事前準備</a><a href="day.html">次：当日 →</a></div>
 </main>
