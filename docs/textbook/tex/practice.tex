@@ -97,11 +97,11 @@
 % 自分たちで撮影した Mulka2 の画面：\mshot[幅]{ファイル}{説明}
 % 画像は ../image/own/ に置く。
 \newcommand{\mshot}[3][0.78]{%
-  \ownshot{#1}{#2}{#3}{\href{https://mulka2.com/mulka2/ja/index.php/Mulka2}{Mulka2} Ver.2.30a の画面を本書で撮影（データは架空）}}
+  \ownshot{#1}{#2}{#3}{\href{https://mulka2.com/mulka2/ja/index.php/Mulka2}{Mulka2} の画面。名前は架空です}}
 
 % 自分たちで撮影した SI Config+ の画面：\sishot[幅]{ファイル}{説明}
 \newcommand{\sishot}[3][0.60]{%
-  \ownshot{#1}{#2}{#3}{\href{https://www.sportident.com/support/downloads}{SPORTident Config+} v2.12.0 の画面を本書で撮影（機材は未接続）}}
+  \ownshot{#1}{#2}{#3}{\href{https://www.sportident.com/support/downloads}{SPORTident Config+} の画面}}
 
 \newcommand{\ownshot}[4]{%
   \begin{Fig}\begin{minipage}{\textwidth}\centering%
@@ -121,7 +121,7 @@
     \fcolorbox{rulec}{white}{\includegraphics[width=#1\textwidth]{#2}}%
     \par\vspace{2pt}\centering{\sffamily\footnotesize
       \refstepcounter{figno}図 \thefigno\quad #3}%
-    \par\vspace{1pt}{\sffamily\scriptsize\color{rulec}\href{https://github.com/AtsushiYanaigsawa768/JOY2Mulka}{JOY2Mulka} の画面を本書で撮影（データは架空）}%
+    \par\vspace{1pt}{\sffamily\scriptsize\color{rulec}\href{https://github.com/AtsushiYanaigsawa768/JOY2Mulka}{JOY2Mulka} の画面。名前は架空です}%
     \par\vspace{5pt}%
     \end{minipage}\end{Fig}}{}}
 
@@ -181,7 +181,7 @@
 \item 帰ってきた人のカードを読みます。
 \end{enumerate}
 
-記録は Mulka2 が計算します。記録がおかしいときは，まず 2 と 3 の入力が正しいかを見ます。
+記録は Mulka2 が計算するので，おかしいときは，まず 2 と 3 の入力が正しいかを見ます。
 
 \begin{center}
 \small
@@ -425,7 +425,7 @@ SI Config+ の画面とくわしい手順は，本編の Step 8 にあります�
 \item そのファイルを，イベントマネージャの画面の下の青い欄に入れます。
 \end{enumerate}
 
-ファイル名の終わりの \texttt{CoursesV8.txt} は変えないでください（\texttt{Courses.txt} も読まれます）。
+ファイル名の終わりの \texttt{CoursesV8.txt} は変えないでください。
 名前を変えるなら，\texttt{〇〇練習会.CoursesV8.txt} のように，前にだけ足します。
 
 \subsection*{B. Course.csv を作る}
@@ -637,7 +637,7 @@ A & 9001 & & & & & & & \\
 \begin{Note}[自分で Startlist.csv を書くとき]
 \begin{itemize}
 \item 1 行目の項目名と順番は変えません。「氏名１」の「１」は全角です。氏名2 は，ふりがなです。
-\item スタート時刻と競技者登録番号は，空でかまいません。JOY2Mulka の練習会モードではスタート時刻の列がありませんが，そのまま入れられます。
+\item スタート時刻と競技者登録番号は，空でかまいません。スタート時刻は，列が無くてもかまいません。
 \item カードを貸す人は，カード番号を空にし，カード備考に「レンタル」と書きます。読み取りのとき，違う音を鳴らせます。
 \item 番号は，1 からの通し番号でかまいません。ゼッケンを着けなくても，欠席や当日申込の入力で使います。
 \end{itemize}
@@ -718,7 +718,7 @@ A & 9001 & & & & & & & \\
 
 \subsection*{PC の時計}
 
-PC の時計を，固定電話の時報（117）に合わせます。電波の無い会場なら，出発の前に合わせます。
+【設定】→【時刻と言語】→【日付と時刻】を開き，【今すぐ同期】を押します。「前回成功した時刻の同期」が，いまの時刻に変わったか見ます。電波の無い会場なら，出発の前に押しておきます。
 
 \subsection*{\tSI\ ステーションの時計}
 
@@ -759,24 +759,23 @@ PC の時計を，固定電話の時報（117）に合わせます。電波の�
 \item 「全員のカード番号とフィニッシュ時刻を書いてください」。カードが読めなかったときに使います。
 \end{itemize}
 
-\begin{Note}[Windows の【今すぐ同期】で合わせるとき，失敗するとき]
-「設定」→「時刻と言語」→「日付と時刻」→【今すぐ同期】を押します。
-失敗したら，管理者として実行したコマンドプロンプトで，上から順に打ちます。
+\begin{Note}[何秒ずれているかを見たいとき]
+【スタート】で \texttt{cmd} と打って「コマンドプロンプト」を開き，次の 1 行を打ちます。
 
-{\ttfamily\footnotesize
-net stop w32time\\
-net start w32time\\
-w32tm /config /manualpeerlist:"ntp.nict.jp" /syncfromflags:manual /update\\
-w32tm /resync /rediscover\\
-w32tm /query /status\par}
+{\ttfamily\footnotesize w32tm /stripchart /computer:time.windows.com /dataonly /samples:5}
 
-合っているかは，\url{https://www.nict.go.jp/JST/JST5.html} で見ます。回線の混雑で誤差が出るので，秒の単位でずれていないことだけを確かめます。
+右に出る \texttt{+00.0056728s} のような数字が，ずれの秒数です。0.1 秒より小さければ十分です。大きければ，もう一度【今すぐ同期】を押します。
 \end{Note}
 
-\begin{Note}[時報が使えないとき，会場でインターネットにつながらないとき]
+\begin{Note}[【今すぐ同期】が失敗するとき]
+ブラウザでどこかのページが開くか見てから，もう一度押します。
+だめなら，スマートフォンのテザリングにつないで押します。学校や会場の回線では，時刻合わせの通信が通らないことがあります。
+\end{Note}
+
+\begin{Note}[会場でインターネットにつながらないとき]
 \begin{itemize}
-\item アナログラジオの時報も使えます。携帯電話の時報は 0.3〜0.5 秒ほど遅れることがあります。
-\item 電波時計は，電波を受けたあとは普通の時計と同じです。倉庫にあったものはずれていることがあるので，基準にしません。
+\item 固定電話の時報（117）を聞いて，PC の時計と比べます。アナログラジオの時報も使えます。携帯電話の時報は 0.3〜0.5 秒ほど遅れることがあります。
+\item 電波時計は，電波を受けていないとずれていることがあるので，基準にしません。
 \item \tSI\ 会場では，ステーションの時計を PC に合わせます。PC とステーションが同じ時刻なら，日本標準時から少しずれていても，記録は正しく出ます。
 \item \tEMIT\ ユニットの時計合わせは要りません。時計はカードの中にあります。PC の時計は合わせておきます。
 \end{itemize}
@@ -940,7 +939,7 @@ DNF（最後まで走った人） & 【入力/編集】→【コース設定変�
 （見本：\manref{https://mulka2.com/mulka2/ja/index.php?title=e-card/SI-Card\%E3\%81\%AE\%E8\%AA\%AD\%E3\%81\%BF\%E5\%8F\%96\%E3\%82\%8A}{Mulka2 公式マニュアル「e-card/SI-Cardの読み取り」}）。
 \end{Note}
 
-\begin{Note}[違うコースで判定されるのはなぜか]
+\begin{Note}[違うコースで判定されたとき]
 コースが決まっていない人は，Mulka2 が，通過漏れのいちばん少ないコースを選びます。通ったコントロールが少ない人は，別のコースになることがあります。
 \end{Note}
 
@@ -1108,8 +1107,7 @@ DNF（最後まで走った人） & 【入力/編集】→【コース設定変�
 入手先：Mulka2 \url{https://mulka2.com/mulka2/ja/index.php/Mulka2}，Lap Center \url{https://mulka2.com/lapcenter/}，
 SI Config+ \url{https://www.sportident.com/support/downloads}，JOY2Mulka \url{https://github.com/AtsushiYanaigsawa768/JOY2Mulka}\par
 人名，所属名，カード番号は，すべて架空のものです。
-【　】は画面のボタンやメニューの名前で，Mulka2 Ver.2.30a の表示に合わせました。ほかの版では，名前が違うことがあります。
-画面は，Mulka2，SI Config+，JOY2Mulka を実際に動かして撮影しました。}
+【　】は画面のボタンやメニューの名前で，Mulka2 Ver.2.30a の表示に合わせました。ほかの版では，名前が違うことがあります。}
 
 % =====================================================================
 \clearpage
