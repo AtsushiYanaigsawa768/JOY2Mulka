@@ -1,0 +1,35 @@
+// 大会のアドレスに届いたメールを、Discord のチャンネルに知らせます。
+// 大会のメール（Gmail）のアカウントの Google Apps Script に貼り付けて使います。
+// 【スクリプト プロパティ】に、WEBHOOK_URL という名前で、チャンネルのウェブフックの URL を入れておきます。
+function notifyDiscord() {
+  var props = PropertiesService.getScriptProperties();
+  var url = props.getProperty('WEBHOOK_URL');
+  if (!url) throw new Error('スクリプト プロパティに WEBHOOK_URL がありません');
+  var since = new Date(Date.now() - 2 * 24 * 60 * 60 * 1000); // 2 日より前のメールは送らない
+  var me = Session.getEffectiveUser().getEmail().toLowerCase();
+
+  GmailApp.search('in:inbox newer_than:3d', 0, 50).reverse().forEach(function (thread) {
+    thread.getMessages().forEach(function (mail) {
+      var key = 'sent_' + mail.getId();
+      var from = mail.getFrom().toLowerCase();
+      if (mail.getDate() < since || props.getProperty(key)) return;
+      // 自分が出したメールと、Google のログインの知らせは送らない
+      if (from.indexOf(me) !== -1 || from.indexOf('no-reply@accounts.google.com') !== -1) return;
+      UrlFetchApp.fetch(url, {
+        method: 'post',
+        contentType: 'application/json',
+        payload: JSON.stringify({
+          allowed_mentions: { parse: [] }, // 本文の @everyone などで通知を出さない
+          embeds: [{
+            title: (mail.getSubject() || '（件名なし）').slice(0, 250),
+            author: { name: mail.getFrom().slice(0, 250) },
+            description: mail.getPlainBody().slice(0, 2000), // 長いメールは、はじめの 2000 字だけ
+            timestamp: mail.getDate().toISOString()
+          }]
+        })
+      });
+      props.setProperty(key, '1'); // 送れたメールだけ、済みにする
+      Utilities.sleep(1000);
+    });
+  });
+}

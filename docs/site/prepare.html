@@ -16,7 +16,7 @@
 <a href="eve.html">前日</a>
 <a href="day.html">当日</a>
 <a href="trouble.html">困ったとき</a></nav>
-<details class="more"><summary>全ページ</summary><ul><li><a href="../index.html">決める</a></li><li><a href="schedule.html">日程</a></li><li><a href="prepare.html" aria-current="page">事前準備</a></li><li><a href="eve.html">前日</a></li><li><a href="day.html">当日</a></li><li><a href="after.html">終わったあと</a></li><li><a href="trouble.html">困ったとき</a></li><li><a href="rules.html">ランキング・公認の規則</a></li><li><a href="joy2mulka.html">JOY2Mulka の使い方</a></li><li><a href="templates.html">CSV のひな形</a></li><li><a href="relay.html">リレー</a></li><li><a href="practice.html">練習会</a></li><li><a href="types.html">スプリント・複数日・2 か所</a></li></ul></details>
+<details class="more"><summary>全ページ</summary><ul><li><a href="../index.html">決める</a></li><li><a href="schedule.html">日程</a></li><li><a href="prepare.html" aria-current="page">事前準備</a></li><li><a href="eve.html">前日</a></li><li><a href="day.html">当日</a></li><li><a href="after.html">終わったあと</a></li><li><a href="trouble.html">困ったとき</a></li><li><a href="rules.html">ランキングの規則</a></li><li><a href="joy2mulka.html">JOY2Mulka の使い方</a></li><li><a href="templates.html">CSV のひな形</a></li><li><a href="relay.html">リレー</a></li><li><a href="practice.html">練習会</a></li><li><a href="types.html">スプリント・複数日・2 か所</a></li></ul></details>
 </div></div>
 <div id="now" class="now" hidden></div>
 <main class="wrap side">
@@ -63,6 +63,7 @@
 <li><a href="#s8">機材の点検</a>と、<a href="day.html#s24">当日の朝の時計合わせ</a>をする人を決めます。</li>
 <li>Mulka2 のイベント作りとスタートリスト作りを、チーフとは別の人に頼みます。前の週までに、チーフのほかに 1 人が操作できるようにします。</li>
 <li>ほかの係と受け渡すものと、その時刻、方法（紙、電話、クラウド）を決めます。</li>
+<li>申込担当に、申込と変更のメールを、計センの Discord に<a href="#mail">自動で転送</a>してもらいます。</li>
 <li><a href="schedule.html">日程</a>を自分の大会の日付に直し、分担の表と一緒に全員に配ります。</li>
 </ol>
 <div class="tbl"><table class="stack">
@@ -83,6 +84,18 @@
 <tr><td data-l="相手"><b>コース設計</b></td><td data-l="もらうもの">コースデータ、距離と登距離、当日に交換した機材の番号</td><td data-l="渡すもの">読み取りで分かったコントロールの不具合</td><td data-l=""></td></tr>
 <tr><td data-l="相手"><b>表彰</b></td><td data-l="もらうもの">表彰の順番と時刻</td><td data-l="渡すもの">順位が決まったクラスの、氏名、ふりがな、所属</td><td data-l=""></td></tr>
 </tbody></table></div>
+</details>
+<details class="more-info" id="mail"><summary>メールを Discord に自動で転送するには</summary>
+<p>大会のアドレスが Gmail のときの方法です。申込担当が、自分のではなく、大会のアカウントで行います。</p>
+<ol>
+<li>Discord に、申込担当と計センだけが見られるチャンネルを作ります。</li>
+<li>チャンネルの設定の【連携サービス】→【ウェブフック】で、ウェブフックを作り、URL をコピーします。この URL を知っている人は誰でも書き込めるので、ほかの人に見せないでください。</li>
+<li>大会のアカウントで Google Apps Script を開き、新しいプロジェクトに、<a href="templates/mail-to-discord.txt">転送のコード</a>を貼り付けて保存します。</li>
+<li>【プロジェクトの設定】の【スクリプト プロパティ】に、名前 <code>WEBHOOK_URL</code>、値にコピーした URL を入れます。</li>
+<li>関数 <code>notifyDiscord</code> を【実行】し、使用を許可します。メールがチャンネルに出るか見ます。</li>
+<li>【トリガー】で、時間主導型を選び、10 分おきから 1 時間おきで動くようにします。</li>
+</ol>
+<p>届くのは、本文のはじめの 2000 字です。添付ファイルは届かないので、元のメールで見ます。大会が終わったら、プロジェクトとウェブフックを消します。メールには個人の情報が入っているためです。<span class="ask">要確認</span> 前もって、自分あてではないメールで試してください。</p>
 </details>
 <details class="more-info"><summary>チーフの仕事を減らすには</summary>
 <ul>
@@ -120,7 +133,7 @@
 <tr data-card="emit"><td data-l="品目"><span class="tag">Eカード</span>フィニッシュ用のユニット</td><td data-l="数の目安">1 式</td><td data-l="注意">コントロール用と同じ種類のユニット</td><td data-l=""></td></tr>
 <tr data-card="emit"><td data-l="品目"><span class="tag">Eカード</span>バックアップラベル</td><td data-l="数の目安">カードの枚数と予備</td><td data-l="注意">カードに付ける紙。ユニットが穴を開けます</td><td data-l=""></td></tr>
 <tr data-card="siac"><td data-l="品目"><span class="tag">SIAC</span>SIAC TEST、SIAC Battery test、SIAC OFF</td><td data-l="数の目安">1 式</td><td data-l="注意">SIAC TEST は会場とスタートに 1 台ずつ</td><td data-l=""></td></tr>
-<tr data-card="si siac"><td data-l="品目"><span class="tag">SI・SIAC</span>ピンパンチ</td><td data-l="数の目安">コントロールの数</td><td data-l="注意">紙に穴を開ける道具。ステーションが反応しないときに使います</td><td data-l=""></td></tr>
+<tr data-card="si siac"><td data-l="品目"><span class="tag">SI・SIAC</span>ピンパンチ</td><td data-l="数の目安">コントロールの数</td><td data-l="注意">紙に穴を開ける道具。ステーションが反応しないときに使います。同じ形の多いものを借りるなら、<a href="eve.html#s18">置き方</a>を先に決めます</td><td data-l=""></td></tr>
 <tr><td data-l="品目">予備のカード</td><td data-l="数の目安">200 人くらいで 30 枚</td><td data-l="注意">受付に多め、スタート地区に 5〜10 枚。当日申込の人、試走とポ確の人の分も数えます</td><td data-l=""></td></tr>
 </tbody></table></div>
 <p><b>3 週間前まで：</b>機材の番号の一覧をもらい、コース設計者に渡します。コースを、その番号で作ってもらいます。<span data-card="emit"><span class="tag">Eカード</span>ユニットの番号は、あとから変えられません。</span></p>
@@ -360,12 +373,12 @@
 <thead><tr><th scope="col">項目</th><th scope="col">合わせる内容</th><th scope="col"></th></tr></thead>
 <tbody>
 <tr><td data-l="項目"><b>コード番号</b></td><td data-l="合わせる内容">コントロールの番号（31 以上）。スタートやフィニッシュなどは 30 以下</td><td data-l=""></td></tr>
-<tr data-card="si"><td data-l="項目"><span class="tag">SI（SIAC以外）</span><b>動作モード</b></td><td data-l="合わせる内容">置く場所の役割（クリア、チェック、スタート、コントロール、フィニッシュ）</td><td data-l=""></td></tr>
+<tr data-card="si"><td data-l="項目"><span class="tag">SI（SIAC以外）</span><b>動作モード</b></td><td data-l="合わせる内容">置く場所の役割（クリア、チェック、スタート、コントロール、フィニッシュ）。差し込みで使うので、コントロールは、ふつうの「コントロール」のままにします</td><td data-l=""></td></tr>
 <tr data-card="si"><td data-l="項目"><span class="tag">SI（SIAC以外）</span><b>動作時間</b></td><td data-l="合わせる内容">「朝の確認から、最初の競技者が着くまで」と「最初のスタートから、競技が終わるまで」の長いほうに、2 時間足します</td><td data-l=""></td></tr>
-<tr data-card="siac"><td data-l="項目"><span class="tag">SIAC</span><b>動作モード</b></td><td data-l="合わせる内容">タッチフリーで使うコントロールとフィニッシュは、ビーコンコントロールなど「ビーコン」の付くもの。クリアとチェックは、その役割のまま（差し込みで使います）</td><td data-l=""></td></tr>
+<tr data-card="siac"><td data-l="項目"><span class="tag">SIAC</span><b>動作モード</b></td><td data-l="合わせる内容"><b>コントロールは、忘れずに「ビーコンコントロール」にします。</b>ふつうの「コントロール」のままだと、タッチフリーで反応しません。フィニッシュも、「ビーコン」の付くものにします。クリアとチェックは、その役割のまま（差し込みで使います）</td><td data-l=""></td></tr>
 <tr data-card="siac"><td data-l="項目"><span class="tag">SIAC</span><b>動作時間</b></td><td data-l="合わせる内容">タッチフリーにするものは 12 時間。パンチしても延びないためです。クリアとチェックは<a href="#awake">計算</a>して決めます</td><td data-l=""></td></tr>
 <tr data-card="siac"><td data-l="項目"><span class="tag">SIAC</span><b>クリアのコード番号</b></td><td data-l="合わせる内容">1。クリアで SIAC が反応せず、チェックで確実に電源が入ります。ほかの番号は変えません</td><td data-l=""></td></tr>
-<tr><td data-l="項目"><b>電池</b></td><td data-l="合わせる内容">3.28 V 以上、残り 50 % 以上（目安）</td><td data-l=""></td></tr>
+<tr><td data-l="項目"><b>電池</b></td><td data-l="合わせる内容"><b>残り 50 % 以上</b>のものを使います（目安）。電圧は 3.28 V 以上です</td><td data-l=""></td></tr>
 </tbody></table></div>
 </div>
 <details class="more-info" id="awake" data-card="si siac"><summary>動作時間とは何か、計算のしかた</summary>
@@ -430,7 +443,7 @@
 <li>申込担当から、エントリーリストの最終版をもらいます。締切後にメールで来た申込も、入っているか聞きます。</li>
 <li>人数を数え、申込担当の人数と同じか確かめます。</li>
 <li>氏名、クラス、ふりがな、カード番号、所属が抜けている人を、申込担当に聞いて埋めます。</li>
-<li data-rank="rank kon"><span class="tag">ランキング対象・公認</span>競技者登録番号が空の人を、<a href="https://japan-o-entry.com/joaregist/openlist">登録者名簿</a>で調べて埋めます。</li>
+<li data-rank="rank"><span class="tag">ランキング対象大会</span>競技者登録番号が空の人を、<a href="https://japan-o-entry.com/joaregist/openlist">登録者名簿</a>で調べて埋めます。</li>
 <li>所属の書き方をそろえます。「〇〇大学OLC」と「〇〇大OLC」は、別の所属として扱われます。</li>
 </ol>
 <h3>表計算ソフトで直すとき</h3>
@@ -455,27 +468,26 @@
 <li>レーンごとに、番号の始まりを決めます（例：1100）。JOY2Mulka が、1101 から順に付けます。1 つのレーンに 100 人以上いるときは、全部の番号を 5 桁にそろえます。</li>
 <li>当日申込に使う番号の範囲を決めます（例：9001〜9099）。</li>
 <li>当日来そうな人数を見積もります。その人数分の空き行（氏名を空けた行）を、<a href="#s13">スタートリスト</a>ができてから足します。</li>
-<li data-rank="kon"><span class="tag">公認大会</span>空き行には、当日申込用のクラスを別に作ります。正規のクラスには入れられません（<a href="rules.html#approved">規則</a>）。</li>
 <li>試走する人の番号を分けます（例：9901〜）。クラスも「前走」などに分け、成績に混ざらないようにします。</li>
 </ol>
 <p class="warn"><b>注意：</b>番号を配ったあとは変えないでください。変えるなら、元のデータから作り直し、紙も全部作り直します。</p>
 </section>
 <section class="step" id="s11" data-kind="kojin prac">
 <h2><span class="no">11</span><span class="tag">個人戦・練習会</span>レーンとスタート時刻を決める</h2>
-<p class="when">1〜2 週間前</p>
+<p class="when">大会の 1 週間前まで</p>
 <p data-start="lift"><span class="tag">リフトアップ・パンチング</span>好きな時刻に出る方式なら、時刻は決めず、抽選もしません。<a href="joy2mulka.html">JOY2Mulka</a> の「練習会モード」でファイル一式を作ってダウンロードし、<a href="#s13">行を足す手順</a>に進みます。時刻も決めておく大会は、次の手順で決めます。</p>
 <ol>
 <li>どのクラスを、どのレーンに、何時から、何分間隔で並べるかを決めます。</li>
 <li>同じコースの人は、クラスが違っても、同じ時刻に出しません。前の人について行けるためです。</li>
 <li>同じコースのクラスは、優勝設定時間の短い順に出します（<a href="https://www.orienteering.or.jp/archive/rule/guideline_competition-rule_20261205.pdf">競技規則の運用ガイドライン 9.2</a>）。</li>
 <li>当日申込の人の時刻は、事前に申し込んだ人のあとに置きます。</li>
-<li data-rank="rank kon"><span class="tag">ランキング対象・公認</span>間隔が<a href="rules.html#common">規則</a>に合っているか確かめます。</li>
+<li data-rank="rank"><span class="tag">ランキング対象大会</span>間隔が<a href="rules.html#common">規則</a>に合っているか確かめます。</li>
 <li>レーン割の表を、競技責任者とスタートのチーフに見てもらいます。</li>
 </ol>
 </section>
 <section class="step" id="s12" data-kind="kojin prac">
 <h2><span class="no">12</span><span class="tag">個人戦・練習会</span>JOY2Mulka でスタート順を抽選する</h2>
-<p class="when">1〜2 週間前</p>
+<p class="when">大会の 1 週間前まで</p>
 <ol>
 <li>早い時刻や遅い時刻の希望を受けるかを、競技責任者に決めてもらいます。受けるのは、有利不利が出ない範囲で、公開する前だけです。</li>
 <li><a href="joy2mulka.html">JOY2Mulka</a> で、Step 4 の【スタートリストを生成】まで進みます。スタート順が抽選されます。途中で画面を閉じると、読み込んだデータと設定は消えます。</li>
@@ -486,14 +498,13 @@
 <ol>
 <li>同じ所属の人が続いていないか見ます。続いていたら、設定を変えて作り直します。</li>
 <li><b>クラスごとのスタート時刻とコースを、作った人とは別の人に見てもらいます。</b></li>
-<li data-rank="rank kon"><span class="tag">ランキング対象・公認</span>抽選の方法と結果を、競技責任者に確かめてもらいます。</li>
-<li data-rank="kon"><span class="tag">公認大会</span>スタート順に、イベントアドバイザーの承認をもらいます（<a href="https://www.orienteering.or.jp/archive/rule/rule_competition_20261205.pdf">競技規則 9.2</a>）。</li>
+<li data-rank="rank"><span class="tag">ランキング対象大会</span>抽選の方法と結果を、競技責任者に確かめてもらいます。</li>
 <li>抽選の記録（<code>Draw_Record.txt</code>）を残します。希望を頼まれた人の氏名が入ることがあるので、計センと競技責任者だけで見ます。</li>
 </ol>
 </section>
 <section class="step" id="s13" data-kind="kojin prac">
 <h2><span class="no">13</span><span class="tag">個人戦・練習会</span>当日申込の行を足し、Mulka2 に入れる</h2>
-<p class="when">1〜2 週間前</p>
+<p class="when">大会の 1 週間前まで</p>
 <h3>行を足す</h3>
 <ol>
 <li>できた <code>Startlist.csv</code> を表計算ソフトで開き、最後に、当日申込の空き行を足します。番号とクラスを入れ、氏名は空けます。<span data-start="time"><span class="tag">タイムスタート</span>スタート時刻も入れます。</span></li>
@@ -521,7 +532,15 @@
 <details class="more-info"><summary>JOY2Mulka のファイルは、直さなくても Mulka2 に入るか</summary>
 <p>入ります。367 人の <code>Startlist.csv</code> で確かめました（Mulka2 Ver.2.30a）。練習会モードのファイルにはスタート時刻の列がありませんが、Mulka2 が空の列を足します。</p>
 </details>
-<p>紙は<a href="eve.html#s20">前日に印刷します</a>。変更があったら、元のデータを直して、<b>全部の紙を作り直します</b>。</p>
+<h3 id="changes">締切のあとに変更が来たら</h3>
+<p><b>連絡が来るたびに、その都度直します。</b>ためると、直し忘れが出ます。</p>
+<ol>
+<li><a href="#mail">Discord に転送されたメール</a>を見ながら、元の <code>Startlist.csv</code> を直します。</li>
+<li><a href="#reload">イベントフォルダをコピー</a>してから、直した CSV を Mulka2 に入れ直します。<b><a href="#s14">画面で割り当てたカード番号</a>は消えるので、先に CSV へ書き写しておきます。</b></li>
+<li>メールの内容と、画面に出た氏名、クラス、カード番号を見比べます。</li>
+<li>直し終わったメールに、リアクションを付けます。付いていないものが、まだ直していない変更です。</li>
+</ol>
+<p>紙は<a href="eve.html#s20">前日に印刷します</a>。印刷したあとに変更があったら、<b>全部の紙を作り直します</b>。</p>
 </section>
 <section class="step" id="s14">
 <h2><span class="no">14</span>レンタルカードを割り当てる</h2>
@@ -594,7 +613,8 @@
 <h3>当日の使い方を試す</h3>
 <ul>
 <li>PC を 2 台以上使うなら、<a href="day.html#s23">当日と同じつなぎ方</a>を試します。</li>
-<li>クラウドを使うなら、<b>2〜3 日前までに、当日に使う回線で</b>、全部の PC を「test.mulka2.com」につなぎます。スタートの担当者に、出走チェック（スタートに来た人に印を付けること）を試してもらいます。</li>
+<li>クラウドを使うなら、<b>2〜3 日前までに、当日に使う回線で</b>、全部の PC を「test.mulka2.com」につなぎます。</li>
+<li>クラウドを使うなら、<b>スタートとフィニッシュの担当者と、使い方を相談します</b>（<a href="#cloudtalk">決めること</a>）。一緒に画面を開き、出走チェック（スタートに来た人に印を付けること）を試してもらいます。</li>
 <li>クラウドがつながらないとき、紙と電話に切り替える時刻を決めます。当日申込の締切が目安です（<a href="day.html#cloud">知らせ合うこと</a>）。</li>
 <li>Mulka2 を動かしたまま、イベントフォルダを USB メモリにコピーできるか試します。</li>
 <li data-kind="relay"><span class="tag">リレー</span>【ファイル出力】→【Lap Center等へアップロード】を開き、リレー用の項目の名前を見ておきます。<b>アップロードはしないでください。</b></li>
@@ -603,6 +623,15 @@
 <ul>
 <li><b>本人の遅刻：</b><a href="day.html#late">遅刻した人</a>の表のとおりか見ます。</li>
 <li><b>運営の都合の遅れ：</b>スタート時刻を直し、記録が変わるか見ます。</li>
+</ul>
+</details>
+<details class="more-info" id="cloudtalk"><summary>クラウドの使い方で、スタート、フィニッシュと決めること</summary>
+<ul>
+<li><b>使う端末：</b>誰のスマートフォンで開くか。充電と電波も確かめます。</li>
+<li><b>スタートが入れるもの：</b>出走チェック。<span data-start="time" data-kind="kojin prac"><span class="tag">タイムスタート</span>本人の遅刻は、何も入れません。</span></li>
+<li><b>フィニッシュが見るもの：</b>未帰還者。</li>
+<li><b>URL とパスワード：</b>当日の朝、どのグループで受け取るか。</li>
+<li><b>「オフライン」と出たとき：</b>入力せず、紙に書いて計センに電話します。</li>
 </ul>
 </details>
 <details class="more-info"><summary>学校や会場の Wi-Fi を使うとき</summary>
@@ -620,7 +649,7 @@
 <footer><div class="wrap">
 <p>略号：OK＝全部通過した、MP＝ミスパンチ（通っていないコントロールがある）、DISQ＝失格、DNF＝途中棄権、DNS＝欠席（出走していない）です。</p>
 <p>【 】は、画面のボタンやメニューの名前です。Mulka2 は Ver.2.30a の表示に合わせました。ほかの版では名前が違うことがあります。氏名・番号・時刻の例はすべて架空です。<span class="ask">要確認</span> は、出典で確かめられなかったことです。使う前に、分かる人に聞くか、コピーしたイベントで試してください。</p>
-<p>手順の出典：<a href="https://www.orienteering.or.jp/archive/rule/rule_competition_20261205.pdf">競技規則</a>、<a href="https://www.orienteering.or.jp/archive/rule/guideline_competition-rule_20261205.pdf">運用ガイドライン</a>、<a href="https://www.orienteering.or.jp/archive/rule/rule_japan_ranking_20261205.pdf">日本ランキング規則</a>、<a href="https://www.orienteering.or.jp/archive/rule/guideline_japan_ranking_20261205.pdf">ランキング対象大会の運用ガイドライン</a>（以上 2026 年 12 月 5 日の版。いまの版は <a href="https://www.orienteering.or.jp/rule/">JOA の規則のページ</a>）、<a href="https://www.orienteering.or.jp/archive/rule/rule_approved_event_20250224.pdf">公認大会開催に関する規則</a>、<a href="https://www.orienteering.or.jp/archive/rule/time_check_operation_manual.pdf">計時の基本</a>、<a href="https://mulka2.com/mulka2/ja/index.php?title=%E5%9F%BA%E6%9C%AC%E7%9A%84%E3%81%AA%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95">Mulka2 説明書</a>、<a href="../textbook/main.pdf">計算センター運営テキストブック（PDF）</a></p>
+<p>手順の出典：<a href="https://www.orienteering.or.jp/archive/rule/rule_competition_20261205.pdf">競技規則</a>、<a href="https://www.orienteering.or.jp/archive/rule/guideline_competition-rule_20261205.pdf">運用ガイドライン</a>、<a href="https://www.orienteering.or.jp/archive/rule/rule_japan_ranking_20261205.pdf">日本ランキング規則</a>、<a href="https://www.orienteering.or.jp/archive/rule/guideline_japan_ranking_20261205.pdf">ランキング対象大会の運用ガイドライン</a>（以上 2026 年 12 月 5 日の版。いまの版は <a href="https://www.orienteering.or.jp/rule/">JOA の規則のページ</a>）、<a href="https://www.orienteering.or.jp/archive/rule/time_check_operation_manual.pdf">計時の基本</a>、<a href="https://mulka2.com/mulka2/ja/index.php?title=%E5%9F%BA%E6%9C%AC%E7%9A%84%E3%81%AA%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95">Mulka2 説明書</a>、<a href="../textbook/main.pdf">計算センター運営テキストブック（PDF）</a></p>
 </div></footer>
 <script src="site.js"></script>
 </body>

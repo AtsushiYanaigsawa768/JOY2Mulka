@@ -3,18 +3,15 @@
   var DIMS = {
     start: { name: 'スタート', opts: [['time', 'タイムスタート'], ['lift', 'リフトアップ・パンチング']] },
     card: { name: 'カード', opts: [['emit', 'Eカード'], ['si', 'SI（SIAC ではない）'], ['siac', 'SIAC']] },
-    rank: { name: '規則', opts: [['rank', 'ランキング対象大会'], ['kon', '公認大会'], ['none', 'どちらでもない']] },
+    rank: { name: 'ランキング', opts: [['rank', 'ランキング対象大会'], ['none', 'ランキング対象ではない']] },
     kind: { name: '種類', opts: [['kojin', '個人戦'], ['relay', 'リレー'], ['prac', '練習会']] }
   };
   // 組み合わせについての知らせ。どのページでも出す
   var NOTES = [
     [{ rank: 'rank', start: 'lift' }, '日本ランキング対象大会には、タイムスタートを勧めます。エリートランキング対象クラスでは、スタート時刻を必ず事前に決めます。リフトアップ・パンチングスタートにする場合も、時刻は決めておいてください。', 'index#d-start'],
-    [{ rank: 'kon', start: 'lift' }, '公認大会でも、決められた時刻から計るのが基本です。リフトアップ・パンチングスタートにするかは、イベントアドバイザーと競技責任者に確かめてください。', 'index#d-start'],
     [{ kind: 'relay', start: 'lift' }, 'リレーでは、リフトアップ・パンチングスタートの設定を使いません。このサイトも、リレーではタイムスタートの手順を出します。', 'relay#files'],
     [{ kind: 'relay', rank: 'rank' }, '日本ランキングの種目は、フォレスト（ロング、ミドル）とスプリントで、リレーは入っていません。個人戦も同じ日にあるなら、その部分に規則が当てはまります。', 'rules#ranking'],
-    [{ kind: 'relay', rank: 'kon' }, '公認大会の区分は、フォレスト（ロング、ミドル）とスプリントで、リレーは入っていません。JOA の規則でリレーを開くのは全日本大会です。どの規則に従うかを、競技責任者に確かめてください。', 'rules#approved'],
     [{ kind: 'prac', rank: 'rank' }, 'ランキング対象大会は、練習会の簡単な手順では足りません。種類を「個人戦」に変えて、大会の手順で進めてください。', 'rules#ranking'],
-    [{ kind: 'prac', rank: 'kon' }, '公認大会は、練習会の簡単な手順では足りません。種類を「個人戦」に変えて、大会の手順で進めてください。', 'rules#approved'],
     [{ kind: 'prac' }, '練習会は、「練習会」のページだけで足ります。ほかのページは、くわしく知りたいときに読んでください。', 'practice', 'schedule prepare eve day after relay'],
     [{ card: 'emit', start: 'time' }, 'Eカードのタイムスタートでは、読み取りの PC の時計で記録が決まります。時計は、当日の朝に必ず合わせてください。Mulka2 が動いていないときは、カードを読み取り機にのせないでください。', 'day#s24', 'index prepare eve day trouble']
   ];
@@ -77,7 +74,7 @@
   var TAGS = {
     'Eカード': 'card', 'SI・SIAC': 'card', 'SIAC': 'card', 'SI（SIAC以外）': 'card',
     'タイムスタート': 'start', 'リフトアップ・パンチング': 'start',
-    'ランキング対象大会': 'rank', '公認大会': 'rank', 'ランキング対象・公認': 'rank', 'どちらでもない大会': 'rank', '公認でない大会': 'rank',
+    'ランキング対象大会': 'rank', 'ランキング対象でない大会': 'rank',
     '個人戦': 'kind', 'リレー': 'kind', '練習会': 'kind', '個人戦・練習会': 'kind', '大会': 'kind'
   };
   var tags = $('.tag');
@@ -151,7 +148,7 @@
       combo.textContent = '';
       NOTES.forEach(function (n) {
         if (n[3] && n[3].split(' ').indexOf(page) === -1) return;
-        if (n[0].kind === 'prac' && !n[0].rank && (page === 'practice' || state.rank === 'rank' || state.rank === 'kon')) return;
+        if (n[0].kind === 'prac' && !n[0].rank && (page === 'practice' || state.rank === 'rank')) return;
         if (!Object.keys(n[0]).every(function (d) { return state[d] === n[0][d]; })) return;
         var p = el('p', 'warn', n[1] + ' '), l = el('a', '', 'くわしく');
         l.href = href(n[2]).replace(/(\.html)/, '$1' + (q ? '?' + q : '')); p.appendChild(l); combo.appendChild(p);
