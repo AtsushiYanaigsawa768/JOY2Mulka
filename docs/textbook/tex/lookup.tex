@@ -28,7 +28,7 @@ CSV を入れても，クラスも競技者も出ない & Step 5・13 & \pageref
 違う人の氏名が出る & Step 32 & \pageref{wrong-name} & カードの取り替えか，スタートリストの列のずれです \\
 使用者を選ぶ画面が出る & Step 32 & \pageref{other-cases} & 同じカード番号の人が 2 人以上います \\
 \tEMIT\ NO ACTIVATE と出る & Step 32 & \pageref{noact} & 【バックアップラベル表示】で，通過を見ます \\
-間違えて上書きした & Step 32 & \pageref{overwritten} & 【操作履歴】で，もとのカードの番号を見ます \\
+間違えて上書きした，1 回目の記録が消えた & Step 32 & \pageref{overwritten} & 【操作履歴】で，もとのカードの番号を見ます \\
 カードを無くした，と言われた & Step 32 & \pageref{other-cases} & 本人が戻ったことを，名簿に書きます \\
 読む前に「違うカードを使った」と言われた & Step 32 & \pageref{other-cases} & カードを読まずに待ってもらいます \\
 途中でやめた人のカードだけが届いた & Step 32 & \pageref{card-only} & 読む前に，本人が戻ったかを聞きます \\
@@ -40,7 +40,7 @@ MP が何人も続く & Step 37 & \pageref{mp-many} & 通っていないと出�
 欠席にした人が，フィニッシュした & Step 36 & \pageref{absent-undo} & カードを読みます。欠席は自動で取り消されます \\
 \tRELAY\ 2 走からの記録が出ない & 第 5 部 5.3 & \pageref{relay-read} & 前の走者のカードを先に読みます \\
 OK なのに，区間のタイムがおかしい & Step 31 & \pageref{ok-odd} & 競技責任者に見せます \\
-走ったコースと違うコースで判定された & Step 31 & \pageref{course-differs} & 地図の取り違えか，データの間違いかを聞きます \\
+走ったコースと違うコースで判定された & Step 31 & \pageref{wrong-course} &  \\
 「遅刻の可能性があります」と出る & Step 32 & \pageref{late-warn} & タイムスタートとリレーでは，ふつう出ません。コースの設定を見ます \\
 \tSI\ クリアかチェックを忘れて走った & Step 37 & \pageref{judge-rest} & 読む前にクリアさせないでください \\
 \multicolumn{4}{@{}l@{}}{\rule{0pt}{14pt}\textbf{全員の記録，時計，機材}}\\*
@@ -53,8 +53,9 @@ OK なのに，区間のタイムがおかしい & Step 31 & \pageref{ok-odd} & 
 メイン PC が止まった & Step 37 & \pageref{pc-main} & \textbf{先に，読み取りを止めます} \\
 1 台で使っている PC が固まった & Step 37 & \pageref{pc-frozen} & 2〜3 分待ちます。その間，カードを読み取り機にのせません \\
 サブ PC がつながらない & Step 37 & \pageref{pc-sub} & 直るまで，読み取りはメイン PC だけで続けます \\
+つながっているのに，変えた内容がほかの PC に出ない & Step 37 & \pageref{pc-sync} & その PC では，入力も読み取りも止めます \\
 「リスナー」が「開始失敗」と出る & Step 37 & \pageref{listener} & ポートの番号を変えます \\
-クラウドが切れた & Step 37 & \pageref{cloud-off} & 紙で続けます \\
+クラウドが切れた & Step 37 & \pageref{cloud-off} & 紙で続けます。スマートフォンには入れません \\
 \multicolumn{4}{@{}l@{}}{\rule{0pt}{14pt}\textbf{閉鎖の前後，終わったあと}}\\*
 戻ってこない人がいる（未帰還者が減らない） & Step 36 & \pageref{missing} & 閉鎖の時刻を待たずに，救護と競技責任者に知らせます \\
 貸したカードの数が足りない & Step 34 & \pageref{step:34} & 印の無い番号を探します \\
@@ -92,9 +93,10 @@ CSV を入れ直したい & Step 5 & \pageref{csv-again} & 先にイベントフ
 \multicolumn{4}{@{}l@{}}{\rule{0pt}{14pt}\textbf{当日と，終わったあと}}\\*
 PC をつなぎたい，クラウドを使いたい & Step 23 & \pageref{step:23} &  \\
 PC，ステーションの時計を合わせたい & Step 24 & \pageref{step:24} &  \\
+2 日以上の大会で，合計の成績を出したい & 第 5 部 5.5 & \pageref{multi-total} &  \\
 何人もの変更を CSV でまとめて直したい & Step 27 & \pageref{csv-bulk} & 【スタートリスト追加/差しかえ】 \\
 遅刻した人の記録を直したい & Step 27 & \pageref{late} & 何も入れてはいけない方式があります \\
-スタート時刻を，まとめて遅らせたい & Step 27 & \pageref{delay-bulk} & 20 秒は \texttt{0:00:20}。\texttt{20} は 20 時間になります \\
+スタート時刻を，まとめて遅らせたい & Step 27 & \pageref{delay} & 20 秒は \texttt{0:00:20}。\texttt{20} は 20 時間になります \\
 競技中に，機材の番号を変えたい & Step 29 & \pageref{step:29} & \texttt{31/45} のように両方入れます \\
 貸したカードのとき，違う音を鳴らしたい & Step 30 & \pageref{step:30} &  \\
 通過漏れの人だけ，自動で印刷したい & Step 33 & \pageref{step:33} &  \\

@@ -34,24 +34,28 @@
 <section class="step" id="sprint">
 <h2>スプリント</h2>
 <ul>
-<li><b>読み取り：</b>一度に多くの人がフィニッシュします。読み取り機を 2 台使えるように、PC と人を増やすことを考えます。</li>
+<li><b>読み取り：</b>一度に多くの人がフィニッシュします。読み取り機を 2 台使えるように、PC と人を増やします。</li>
 <li><b>タイムの単位：</b>1 秒単位なら、ふつうの電子パンチで計れます。0.1 秒単位なら、SIAC か光電管が要ります（<a href="https://www.orienteering.or.jp/archive/rule/time_check_operation_manual.pdf">JOA「スタート・フィニッシュの運営と計時の基本」 6 章</a>）。</li>
 <li data-rank="rank"><span class="tag">ランキング対象大会</span><b>スタート間隔：</b>1 分以上が望ましく、90 名を超えるときは 30 秒以上でかまいません（<a href="rules.html#ranking">ランキング対象大会の規則</a>）。</li>
 <li data-rank="kon"><span class="tag">公認大会</span><b>スタート間隔：</b>E クラスは 1 分以上です。90 名を超えるときは短くできます（<a href="rules.html#common">競技規則が求めること</a>）。</li>
+<li><b>失格の連絡：</b>誘導の係から来たら、競技責任者に決めてもらってから入れます（<a href="day.html#disq-report">失格の入れ方</a>）。</li>
 </ul>
+<details class="more-info"><summary>市街地のスプリントで、失格が多くなりそうなとき</summary>
+<p>立入禁止の場所に入る人が多くなります。連絡を受ける人と、本人に説明する人を、分けておきます。</p>
+</details>
 <h3 data-card="siac"><span class="tag">SIAC</span>最後のコントロールとフィニッシュ</h3>
 <ul>
 <li data-card="siac"><span class="tag">SIAC</span><b>コース：</b>フィニッシュのそばを通らないようにします。反応すると、SIAC の電源が切れます。</li>
 <li data-card="siac"><span class="tag">SIAC</span><b>最後のコントロール：</b>遠くまで届く型のステーションが望ましいです。使うなら案内に書きます（<a href="https://www.orienteering.or.jp/archive/rule/guideline_competition-rule_20261205.pdf">競技規則の運用ガイドライン 17</a>）。</li>
 <li data-card="siac"><span class="tag">SIAC</span><b>差し込みの SI の人もいる：</b>その人のフィニッシュの方法を決めて、案内に書きます。</li>
-<li data-card="siac"><span class="tag">SIAC</span><b>全員が SIAC：</b>差し込み用のフィニッシュは置きません。並べて置くと、間違えて差し込む人が出ます。</li>
 </ul>
 <details class="more-info" data-card="siac"><summary><span><span class="tag">SIAC</span>走り抜けのフィニッシュにするとき</span></summary>
 <ul>
-<li>アンテナ付きの機材を使います。</li>
-<li>フィニッシュの幅をどれだけにできるかは、機材を貸してくれる団体に聞きます <span class="ask">要確認</span>。</li>
+<li>アンテナ付きの機材を使います。アンテナは、シートなどで覆います。</li>
+<li>フィニッシュの幅は、長さ 6 m のアンテナなら、最大 4 m くらいです。両側に 1 m ずつ余裕を取ります。長さは機材で違うので、機材を貸してくれる団体にも聞きます。</li>
 <li>前日までに、フィニッシュの右端と左端を走り、どちらも記録されるか試します。</li>
 <li>走り抜けでよいことを、案内と看板で知らせます。</li>
+<li>全員が SIAC なら、差し込み用のフィニッシュは置きません。並べて置くと、間違えて差し込む人が出ます。</li>
 </ul>
 </details>
 </section>
@@ -61,7 +65,7 @@
 <ol>
 <li>イベントを、日ごとに別に作ります。</li>
 <li>ゼッケン番号を、毎日同じにするか、日ごとに変えるかを決め、全部の係に知らせます。</li>
-<li>前の週に、合計の成績の出し方を、架空の成績で試します。イベントマネージャの【複数日イベント管理】を使います。操作の詳しい手順は <span class="ask">要確認</span> です。</li>
+<li>前の週に、<a href="#total">合計の成績の出し方</a>を、架空の成績で試します。</li>
 </ol>
 <h3>毎日すること</h3>
 <ol>
@@ -71,6 +75,23 @@
 <li>夜、その日の判定を全部決めます。残すと、合計の成績が出せません。</li>
 <li>イベントフォルダを、日ごとにコピーして残します。</li>
 </ol>
+<details class="more-info" id="total"><summary>合計の成績を出す手順</summary>
+<p><b>大会の前</b></p>
+<ol>
+<li>イベントマネージャの【複数日イベント管理】で【新規作成】を押し、大会の名前を入れます。</li>
+<li>【追加】で、1 日目、2 日目のイベントを順に入れます。</li>
+<li>1 日目の行をダブルクリックし、【レース前】の【複数日大会データをセットする】を押します。2 日目も同じです。</li>
+</ol>
+<p><b>1 日目の判定が、全部決まったあと</b></p>
+<ol>
+<li><b>先に、両方のイベントフォルダを丸ごとコピーします。</b></li>
+<li>当日の画面で直した氏名やクラスを、1 日目と 2 日目の <code>Startlist.csv</code> にも書いて入れ直します。割り当てたカード番号は消えるので、番号も CSV に書いておきます。<span class="ask">要確認</span></li>
+<li>1 日目の行をダブルクリックし、【レース後】の【結果取り込み】を押します。</li>
+<li>2 日目の行で、もう一度【複数日大会データをセットする】を押し、イベントマネージャを閉じます。</li>
+</ol>
+<p><b>2 日目</b></p>
+<p>メインウインドウの【複数日処理】→【総合成績印刷】で出します。練習のとき、合計の計算が大会の決まりと同じか見ておきます。</p>
+</details>
 </section>
 <section class="step" id="two">
 <h2>計センを、フィニッシュと会場の 2 か所に置く</h2>
@@ -90,6 +111,17 @@
 <li><b>機材の設定と、朝の時計合わせ：</b>どちらの計センがするかを決めます。</li>
 <li><b>通信が切れたとき：</b>紙と電話でのやり方を決めます。</li>
 </ul>
+<details class="more-info"><summary>フィニッシュでは、スマートフォンでカードを読むだけにするとき</summary>
+<p>戻った人を確かめるための方法です。通過漏れの説明は、会場の計センでします。</p>
+<ol>
+<li>Android のスマートフォンに、Mulka2 の読み取りアプリを入れます。</li>
+<li>USB の変換アダプタで、読み取り機をつなぎます。</li>
+<li>前の週に <code>test.mulka2.com</code> で試し、当日は <code>jp.mulka2.com</code> につなぎます。</li>
+<li>前もって十分に充電します。読み取り機をつないでいる間は、充電できません。</li>
+<li>フィニッシュした人に「会場の計センに必ず寄ってください」と伝えます。</li>
+<li>電波が切れたときのために、フィニッシュ時刻を紙にも書きます。</li>
+</ol>
+</details>
 </section>
 <div class="next"><a href="../index.html">← 決める（最初のページ）</a><a href="trouble.html">困ったとき →</a></div>
 </main>

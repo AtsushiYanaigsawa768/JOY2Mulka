@@ -22,7 +22,7 @@
 <main class="wrap side">
 <header class="page">
 <h1>当日</h1>
-<p>朝の準備から、未帰還者（まだ戻っていない人）が 0 人になるまでの手順です。<a href="#s25">ポ確のカードを読む</a>（25）までを、開場の前に終わらせます。開場すると、受付からの連絡と当日申込が同時に来ます。</p>
+<p>朝の準備から、未帰還者（まだ戻っていない人）が 0 人になるまでの手順です。<a href="#s25">ポ確のカードを読む</a>（25）までを、開場の前に終わらせます。</p>
 <p><b>時間が足りないとき：</b>先に<a href="#s24">時計を合わせ</a>、次に<a href="#s25">ポ確のカードを読みます</a>。PC どうしをつなぐのは後でもかまいません。1 台あれば読み取りは始められます。</p>
 </header>
 <noscript><p class="warn"><b>注意：</b>JavaScript が動かないため、手順を絞り込めません。このページには全部の手順が出ています。項目の頭の枠付きの文字（「Eカード」「タイムスタート」など）を見て、自分の大会に当てはまるものだけを読んでください。</p></noscript>
@@ -78,7 +78,7 @@
 <h3>ルータと PC をケーブルでつなぐ</h3>
 <ol>
 <li>ルータの電源を入れます。</li>
-<li>全部の PC を、LAN ケーブルで、同じルータの「LAN」の口につなぎます。「LAN」なら、どの口でもかまいません。<b>「WAN」の口は使いません。</b></li>
+<li>全部の PC を、LAN ケーブルで、同じルータの「LAN」の口につなぎます。<b>「WAN」の口は使いません。</b></li>
 <li>つないだ口のランプが、点くか点滅しているか見ます。</li>
 </ol>
 <h3>メイン PC を始める</h3>
@@ -110,9 +110,9 @@
 <ol>
 <li>メイン PC の通信マネージャで、右の「ネットワークツリー」に、つないだ PC が全部出ているか見ます。</li>
 <li>全部の PC で、通信マネージャの上のほうの【メインウインドウ】を押します。同じイベントが開き、人数が前日と同じか見ます。違ったら、配った ZIP の日時を見ます。</li>
-<li>1 台で入れた内容が、ほかの PC にも出るか見ます。</li>
+<li>1 台で入れた内容が、ほかの PC に出るか見ます。<b>メイン PC からと、サブ PC からの、両方の向き</b>を試します。出なければ、<a href="trouble.html#t-sync">つなぎ直します</a>。</li>
 </ol>
-<p class="warn"><b>注意：</b>大会が終わるまで、通信マネージャを閉じず、メイン PC の電源を抜かないでください。メイン PC が止まると、どの PC でも作業が進みません。</p>
+<p class="warn"><b>注意：</b>大会が終わるまで、通信マネージャを閉じず、メイン PC の電源を抜かないでください。どの PC でも作業が止まります。</p>
 <details class="more-info"><summary>通信マネージャの画面の例</summary>
 <figure><a href="img/mulka-comm-server.png"><img src="img/mulka-comm-server.png" width="760" height="590" loading="lazy" alt="メイン PC の通信マネージャ。リスナーが「動作中」になっている"></a><figcaption>メイン PC。左上の「状態」が「オンライン」、「リスナー」が「動作中」なら、サブ PC をつなげます。まだつないでいないので、右のネットワークツリーにはメイン PC だけが出ています。下の「クラウドマネージャ」は、クラウドを使うときの欄です<br><span><a href="https://mulka2.com/mulka2/ja/index.php?title=%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF%E6%A7%8B%E7%AF%89%E6%96%B9%E6%B3%95">Mulka2</a> Ver.2.30a の画面を当サイトで撮影（データは架空）</span></figcaption></figure>
 <figure><a href="img/mulka-comm-client.png"><img src="img/mulka-comm-client.png" width="760" height="590" loading="lazy" alt="サブ PC の通信マネージャ。状態が「オンライン」になっている"></a><figcaption>サブ PC。「状態」が「オンライン」で、「接続先」にメイン PC の名前（計セン1）が出ています。この図は【他のクライアントからの接続を受け付ける】と【データのバックアップ】のチェックを外して撮ったので、「リスナー」と「自動バックアップ」が「停止中」です。チェックを入れると「動作中」と出ます。1 台の PC の中で撮ったので、アドレスは 127.0.0.1 です<br><span><a href="https://mulka2.com/mulka2/ja/index.php?title=%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF%E6%A7%8B%E7%AF%89%E6%96%B9%E6%B3%95">Mulka2</a> Ver.2.30a の画面を当サイトで撮影（データは架空）</span></figcaption></figure>
@@ -125,17 +125,23 @@
 <li>「クラウドサーバ」を選びます。当日は <code>jp.mulka2.com</code>、前の日までの練習は <code>test.mulka2.com</code> です。</li>
 <li>「ライセンス」で、自分のものを選びます。空なら、ライセンスが登録されていません。【接続】は押せません。</li>
 <li>【接続】を押し、「クラウドサーバに接続しました」と出るまで待ちます。</li>
-<li>「運営者用URL」と、【表示】を押すと出るパスワードを、役員だけに伝えます。パスワードは、同じイベントなら変わりません。</li>
-<li>スタートの担当者に「つながらなくなったら紙に書き、計センに電話してください」と頼みます。</li>
-<li>出走チェックに使う紙のスタートリストも用意します。人が集まると、つながりにくくなることがあります。</li>
+<li>「運営者用URL」と、【表示】を押すと出るパスワードを、役員だけに伝えます。パスワードは、同じイベントなら変わりません。練習用のイベントとは違うので、本番でつないでから伝えます。</li>
+<li>PC とスマートフォンの、両方の向きで内容が出るか確かめます。</li>
+<li>前の週に決めた時刻までにつながらなければ、紙と電話に切り替えます。</li>
 </ol>
+<p>出走チェックに使う紙のスタートリストも、スタートに用意します。</p>
 <p>スマートフォンで運営者用URL を開き、パスワードを入れると、次のことができます。</p>
 <ul>
 <li><b>スタート：</b>出走チェック</li>
 <li><b>受付：</b>カード番号の変更</li>
 <li><b>どの係でも：</b>未帰還者と成績を見ること</li>
 </ul>
-<p>PC で入れた内容が、スマートフォンにも出るか確かめます。</p>
+<p>紙と電話に切り替えたら、次のことを知らせ合います。</p>
+<ul>
+<li><b>計セン：</b>当日申込と、カード番号の変更</li>
+<li><b>スタート：</b>欠席と、交換したカードの番号</li>
+<li><b>フィニッシュと救護：</b>途中でやめた人</li>
+</ul>
 <p>離れた場所の PC をつなぐ方法は、<a href="types.html#two">計センを 2 か所に置く</a>を見ます。成績を参加者に公開する設定は、<a href="after.html">終わったあと</a>を見ます。</p>
 </details>
 <details class="more-info"><summary>Wi-Fi でつなぎたいとき、通信のしくみを知りたいとき</summary>
@@ -155,14 +161,15 @@
 <p class="when">開場の前。最優先</p>
 <p data-card="emit" data-start="time"><span class="tag">Eカード</span><span class="tag">タイムスタート</span>Mulka2 は、カードを読んだときの PC の時計から、フィニッシュの時刻を計算します。<b>PC の時計がずれると、全員の記録がずれます。</b></p>
 <p data-card="emit" data-start="lift"><span class="tag">Eカード</span><span class="tag">リフトアップ・パンチング</span>時計は、未帰還者の確認と、遅刻の警告のために合わせます。記録はカードの中の経過時間なので、PC の時計がずれても変わりません。</p>
-<p data-card="si siac" data-start="time"><span class="tag">SI・SIAC</span><span class="tag">タイムスタート</span>記録は、フィニッシュのステーションの時刻から、スタートリストの時刻を引いて出します。<b>フィニッシュの時計がスタート地区の時計とずれると、全員の記録がずれます。</b></p>
-<p data-card="si siac" data-start="lift"><span class="tag">SI・SIAC</span><span class="tag">リフトアップ・パンチング</span>記録は、スタートとフィニッシュのステーションの時刻の差で出します。<b>2 つの時計がそろっていないと、全員の記録がずれます。</b></p>
+<p data-card="si siac" data-start="time"><span class="tag">SI・SIAC</span><span class="tag">タイムスタート</span><b>フィニッシュの時計がスタート地区の時計とずれると、全員の記録がずれます。</b></p>
+<p data-card="si siac" data-start="lift"><span class="tag">SI・SIAC</span><span class="tag">リフトアップ・パンチング</span><b>スタートとフィニッシュのステーションの時計がそろっていないと、全員の記録がずれます。</b></p>
 <h3>PC とスタート地区の時計を合わせる</h3>
 <ol>
 <li>基準の時刻を決めます。固定電話の時報（117）が確実です。</li>
 <li>メイン PC で、画面右下の時計を右クリックして【日付と時刻を調整する】を開き、基準に合わせます。</li>
 <li><b>サブ PC があるとき：</b><a href="#s23">つないだ</a>あとで、サブ PC のメインウインドウの【ツール】→【ネットワーク時計・同期】を開きます。</li>
-<li>サブ PC で【このパソコンのみ同期】を押し、メイン PC を選びます。1 台ずつ行います。</li>
+<li>サブ PC で【このパソコンのみ同期】を押し、メイン PC を選びます。1 台ずつ行います。<b>メイン PC では押しません。</b></li>
+<li>表示された差が 100 以上なら、もう一度押します。</li>
 <li>全部の PC、スタート地区の時計、チャイマー（時刻を音で知らせる機械）が、同じ秒を指しているか確かめます。</li>
 </ol>
 <details class="more-info"><summary>電話の時報が使えない、電波が届かないとき</summary>
@@ -181,7 +188,7 @@ w32tm /query /status</code></pre>
 <p>最後の表示の「ソース」が <code>ntp.nict.jp</code> なら、合っています。</p>
 </details>
 <h3 data-card="si siac"><span class="tag">SI・SIAC</span>ステーションの時計を合わせる</h3>
-<p data-card="si siac">フィニッシュ<span data-start="lift">と、<span class="tag">リフトアップ・パンチング</span>スタート</span>のステーションと、その予備を、1 台ずつ合わせます。ほかのステーションは、<a href="prepare.html#s8">前の週</a>に合わせてあります。</p>
+<p data-card="si siac">フィニッシュ<span data-start="lift">と、<span class="tag">リフトアップ・パンチング</span>スタート</span>のステーションと、その予備を、1 台ずつ合わせます。ほかのステーションは、<a href="prepare.html#s8">前の週</a>に合わせてあります。雨の日は、屋内で合わせます。</p>
 <ol data-card="si siac">
 <li>SI Config+ を使う PC の時計が、合っているか見ます。</li>
 <li>SI Config+ で【リモート】に切り替え、上の【時刻】を押します。</li>
@@ -205,21 +212,23 @@ w32tm /query /status</code></pre>
 <tr data-card="siac"><td data-l="渡す相手"><span class="tag">SIAC</span>スタートと会場</td><td data-l="渡すもの">SIAC TEST を 1 台ずつ</td><td data-l=""></td></tr>
 <tr data-card="emit"><td data-l="渡す相手"><span class="tag">Eカード</span>フィニッシュ</td><td data-l="渡すもの">フィニッシュ用のユニット</td><td data-l=""></td></tr>
 <tr data-card="si siac"><td data-l="渡す相手"><span class="tag">SI・SIAC</span>フィニッシュ</td><td data-l="渡すもの">フィニッシュのステーション、確認用の SI カード</td><td data-l=""></td></tr>
-<tr><td data-l="渡す相手">受付</td><td data-l="渡すもの">予備のカード、当日申込の空き行の一覧</td><td data-l=""></td></tr>
+<tr><td data-l="渡す相手">受付</td><td data-l="渡すもの">予備のカード、当日申込の空き行の一覧<span data-card="siac">、<span class="tag">SIAC</span>SIAC Battery test</span></td><td data-l=""></td></tr>
 </tbody></table></div>
+<p data-card="siac"><span class="tag">SIAC</span>受付では、自分の SIAC を使う人に SIAC Battery test を試してもらいます。OK と出なければ、予備を貸します。</p>
 <h3>スタート<span data-card="si siac">と、<span class="tag">SI・SIAC</span>フィニッシュ</span>の担当者に頼むこと</h3>
 <div class="tbl"><table class="stack">
 <thead><tr><th scope="col">いつ</th><th scope="col">頼むこと</th><th scope="col"></th></tr></thead>
 <tbody>
-<tr data-card="si siac"><td data-l="いつ"><span class="tag">SI・SIAC</span>最初の人が来る前（スタートもフィニッシュも）</td><td data-l="頼むこと">確認用の SI カードを 1 台ずつ差し込み、音と光が出るか見ます。スタートは、クリア、チェック<span data-start="lift">、<span class="tag">リフトアップ・パンチング</span>スタートのステーション</span>の順。出なければ計センに知らせます</td><td data-l=""></td></tr>
+<tr data-card="si siac"><td data-l="いつ"><span class="tag">SI・SIAC</span>最初の人が来る前</td><td data-l="頼むこと">確認用の SI カードを 1 台ずつ差し込み、音と光が出るか見ます。フィニッシュも同じです。スタートは、クリア、チェック<span data-start="lift">、<span class="tag">リフトアップ・パンチング</span>スタートのステーション</span>の順。出なければ計センに知らせます</td><td data-l=""></td></tr>
 <tr data-card="siac"><td data-l="いつ"><span class="tag">SIAC</span>最初の人が来る前</td><td data-l="頼むこと">SIAC TEST は、チェックまで済ませた SIAC を近づけて見ます。ふつうの SI カードでは、音も光も出ません</td><td data-l=""></td></tr>
-<tr data-card="si siac"><td data-l="いつ"><span class="tag">SI・SIAC</span>スタートの枠に入る前</td><td data-l="頼むこと">クリアとチェックを、全員にしてもらいます</td><td data-l=""></td></tr>
-<tr data-card="si siac" data-start="lift"><td data-l="いつ"><span class="tag">SI・SIAC</span><span class="tag">リフトアップ・パンチング</span>出る瞬間</td><td data-l="頼むこと">スタートのステーションにパンチしてもらいます</td><td data-l=""></td></tr>
+<tr data-card="si siac"><td data-l="いつ"><span class="tag">SI・SIAC</span>スタートの枠に入る前</td><td data-l="頼むこと">クリアとチェックを、全員にしてもらいます。<b>クリアは、音が鳴るまで（5 秒くらい）カードを抜きません。</b>チェックで反応しなければ、クリアからやり直します</td><td data-l=""></td></tr>
+<tr data-card="si siac" data-start="lift"><td data-l="いつ"><span class="tag">SI・SIAC</span><span class="tag">リフトアップ・パンチング</span>出る瞬間</td><td data-l="頼むこと">スタートのステーションにパンチしてもらいます。早く押した人には、出る瞬間にもう一度押してもらいます</td><td data-l=""></td></tr>
 <tr data-card="emit" data-start="time" data-kind="kojin prac"><td data-l="いつ"><span class="tag">Eカード</span><span class="tag">タイムスタート</span>3 分前の枠（スタートの 3 分前に入る場所）に入るとき</td><td data-l="頼むこと">カードをスタートユニットにのせて、起動してもらいます。忘れると、カードを読んだとき NO ACTIVATE と出ます</td><td data-l=""></td></tr>
 <tr data-card="emit" data-kind="relay"><td data-l="いつ"><span class="tag">Eカード</span><span class="tag">リレー</span>1 走は一斉スタートの前、2 走からは前の走者が来る前</td><td data-l="頼むこと">カードをスタートユニットにのせて、起動してもらいます。忘れると、カードを読んだとき NO ACTIVATE と出ます</td><td data-l=""></td></tr>
 <tr data-card="emit" data-start="lift"><td data-l="いつ"><span class="tag">Eカード</span><span class="tag">リフトアップ・パンチング</span>出るとき</td><td data-l="頼むこと">カードをスタートユニットにのせ、出る瞬間に離してもらいます。早く離すと、待っていた時間も記録に入ります</td><td data-l=""></td></tr>
 <tr><td data-l="いつ">遅刻した人が来たとき</td><td data-l="頼むこと">ゼッケン番号と、実際に出た時刻を紙に残します（<a href="https://www.orienteering.or.jp/archive/rule/rule_competition_20261205.pdf">競技規則 19.8</a>）。<span data-card="emit" data-start="lift"><span class="tag">Eカード</span><span class="tag">リフトアップ・パンチング</span>スタート時刻を決めてある大会では、各分の 00 秒か 30 秒に出します。</span><span data-card="si siac" data-start="time"><span class="tag">SI・SIAC</span><span class="tag">タイムスタート</span>クラウドの画面に、遅れた時間を入れないでください。</span></td><td data-l=""></td></tr>
 <tr><td data-l="いつ">リストに無い人が来たとき</td><td data-l="頼むこと">ゼッケン番号、氏名、カード番号、出た時刻を紙に書いてから出し、すぐ計センに電話します</td><td data-l=""></td></tr>
+<tr><td data-l="いつ">クラウドが「オフライン」のとき</td><td data-l="頼むこと"><b>スマートフォンに入力しないで</b>、紙に書いて計センに電話し、つながってから入れます</td><td data-l=""></td></tr>
 <tr><td data-l="いつ">スタートを閉鎖したあと</td><td data-l="頼むこと">出走チェックのリスト（スタートに来た人に印を付けた紙）を計センに持ってきます。いつ、誰が持ってくるかを決めておきます</td><td data-l=""></td></tr>
 </tbody></table></div>
 <details class="src"><summary>出典</summary><p><a href="https://mulka2.com/mulka2/ja/index.php?title=%E6%99%82%E8%A8%88%E3%81%82%E3%82%8F%E3%81%9B">Mulka2 説明書「時計あわせ」</a>、<a href="https://mulka2.com/mulka2/ja/index.php?title=%E9%81%85%E5%88%BB%E8%80%85%E3%81%AE%E5%AF%BE%E5%BF%9C">Mulka2 説明書「遅刻者の対応」</a>、<a href="https://www.orienteering.or.jp/archive/rule/time_check_operation_manual.pdf">JOA「スタート・フィニッシュの運営と計時の基本」 6 章・9 章</a></p></details>
@@ -231,8 +240,8 @@ w32tm /query /status</code></pre>
 <p data-card="emit"><span class="tag">Eカード</span>ポ確をする人にカードを渡し、出発の前に、スタートユニットで起動してもらいます。</p>
 <ol data-card="si siac">
 <li><span class="tag">SI・SIAC</span>ポ確をする人にカードを渡し、出発の前に、クリアとチェックをしてもらいます。</li>
-<li data-card="si siac"><span class="tag">SI・SIAC</span>全部のコントロールとフィニッシュで、カードを差し込んでもらいます。眠っているステーションが起き、最初の競技者だけ反応が遅れるのを防げます。</li>
-<li data-card="siac"><span class="tag">SIAC</span>差し込みで起こしたあと、タッチフリーでもパンチしてもらいます。フィニッシュは最後にします。タッチフリーでフィニッシュすると、SIAC の電源が切れます。</li>
+<li data-card="si siac"><span class="tag">SI・SIAC</span>全部のコントロールとフィニッシュで、カードを差し込んでもらいます。眠っているステーションが起きます。</li>
+<li data-card="siac"><span class="tag">SIAC</span>差し込みで起こしたあと、タッチフリーでもパンチしてもらいます。フィニッシュで電源が切れるので、フィニッシュは最後にします。</li>
 </ol>
 <h3>戻ったカードを読む</h3>
 <ol>
@@ -240,7 +249,7 @@ w32tm /query /status</code></pre>
 <li>カードを読み、番号と順番を、本人と一緒に見ます。</li>
 <li>違っていたら、機材とデータのどちらが違うかを決めてから直します。直し方は<a href="eve.html#s17">前日のとき</a>と同じです。</li>
 <li><b>モードを【競技カード読み取り】に戻します。</b></li>
-<li data-card="siac"><span class="tag">SIAC</span>SIAC Battery test で、貸し出す SIAC の電池を確かめます。</li>
+<li data-card="siac"><span class="tag">SIAC</span>まだ試していない SIAC と予備を、SIAC Battery test に当てます。OK と出たものだけを貸します。</li>
 <li>競技責任者に「計センの準備が終わった」と知らせます。</li>
 </ol>
 </section>
@@ -293,8 +302,8 @@ w32tm /query /status</code></pre>
 <li>【記録加算（または遅刻スタート時刻）】の欄に、実際に出た時刻か、遅れた時間を入れます。2 分 30 秒なら <code>230</code> です。記録が 41:55 の人なら、0:44:25 になります。</li>
 </ol>
 <p data-card="si siac" data-start="lift"><span class="tag">SI・SIAC</span><span class="tag">リフトアップ・パンチング</span><b>遅刻の入力は要りません。</b>記録はスタートでパンチした時刻から出るので、遅れた時間は入りません。</p>
-<p data-card="si siac" data-start="lift"><span class="tag">SI・SIAC</span><span class="tag">リフトアップ・パンチング</span>スタート時刻も決めてある大会では、どう扱うかを競技責任者に決めてもらいます。<span class="ask">要確認</span> 前の週に、遅れて出たカードを作って読み、記録を見ておきます。</p>
-<p class="warn"><b>注意：</b>本人の遅刻で、【スタート時刻変更】を使わないでください。運営の都合で時刻を変えた扱いになり、遅れた分が記録に入りません。</p>
+<p data-card="si siac" data-start="lift"><span class="tag">SI・SIAC</span><span class="tag">リフトアップ・パンチング</span>スタート時刻も決めてある大会では、本人の遅刻をどう扱うかを、競技責任者に決めてもらいます。</p>
+<p class="warn"><b>注意：</b>本人の遅刻で、【スタート時刻変更】を使わないでください。遅れた分が記録に入りません。</p>
 <figure data-card="emit" data-start="lift"><a href="img/mulka-record-late.png"><img src="img/mulka-record-late.png" width="608" height="375" loading="lazy" alt="記録変更・遅刻対応の画面。記録加算の欄がある"></a><figcaption><span class="tag">Eカード</span><span class="tag">リフトアップ・パンチング</span>【記録変更・遅刻対応】の画面。「記録加算(または遅刻スタート時刻)」に、遅れた時間を入れます<br><span><a href="https://mulka2.com/mulka2/ja/index.php?title=%E9%81%85%E5%88%BB%E8%80%85%E3%81%AE%E5%AF%BE%E5%BF%9C">Mulka2</a> Ver.2.30a の画面を当サイトで撮影（データは架空）</span></figcaption></figure>
 <details class="more-info" data-card="emit" data-start="lift"><summary><span class="tag">Eカード</span><span class="tag">リフトアップ・パンチング</span>スタートの担当者が、スマートフォンで入れるとき</summary>
 <p>クラウドを使っているなら、スタートの担当者が【変更/遅刻】で入れてもかまいません。同じ人の分を、計センとスタートの両方で入れないでください。</p>
@@ -354,7 +363,7 @@ w32tm /query /status</code></pre>
 <tr><td data-l="知らせる相手">フィニッシュ</td><td data-l="知らせること">当日申込の人、カード番号の変更</td><td data-l=""></td></tr>
 <tr><td data-l="知らせる相手">会場の掲示</td><td data-l="知らせること">変わったあとのスタートリスト</td><td data-l=""></td></tr>
 </tbody></table></div>
-<p>紙を渡せなければ、一覧を写真に撮って送ってもかまいません。最後に、スタート、フィニッシュ、救護が、当日申込の人数を同じ数で言えるか確かめます。</p>
+<p>紙の代わりに、一覧の写真を送ってもかまいません。最後に、スタート、フィニッシュ、救護が、当日申込の人数を同じ数で言えるか確かめます。</p>
 </section>
 <section class="step" id="s29">
 <h2><span class="no">29</span>コースの設定を直す</h2>
@@ -420,22 +429,27 @@ w32tm /query /status</code></pre>
 <ul>
 <li><b>人数：</b>フィニッシュした人数と、読んだ人数がだいたい同じか見ます。</li>
 <li><b>読み取りの画面：</b>開いたままにしてください。閉じてもカードは読めますが、MP に気付けません。</li>
-<li><b>30 分おきに：</b>【表示】→【注意事項リスト】を開き、判定が決まらずに残っている人がいないか見ます。イベントフォルダも、USB メモリに丸ごとコピーします。</li>
+<li><b>30 分おきに：</b>
+<ul>
+<li>【表示】→【注意事項リスト】で、判定が決まらずに残っている人がいないか見ます。</li>
+<li>イベントフォルダを、USB メモリに丸ごとコピーします。</li>
+<li>クラウドを使うなら、通信マネージャで、切れていないか見ます。切れたら、すぐスタートとフィニッシュに電話します。</li>
+</ul></li>
 </ul>
 <details class="src"><summary>出典</summary><p><a href="https://mulka2.com/mulka2/ja/index.php?title=e-card/SI-Card%E3%81%AE%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A">Mulka2 説明書「e-card/SI-Cardの読み取り」</a></p></details>
 </section>
 <section class="step" id="s31">
 <h2><span class="no">31</span>通過漏れを説明する（ペナチェック）</h2>
 <p class="when">競技中</p>
-<p>どんな証拠があれば通過と認めるかは、<a href="eve.html#s18">前日までに競技責任者と決めたとおり</a>にします。</p>
+<p>MP と DISQ の全員に、理由を説明します。通過と認める証拠は、<a href="eve.html#s18">前日までに競技責任者と決めたとおり</a>にします。</p>
 <h3>本人に説明する</h3>
-<p>MP と DISQ の全員に、理由を説明します。</p>
 <ol>
 <li>読み取りの列から離れた場所に案内します。説明は、読み取り係とは別の人がします。</li>
 <li>その人の【競技者情報】→【カード詳細・対応】を開き、通っていないコントロールの番号を見ます。<span data-kind="relay"><span class="tag">リレー</span>【競技者情報】は、メインウインドウの左下の検索の欄に、氏名を入れて開きます。</span></li>
 <li>地図を見せてもらい、走ったコースが画面のコースと同じか確かめます。</li>
 <li>コースが違っていたら、理由を聞きます。<b>本人が地図を取り違えたのなら、直す前に、競技責任者に聞きます。</b>データの間違いなら、<span data-kind="kojin prac"><span class="tag">個人戦・練習会</span>【クラス・コース変更】で</span><span data-kind="relay"><span class="tag">リレー</span><a href="#relay-after-read">読んだあとに直す手順</a>で</span>直し、再ペナチェックを実行します。</li>
 <li>全コントロール図を指して「3 番の 45 を通らず、近くの 46 を押している」のように説明します。</li>
+<li><b>納得しないとき：</b>判定と理由だけを伝え、調査依頼の出し方と締切を案内します。この場で写真や場所を調べません。</li>
 </ol>
 <details class="more-info" id="relay-after-read" data-kind="relay"><summary><span class="tag">リレー</span>カードを読んだあとに、コースやカード番号を直すとき</summary>
 <p>CSV は、カードを読む前に直す方法です。読んだあとに入れても判定が変わるかは、まだ確かめていません。<span class="ask">要確認</span></p>
@@ -454,18 +468,25 @@ w32tm /query /status</code></pre>
 <li>結果を競技責任者に見せ、通過と認めるかを決めてもらいます。計センだけでは決めません。</li>
 <li>その人の【競技者情報】→【記録変更・遅刻対応】を開き、「手動変更」の欄に入れます。
 <ul>
-<li><b>通過を認める：</b>OK と入れ、画面の判定が変わったか見ます。<span class="ask">要確認</span></li>
+<li><b>通過を認める：</b>OK と入れ、画面の判定が変わったか見ます。変わらなければ、競技責任者に知らせます。</li>
 <li><b>証拠が無い：</b>DISQ と入れて、失格を確定します。</li>
 </ul></li>
 </ol>
 <details class="more-info" data-card="si siac"><summary><span class="tag">SI・SIAC</span>穴も無いのに、本人が「押した」と言うとき</summary>
 <p>本人が主催者の決めた料金を払って求めれば、主催者がステーションに残った記録を読みます（<a href="https://www.orienteering.or.jp/archive/rule/rule_competition_20261205.pdf">競技規則 17.5</a>）。エラーの無い記録があれば、通過とみなします。<span data-card="siac"><span class="tag">SIAC</span>この決まりは、差し込みでパンチした場合に限ります。</span></p>
 </details>
+<h3 id="disq-report">誘導の係などから、失格の連絡を受けたとき</h3>
+<ol>
+<li>時刻、ゼッケン番号、理由を、紙に書きます。</li>
+<li>競技責任者に知らせます。<b>失格と決まったら</b>、その人の【記録変更・遅刻対応】の「手動変更」の欄に、DISQ と入れます。</li>
+<li>成績を確定する前に、紙と Mulka2 を <b>2 人で見比べます</b>。</li>
+</ol>
 <h3>OK と出ても、記録を競技責任者に見せるとき</h3>
 <p>次の人を見つけたら、判定を変えるかを競技責任者に決めてもらいます。</p>
 <ul>
 <li>最後のコントロールを飛ばしてフィニッシュし、戻って押した人。最後の区間のタイムがおかしくなります。</li>
 <li>フィニッシュしたあとに、コントロールを押した人。</li>
+<li data-card="si siac"><span class="tag">SI・SIAC</span>フィニッシュで 2 回押した人。あとの時刻が記録になることがあるので、予備の計時と比べます。</li>
 <li data-card="si siac"><span class="tag">SI・SIAC</span>クリアを忘れた人。前の大会の記録が正解に数えられることがあります。区間のタイムがありえない値になります。</li>
 </ul>
 </section>
@@ -484,7 +505,9 @@ w32tm /query /status</code></pre>
 <li>「手動変更」の欄に時刻を入れます。11 時 30 分 0 秒なら <code>113000</code> です。下に出る所要時間が正しいか見て、【OK】を押します。</li>
 <li data-start="lift"><span class="tag">リフトアップ・パンチング</span>決めたスタート時刻が無い人は、出た時刻をスタートの担当者に聞き、【スタート時刻変更】で入れます。</li>
 </ol>
+<p><b>記録を手で入れるまで、その人は成績に出ません。</b>時間がかかるなら、表彰の担当者に「このクラスは、まだ決まっていません」と伝え、入れたらもう一度伝えます。</p>
 <p>通過の証拠もフィニッシュ時刻も無ければ、競技責任者に決めてもらいます。</p>
+<p data-card="si siac"><span class="tag">SI・SIAC</span><b>差し込みでパンチしていたなら、ステーションの記録を消さないでください。</b>そこに残った時刻で調べられます。使ってよいかは、競技責任者に聞きます。</p>
 <figure><a href="img/mulka-record-finish-time.png"><img src="img/mulka-record-finish-time.png" width="608" height="375" loading="lazy" alt="記録変更・遅刻対応の画面。手動変更に 113000、時間表記にフィニッシュ時刻が選ばれ、下に 0:28:00 と出ている"></a><figcaption>スタートが 11:02:00 の人に、フィニッシュ時刻を入れたところです<br><span><a href="https://mulka2.com/mulka2/ja/index.php/Mulka2">Mulka2</a> Ver.2.30a の画面を当サイトで撮影（データは架空）</span></figcaption></figure>
 <h3 id="card-unknown">未登録カードと出る</h3>
 <p>当日申込の入れ忘れか、カードの取り替えが多いです。</p>
@@ -506,6 +529,7 @@ w32tm /query /status</code></pre>
 <tr><td data-l="分かったこと">1 枚のカードで 2 人が走った、または 1 人が 2 回走った</td><td data-l="すること">【キャンセル】を押します。<span data-kind="relay"><span class="tag">リレー</span>競技責任者に知らせます。</span><span data-kind="kojin prac"><span class="tag">個人戦・練習会</span>2 回目の分を【当日申込入力】で作ります。<span data-card="emit" data-start="time"><span class="tag">Eカード</span><span class="tag">タイムスタート</span>カードは読み直さず、その人の【競技者情報】→【カード詳細・対応】→【特別対応】→【カード登録】で、いま読んだカードを選びます。一覧に出なければ、予備の計時に残った時刻を手で入れます。</span><span data-card="emit" data-start="lift"><span class="tag">Eカード</span><span class="tag">リフトアップ・パンチング</span>そのあと、カードを読み直します。</span><span data-card="si siac"><span class="tag">SI・SIAC</span>そのあと、カードを読み直します。</span></span></td><td data-l=""></td></tr>
 <tr><td data-l="分かったこと">分からない</td><td data-l="すること">【キャンセル】を押し、カード番号と氏名を紙に書いて、あとで調べます</td><td data-l=""></td></tr>
 </tbody></table></div>
+<p>もう上書きしてしまったら、<a href="trouble.html#t-overwrite">ほかの人の記録に上書きしたとき</a>か、<a href="trouble.html#t-overwrite-self">同じ人の 2 回目を上書きしたとき</a>を見ます。</p>
 </details>
 <details class="more-info" id="card-noact" data-card="emit"><summary><span class="tag">Eカード</span>NO ACTIVATE と出たとき</summary>
 <p>カードの起動を忘れたか、区間の途中で 2 時間以上たって、カードの時計が止まっています。</p>
@@ -524,11 +548,11 @@ w32tm /query /status</code></pre>
 <section class="step" id="s33">
 <h2><span class="no">33</span>成績と紙を印刷する</h2>
 <p class="when">競技中。印刷するときだけ</p>
-<p>PC どうしをつないだときは、メイン PC と読み取りの PC では印刷しません。通信が遅れるので、別の PC を使います。掲示する紙は、印刷した時刻が入っているか見ます。</p>
+<p>PC どうしをつないだときは、メイン PC と読み取りの PC では印刷せず、別の PC を使います。掲示する紙は、印刷した時刻が入っているか見ます。</p>
 <div class="tbl"><table class="stack">
 <thead><tr><th scope="col">紙</th><th scope="col">操作</th><th scope="col"></th></tr></thead>
 <tbody>
-<tr data-kind="kojin prac"><td data-l="紙"><span class="tag">個人戦・練習会</span>途中の成績</td><td data-l="操作">【印刷】→【リザルトリスト】</td><td data-l=""></td></tr>
+<tr data-kind="kojin prac"><td data-l="紙"><span class="tag">個人戦・練習会</span>途中の成績</td><td data-l="操作">【印刷】→【リザルトリスト】。10〜15 分おきに、戻った人の多いクラスから印刷します</td><td data-l=""></td></tr>
 <tr data-kind="relay"><td data-l="紙"><span class="tag">リレー</span>途中の成績</td><td data-l="操作">【印刷】→【リザルトリスト】を開き、上の欄で「リレーリザルトリスト印刷」を選びます</td><td data-l=""></td></tr>
 <tr><td data-l="紙">1 人ずつの成績とラップ</td><td data-l="操作">【ツール】→【個人別ラップ/完走証自動印刷】</td><td data-l=""></td></tr>
 <tr><td data-l="紙">通過漏れの内容（ペナレポート）</td><td data-l="操作">【ツール】→【ペナレポート自動印刷】→【開始】</td><td data-l=""></td></tr>
@@ -552,6 +576,7 @@ w32tm /query /status</code></pre>
 <ol>
 <li>そのクラスの欠席を、<a href="#s36">先に入れます</a>。入れないと、欠席の人が未帰還者に残り、順位が決まりません。</li>
 <li>【注意事項リスト】に、そのクラスの人が残っていないか見ます。</li>
+<li><b>カードを読めなかった人が、そのクラスにいないか見ます。</b>記録を手で入れるまで、成績に出ません。</li>
 <li>まだ戻っていない人がいれば、これから戻っても入賞しないかを、スタート時刻から見ます。</li>
 <li data-rank="rank kon"><span class="tag">ランキング対象・公認</span>調査依頼の締切と、出ている依頼の結果を、競技責任者に確かめます。</li>
 <li>クラス、順位、氏名、ふりがな、所属を、表彰の担当者に渡します。渡したクラスは、一覧に書きます。</li>
@@ -581,7 +606,7 @@ w32tm /query /status</code></pre>
 <li>出走チェックのリストと、遅刻した人の一覧を見て、どちらにも出た印が無い人を探します。</li>
 <li>その人が本当に出ていないか、スタートの担当者に 1 人ずつ確かめます。</li>
 <li><b>確かめられない人は、欠席にしないでください。</b>未帰還者に残し、救護に知らせます。</li>
-<li>【入力/編集】→【欠席入力】を開きます。出ていないと確かめた人のゼッケン番号を入れて Enter を押します。これを繰り返します。</li>
+<li>【入力/編集】→【欠席入力】を開きます。出ていないと確かめた人のゼッケン番号を入れて Enter を押します。</li>
 <li>使わなかった当日申込の空き行も、欠席にします。氏名が無くても、未帰還者に数えられます。</li>
 </ol>
 <figure><a href="img/mulka-absent.png"><img src="img/mulka-absent.png" width="516" height="359" loading="lazy" alt="欠席入力の画面"></a><figcaption>【欠席入力】の画面。ゼッケン番号と Enter をくり返します<br><span><a href="https://mulka2.com/mulka2/ja/index.php?title=%E6%9C%AA%E5%87%BA%E8%B5%B0%E8%80%85%E5%85%A5%E5%8A%9B">Mulka2</a> Ver.2.30a の画面を当サイトで撮影（データは架空）</span></figcaption></figure>
@@ -597,7 +622,7 @@ w32tm /query /status</code></pre>
 </ol>
 </details>
 <h3>フィニッシュ閉鎖の 30 分前に、未帰還者を見る</h3>
-<p>欠席の人と、途中で帰った人を、ここで先に確かめます。閉鎖のあとに初めて数えると、まだ山にいる人と見分けられません。</p>
+<p>欠席の人と、途中で帰った人を、ここで先に確かめます。</p>
 <ol>
 <li>【表示】→【未帰還者リスト】を見ます。</li>
 <li>救護に、途中でやめて帰った人がいないか聞きます。</li>
@@ -607,7 +632,8 @@ w32tm /query /status</code></pre>
 </ol>
 <h3>閉鎖したらすぐ、もう一度見る</h3>
 <ol>
-<li>もう一度リストを出し、フィニッシュの人数と比べます。</li>
+<li>もう一度リストを出し、フィニッシュの人数と比べます。合わなければ、カードを読んでいない人がいないか、会場で呼びかけます。</li>
+<li>フィニッシュと撤収の係に、あとから戻った人も計センに回してもらいます。</li>
 <li>カードだけが届いた人は、リストから消えています。氏名を書いた紙を見て、まだ誰も本人を見ていない人を、残った人に加えます。</li>
 <li>残った人全員の氏名、クラス、スタート時刻を、救護と競技責任者に知らせます。</li>
 <li><b>未帰還者が 0 人になるか、残った人全員を知らせるまで、計センを片付けないでください。</b></li>

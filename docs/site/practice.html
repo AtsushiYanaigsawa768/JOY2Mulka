@@ -52,7 +52,7 @@
 <tr data-card="si siac"><td data-l="品目"><span class="tag">SI・SIAC</span>クリア、チェック、フィニッシュのステーション</td><td data-l="数">各 1</td><td data-l="注意">役割を液晶で見ます</td><td data-l=""></td></tr>
 <tr data-card="si siac" data-start="lift"><td data-l="品目"><span class="tag">SI・SIAC</span><span class="tag">リフトアップ・パンチング</span>スタートのステーション</td><td data-l="数">1</td><td data-l="注意">好きな時刻に出る練習会で使います</td><td data-l=""></td></tr>
 <tr data-card="si siac"><td data-l="品目"><span class="tag">SI・SIAC</span>Service/OFF カード、連結棒</td><td data-l="数">各 1</td><td data-l="注意">設定、時計合わせ、眠らせるときに使います</td><td data-l=""></td></tr>
-<tr data-card="siac"><td data-l="品目"><span class="tag">SIAC</span>SIAC TEST</td><td data-l="数">2</td><td data-l="注意">会場とスタートに 1 台ずつ</td><td data-l=""></td></tr>
+<tr data-card="siac"><td data-l="品目"><span class="tag">SIAC</span>SIAC TEST、SIAC Battery test</td><td data-l="数">TEST 2、Battery test 1</td><td data-l="注意">SIAC TEST は会場とスタートに</td><td data-l=""></td></tr>
 <tr><td data-l="品目">カード</td><td data-l="数">人数分と予備</td><td data-l="注意">番号順に並べます</td><td data-l=""></td></tr>
 <tr data-card="emit"><td data-l="品目"><span class="tag">Eカード</span>バックアップラベル</td><td data-l="数">人数分</td><td data-l="注意">氏名を書くと、氏名のラベルの代わりになります</td><td data-l=""></td></tr>
 <tr data-card="si siac"><td data-l="品目"><span class="tag">SI・SIAC</span>ピンパンチ</td><td data-l="数">コントロールの数</td><td data-l="注意">カードが読めないときの備え</td><td data-l=""></td></tr>
@@ -63,6 +63,7 @@
 <ul>
 <li data-card="emit"><span class="tag">Eカード</span>ユニットの番号が、地図とコースのデータに合っているか見ます。電池も確かめます。</li>
 <li data-card="si siac"><span class="tag">SI・SIAC</span>ステーションの番号、役割、動作時間、電池、時計を SI Config+ で見て、違えば直します。終わったら Service/OFF カードで眠らせます。</li>
+<li data-card="si siac"><span class="tag">SI・SIAC</span>設置する人に、ステーションを養生テープで台に固定するよう頼みます。</li>
 <li data-card="siac"><span class="tag">SIAC</span>タッチフリーで使うコントロールとフィニッシュは、動作モードを「ビーコン」と付くもの、動作時間を 12 時間にします。クリアとチェックの動作モードは変えません。</li>
 </ul>
 <p><a href="prepare.html#s8">点検のくわしい手順</a></p>
@@ -76,6 +77,17 @@
 <li>COM 番号（USB や、読み取り機の名前が出ているもの）<span data-card="emit"><span class="tag">Eカード</span>と機材</span>を選び、【接続】を押します。</li>
 <li>自分のカードを読みます。「未登録カード」などと出れば、読めています。</li>
 </ol>
+<details class="more-info"><summary>PC が読み取り機を認識しないとき</summary>
+<ol>
+<li>別の USB ポート、別のケーブルの順に試します。</li>
+<li>ドライバを入れ直します。<span data-card="emit"><span class="tag">Eカード</span>変換アダプタの本体かケーブルに書いてある型番で検索し、64bit の Windows 用を入れます。</span></li>
+<li data-card="si siac"><span class="tag">SI・SIAC</span>SI Config+ の左上の「デバイス」に、読み取り機と COM 番号が出るか見ます。動作モードが「SI カード読み取り」かも見ます。</li>
+<li>だめなら、予備の読み取り機に替えます。</li>
+</ol>
+</details>
+<details class="more-info"><summary>計センをはじめて担当するとき</summary>
+<p>「Sample」で、当日申込、カード番号の変更、欠席、未帰還者リストも 1 回ずつ操作しておきます。</p>
+</details>
 </section>
 <section class="step" id="p2">
 <h2><span class="no">2</span>コースとクラスを Mulka2 に入れる</h2>
@@ -88,7 +100,7 @@
 <li>画面の下の青い欄に、2 つのファイルを入れ、【適用】を押します。</li>
 </ol>
 <h3>スタートとフィニッシュの設定を見る</h3>
-<p>右下の【コントロール】を開き、次のとおりか見ます。全部のコースの番号が、コース図と同じかも見ます。違っていたら直して【OK】を押します。</p>
+<p>右下の【コントロール】を開き、次のとおりか見ます。違っていたら直して【OK】を押します。</p>
 <div class="tbl"><table class="stack">
 <thead><tr><th scope="col">欄</th><th scope="col">設定</th><th scope="col"></th></tr></thead>
 <tbody>
@@ -98,6 +110,7 @@
 <tr data-card="si siac"><td data-l="欄"><span class="tag">SI・SIAC</span>パンチングフィニッシュ</td><td data-l="設定">【はい】。欄に半角の <code>F</code></td><td data-l=""></td></tr>
 </tbody></table></div>
 <figure data-start="lift"><a href="img/mulka-control-liftup.png"><img src="img/mulka-control-liftup.png" width="974" height="560" loading="lazy" alt="コントロール設定の画面。右上のリフトアップ/パンチスタートで「はい」が選ばれている"></a><figcaption><span class="tag">リフトアップ・パンチング</span>好きな時刻に出る練習会の設定です。リフトアップ/パンチスタートは【はい】です<span data-card="si siac">。この絵のフィニッシュは Eカードの例です。SI・SIAC では F と入れます</span><br><span><a href="https://mulka2.com/mulka2/ja/index.php?title=%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88%E3%83%87%E3%83%BC%E3%82%BF%E3%81%AE%E4%BD%9C%E6%88%90">Mulka2</a> Ver.2.30a の画面を当サイトで撮影（データは架空）</span></figcaption></figure>
+<p>全部のコースの番号が、コース図と同じかも、もう 1 人と見ます。</p>
 <h3>競技時間を入れる</h3>
 <ol>
 <li>競技時間を、練習会の責任者に聞きます。</li>
@@ -105,6 +118,18 @@
 <li>【適用】、【OK】の順に押して、画面を閉じます。</li>
 </ol>
 <p class="warn"><b>注意：</b>スタートとフィニッシュの設定を間違えると、全員の記録が出ません。前日に、コースのとおりにパンチしたカードを【試走カード読み取り】で 1 枚読み、OK と出るか見ます。</p>
+<details class="more-info" data-card="si siac"><summary><span class="tag">SI・SIAC</span>コントロールの多いコースがあるとき</summary>
+<p>カードに記録できる数に収まるか見ます。押し間違いの分も要ります。足りない人には、別のカードを貸します。</p>
+<div class="tbl"><table class="stack">
+<thead><tr><th scope="col">カードの番号</th><th scope="col">記録できる数</th><th scope="col"></th></tr></thead>
+<tbody>
+<tr><td data-l="カードの番号">1〜499999</td><td data-l="記録できる数">36（時刻が残るのは 30 まで）</td><td data-l=""></td></tr>
+<tr><td data-l="カードの番号">500000〜999999</td><td data-l="記録できる数">64</td><td data-l=""></td></tr>
+<tr><td data-l="カードの番号">1000000 番台</td><td data-l="記録できる数">50</td><td data-l=""></td></tr>
+<tr><td data-l="カードの番号">2000000 番台</td><td data-l="記録できる数">30</td><td data-l=""></td></tr>
+<tr><td data-l="カードの番号">7000000〜9999999</td><td data-l="記録できる数">128</td><td data-l=""></td></tr>
+</tbody></table></div>
+</details>
 </section>
 <section class="step" id="p3">
 <h2><span class="no">3</span>参加者を入れる</h2>
@@ -130,6 +155,7 @@
 <h3>カードと紙を用意する</h3>
 <ol>
 <li>カードを貸す人がいれば、イベントマネージャの【カード割り当て】を開き、読み取り機につなぎます。</li>
+<li data-card="siac"><span class="tag">SIAC</span>先に SIAC Battery test に当て、OK と出たカードだけを貸します。</li>
 <li>貸すカードを順に読みます。空き行まで進んだら止め、【適用】を押します（<a href="prepare.html#s14">くわしい手順</a>）。</li>
 <li data-card="emit"><span class="tag">Eカード</span>全部のカードに、バックアップラベルを付けます。</li>
 <li>「カードと氏名の対応表」（カード番号順）を印刷します。JOY2Mulka で作ったなら、<code>RoleStartlists</code> の <code>Rescue_ByCard.csv</code> を表計算ソフトで開いて印刷し、貸したカードの番号を手で書き足します。</li>
@@ -152,20 +178,19 @@
 <li data-card="si siac"><span class="tag">SI・SIAC</span>渡すステーションの全部に、確認用の SI カードを差し込んで起こします。<span data-card="siac"><span class="tag">SIAC</span>タッチフリーでは起きません。</span></li>
 </ol>
 <h3>スタートに機材を渡して、頼む</h3>
-<p><span data-card="si siac"><span class="tag">SI・SIAC</span>ステーションの時計を合わせてから渡します。</span>「 」の中を、スタートの担当者に伝えます。</p>
+<p><span data-card="si siac"><span class="tag">SI・SIAC</span>ステーションの時計を合わせてから渡します。</span>「 」の中を、担当者に伝えます。</p>
 <ul>
 <li data-card="emit"><span class="tag">Eカード</span><b>置くもの：</b>スタートユニットを必ず置きます。</li>
 <li data-card="emit" data-start="time"><span class="tag">Eカード</span><span class="tag">タイムスタート</span><b>起動：</b>「3 分前の枠（スタートの 3 分前に入る場所）に入る人に、カードをスタートユニットにのせて起動してもらってください」</li>
 <li data-card="emit" data-start="lift"><span class="tag">Eカード</span><span class="tag">リフトアップ・パンチング</span><b>出る人：</b>「カードをスタートユニットにのせ、出る瞬間に離してもらってください」</li>
 <li data-card="si siac"><span class="tag">SI・SIAC</span><b>置くもの：</b>クリアとチェックを置きます。<span data-start="lift"><span class="tag">リフトアップ・パンチング</span>スタートのステーションも置きます。</span></li>
 <li data-card="si siac"><span class="tag">SI・SIAC</span><b>最初の人が来る前：</b>「確認用の SI カードをクリア、チェックの順に差し込み、1 台ごとに音と光が出るか見てください。<span data-start="lift"><span class="tag">リフトアップ・パンチング</span>スタートのステーションにも差し込んでください。</span>出なければ計センに知らせてください」</li>
-<li data-card="siac"><span class="tag">SIAC</span><b>SIAC TEST：</b>「チェックまで済ませた SIAC を近づけて見てください」。ふつうの SI カードでは、音も光も出ません。</li>
-<li data-card="si siac"><span class="tag">SI・SIAC</span><b>出る前：</b>「全員にクリアとチェックをしてもらってください」</li>
+<li data-card="siac"><span class="tag">SIAC</span><b>SIAC TEST：</b>「チェックまで済ませた SIAC を近づけて見てください」。ふつうの SI カードでは、音も光も出ません。反応しにくい人には、GPS 時計と別の腕に着けてもらいます。</li>
+<li data-card="si siac"><span class="tag">SI・SIAC</span><b>出る前：</b>「全員にクリアとチェックをしてもらってください。クリアは、音が鳴るまでカードを抜かせないでください」</li>
 <li data-card="si siac" data-start="lift"><span class="tag">SI・SIAC</span><span class="tag">リフトアップ・パンチング</span><b>出る瞬間：</b>「スタートのステーションにパンチしてもらってください」</li>
 <li><b>リストに無い人：</b>「氏名、カード番号、出た時刻を紙に書いてから出し、すぐ計センに知らせてください」</li>
 </ul>
 <h3>フィニッシュに機材と紙と時計を渡して、頼む</h3>
-<p>「 」の中を、フィニッシュの担当者に伝えます。</p>
 <ul>
 <li data-card="si siac"><span class="tag">SI・SIAC</span><b>最初の人が来る前：</b>「確認用の SI カードを 1 台ずつ差し込み、音と光が出るか見てください。出なければ計センに知らせてください」</li>
 <li><b>競技中：</b>「全員のカード番号とフィニッシュ時刻を書いてください」。カードが読めなかったときに使います。</li>
@@ -220,8 +245,7 @@
 <li>走ったコースと、画面のコースが同じか聞きます。違えば【クラス・コース変更】で直し、再ペナチェックを実行します。</li>
 <li>地図で場所を指して説明します。</li>
 <li>本人が「押した」と言うときは、<span data-card="emit"><span class="tag">Eカード</span>バックアップラベルの穴を見ます。</span><span data-card="si siac"><span class="tag">SI・SIAC</span>地図のピンパンチの穴を見ます。</span></li>
-<li>通過が分かったら、責任者に確かめます。【記録変更・遅刻対応】の「手動変更」の欄に OK と入れます <span class="ask">要確認</span>。</li>
-<li>通過の証拠が無ければ、同じ欄に DISQ と入れて、失格を確定します。</li>
+<li>通過が分かったら、責任者に確かめ、【記録変更・遅刻対応】の「手動変更」の欄に OK と入れます。証拠が無ければ DISQ と入れます。画面の判定が変わらなければ、責任者に知らせます。</li>
 </ol>
 <details class="more-info" id="p6dead"><summary>カードが反応しないとき</summary>
 <ol>
@@ -233,6 +257,7 @@
 <li>下に出る所要時間が正しいか見て、【OK】を押します。</li>
 <li data-start="lift"><span class="tag">リフトアップ・パンチング</span>出た時刻を、【スタート時刻変更】に入れます。出た時刻も分からなければ、記録は出せません。</li>
 </ol>
+<p data-card="si siac"><span class="tag">SI・SIAC</span>差し込みでパンチしていたなら、ステーションに残った記録でも時刻を調べられます。使ってよいかを責任者に聞き、そのステーションの記録を消さずに持ってきてもらいます。</p>
 </details>
 <details class="more-info" id="p6noact" data-card="emit"><summary><span class="tag">Eカード</span>「NO ACTIVATE」（起動していない）と出たとき</summary>
 <ol>
@@ -268,6 +293,7 @@
 <h3>成績を出す</h3>
 <ol>
 <li>【表示】→【注意事項リスト】に残った人の判定を決めます。</li>
+<li>カードが読めなかった人の記録を、全員分入れたか見ます。入れるまで、成績に出ません。</li>
 <li>メインウインドウの「リザルトリスト」でクラスを順に選び、空欄やおかしい記録が無いか見ます。</li>
 <li>成績を見せます。PC の画面だけでもかまいません。</li>
 <li>イベントフォルダをコピーして残します。</li>
@@ -277,7 +303,7 @@
 </details>
 <h3>片付ける</h3>
 <ol>
-<li data-card="si siac"><span class="tag">SI・SIAC</span>戻ったステーションを、すぐに Service/OFF カードで眠らせます。タッチフリーの設定のものを先にします。スタートのステーションは 2 回パンチします。</li>
+<li data-card="si siac"><span class="tag">SI・SIAC</span>戻ったステーションを、すぐに Service/OFF カードで眠らせます。タッチフリーの設定のものを先にします。スタートのステーションは 2 回パンチします。穴が重ならないように箱に並べます。</li>
 <li>カードと機材を数え、来たときと同じ数か見ます。</li>
 <li data-card="emit"><span class="tag">Eカード</span>判定が OK の人のバックアップラベルだけを捨てます。MP の人と、読めなかったカードの分は、氏名を書いて残します。</li>
 <li>困ったことと、次に直すことを書いておきます。</li>
